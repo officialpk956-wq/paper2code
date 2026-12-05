@@ -14,6 +14,8 @@ jobs:
   package-and-deploy:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    env:
+      DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
 
     steps:
       - name: Checkout
@@ -35,15 +37,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          tar \
-            --exclude='./.git' \
-            --exclude='./.github' \
-            --exclude='./data' \
-            --exclude='./models' \
-            --exclude='./outputs' \
-            --exclude='./notebooks' \
-            --exclude='./experiments' \
-            -czf dist/paper2code-${{ github.sha }}.tar.gz .
+          git archive --format=tar.gz --output=dist/paper2code-${{ github.sha }}.tar.gz HEAD
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -53,7 +47,7 @@ jobs:
           if-no-files-found: error
 
       - name: Trigger deployment webhook
-        if: ${{ secrets.DEPLOY_WEBHOOK_URL != '' }}
+        if: ${{ env.DEPLOY_WEBHOOK_URL != '' }}
         env:
           DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
           SHA: ${{ github.sha }}
@@ -65,5 +59,5 @@ jobs:
             -d "{\"sha\":\"$SHA\",\"ref\":\"$REF_NAME\",\"repo\":\"${{ github.repository }}\"}"
 
       - name: Skip deploy note
-        if: ${{ secrets.DEPLOY_WEBHOOK_URL == '' }}
+        if: ${{ env.DEPLOY_WEBHOOK_URL == '' }}
         run: echo "DEPLOY_WEBHOOK_URL is not configured. Packaging completed; deployment skipped."
