@@ -8,7 +8,7 @@
 
 In 2014, Ian Goodfellow conceived the idea of Generative Adversarial Networks during an argument at a bar in Montreal. He went home that night and implemented the first GAN. It trained successfully. Few ideas in the history of machine learning have had such a concentrated, immediate impact from a single late-night experiment.
 
-The GAN framework set up a two-player minimax game between a **Generator** — which synthesizes fake data from random noise — and a **Discriminator** — which tries to classify inputs as real or fake. The two networks are trained adversarially: the Generator learns to fool the Discriminator, and the Discriminator learns to catch the Generator. In Nash equilibrium, the Generator produces data indistinguishable from the real distribution.
+The GAN framework set up a two-player minimax game between a **Generator**, which synthesizes fake data from random noise, and a **Discriminator**, which tries to classify inputs as real or fake. The two networks are trained adversarially: the Generator learns to fool the Discriminator, and the Discriminator learns to catch the Generator. In Nash equilibrium, the Generator produces data indistinguishable from the real distribution.
 
 This paper launched an entire research field. By 2020, GANs were producing photorealistic human faces (StyleGAN2), super-resolving satellite imagery, and generating video. Yann LeCun called GANs "the most interesting idea in machine learning in the last decade."
 
@@ -17,9 +17,9 @@ This paper launched an entire research field. By 2020, GANs were producing photo
 ## 2. Historical Context
 
 In 2014, generative modeling was dominated by:
-- **Restricted Boltzmann Machines (RBMs)** — slow MCMC-based sampling, hard to scale
-- **Variational AutoEncoders (VAEs)** — elegant Bayesian framework, but outputs were blurry due to pixel-wise MSE reconstruction loss
-- **Autoregressive models (PixelRNN)** — slow sequential generation
+- **Restricted Boltzmann Machines (RBMs)**: slow MCMC-based sampling, hard to scale
+- **Variational AutoEncoders (VAEs)**: elegant Bayesian framework, but outputs were blurry due to pixel-wise MSE reconstruction loss
+- **Autoregressive models (PixelRNN)**: slow sequential generation
 
 All of these explicitly maximize the likelihood of training data, requiring either intractable integrals or surrogate bounds. Goodfellow's key insight: *you don't need to define a likelihood function at all.* Instead, train a neural network to be the loss function.
 
@@ -49,7 +49,7 @@ The specific failure of prior methods:
 
 ## 5. Why Previous Methods Failed
 
-**VAEs produce blurry images** because the reconstruction loss (MSE over pixels) penalizes sharp incorrect edges more than diffuse average representations. When the model is uncertain which of two plausible pixel values is correct, MSE is minimized by outputting the average — a blurry compromise.
+**VAEs produce blurry images** because the reconstruction loss (MSE over pixels) penalizes sharp incorrect edges more than diffuse average representations. When the model is uncertain which of two plausible pixel values is correct, MSE is minimized by outputting the average, a blurry compromise.
 
 **Likelihood-based methods require defining the data distribution** explicitly. For a 256×256×3 image (196,608 dimensions), this is computationally intractable without severe approximations that damage sample quality.
 
@@ -69,7 +69,7 @@ $$\min_G \max_D V(D, G) = \mathbb{E}_{x \sim p_{data}}[\log D(x)] + \mathbb{E}_{
 
 In the optimal case, $D(x) = \frac{1}{2}$ everywhere (cannot tell real from fake), and $p_G = p_{data}$.
 
-**Why this is revolutionary:** The Discriminator is a *learned, adaptive loss function*. As the Generator improves, the Discriminator upgrades its own criticism. The loss function evolves with the model — something no prior generative method had done.
+**Why this is revolutionary:** The Discriminator is a *learned, adaptive loss function*. As the Generator improves, the Discriminator upgrades its own criticism. The loss function evolves with the model: something no prior generative method had done.
 
 ---
 
@@ -104,7 +104,7 @@ $$C(G) = -\log(4) + 2 \cdot JSD(p_{data} \| p_G)$$
 
 The global minimum $C(G) = -\log(4)$ is achieved if and only if $p_G = p_{data}$.
 
-**In practice:** The Generator is trained to maximize $\log D(G(z))$ rather than minimize $\log(1 - D(G(z)))$ — the same Nash equilibrium but with better gradient signal when D easily rejects poor fakes.
+**In practice:** The Generator is trained to maximize $\log D(G(z))$ rather than minimize $\log(1 - D(G(z)))$, the same Nash equilibrium but with better gradient signal when D easily rejects poor fakes.
 
 ---
 
@@ -116,13 +116,13 @@ The global minimum $C(G) = -\log(4)$ is achieved if and only if $p_G = p_{data}$
 | TFD (Toronto Faces) | Realistic face patches |
 | CIFAR-10 | Recognizable but blurry objects (MLP baseline) |
 
-The original paper had no quantitative evaluation metrics — FID (Fréchet Inception Distance) wouldn't be invented until 2017. Results were evaluated by human raters who couldn't reliably distinguish GAN samples from MNIST/TFD real images.
+The original paper had no quantitative evaluation metrics: FID (Fréchet Inception Distance) wouldn't be invented until 2017. Results were evaluated by human raters who couldn't reliably distinguish GAN samples from MNIST/TFD real images.
 
 ---
 
 ## 10. Benchmark Results
 
-The original 2014 paper had no standard benchmark numbers — evaluation methodology for generative models was undefined. The paper demonstrated qualitative quality and introduced the concept.
+The original 2014 paper had no standard benchmark numbers: evaluation methodology for generative models was undefined. The paper demonstrated qualitative quality and introduced the concept.
 
 Parzen window log-likelihood estimates (since deprecated as unreliable):
 
@@ -142,7 +142,7 @@ The paper's theoretical analysis provided the ablations:
 - **Theorem 2:** The minimax game has a global optimum at $p_G = p_{data}$
 - **Proposition 2:** Algorithm 1 (alternating SGD) converges when the discriminator can reach its optimal given G
 
-The practical limitation acknowledged: these proofs assume infinite capacity and exact optimization — in practice, neither holds.
+The practical limitation acknowledged: these proofs assume infinite capacity and exact optimization, in practice, neither holds.
 
 ---
 
@@ -165,7 +165,7 @@ The practical limitation acknowledged: these proofs assume infinite capacity and
 - **Mode collapse is the most dangerous failure mode.** The Generator discovers a few "safe" outputs that always fool D and collapses to producing only those. Fix: Wasserstein GAN (Earth Mover's Distance as objective), Spectral Normalization, Mini-batch discrimination.
 - **Discriminator must be strictly stronger than Generator.** If G gets ahead of D, D provides zero-gradient (it cannot tell fake from real, so $\log(1-D(G(z))) \approx 0$). The adversarial balance is delicate.
 - **Never use the same batch for D and G in the same step.** This creates correlated gradients and destabilizes training.
-- **Monitor the discriminator loss, not the generator loss.** A discriminator loss near $\log(2) \approx 0.693$ indicates perfect balance — use this as your canary.
+- **Monitor the discriminator loss, not the generator loss.** A discriminator loss near $\log(2) \approx 0.693$ indicates perfect balance, use this as your canary.
 
 ---
 
@@ -173,7 +173,7 @@ The practical limitation acknowledged: these proofs assume infinite capacity and
 
 - **Training instability:** The minimax game frequently fails to converge. Requires careful hyperparameter tuning and architectural choices (BatchNorm, LeakyReLU).
 - **Mode collapse:** G may capture only a subset of the data distribution despite low discriminator loss.
-- **No explicit density model:** You cannot compute $p(x)$ for a given image — GANs are purely implicit generative models.
+- **No explicit density model:** You cannot compute $p(x)$ for a given image, GANs are purely implicit generative models.
 - **Hard to evaluate:** FID and IS metrics came years later; the field spent years debating evaluation methodology.
 - **Superseded by diffusion:** For high-fidelity image synthesis, Diffusion Models (2020–2022) surpassed GANs in quality and diversity without the training instability.
 
@@ -195,10 +195,10 @@ The practical limitation acknowledged: these proofs assume infinite capacity and
 
 ## 16. Related Architectures
 
-- [GAN Architecture](/architectures/gan) — full layer-by-layer breakdown
-- [Variational Inference & VAE Theory](/learn/mathematics/variational-inference-and-free-energy) — the likelihood-based alternative
-- [DDPM](/architectures/ddpm) — the canonical diffusion successor
-- [Stable Diffusion](/architectures/stable-diffusion) — combines VAE + Diffusion
+- [GAN Architecture](/architectures/gan): full layer-by-layer breakdown
+- [Variational Inference & VAE Theory](/learn/mathematics/variational-inference-and-free-energy): the likelihood-based alternative
+- [DDPM](/architectures/ddpm): the canonical diffusion successor
+- [Stable Diffusion](/architectures/stable-diffusion): combines VAE + Diffusion
 
 ---
 

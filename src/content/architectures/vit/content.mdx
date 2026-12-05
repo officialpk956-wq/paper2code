@@ -2,11 +2,11 @@
 
 ## Overview
 
-ViT applies a completely standard Transformer encoder to images by slicing each image into 16×16 patches and treating the patches as tokens. No convolutions, no vision-specific machinery — and with enough pre-training data it matches or beats the best CNNs. Its message reshaped the field: *the Transformer is a general learning machine; only the tokenizer is domain-specific.*
+ViT applies a completely standard Transformer encoder to images by slicing each image into 16×16 patches and treating the patches as tokens. No convolutions, no vision-specific machinery, and with enough pre-training data it matches or beats the best CNNs. Its message reshaped the field: *the Transformer is a general learning machine; only the tokenizer is domain-specific.*
 
 ## Why It Was Created
 
-By 2020 the Transformer had conquered NLP while vision still belonged to CNNs, whose convolutional priors (locality, translation equivariance) were considered essential. The ViT authors asked whether those priors are *necessary* — or just a crutch that helps when data is limited. Their answer: hard-coded priors win on small data, but at 300M+ images a prior-free Transformer learns better representations than the priors encode.
+By 2020 the Transformer had conquered NLP while vision still belonged to CNNs, whose convolutional priors (locality, translation equivariance) were considered essential. The ViT authors asked whether those priors are *necessary*, or just a crutch that helps when data is limited. Their answer: hard-coded priors win on small data, but at 300M+ images a prior-free Transformer learns better representations than the priors encode.
 
 ## Historical Timeline
 
@@ -20,11 +20,11 @@ By 2020 the Transformer had conquered NLP while vision still belonged to CNNs, w
 
 ## Layer Breakdown
 
-- **Patch embedding** — split 224×224 into 196 patches of 16×16×3; flatten each (768 values) and project linearly to d. Implemented as a stride-16 convolution.
-- **[CLS] token** — a learned vector prepended to the sequence (from BERT); its final state represents the whole image
-- **Position embeddings** — learned 1-D embeddings; no 2-D structure is given
-- **Transformer encoder** — pre-LN blocks, identical to NLP. Base: 12 layers, 12 heads, d = 768 (86M params)
-- **MLP head** — classification from the final [CLS] state
+- **Patch embedding**: split 224×224 into 196 patches of 16×16×3; flatten each (768 values) and project linearly to d. Implemented as a stride-16 convolution.
+- **[CLS] token**: a learned vector prepended to the sequence (from BERT); its final state represents the whole image
+- **Position embeddings**: learned 1-D embeddings; no 2-D structure is given
+- **Transformer encoder**: pre-LN blocks, identical to NLP. Base: 12 layers, 12 heads, d = 768 (86M params)
+- **MLP head**: classification from the final [CLS] state
 
 ## Tensor Flow
 
@@ -40,7 +40,7 @@ encoder ×12    (197, 768)       attention scores (197, 197) per head
 head           (1000)
 ```
 
-Attention is global from layer 1 — patch (0,0) can attend to patch (13,13) immediately, while a CNN needs many layers for that receptive field.
+Attention is global from layer 1: patch (0,0) can attend to patch (13,13) immediately, while a CNN needs many layers for that receptive field.
 
 ## Mathematics
 
@@ -56,7 +56,7 @@ $$
 z_l' = \text{MSA}(\text{LN}(z_{l-1})) + z_{l-1}, \qquad z_l = \text{MLP}(\text{LN}(z_l')) + z_l'
 $$
 
-Patch count scales as $(H/16)(W/16)$, so attention cost grows with the **fourth power** of resolution — the reason high-res ViTs need windowing or pooling variants.
+Patch count scales as $(H/16)(W/16)$, so attention cost grows with the **fourth power** of resolution, the reason high-res ViTs need windowing or pooling variants.
 
 ## Pseudo Code
 
@@ -105,19 +105,19 @@ class ViT(nn.Module):
 | ViT-Large/16 | 307M | 87.8% | JFT-300M |
 | ViT-Huge/14 | 632M | 88.6% | JFT-300M |
 
-ViT used ~4× less pre-training compute than the comparable CNN. Attention cost: O(N² · d) with N = 197 — trivial at 224², punishing at high resolution.
+ViT used ~4× less pre-training compute than the comparable CNN. Attention cost: O(N² · d) with N = 197, trivial at 224², punishing at high resolution.
 
 ## Advantages
 
 - Global receptive field from the first layer
-- Unifies vision and language tooling — one architecture, one set of scaling tricks
+- Unifies vision and language tooling: one architecture, one set of scaling tricks
 - Scales better than CNNs with data and compute
 - Natural multimodal building block (CLIP pairs ViT with a text Transformer)
 
 ## Limitations
 
 - Data-hungry: without large pre-training or distillation (DeiT), CNNs win on ImageNet-scale data
-- O(N²) in patch count — quartic in image resolution
+- O(N²) in patch count: quartic in image resolution
 - Learned 1-D positions interpolate awkwardly to new resolutions
 - Plain ViT lacks the multi-scale features dense prediction tasks like detection prefer
 

@@ -146,7 +146,7 @@ class BottleneckBlock(nn.Module):
 ```
 
 :::tip
-Notice the third conv has NO ReLU before the addition. This is intentional — you want to allow the residual output to be both positive and negative before activation.
+Notice the third conv has NO ReLU before the addition. This is intentional: you want to allow the residual output to be both positive and negative before activation.
 :::
 
 </Milestone>
@@ -164,7 +164,7 @@ def make_layer(
     stride: int = 1
 ) -> nn.Sequential:
     """
-    Creates one "stage" of ResNet — multiple blocks of the same type.
+    Creates one "stage" of ResNet - multiple blocks of the same type.
     Only the FIRST block handles downsampling (stride > 1).
     Subsequent blocks use stride=1 and matching channels.
     """
@@ -258,7 +258,7 @@ if __name__ == "__main__":
 **Common Mistakes:**
 - Forgetting `bias=False` in conv layers before BatchNorm (BN has its own bias)
 - Using wrong expansion factor (1 for Basic, 4 for Bottleneck) when building the shortcut
-- Not applying Kaiming initialization — default Xavier can cause dead ReLUs at depth
+- Not applying Kaiming initialization: default Xavier can cause dead ReLUs at depth
 
 **Memory Considerations:**
 - Feature maps from early layers are large (56×56×256 for layer1 of ResNet-50)

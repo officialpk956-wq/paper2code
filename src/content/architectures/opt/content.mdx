@@ -1,7 +1,7 @@
 # OPT
 
 ## 1. Overview
-OPT (Open Pre-trained Transformer) is a suite of decoder-only large language models released by Meta AI in May 2022, ranging in size from 125 million to 175 billion parameters. At the time of its release, GPT-3 (175B) was the gold standard for LLMs, but it was hidden behind an API; its weights and training details were closed to the academic community. Meta released OPT-175B specifically to solve this problem, aiming to provide an open-source equivalent to GPT-3 for researchers. What makes OPT historically significant is not a groundbreaking architectural novelty—it is intentionally a very standard Transformer—but rather the unprecedented transparency of its release. Meta released the full weights (for non-commercial research), the training codebase (built on Fairseq and Megatron-LM), and crucially, the unedited training logbook. This logbook detailed every hardware crash, loss spike, and engineering nightmare encountered while training a 175B model across thousands of GPUs, providing the academic community with an invaluable, honest look at the brutal realities of LLM scaling.
+OPT (Open Pre-trained Transformer) is a suite of decoder-only large language models released by Meta AI in May 2022, ranging in size from 125 million to 175 billion parameters. At the time of its release, GPT-3 (175B) was the gold standard for LLMs, but it was hidden behind an API; its weights and training details were closed to the academic community. Meta released OPT-175B specifically to solve this problem, aiming to provide an open-source equivalent to GPT-3 for researchers. What makes OPT historically significant is not a groundbreaking architectural novelty, it is intentionally a very standard Transformer, but rather the unprecedented transparency of its release. Meta released the full weights (for non-commercial research), the training codebase (built on Fairseq and Megatron-LM), and crucially, the unedited training logbook. This logbook detailed every hardware crash, loss spike, and engineering nightmare encountered while training a 175B model across thousands of GPUs, providing the academic community with an invaluable, honest look at the brutal realities of LLM scaling.
 
 :::tip
 If you are studying how massive models are actually trained in practice, the OPT training logbook (released alongside the paper) is mandatory reading. It shows that training 100B+ models is rarely smooth math; it's mostly debugging hardware failures and babysitting loss curves.
@@ -239,6 +239,6 @@ OPT is a crucial bridge in the history of open-source AI. Before OPT, the open-s
 *   **Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism (Shoeybi et al., 2019):** Details the tensor parallelism techniques used to train OPT across GPUs.
 
 ## 15. Further Reading
-*   The OPT Training Logbook (released as supplementary material to the paper) — highly recommended for ML engineers.
+*   The OPT Training Logbook (released as supplementary material to the paper), highly recommended for ML engineers.
 *   Discussions on the ethics and licensing of "Open Access" vs true "Open Source" models.
 *   Deep dives into Fully Sharded Data Parallelism (FSDP) in PyTorch.

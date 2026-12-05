@@ -1,7 +1,7 @@
 # Fast R-CNN
 
 ## 1. Overview
-Fast R-CNN, introduced in 2015 by Ross Girshick (Microsoft Research), revolutionized object detection by solving the critical computational inefficiency of original R-CNN. Instead of processing ~2,000 region proposals through 2,000 independent forward passes of a Convolutional Neural Network per image, Fast R-CNN processes the **entire image through the CNN once** to generate a single global feature map. It then introduces **Region of Interest Pooling (RoI Pooling)**—a novel layer that projects continuous region proposal coordinates directly onto the feature map and extracts fixed-size spatial feature vectors ($7 \times 7$) via grid-based max-pooling. Fast R-CNN also replaced the clunky multi-stage training pipeline (separate CNN, SVM, and Ridge Regressor) with a single **End-to-End Multi-Task Loss** that simultaneously optimizes classification (softmax cross-entropy) and bounding box regression (smooth $L_1$ loss). Fast R-CNN trained $9\times$ faster than R-CNN and achieved $213\times$ faster inference latency (~2.3 seconds per image).
+Fast R-CNN, introduced in 2015 by Ross Girshick (Microsoft Research), revolutionized object detection by solving the critical computational inefficiency of original R-CNN. Instead of processing ~2,000 region proposals through 2,000 independent forward passes of a Convolutional Neural Network per image, Fast R-CNN processes the **entire image through the CNN once** to generate a single global feature map. It then introduces **Region of Interest Pooling (RoI Pooling)**: a novel layer that projects continuous region proposal coordinates directly onto the feature map and extracts fixed-size spatial feature vectors ($7 \times 7$) via grid-based max-pooling. Fast R-CNN also replaced the clunky multi-stage training pipeline (separate CNN, SVM, and Ridge Regressor) with a single **End-to-End Multi-Task Loss** that simultaneously optimizes classification (softmax cross-entropy) and bounding box regression (smooth $L_1$ loss). Fast R-CNN trained $9\times$ faster than R-CNN and achieved $213\times$ faster inference latency (~2.3 seconds per image).
 
 :::tip
 Fast R-CNN's fundamental rule: "Process the image once, crop features from the feature map, and train classification and regression jointly end-to-end."
@@ -296,7 +296,7 @@ if __name__ == "__main__":
 - **Higher Accuracy:** Achieving higher mAP (66.9% on VOC 2007) than R-CNN and SPP-Net because backpropagation updates early convolutional layers.
 
 ## 11. Weaknesses
-- **CPU Proposal Bottleneck Remains:** Still relies on external Selective Search on CPU to generate ~2,000 region proposals, which takes ~2 seconds per image—dwarfing Fast R-CNN's GPU execution time (0.3s).
+- **CPU Proposal Bottleneck Remains:** Still relies on external Selective Search on CPU to generate ~2,000 region proposals, which takes ~2 seconds per image, dwarfing Fast R-CNN's GPU execution time (0.3s).
 - **RoI Pooling Quantization Errors:** Integer rounding in RoI Pooling ($\lfloor x/16 \rfloor$) introduces spatial misalignment, which degrades fine pixel-level mask prediction (later fixed by RoIAlign in Mask R-CNN).
 
 ## 12. Research Evolution

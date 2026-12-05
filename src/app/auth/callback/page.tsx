@@ -54,8 +54,8 @@ function OAuthCallbackContent() {
     <div className="flex min-h-screen items-center justify-center bg-black text-white">
       {error ? (
         <div className="text-center">
-          <p className="text-red-500 mb-4">{error}</p>
-          <button onClick={() => router.push('/')} className="text-[#A78BFA] hover:underline">
+          <p className="text-[#CF6F66] mb-4">{error}</p>
+          <button onClick={() => router.push('/')} className="text-[#D4825E] hover:underline">
             Return to Home
           </button>
         </div>

@@ -1,6 +1,6 @@
 # MobileNet v2
 ## 1. Overview
-MobileNet v2, introduced by Mark Sandler et al. at Google in 2018, is a significant architectural upgrade over its predecessor, MobileNet v1. While v1 successfully proved that depthwise separable convolutions were the key to mobile efficiency, it suffered from structural issues—namely, a lack of residual connections and the "dead channel" problem caused by applying non-linearities to low-dimensional feature spaces.
+MobileNet v2, introduced by Mark Sandler et al. at Google in 2018, is a significant architectural upgrade over its predecessor, MobileNet v1. While v1 successfully proved that depthwise separable convolutions were the key to mobile efficiency, it suffered from structural issues, namely, a lack of residual connections and the "dead channel" problem caused by applying non-linearities to low-dimensional feature spaces.
 
 MobileNet v2 elegantly solves these issues by completely inverting the traditional residual block design found in ResNet. It introduces the **Inverted Residual with Linear Bottleneck**. Instead of taking a wide input, compressing it, and expanding it back out (like a standard ResNet bottleneck), MobileNet v2 takes a narrow input, expands it to a massive high-dimensional space for depthwise filtering, and then compresses it back down to a narrow linear output. The skip connection connects the narrow bottlenecks rather than the wide expansions. This design mathematically preserves information capacity, prevents ReLUs from destroying features, and results in a highly efficient network that became the backbone for countless edge-device applications like Object Detection (SSDLite) and Semantic Segmentation (DeepLabv3).
 
@@ -234,10 +234,10 @@ An Inverted Residual block does the exact opposite. It takes a narrow input, exp
 **A5:** A residual connection requires the input tensor and the output tensor to have the exact same shape (both spatial dimensions and channel dimensions) so they can be summed element-wise. In blocks where the spatial dimensions are halved (stride = 2) or the number of output channels changes, a direct addition is mathematically impossible, so the shortcut is omitted.
 
 ## 14. Related Papers
-*   **MobileNetV2: Inverted Residuals and Linear Bottlenecks** (Sandler et al., 2018) — The primary paper.
-*   **MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications** (Howard et al., 2017) — The V1 predecessor.
-*   **MnasNet: Platform-Aware Neural Architecture Search for Mobile** (Tan et al., 2019) — Used NAS to search over Inverted Residual blocks, leading directly into MobileNetV3.
+*   **MobileNetV2: Inverted Residuals and Linear Bottlenecks** (Sandler et al., 2018), The primary paper.
+*   **MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications** (Howard et al., 2017), The V1 predecessor.
+*   **MnasNet: Platform-Aware Neural Architecture Search for Mobile** (Tan et al., 2019), Used NAS to search over Inverted Residual blocks, leading directly into MobileNetV3.
 
 ## 15. Further Reading
-*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/mobilenetv2.py) — Review the official implementation, which cleanly abstracts the `InvertedResidual` block.
-*   [Google AI Blog: MobileNetV2](https://blog.research.google/2018/04/mobilenetv2-next-generation-of-on.html) — The official announcement discussing the math behind linear bottlenecks.
+*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/mobilenetv2.py): Review the official implementation, which cleanly abstracts the `InvertedResidual` block.
+*   [Google AI Blog: MobileNetV2](https://blog.research.google/2018/04/mobilenetv2-next-generation-of-on.html): The official announcement discussing the math behind linear bottlenecks.

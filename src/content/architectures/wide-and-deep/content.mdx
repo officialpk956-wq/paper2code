@@ -10,7 +10,7 @@ Wide & Deep concept: "Combine a Wide Linear Model (memorizing specific feature i
 ## 2. Historical Context
 In 2016, large-scale industrial recommendation engines (such as Google Play App Store) relied heavily on generalized linear models (logistic regression) over sparse one-hot features. Engineers manually created thousands of cross-product feature transformations (e.g., `user_installed_app="Netflix" AND item_app="Hulu"`). While effective, manual feature engineering required massive human effort and failed to generalize to unobserved feature pairs.
 
-Conversely, deep neural networks (MLPs) mapped sparse features to dense continuous embeddings. However, deep networks suffered when user intent was hyper-specific (e.g., searching for a specific niche app title)—the deep embedding layers smoothed out niche signals, causing irrelevant recommendations.
+Conversely, deep neural networks (MLPs) mapped sparse features to dense continuous embeddings. However, deep networks suffered when user intent was hyper-specific (e.g., searching for a specific niche app title), the deep embedding layers smoothed out niche signals, causing irrelevant recommendations.
 
 Cheng et al. proved that combining a Wide linear model and a Deep MLP trained jointly via backpropagation provided the ideal production solution.
 

@@ -12,11 +12,11 @@ interface ArchNeuralProps {
 
 /**
  * Particle background for architecture detail pages.
- * Follows the same pattern as NeuralField — lazy Three.js import inside
+ * Follows the same pattern as NeuralField - lazy Three.js import inside
  * useEffect, full cleanup, prefers-reduced-motion guard.
  * No pointer tracking so content remains easily readable.
  */
-export function ArchNeural({ color = '#7C5CFF' }: ArchNeuralProps) {
+export function ArchNeural({ color = '#D4825E' }: ArchNeuralProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export function ArchNeural({ color = '#7C5CFF' }: ArchNeuralProps) {
       try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       } catch {
-        return; // no WebGL — fallback stays visible
+        return; // no WebGL - fallback stays visible
       }
 
       const scene = new THREE.Scene();
@@ -76,7 +76,7 @@ export function ArchNeural({ color = '#7C5CFF' }: ArchNeuralProps) {
       const points = new THREE.Points(particleGeo, particleMat);
       group.add(points);
 
-      // static connection lines — computed once
+      // static connection lines - computed once
       const linePositions: number[] = [];
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         for (let j = i + 1; j < PARTICLE_COUNT; j++) {
@@ -95,7 +95,7 @@ export function ArchNeural({ color = '#7C5CFF' }: ArchNeuralProps) {
       const lineGeo = new THREE.BufferGeometry();
       lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
       const lineMat = new THREE.LineBasicMaterial({
-        color: 0x00e5ff,
+        color: 0xd4825e,
         transparent: true,
         opacity: 0.07,
       });
@@ -117,7 +117,7 @@ export function ArchNeural({ color = '#7C5CFF' }: ArchNeuralProps) {
       const clock = new THREE.Clock();
       const animate = () => {
         const t = clock.getElapsedTime();
-        // slow y-only rotation — no pointer tracking so text stays readable
+        // slow y-only rotation - no pointer tracking so text stays readable
         group.rotation.y = t * 0.015;
         const breathe = 1 + Math.sin(t * 0.3) * 0.03;
         group.scale.setScalar(breathe);

@@ -281,7 +281,7 @@ export const CURRICULUM: CurriculumDomain[] = [
           "Process Reward Models"
         ],
         "studyTime": "24h",
-        "why": "o1, DeepSeek-R1 — extended thinking and process supervision",
+        "why": "o1, DeepSeek-R1: extended thinking and process supervision",
         "unlocks": [
           "Process Reward Models",
           "MCTS over Thoughts",
@@ -773,7 +773,7 @@ export const CURRICULUM: CurriculumDomain[] = [
           "LLM Fine-Tuning"
         ],
         "studyTime": "24h",
-        "why": "AgentBench, WebArena, OSWorld — simulations scale",
+        "why": "AgentBench, WebArena, OSWorld: simulations scale",
         "unlocks": [
           "Synthetic Agent Training",
           "RL from Interaction"
@@ -1008,7 +1008,7 @@ export const CURRICULUM: CurriculumDomain[] = [
           "Model Registry"
         ],
         "studyTime": "30h",
-        "why": "Uber Michelangelo, Airbnb Bighead, Meta FBLearner — internal",
+        "why": "Uber Michelangelo, Airbnb Bighead, Meta FBLearner: internal",
         "unlocks": [
           "Platform Architecture",
           "Multi-Team ML Infrastructure"
@@ -1270,7 +1270,7 @@ export const CURRICULUM: CurriculumDomain[] = [
           "Orchestration frameworks"
         ],
         "studyTime": "20 hours",
-        "why": "The frontier is no longer single-model systems — it's orchestrated pipelines of models, retrievers, tools, and verifiers.",
+        "why": "The frontier is no longer single-model systems: it's orchestrated pipelines of models, retrievers, tools, and verifiers.",
         "unlocks": [
           "Research engineering",
           "novel AI product architectures"
@@ -1567,7 +1567,7 @@ export const CURRICULUM: CurriculumDomain[] = [
           "2+ years of research practice"
         ],
         "studyTime": "Ongoing",
-        "why": "Knowing which problems are important, tractable, and neglected is the rarest and highest-value skill in AI. It cannot be taught directly — only cultivated.",
+        "why": "Knowing which problems are important, tractable, and neglected is the rarest and highest-value skill in AI. It cannot be taught directly, only cultivated.",
         "unlocks": [
           "Independent research agenda",
           "novel contributions to the field"

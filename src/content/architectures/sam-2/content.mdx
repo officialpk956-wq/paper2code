@@ -4,7 +4,7 @@
 Segment Anything Model 2 (SAM 2), introduced in 2024 by Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rombach, Chenwei Yang, Alexandre Alahi, Ali Thabet, and Christoph Feichtenhofer (Meta AI), extends promptable segmentation seamlessly from static 2D images to real-time 2D/3D **Video Streams**. SAM 2 unifies image and video segmentation under a single streaming memory-augmented Transformer framework. To power SAM 2, Meta AI created **SA-V (Segment Anything Video)**, a dataset containing over 35.5k videos and 50.9k high-quality mask trajectories (yielding $53\times$ more mask annotations than prior video datasets). SAM 2 accepts interactive prompts (clicks, boxes, masks) on any video frame and propagates precise object mask trajectories forward and backward across time in real time (>44 FPS).
 
 :::tip
-SAM 2 treats static images as a special case of video—specifically a 1-frame video stream. This unified design allows SAM 2 to outperform original SAM on static image benchmarks while running significantly faster.
+SAM 2 treats static images as a special case of video, specifically a 1-frame video stream. This unified design allows SAM 2 to outperform original SAM on static image benchmarks while running significantly faster.
 :::
 
 ## 2. Historical Context
@@ -83,7 +83,7 @@ Below is the full streaming memory architecture of SAM 2 operating on a video fr
 ## 5. Layer-by-Layer Breakdown
 
 ### 1. Hierarchical Image Encoder (Hiera)
-Unlike SAM's plain ViT, SAM 2 uses **Hiera**—a hierarchical Vision Transformer that processes multi-scale features ($1/4, 1/8, 1/16$ scales). Hiera is significantly faster than ViT-H and yields higher-resolution feature maps ($1/4$ scale) essential for crisp boundary tracking across video frames.
+Unlike SAM's plain ViT, SAM 2 uses **Hiera**: a hierarchical Vision Transformer that processes multi-scale features ($1/4, 1/8, 1/16$ scales). Hiera is significantly faster than ViT-H and yields higher-resolution feature maps ($1/4$ scale) essential for crisp boundary tracking across video frames.
 
 ### 2. Memory Bank & Memory Attention
 - **Memory Bank:** Consists of three components:

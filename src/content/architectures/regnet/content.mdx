@@ -1,10 +1,10 @@
 # RegNet
 ## 1. Overview
-RegNet (Regular Network), introduced by Ilija Radosavovic et al. at Facebook AI Research (FAIR) in 2020, challenges the core premise of Neural Architecture Search (NAS). By 2020, NAS models like EfficientNet and NASNet dominated computer vision. These models were treated as "black boxes"—a machine learning algorithm spat out an optimal architecture, but human engineers had no idea *why* that specific arrangement of layers was optimal. Furthermore, NAS was computationally expensive and prone to overfitting to specific search tasks.
+RegNet (Regular Network), introduced by Ilija Radosavovic et al. at Facebook AI Research (FAIR) in 2020, challenges the core premise of Neural Architecture Search (NAS). By 2020, NAS models like EfficientNet and NASNet dominated computer vision. These models were treated as "black boxes": a machine learning algorithm spat out an optimal architecture, but human engineers had no idea *why* that specific arrangement of layers was optimal. Furthermore, NAS was computationally expensive and prone to overfitting to specific search tasks.
 
 The FAIR team took a completely different approach: **Design Space Design**. Instead of searching for a single best model, they analyzed massive populations of models. Starting with a totally unconstrained design space (AnyNet), they progressively applied human-interpretable constraints (like "all blocks must share the same bottleneck ratio" or "channel width must increase linearly") and analyzed how the *distribution* of models performed. 
 
-Through this empirical analysis, they discovered strict, analytical scaling laws for network depth, width, and group sizes. This resulted in the **RegNet design space**—a mathematically parameterized family of networks that are fast, simple, and rival the accuracy of EfficientNet without requiring any black-box RL search. RegNet proved that understanding the macro-principles of network design is more robust and scalable than randomly searching for micro-architectures.
+Through this empirical analysis, they discovered strict, analytical scaling laws for network depth, width, and group sizes. This resulted in the **RegNet design space**: a mathematically parameterized family of networks that are fast, simple, and rival the accuracy of EfficientNet without requiring any black-box RL search. RegNet proved that understanding the macro-principles of network design is more robust and scalable than randomly searching for micro-architectures.
 
 ## 2. Historical Context
 Before RegNet, the philosophy of deep learning architecture design had fractured into two extremes. On one hand, there were manual, heuristic-driven designs like ResNet and ResNeXt, which were elegant and easy to scale but mathematically sub-optimal. On the other hand, there were NAS-driven models like EfficientNet, which were incredibly accurate but utterly opaque, heterogeneous, and often optimized for specific hardware (like TPUs), making them slow on standard GPUs.
@@ -210,7 +210,7 @@ if __name__ == '__main__':
 ## 12. Research Evolution
 RegNet was a massive validation for the "old school" of manual network design. It proved that Kaiming He's ResNeXt architecture from 2017 was fundamentally optimal; the community just didn't know the mathematical laws for scaling its width and depth correctly.
 
-RegNet represented the peak of CNN architectural understanding before the Vision Transformer (ViT) revolution completely disrupted the field in 2021. However, the exact design philosophies developed in RegNet—uniformity, simplicity, and hardware-awareness—were the primary weapons used by the CNN community to strike back against Transformers, culminating directly in the design of **ConvNeXt**.
+RegNet represented the peak of CNN architectural understanding before the Vision Transformer (ViT) revolution completely disrupted the field in 2021. However, the exact design philosophies developed in RegNet (uniformity, simplicity, and hardware-awareness) were the primary weapons used by the CNN community to strike back against Transformers, culminating directly in the design of **ConvNeXt**.
 
 ## 13. Interview Questions
 
@@ -230,10 +230,10 @@ RegNet represented the peak of CNN architectural understanding before the Vision
 **A5:** RegNetX is the base architecture built purely on grouped convolutions. RegNetY is identical to RegNetX but adds the Squeeze-and-Excitation (SE) channel attention module after the grouped convolution in every block, slightly increasing FLOPs but noticeably boosting accuracy.
 
 ## 14. Related Papers
-*   **Designing Network Design Spaces** (Radosavovic et al., 2020) — The primary RegNet paper.
-*   **Aggregated Residual Transformations for Deep Neural Networks** (Xie et al., 2017) — The ResNeXt paper, which serves as the foundational block for RegNet.
-*   **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks** (Tan & Le, 2019) — The NAS-based state-of-the-art that RegNet sought to challenge.
+*   **Designing Network Design Spaces** (Radosavovic et al., 2020): The primary RegNet paper.
+*   **Aggregated Residual Transformations for Deep Neural Networks** (Xie et al., 2017), The ResNeXt paper, which serves as the foundational block for RegNet.
+*   **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks** (Tan & Le, 2019), The NAS-based state-of-the-art that RegNet sought to challenge.
 
 ## 15. Further Reading
-*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/regnet.py) — View the official PyTorch implementation to see how the mathematical linear quantization equations are translated into a network structure.
-*   [Understanding the RegNet Architecture](https://towardsdatascience.com/understanding-the-regnet-architecture-2c219662b604) — A blog post walking through the empirical design space distributions.
+*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/regnet.py): View the official PyTorch implementation to see how the mathematical linear quantization equations are translated into a network structure.
+*   [Understanding the RegNet Architecture](https://towardsdatascience.com/understanding-the-regnet-architecture-2c219662b604): A blog post walking through the empirical design space distributions.

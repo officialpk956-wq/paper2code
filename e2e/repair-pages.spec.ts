@@ -27,8 +27,9 @@ for (const route of [
           await expect(page).toHaveURL(new RegExp(`${route.path}$`));
         }
         await expect(page.getByRole('heading', { name: route.title, exact: true }).first()).toBeVisible();
-        if (signedIn) await expect(page.locator(`a[href="${route.link}"]`).first()).toBeVisible();
-        else await expect(page.getByText('Sign in to continue', { exact: true })).toBeVisible();
+        // Catalog pages are public: content shows signed out too, with no sign-in wall.
+        await expect(page.locator(`a[href="${route.link}"]`).first()).toBeVisible();
+        await expect(page.getByText('Sign in to continue', { exact: true })).toHaveCount(0);
         await expect(page.getByRole('heading', { name: 'Workspace Error' })).toHaveCount(0);
         expect(errors).toEqual([]);
       });

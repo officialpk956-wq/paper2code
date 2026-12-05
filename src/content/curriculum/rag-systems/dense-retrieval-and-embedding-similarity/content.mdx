@@ -6,11 +6,11 @@ Dense retrieval represents the shift from keyword-matching to **learned, semanti
 
 ## 2. Prerequisites in Context
 
-**Embeddings** in the NLP curriculum are the direct prerequisite — you need to understand what embeddings are and how they're typically trained (e.g., contrastive learning in transformer models). **Similarity Metrics** and **Vector Operations** are essential — understanding cosine vs. Euclidean vs. angular distance, and why cosine is typically preferred for normalized embeddings, is central to dense retrieval. **Contrastive Learning** as a training paradigm is important because modern embedding models are trained on this objective: maximizing similarity between relevant pairs and minimizing similarity between non-relevant pairs.
+**Embeddings** in the NLP curriculum are the direct prerequisite: you need to understand what embeddings are and how they're typically trained (e.g., contrastive learning in transformer models). **Similarity Metrics** and **Vector Operations** are essential: understanding cosine vs. Euclidean vs. angular distance, and why cosine is typically preferred for normalized embeddings, is central to dense retrieval. **Contrastive Learning** as a training paradigm is important because modern embedding models are trained on this objective: maximizing similarity between relevant pairs and minimizing similarity between non-relevant pairs.
 
 ## 3. Core Concept
 
-An embedding model is a neural network encoder that maps text (queries or documents) into a fixed-dimensional vector space. A well-trained model places semantically similar texts close together: the embedding of "how do I fix a car?" is close to "what's a repair procedure for vehicles?" even though they don't share many keywords. **Contrastive training** is the standard approach: given a batch of (query, positive_document, negative_document) triples, the model is trained to maximize $\text{sim}(e_q, e_{\text{pos}})$ and minimize $\text{sim}(e_q, e_{\text{neg}})$, where $e$ denotes embeddings. The loss function (e.g., InfoNCE or triplet loss) directly optimizes this. A key insight is that the quality of the embedding model depends heavily on the training data — if you train on generic web text but deploy on legal documents, performance will be poor because the embedder hasn't learned to recognize legal-domain relevance. **Domain-specific fine-tuning** — continuing to train a general embedding model on domain-specific (query, document) pairs — dramatically improves performance in specialized settings.
+An embedding model is a neural network encoder that maps text (queries or documents) into a fixed-dimensional vector space. A well-trained model places semantically similar texts close together: the embedding of "how do I fix a car?" is close to "what's a repair procedure for vehicles?" even though they don't share many keywords. **Contrastive training** is the standard approach: given a batch of (query, positive_document, negative_document) triples, the model is trained to maximize $\text{sim}(e_q, e_{\text{pos}})$ and minimize $\text{sim}(e_q, e_{\text{neg}})$, where $e$ denotes embeddings. The loss function (e.g., InfoNCE or triplet loss) directly optimizes this. A key insight is that the quality of the embedding model depends heavily on the training data, if you train on generic web text but deploy on legal documents, performance will be poor because the embedder hasn't learned to recognize legal-domain relevance. **Domain-specific fine-tuning**, continuing to train a general embedding model on domain-specific (query, document) pairs, dramatically improves performance in specialized settings.
 
 ## 4. Theoretical Foundations
 
@@ -126,7 +126,7 @@ OpenAI's semantic search and retrieval capabilities use dense embeddings trained
 
 ## 8. Common Pitfalls & Misconceptions
 
-A common misconception is that better embedding models always mean better retrieval — retrieval quality also depends on the corpus content, indexing quality, and query formulation. Another pitfall is training on generic data and deploying on specialized domains without fine-tuning — a general embedder performs poorly when deployed on domain-specific documents (legal, medical, technical) because it hasn't learned domain-specific relevance patterns. A third pitfall is ignoring the cost of inference — embedding every query and searching through embeddings requires disk I/O and compute, and at scale (billions of queries per day), this cost matters and necessitates approximate indexing structures and careful infrastructure design.
+A common misconception is that better embedding models always mean better retrieval, retrieval quality also depends on the corpus content, indexing quality, and query formulation. Another pitfall is training on generic data and deploying on specialized domains without fine-tuning, a general embedder performs poorly when deployed on domain-specific documents (legal, medical, technical) because it hasn't learned domain-specific relevance patterns. A third pitfall is ignoring the cost of inference: embedding every query and searching through embeddings requires disk I/O and compute, and at scale (billions of queries per day), this cost matters and necessitates approximate indexing structures and careful infrastructure design.
 
 ## 9. How This Connects
 
@@ -144,15 +144,15 @@ Cosine similarity is bounded and symmetric, computationally efficient, rotation-
 General embedders are trained on web text and other broad data, so they haven't learned domain-specific relevance patterns. A query about "systolic pressure" might rank documents about "pressure valves" highly (superficial term overlap) instead of medical papers, because the embedder wasn't trained on domain-specific (query, document) pairs.
 
 **Q4: How does domain-specific fine-tuning improve retrieval quality?**
-Fine-tuning the embedding model on domain-specific (query, relevant_document) pairs teaches it to recognize domain-specific relevance — legal precedents, medical evidence, technical relationships — improving ranking accuracy without needing a completely different embedder.
+Fine-tuning the embedding model on domain-specific (query, relevant_document) pairs teaches it to recognize domain-specific relevance (legal precedents, medical evidence, technical relationships) improving ranking accuracy without needing a completely different embedder.
 
 **Q5: Why do dense retrievers need approximate nearest-neighbor indexing at scale?**
 Because exact nearest-neighbor search requires comparing every query to every document embedding ($O(N)$ cost), which is infeasible at billions of documents and billions of queries per day. ANN indices (HNSW, IVF) reduce this to $O(\log N)$ or $O(\sqrt{N})$ by organizing embeddings hierarchically.
 
 ## 11. Further Reading
 
-- Jiao et al., "Domain-Specific Language Model Pretraining for Natural Language Understanding" (2022) — fine-tuning embedders for domains
-- Chen et al., "A Latent Semantic Model with Convolutional-Pooling Structure for Information Retrieval" (2014) — foundational semantic retrieval
+- Jiao et al., "Domain-Specific Language Model Pretraining for Natural Language Understanding" (2022), fine-tuning embedders for domains
+- Chen et al., "A Latent Semantic Model with Convolutional-Pooling Structure for Information Retrieval" (2014), foundational semantic retrieval
 - Reimers & Gurevych, "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks" (2019)
 - Malkov & Yashunin, "Efficient and Robust Approximate Nearest Neighbor Search with Hierarchical Navigable Small World Graphs" (HNSW, 2018)
 - See also: `retrieval-fundamentals` in this domain and `embeddings` in the NLP curriculum

@@ -13,7 +13,7 @@ export const FLAGSHIP_META: Record<string, FlagshipMeta> = {
   'attention-is-all-you-need': {
     title: 'Attention Is All You Need',
     authors: 'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',
-    year: 2017, color: '#A78BFA',
+    year: 2017, color: '#D4825E',
     archSlug: 'transformer', archName: 'Transformer',
     abstract: 'The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable.',
     contributions: ['Self-attention replaces recurrence entirely', 'Multi-head attention for diverse representations', 'Sinusoidal positional encodings', 'Achieves 28.4 BLEU on WMT 2014 English-to-German'],
@@ -21,7 +21,7 @@ export const FLAGSHIP_META: Record<string, FlagshipMeta> = {
   resnet: {
     title: 'Deep Residual Learning for Image Recognition',
     authors: 'He, Zhang, Ren, Sun',
-    year: 2015, color: '#60A5FA',
+    year: 2015, color: '#D4825E',
     archSlug: 'resnet', archName: 'ResNet',
     abstract: 'Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously. We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions.',
     contributions: ['Skip connections allow gradient flow through 100+ layers', 'Batch normalisation after each conv layer', 'Bottleneck blocks with 1×1 convolutions', 'Won ILSVRC 2015 with 3.57% top-5 error'],
@@ -29,7 +29,7 @@ export const FLAGSHIP_META: Record<string, FlagshipMeta> = {
   bert: {
     title: 'BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding',
     authors: 'Devlin, Chang, Lee, Toutanova',
-    year: 2018, color: '#A78BFA',
+    year: 2018, color: '#D4825E',
     archSlug: 'bert', archName: 'BERT',
     abstract: 'We introduce BERT: Bidirectional Encoder Representations from Transformers. Unlike recent language representation models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.',
     contributions: ['Bidirectional pre-training via Masked Language Modelling', 'Next-Sentence Prediction auxiliary task', 'Fine-tuning sets new state-of-the-art on 11 NLP benchmarks', 'WordPiece tokenisation with 30,000 vocabulary'],
@@ -37,25 +37,25 @@ export const FLAGSHIP_META: Record<string, FlagshipMeta> = {
   vit: {
     title: 'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale',
     authors: 'Dosovitskiy, Beyer, Kolesnikov, Weissenborn, Zhai, et al.',
-    year: 2020, color: '#A78BFA',
+    year: 2020, color: '#D4825E',
     archSlug: 'vit', archName: 'ViT',
     abstract: 'While the Transformer architecture has become the de-facto standard for NLP tasks, its applications to computer vision remain limited. We show that reliance on CNNs is not necessary and a pure transformer applied directly to sequences of image patches can perform very well on image classification tasks.',
-    contributions: ['Pure Transformer for image classification — no CNN components', 'Image split into 16×16 patches treated as word tokens', '[CLS] token used for classification head', 'Outperforms CNNs at scale with far less compute'],
+    contributions: ['Pure Transformer for image classification: no CNN components', 'Image split into 16×16 patches treated as word tokens', '[CLS] token used for classification head', 'Outperforms CNNs at scale with far less compute'],
   },
   lora: {
     title: 'LoRA: Low-Rank Adaptation of Large Language Models',
     authors: 'Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, Chen',
-    year: 2021, color: '#A3E635',
+    year: 2021, color: '#D4825E',
     archName: 'LoRA',
     abstract: 'As we pre-train larger models, full fine-tuning becomes less feasible. We propose LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks.',
-    contributions: ['ΔW = BA: rank decomposition reduces trainable params by 10,000×', 'No inference latency — adapters merged at deploy time', 'Matches full fine-tuning quality on GPT-3 tasks', 'Can target any linear layer: Q, K, V, output projection'],
+    contributions: ['ΔW = BA: rank decomposition reduces trainable params by 10,000×', 'No inference latency: adapters merged at deploy time', 'Matches full fine-tuning quality on GPT-3 tasks', 'Can target any linear layer: Q, K, V, output projection'],
   },
   'flash-attention': {
     title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness',
     authors: 'Dao, Fu, Ermon, Rudra, Ré',
-    year: 2022, color: '#F472B6',
+    year: 2022, color: '#D4825E',
     archName: 'Flash Attention',
-    abstract: 'We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. The bottleneck of attention is memory IO, not FLOPs — reducing IO is the key to speedup.',
+    abstract: 'We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. The bottleneck of attention is memory IO, not FLOPs: reducing IO is the key to speedup.',
     contributions: ['Tiled computation: never materialise the full N×N matrix in HBM', 'Online softmax: normalise on-the-fly using SRAM', 'Recomputation in backward pass trades FLOPs for memory', '3× end-to-end speedup, 10× memory reduction vs standard attention'],
   },
 };
@@ -66,12 +66,12 @@ type Graph = { nodes: GraphNode[]; edges: { source: string; target: string }[] }
 export const FLAGSHIP_GRAPH: Record<string, Graph> = {
   'attention-is-all-you-need': {
     nodes: [
-      { id: 'attn', label: 'Attention', x: 300, y: 140, color: '#A78BFA' },
-      { id: 'mha', label: 'Multi-Head', x: 150, y: 270, color: '#60A5FA' },
-      { id: 'ffn', label: 'Feed-Forward', x: 450, y: 270, color: '#60A5FA' },
-      { id: 'enc', label: 'Encoder', x: 150, y: 400, color: '#A78BFA' },
-      { id: 'dec', label: 'Decoder', x: 450, y: 400, color: '#A78BFA' },
-      { id: 'pos', label: 'Pos. Encoding', x: 300, y: 400, color: '#A3E635' },
+      { id: 'attn', label: 'Attention', x: 300, y: 140, color: '#D4825E' },
+      { id: 'mha', label: 'Multi-Head', x: 150, y: 270, color: '#D4825E' },
+      { id: 'ffn', label: 'Feed-Forward', x: 450, y: 270, color: '#D4825E' },
+      { id: 'enc', label: 'Encoder', x: 150, y: 400, color: '#D4825E' },
+      { id: 'dec', label: 'Decoder', x: 450, y: 400, color: '#D4825E' },
+      { id: 'pos', label: 'Pos. Encoding', x: 300, y: 400, color: '#D4825E' },
     ],
     edges: [
       { source: 'attn', target: 'mha' }, { source: 'attn', target: 'ffn' },
@@ -81,11 +81,11 @@ export const FLAGSHIP_GRAPH: Record<string, Graph> = {
   },
   resnet: {
     nodes: [
-      { id: 'conv', label: 'Convolution', x: 300, y: 140, color: '#60A5FA' },
-      { id: 'bn', label: 'BatchNorm', x: 150, y: 270, color: '#A78BFA' },
-      { id: 'relu', label: 'ReLU', x: 450, y: 270, color: '#A78BFA' },
-      { id: 'skip', label: 'Skip Connection', x: 300, y: 300, color: '#A78BFA' },
-      { id: 'block', label: 'Residual Block', x: 300, y: 420, color: '#A78BFA' },
+      { id: 'conv', label: 'Convolution', x: 300, y: 140, color: '#D4825E' },
+      { id: 'bn', label: 'BatchNorm', x: 150, y: 270, color: '#D4825E' },
+      { id: 'relu', label: 'ReLU', x: 450, y: 270, color: '#D4825E' },
+      { id: 'skip', label: 'Skip Connection', x: 300, y: 300, color: '#D4825E' },
+      { id: 'block', label: 'Residual Block', x: 300, y: 420, color: '#D4825E' },
     ],
     edges: [
       { source: 'conv', target: 'bn' }, { source: 'conv', target: 'relu' },
@@ -95,12 +95,12 @@ export const FLAGSHIP_GRAPH: Record<string, Graph> = {
   },
   bert: {
     nodes: [
-      { id: 'wp', label: 'WordPiece', x: 150, y: 150, color: '#A3E635' },
-      { id: 'mlm', label: 'Masked LM', x: 450, y: 150, color: '#A78BFA' },
-      { id: 'nsp', label: 'NSP', x: 450, y: 300, color: '#A78BFA' },
-      { id: 'enc', label: 'Encoder ×12', x: 300, y: 250, color: '#60A5FA' },
-      { id: 'cls', label: '[CLS] Token', x: 150, y: 300, color: '#A78BFA' },
-      { id: 'ft', label: 'Fine-tuning', x: 300, y: 420, color: '#F472B6' },
+      { id: 'wp', label: 'WordPiece', x: 150, y: 150, color: '#D4825E' },
+      { id: 'mlm', label: 'Masked LM', x: 450, y: 150, color: '#D4825E' },
+      { id: 'nsp', label: 'NSP', x: 450, y: 300, color: '#D4825E' },
+      { id: 'enc', label: 'Encoder ×12', x: 300, y: 250, color: '#D4825E' },
+      { id: 'cls', label: '[CLS] Token', x: 150, y: 300, color: '#D4825E' },
+      { id: 'ft', label: 'Fine-tuning', x: 300, y: 420, color: '#D4825E' },
     ],
     edges: [
       { source: 'wp', target: 'enc' }, { source: 'mlm', target: 'enc' },
@@ -110,11 +110,11 @@ export const FLAGSHIP_GRAPH: Record<string, Graph> = {
   },
   vit: {
     nodes: [
-      { id: 'patch', label: 'Patches 16×16', x: 150, y: 150, color: '#A78BFA' },
-      { id: 'proj', label: 'Linear Proj.', x: 400, y: 150, color: '#60A5FA' },
-      { id: 'cls', label: '[CLS] Token', x: 150, y: 300, color: '#A78BFA' },
-      { id: 'pos', label: 'Pos. Embed', x: 400, y: 300, color: '#A3E635' },
-      { id: 'enc', label: 'Encoder', x: 275, y: 420, color: '#F472B6' },
+      { id: 'patch', label: 'Patches 16×16', x: 150, y: 150, color: '#D4825E' },
+      { id: 'proj', label: 'Linear Proj.', x: 400, y: 150, color: '#D4825E' },
+      { id: 'cls', label: '[CLS] Token', x: 150, y: 300, color: '#D4825E' },
+      { id: 'pos', label: 'Pos. Embed', x: 400, y: 300, color: '#D4825E' },
+      { id: 'enc', label: 'Encoder', x: 275, y: 420, color: '#D4825E' },
     ],
     edges: [
       { source: 'patch', target: 'proj' }, { source: 'proj', target: 'enc' },
@@ -123,11 +123,11 @@ export const FLAGSHIP_GRAPH: Record<string, Graph> = {
   },
   lora: {
     nodes: [
-      { id: 'w', label: 'Frozen W', x: 300, y: 140, color: '#525252' },
-      { id: 'a', label: 'A (down)', x: 150, y: 280, color: '#A3E635' },
-      { id: 'b', label: 'B (up)', x: 450, y: 280, color: '#A3E635' },
-      { id: 'delta', label: 'ΔW = BA', x: 300, y: 300, color: '#A78BFA' },
-      { id: 'merge', label: 'W + BA', x: 300, y: 420, color: '#A78BFA' },
+      { id: 'w', label: 'Frozen W', x: 300, y: 140, color: '#787269' },
+      { id: 'a', label: 'A (down)', x: 150, y: 280, color: '#D4825E' },
+      { id: 'b', label: 'B (up)', x: 450, y: 280, color: '#D4825E' },
+      { id: 'delta', label: 'ΔW = BA', x: 300, y: 300, color: '#D4825E' },
+      { id: 'merge', label: 'W + BA', x: 300, y: 420, color: '#D4825E' },
     ],
     edges: [
       { source: 'a', target: 'delta' }, { source: 'b', target: 'delta' },
@@ -136,11 +136,11 @@ export const FLAGSHIP_GRAPH: Record<string, Graph> = {
   },
   'flash-attention': {
     nodes: [
-      { id: 'hbm', label: 'HBM (slow)', x: 150, y: 150, color: '#F87171' },
-      { id: 'sram', label: 'SRAM (fast)', x: 450, y: 150, color: '#A78BFA' },
-      { id: 'tile', label: 'Tiling', x: 300, y: 270, color: '#A78BFA' },
-      { id: 'softmax', label: 'Online Softmax', x: 150, y: 400, color: '#60A5FA' },
-      { id: 'recomp', label: 'Recompute', x: 450, y: 400, color: '#A3E635' },
+      { id: 'hbm', label: 'HBM (slow)', x: 150, y: 150, color: '#CF6F66' },
+      { id: 'sram', label: 'SRAM (fast)', x: 450, y: 150, color: '#D4825E' },
+      { id: 'tile', label: 'Tiling', x: 300, y: 270, color: '#D4825E' },
+      { id: 'softmax', label: 'Online Softmax', x: 150, y: 400, color: '#D4825E' },
+      { id: 'recomp', label: 'Recompute', x: 450, y: 400, color: '#D4825E' },
     ],
     edges: [
       { source: 'hbm', target: 'tile' }, { source: 'sram', target: 'tile' },
@@ -178,7 +178,7 @@ export const FLAGSHIP_BLUEPRINT: Record<string, { components: { name: string; de
     components: [
       { name: 'Patch Embedding', description: 'Splits image into 16×16 patches; each linearly projected to d_model.' },
       { name: '[CLS] Token + Position Embeddings', description: 'Learnable class token prepended; learned 1-D position embeddings added.' },
-      { name: 'Transformer Encoder ×12', description: 'Standard encoder blocks — MHA + MLP with LayerNorm (pre-norm).' },
+      { name: 'Transformer Encoder ×12', description: 'Standard encoder blocks: MHA + MLP with LayerNorm (pre-norm).' },
       { name: 'MLP Classification Head', description: 'Reads the final [CLS] representation to predict the image class.' },
     ],
   },
@@ -186,16 +186,16 @@ export const FLAGSHIP_BLUEPRINT: Record<string, { components: { name: string; de
     components: [
       { name: 'Frozen Base Weights W', description: 'Pre-trained weight matrices remain untouched during fine-tuning.' },
       { name: 'Low-Rank Adapters A, B', description: 'Trainable matrices with rank r ≪ d; initialised so BA = 0 at start.' },
-      { name: 'Forward Path', description: 'h = Wx + BAx·(α/r) — adapter output scaled and added to the frozen path.' },
+      { name: 'Forward Path', description: 'h = Wx + BAx·(α/r): adapter output scaled and added to the frozen path.' },
       { name: 'Merge at Deployment', description: "W' = W + BA folded in offline, so inference cost is unchanged." },
     ],
   },
   'flash-attention': {
     components: [
       { name: 'Tiled Q/K/V Loading', description: 'Blocks of Q, K, V streamed from HBM into on-chip SRAM.' },
-      { name: 'Online Softmax', description: 'Running max and normaliser updated per tile — no full N×N matrix ever stored.' },
+      { name: 'Online Softmax', description: 'Running max and normaliser updated per tile: no full N×N matrix ever stored.' },
       { name: 'Output Accumulation', description: 'Partial attention outputs rescaled and accumulated across tiles.' },
-      { name: 'Backward Recomputation', description: 'Attention recomputed in the backward pass instead of stored — O(N) memory.' },
+      { name: 'Backward Recomputation', description: 'Attention recomputed in the backward pass instead of stored: O(N) memory.' },
     ],
   },
 };

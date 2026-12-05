@@ -15,7 +15,7 @@ type LayoutKind = 'linear' | 'encoder-decoder' | 'gan' | 'unet';
 const SLAB_WIDTH = 1.8;
 const SLAB_HEIGHT = 0.92;
 const SLAB_DEPTH = 0.36;
-const CORE_COLOR = '#A78BFA';
+const CORE_COLOR = '#D4825E';
 
 export function resolve3DFlowBlocks(slug: string): GenBlock[] {
   return GENERIC_FLOWS[slug] ?? GENERIC_FLOWS[toDiagramSlug(slug) ?? ''] ?? [];
@@ -136,7 +136,7 @@ function createRoundedSlabGeometry(): THREE.ExtrudeGeometry {
 function fitFont(context: CanvasRenderingContext2D, text: string, maxWidth: number, startSize: number): number {
   let size = startSize;
   while (size > 19) {
-    context.font = `700 ${size}px Inter, Arial, sans-serif`;
+    context.font = `700 ${size}px IBM Plex Sans, Arial, sans-serif`;
     if (context.measureText(text).width <= maxWidth) break;
     size -= 1;
   }
@@ -151,7 +151,7 @@ function createLabelTexture(block: GenBlock, accent: string): THREE.CanvasTextur
   if (!context) return null;
 
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = 'rgba(7, 7, 10, 0.82)';
+  context.fillStyle = 'rgba(32,30,28, 0.82)';
   context.strokeStyle = accent;
   context.lineWidth = 4;
   context.beginPath();
@@ -160,15 +160,15 @@ function createLabelTexture(block: GenBlock, accent: string): THREE.CanvasTextur
   context.stroke();
 
   const titleSize = fitFont(context, block.label, 430, block.sub ? 42 : 48);
-  context.font = `700 ${titleSize}px Inter, Arial, sans-serif`;
-  context.fillStyle = '#FAFAFA';
+  context.font = `700 ${titleSize}px IBM Plex Sans, Arial, sans-serif`;
+  context.fillStyle = '#F2EEEA';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillText(block.label, 256, block.sub ? 104 : 128, 430);
 
   if (block.sub) {
-    context.font = '500 26px Inter, Arial, sans-serif';
-    context.fillStyle = '#C4B5FD';
+    context.font = '500 26px IBM Plex Sans, Arial, sans-serif';
+    context.fillStyle = '#E8A98C';
     context.fillText(block.sub, 256, 162, 430);
   }
 
@@ -179,8 +179,8 @@ function createLabelTexture(block: GenBlock, accent: string): THREE.CanvasTextur
 }
 
 function fallbackColor(index: number, count: number): string {
-  if (index === 0) return '#A5B4FC';
-  if (index === count - 1) return '#34D399';
+  if (index === 0) return '#E9C6B8';
+  if (index === count - 1) return '#7DB37D';
   return CORE_COLOR;
 }
 
@@ -301,16 +301,16 @@ export default function ArchDiagram3D({ slug }: ArchDiagram3DProps) {
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.08;
-      renderer.setClearColor(0x0a0a0a, 1);
+      renderer.setClearColor(0x211f1c, 1);
 
       scene.add(flowGroup);
-      scene.add(new THREE.AmbientLight(0xffffff, 1.15));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+      scene.add(new THREE.AmbientLight(0xf3f0ec, 1.15));
+      const keyLight = new THREE.DirectionalLight(0xf3f0ec, 3.2);
       keyLight.position.set(4, 7, 9);
       scene.add(keyLight);
 
       const positions = layoutPositions(slug, blocks);
-      const connectorMaterial = new THREE.MeshBasicMaterial({ color: '#76659A', transparent: true, opacity: 0.78 });
+      const connectorMaterial = new THREE.MeshBasicMaterial({ color: '#979188', transparent: true, opacity: 0.78 });
       materials.add(connectorMaterial);
 
       positions.slice(0, -1).forEach((position, index) => {
@@ -338,7 +338,7 @@ export default function ArchDiagram3D({ slug }: ArchDiagram3DProps) {
 
         const edgeGeometry = new THREE.EdgesGeometry(geometry, 24);
         geometries.add(edgeGeometry);
-        const edgeMaterial = new THREE.LineBasicMaterial({ color: color.clone().lerp(new THREE.Color('#FFFFFF'), 0.34), transparent: true, opacity: 0.72 });
+        const edgeMaterial = new THREE.LineBasicMaterial({ color: color.clone().lerp(new THREE.Color('#F3F0EC'), 0.34), transparent: true, opacity: 0.72 });
         materials.add(edgeMaterial);
         slab.add(new THREE.LineSegments(edgeGeometry, edgeMaterial));
 
@@ -436,7 +436,7 @@ export default function ArchDiagram3D({ slug }: ArchDiagram3DProps) {
   return (
     <div
       data-arch-diagram="3d"
-      className="relative h-[360px] w-full overflow-hidden rounded-xl border border-[#262626] bg-[#0A0A0A]"
+      className="relative h-[360px] w-full overflow-hidden rounded-xl border border-[#383530] bg-[#211F1C]"
     >
       <canvas
         ref={canvasRef}
@@ -444,7 +444,7 @@ export default function ArchDiagram3D({ slug }: ArchDiagram3DProps) {
         aria-label={`Interactive 3D flow diagram for ${slug}`}
         className="h-full w-full touch-none"
       />
-      <div className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-white/10 bg-black/55 px-2.5 py-1 text-[10px] text-[#737373] backdrop-blur">
+      <div className="pointer-events-none absolute bottom-3 right-3 rounded border border-white/10 bg-black/55 px-2.5 py-1 text-[10px] text-[#8D877C]">
         3D architecture flow
       </div>
     </div>

@@ -1,6 +1,6 @@
 # Implement Scaled Dot-Product Attention
 
-The single most important function in modern AI. Implement it correctly — including causal masking — and you understand how every LLM processes context.
+The single most important function in modern AI. Implement it correctly, including causal masking, and you understand how every LLM processes context.
 
 ## Problem Statement
 
@@ -34,7 +34,7 @@ def scaled_dot_product_attention(
 
 ## Requirements
 
-1. Scale scores by $\sqrt{d_k}$ — explain why in a comment.
+1. Scale scores by $\sqrt{d_k}$: explain why in a comment.
 2. Numerically stable softmax (max subtraction).
 3. Support a causal mask so position $i$ cannot attend to positions $j > i$.
 4. Return both the output and the attention weight matrix.
@@ -51,11 +51,11 @@ out, w = scaled_dot_product_attention(Q, K, V)
 ```
 
 :::note
-Verify with the identity check: if all rows of Q are identical, every output row must be identical too — attention is a function of content, not position.
+Verify with the identity check: if all rows of Q are identical, every output row must be identical too, attention is a function of content, not position.
 :::
 
 ## Follow-Up Questions
 
 1. Why $\sqrt{d_k}$ and not $d_k$? What happens to softmax gradients without scaling?
-2. Memory complexity is $O(n^2)$ in sequence length — where exactly, and what does FlashAttention do about it?
-3. Extend your function to batched multi-head input `(batch, heads, seq, d_k)` — which lines change?
+2. Memory complexity is $O(n^2)$ in sequence length: where exactly, and what does FlashAttention do about it?
+3. Extend your function to batched multi-head input `(batch, heads, seq, d_k)`: which lines change?

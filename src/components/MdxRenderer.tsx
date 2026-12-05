@@ -31,34 +31,34 @@ const customComponents = {
   h2: ({ children, ...props }: React.ComponentProps<'h2'>) => (
     <h2
       id={slugify(children)}
-      className="text-[20px] font-bold text-white mt-10 mb-4 border-b border-[#262626] pb-2"
+      className="text-[20px] font-bold text-white mt-10 mb-4 border-b border-[#383530] pb-2"
       {...props}
     >
       {children}
     </h2>
   ),
   h3: ({ children, ...props }: React.ComponentProps<'h3'>) => (
-    <h3 className="text-[16px] font-semibold text-[#A3A3A3] mt-6 mb-2" {...props}>
+    <h3 className="text-[16px] font-semibold text-[#B3AEA8] mt-6 mb-2" {...props}>
       {children}
     </h3>
   ),
   p: ({ children, ...props }: React.ComponentProps<'p'>) => (
-    <p className="text-[14px] leading-[1.9] text-[#A3A3A3] mb-4" {...props}>
+    <p className="text-[14px] leading-[1.9] text-[#B3AEA8] mb-4" {...props}>
       {children}
     </p>
   ),
   ul: ({ children, ...props }: React.ComponentProps<'ul'>) => (
-    <ul className="list-disc text-[14px] text-[#A3A3A3] leading-[1.8] space-y-1.5 pl-5 mb-4" {...props}>
+    <ul className="list-disc text-[14px] text-[#B3AEA8] leading-[1.8] space-y-1.5 pl-5 mb-4" {...props}>
       {children}
     </ul>
   ),
   ol: ({ children, ...props }: React.ComponentProps<'ol'>) => (
-    <ol className="list-decimal text-[14px] text-[#A3A3A3] leading-[1.8] space-y-1.5 pl-5 mb-4" {...props}>
+    <ol className="list-decimal text-[14px] text-[#B3AEA8] leading-[1.8] space-y-1.5 pl-5 mb-4" {...props}>
       {children}
     </ol>
   ),
   li: ({ children, ...props }: React.ComponentProps<'li'>) => (
-    <li className="text-[#A3A3A3]" {...props}>
+    <li className="text-[#B3AEA8]" {...props}>
       {children}
     </li>
   ),
@@ -66,7 +66,7 @@ const customComponents = {
     const isInline = !className;
     if (isInline) {
       return (
-        <code className="bg-[#1A1A1A] px-1.5 py-0.5 rounded text-[13px] font-mono text-[#A78BFA]" {...props}>
+        <code className="bg-[#2D2B28] px-1.5 py-0.5 rounded text-[13px] font-mono text-[#D4825E]" {...props}>
           {children}
         </code>
       );
@@ -78,7 +78,7 @@ const customComponents = {
     );
   },
   pre: ({ children, ...props }: React.ComponentProps<'pre'>) => (
-    <pre className="bg-[#0A0A0A] border border-[#262626] rounded-xl p-5 overflow-x-auto my-6 text-[13px] font-mono text-[#E2E8F0]" {...props}>
+    <pre className="bg-[#211F1C] border border-[#383530] rounded-xl p-5 overflow-x-auto my-6 text-[13px] font-mono text-[#ECE8E2]" {...props}>
       {children}
     </pre>
   ),
@@ -90,17 +90,17 @@ const customComponents = {
     </div>
   ),
   th: ({ children, ...props }: React.ComponentProps<'th'>) => (
-    <th className="bg-[#111111] text-white text-[12px] uppercase tracking-wider px-4 py-2 border-b border-[#262626] text-left" {...props}>
+    <th className="bg-[#262421] text-white text-[12px] uppercase tracking-wider px-4 py-2 border-b border-[#383530] text-left" {...props}>
       {children}
     </th>
   ),
   td: ({ children, ...props }: React.ComponentProps<'td'>) => (
-    <td className="px-4 py-2 text-[13px] text-[#A3A3A3] border-b border-[#262626]/50 text-left" {...props}>
+    <td className="px-4 py-2 text-[13px] text-[#B3AEA8] border-b border-[#383530]/50 text-left" {...props}>
       {children}
     </td>
   ),
   blockquote: ({ children, ...props }: React.ComponentProps<'blockquote'>) => (
-    <blockquote className="bg-[#A78BFA]/5 border-l-4 border-[#A78BFA] pl-4 py-2 rounded-r-lg my-4 text-[13px] text-[#C4B5FD]" {...props}>
+    <blockquote className="pl-4 py-2 my-4 italic text-[13px] text-[#B3AEA8]" {...props}>
       {children}
     </blockquote>
   ),
@@ -112,13 +112,13 @@ const customComponents = {
   a: ({ children, href, ...props }: React.ComponentProps<'a'>) => {
     if (href && href.startsWith('/')) {
       return (
-        <Link href={href} className="text-[#A78BFA] hover:underline" {...props}>
+        <Link href={href} className="text-[#D4825E] hover:underline" {...props}>
           {children}
         </Link>
       );
     }
     return (
-      <a href={href} className="text-[#A78BFA] hover:underline" target="_blank" rel="noopener noreferrer" {...props}>
+      <a href={href} className="text-[#D4825E] hover:underline" target="_blank" rel="noopener noreferrer" {...props}>
         {children}
       </a>
     );

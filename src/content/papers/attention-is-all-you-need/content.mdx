@@ -6,9 +6,9 @@
 
 ## 1. Overview
 
-"Attention Is All You Need" is the most consequential machine learning paper since backpropagation. Published by researchers at Google Brain and Google Research, it introduced the **Transformer** — an architecture built entirely on self-attention, discarding recurrence and convolution from sequence modeling entirely.
+"Attention Is All You Need" is the most consequential machine learning paper since backpropagation. Published by researchers at Google Brain and Google Research, it introduced the **Transformer**, an architecture built entirely on self-attention, discarding recurrence and convolution from sequence modeling entirely.
 
-Every frontier AI system built after 2017 — GPT-3, BERT, Codex, Claude, Gemini, DALL-E, Stable Diffusion, AlphaFold — uses the Transformer as its core computational engine. The paper's central claim, stated in its title, proved to be an understatement: attention isn't just *sufficient* for sequence modeling, it's demonstrably superior in quality, training speed, and scalability to everything that came before it.
+Every frontier AI system built after 2017 (GPT-3, BERT, Codex, Claude, Gemini, DALL-E, Stable Diffusion, AlphaFold) uses the Transformer as its core computational engine. The paper's central claim, stated in its title, proved to be an understatement: attention isn't just *sufficient* for sequence modeling, it's demonstrably superior in quality, training speed, and scalability to everything that came before it.
 
 ---
 
@@ -20,7 +20,7 @@ In 2017, the dominant paradigm for sequence tasks (translation, summarization, q
 - Decode autoregressively, with attention over encoder states at each step
 - Require sequential computation ($O(n)$ sequential operations for length-$n$ sequences)
 
-The core bottleneck was **sequential dependence**: computing hidden state $h_t$ requires $h_{t-1}$, which requires $h_{t-2}$, and so on. On a GPU designed for massive parallelism, you could only use the GPU sequentially during the RNN's recurrent computation — a profound mismatch.
+The core bottleneck was **sequential dependence**: computing hidden state $h_t$ requires $h_{t-1}$, which requires $h_{t-2}$, and so on. On a GPU designed for massive parallelism, you could only use the GPU sequentially during the RNN's recurrent computation, a profound mismatch.
 
 Convolutional approaches (WaveNet, ByteNet, ConvS2S) allowed parallelism but required $O(\log n)$ or $O(n)$ layers to connect distant positions. Nobody had yet asked: what if we just removed recurrence and convolution entirely?
 
@@ -109,19 +109,19 @@ See [Transformer architecture page](/architectures/transformer) for full tensor-
 | Recurrent | $O(n \cdot d^2)$ | $O(n)$ | $O(n)$ |
 | Convolutional | $O(k \cdot n \cdot d^2)$ | $O(1)$ | $O(\log_k n)$ |
 
-The $O(n^2)$ attention cost is the price paid for $O(1)$ path length — the fundamental trade-off that defined the next decade of research (flash attention, sparse attention, linear attention).
+The $O(n^2)$ attention cost is the price paid for $O(1)$ path length, the fundamental trade-off that defined the next decade of research (flash attention, sparse attention, linear attention).
 
 **Training schedule (the warmup schedule):**
 $$lrate = d_{model}^{-0.5} \cdot \min(step^{-0.5},\ step \cdot warmup\_steps^{-1.5})$$
 
-This specific schedule — warmup then inverse-sqrt decay — became a standard in LLM training.
+This specific schedule, warmup then inverse-sqrt decay, became a standard in LLM training.
 
 ---
 
 ## 9. Key Experiments
 
-- **WMT 2014 English→German:** 28.4 BLEU (big model) — new SOTA
-- **WMT 2014 English→French:** 41.0 BLEU — new SOTA
+- **WMT 2014 English→German:** 28.4 BLEU (big model): new SOTA
+- **WMT 2014 English→French:** 41.0 BLEU: new SOTA
 - **English Constituency Parsing:** Transferred to parsing without task-specific tuning
 
 Training: 8× P100 GPUs. Base model: 12 hours. Big model: 3.5 days.
@@ -143,7 +143,7 @@ Training: 8× P100 GPUs. Base model: 12 hours. Big model: 3.5 days.
 
 ## 11. Ablation Studies
 
-(Table 3 in the paper — one of the most informative ablation tables in ML history)
+(Table 3 in the paper: one of the most informative ablation tables in ML history)
 
 | Variation | EN→DE BLEU |
 |:---|:---|
@@ -161,7 +161,7 @@ Training: 8× P100 GPUs. Base model: 12 hours. Big model: 3.5 days.
 ## 12. Implementation Details
 
 - **Regularization:** Dropout 0.1 on attention weights, FFN outputs, and embedding sums
-- **Label Smoothing:** $\epsilon_{ls} = 0.1$ — hurts perplexity but improves BLEU
+- **Label Smoothing:** $\epsilon_{ls} = 0.1$: hurts perplexity but improves BLEU
 - **Optimizer:** Adam ($\beta_1=0.9$, $\beta_2=0.98$, $\epsilon=10^{-9}$) with warmup schedule
 - **Beam search:** Beam size 4, length penalty $\alpha=0.6$
 - **Weight sharing:** Input and output embedding matrices share weights
@@ -170,7 +170,7 @@ Training: 8× P100 GPUs. Base model: 12 hours. Big model: 3.5 days.
 
 ## 13. Engineering Insights
 
-- **The FFN is a key-value memory.** Each position passes through a 2048-dim MLP independently. This is where factual knowledge is stored in language models — not the attention heads.
+- **The FFN is a key-value memory.** Each position passes through a 2048-dim MLP independently. This is where factual knowledge is stored in language models, not the attention heads.
 - **Multi-head attention = ensemble of soft routing functions.** Different heads specialize in different linguistic relationships. Visualizing attention heads reveals syntactic (subject-verb agreement), semantic (coreference), and positional patterns.
 - **Residual connections + LayerNorm are structural load-bearing elements.** Removing either causes immediate training failure in deep models.
 - **The encoder-decoder design proved unnecessary for many tasks.** GPT showed that decoder-only works for generation; BERT showed encoder-only works for understanding. The full encoder-decoder is optimal only for tasks with clear source and target sequences (translation, summarization).
@@ -202,15 +202,15 @@ Training: 8× P100 GPUs. Base model: 12 hours. Big model: 3.5 days.
 
 ## 16. Related Architectures
 
-- [Transformer](/architectures/transformer) — the architecture page with interactive simulator
-- [BERT](/architectures/bert) — encoder-only variant
-- [GPT](/architectures/gpt-1) — decoder-only variant
-- [T5](/architectures/t5) — encoder-decoder variant for text-to-text
+- [Transformer](/architectures/transformer): the architecture page with interactive simulator
+- [BERT](/architectures/bert): encoder-only variant
+- [GPT](/architectures/gpt-1): decoder-only variant
+- [T5](/architectures/t5): encoder-decoder variant for text-to-text
 
 ---
 
 ## 17. Related Problems
 
-- [Attention Calculation](/dojo/ml-attention) — implement scaled dot-product attention
+- [Attention Calculation](/dojo/ml-attention): implement scaled dot-product attention
 - Computing the $O(n^2)$ complexity of full attention
 - Implementing sinusoidal positional encoding

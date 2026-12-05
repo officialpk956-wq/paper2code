@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes—or tests with explicit limits—whether an agent can violate those properties. In plain language, this topic is about making one difficult part of ai agents explicit enough to reason about, test, and improve. The curriculum marks it as **Advanced** because competent work requires more than recognizing terminology: you must connect mechanisms to measurements and know when the method's assumptions stop holding.
+Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes, or tests with explicit limits, whether an agent can violate those properties. In plain language, this topic is about making one difficult part of ai agents explicit enough to reason about, test, and improve. The curriculum marks it as **Advanced** because competent work requires more than recognizing terminology: you must connect mechanisms to measurements and know when the method's assumptions stop holding.
 
 Why does this deserve approximately 24h of study? Formal Specification & Verification of Agent Behavior supplies a missing conceptual bridge between theory and reliable practice. That motivation becomes practical when a system behaves unexpectedly. Instead of treating the outcome as magic, you can identify the relevant inputs, state, algorithm, resource limit, and evaluation signal. Throughout this lesson, use state, actions, feedback, memory, and bounded autonomy as the organizing lens. The aim is not memorizing one fashionable implementation. It is developing a durable mental model that transfers to new models, datasets, tools, and production constraints.
 
@@ -18,9 +18,9 @@ Do a short readiness check before proceeding. For each prerequisite, write one s
 
 ## 3. Core Concept
 
-An agent is a feedback-controlled program. It observes state, chooses a permitted action, executes through a tool or environment, evaluates the result, and updates memory before the next step. For **Formal Specification & Verification of Agent Behavior**, the specific focus is this: Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes—or tests with explicit limits—whether an agent can violate those properties.
+An agent is a feedback-controlled program. It observes state, chooses a permitted action, executes through a tool or environment, evaluates the result, and updates memory before the next step. For **Formal Specification & Verification of Agent Behavior**, the specific focus is this: Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes, or tests with explicit limits, whether an agent can violate those properties.
 
-A useful way to reason about the topic is to separate four layers. First, define the **contract**: inputs, outputs, permitted behavior, and success criteria. Second, identify the **mechanism** that transforms input into output. Third, expose the **feedback signal** used to learn, select, or operate the mechanism. Fourth, map the **constraints**—data quality, compute, latency, memory, safety, and human review. Most confusing explanations mix these layers. Most brittle implementations optimize one layer while silently violating another.
+A useful way to reason about the topic is to separate four layers. First, define the **contract**: inputs, outputs, permitted behavior, and success criteria. Second, identify the **mechanism** that transforms input into output. Third, expose the **feedback signal** used to learn, select, or operate the mechanism. Fourth, map the **constraints**: data quality, compute, latency, memory, safety, and human review. Most confusing explanations mix these layers. Most brittle implementations optimize one layer while silently violating another.
 
 The practical question is therefore not “Does this technique work?” but “Under which workload, assumptions, metric, and failure budget does it improve the complete system?” Keep a baseline nearby. A complex approach earns its place only when a controlled comparison shows a meaningful benefit and its operational cost remains acceptable.
 
@@ -48,7 +48,7 @@ $$
 
 where $\lambda$ is arrival rate, $W$ is average time in the system, and $C$ is average concurrent work. The formula is simple, but it catches impossible designs: if work arrives faster than available capacity can complete it, queues grow and tail latency eventually dominates.
 
-These equations do not replace topic-specific analysis. They create guardrails. Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes—or tests with explicit limits—whether an agent can violate those properties. A complete theory states what is held fixed, which random variables or workloads are sampled, and what observation would falsify the proposed mechanism.
+These equations do not replace topic-specific analysis. They create guardrails. Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes, or tests with explicit limits, whether an agent can violate those properties. A complete theory states what is held fixed, which random variables or workloads are sampled, and what observation would falsify the proposed mechanism.
 
 ## 5. Worked Example
 
@@ -103,7 +103,7 @@ Three application patterns recur. **Assistive systems** use the method while kee
 
 The first misconception is that a sophisticated name guarantees a sophisticated result. It does not; implementation details, data, and evaluation usually dominate. Second, teams often compare a tuned new method against an untuned baseline, which measures effort rather than merit. Third, an average metric can hide catastrophic behavior on a rare but important slice. Fourth, offline success may not survive queueing, stale state, user feedback loops, or domain shift. Fifth, observability added after launch rarely exposes the intermediate state needed to diagnose failures.
 
-For Formal Specification & Verification of Agent Behavior, pay special attention to this mechanism: Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes—or tests with explicit limits—whether an agent can violate those properties. Turn that statement into a test. Create an adversarial or boundary case, state the expected behavior, and capture enough intermediate output to explain the result. Use a fallback when confidence or evidence is insufficient. Complexity should be introduced one reversible step at a time; otherwise, when quality changes, you will not know which component caused it.
+For Formal Specification & Verification of Agent Behavior, pay special attention to this mechanism: Formal specification translates vague expectations into properties over traces, states, and actions. Verification then establishes, or tests with explicit limits, whether an agent can violate those properties. Turn that statement into a test. Create an adversarial or boundary case, state the expected behavior, and capture enough intermediate output to explain the result. Use a fallback when confidence or evidence is insufficient. Complexity should be introduced one reversible step at a time; otherwise, when quality changes, you will not know which component caused it.
 
 :::warning
 Never infer safety, fairness, or factual reliability from a single aggregate benchmark. Test the actual deployment slices and define escalation paths before automating consequential decisions.

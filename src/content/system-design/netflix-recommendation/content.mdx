@@ -2,7 +2,7 @@ Design a Netflix-scale recommendation system that generates a personalized homep
 
 ## Business Problem
 
-Netflix has 10K+ titles. The average subscriber will cancel if they can't find something to watch in 60-90 seconds. The recommendation system must surface the right title for the right user in the right context — accounting for device, time of day, and recent activity.
+Netflix has 10K+ titles. The average subscriber will cancel if they can't find something to watch in 60-90 seconds. The recommendation system must surface the right title for the right user in the right context, accounting for device, time of day, and recent activity.
 
 ## Scale Assumptions
 
@@ -46,7 +46,7 @@ Each tower is a deep neural network:
 - **User Tower**: embeds watch history, ratings, demographics → 256-dim vector
 - **Item Tower**: embeds title metadata, genre, cast, synopsis → 256-dim vector
 
-At serving time, item embeddings are **pre-computed and indexed** with ANN (FAISS). Only the user tower runs live — finding nearest neighbors in <10ms.
+At serving time, item embeddings are **pre-computed and indexed** with ANN (FAISS). Only the user tower runs live: finding nearest neighbors in <10ms.
 
 :::note
 The Two-Tower model trades ranking accuracy for retrieval speed. The ranker is where the heavy ML lifting happens.

@@ -205,7 +205,7 @@ if __name__ == '__main__':
 ## 12. Research Evolution
 DARTS was arguably the most impactful NAS paper since the original NASNet. It spawned an entire sub-field of "Differentiable Architecture Search".
 
-However, the weaknesses of DARTS—specifically the VRAM consumption and the performance collapse—became the immediate focus of the community. 
+However, the weaknesses of DARTS, specifically the VRAM consumption and the performance collapse, became the immediate focus of the community. 
 *   **PC-DARTS (Partially-Connected DARTS)** solved the VRAM issue by only feeding a random subset of channels into the mixed operations, allowing for larger batch sizes and deeper search networks.
 *   **FairDARTS** solved the performance collapse by replacing the competitive Softmax function with independent Sigmoid functions, preventing the "Identity" operation from unfairly starving the convolutions of architectural weight during the early search phase.
 
@@ -227,10 +227,10 @@ However, the weaknesses of DARTS—specifically the VRAM consumption and the per
 **A5:** GPU Memory (VRAM) consumption. Because the Super-Network calculates the forward and backward passes for *every* candidate operation on *every* edge simultaneously, the memory footprint is massive. This severely limits the size of the operation set $\mathcal{O}$ and the depth of the network that can be searched on a standard GPU.
 
 ## 14. Related Papers
-*   **DARTS: Differentiable Architecture Search** (Liu et al., 2018) — The primary paper.
-*   **PC-DARTS: Partial Channel Connections for Memory-Efficient Architecture Search** (Xu et al., 2019) — A direct follow-up that solves the severe VRAM constraints of DARTS.
-*   **Learning Transferable Architectures for Scalable Image Recognition** (Zoph et al., 2018) — The NASNet paper, which DARTS directly set out to accelerate.
+*   **DARTS: Differentiable Architecture Search** (Liu et al., 2018): The primary paper.
+*   **PC-DARTS: Partial Channel Connections for Memory-Efficient Architecture Search** (Xu et al., 2019), A direct follow-up that solves the severe VRAM constraints of DARTS.
+*   **Learning Transferable Architectures for Scalable Image Recognition** (Zoph et al., 2018), The NASNet paper, which DARTS directly set out to accelerate.
 
 ## 15. Further Reading
-*   [AutoML: A Survey of the State-of-the-Art](https://arxiv.org/abs/1908.00709) — An excellent academic overview classifying NAS into RL, Evolutionary, and Differentiable methods.
-*   PyTorch Documentation on `torch.autograd` — Understanding how gradients flow through continuous sums is key to understanding why DARTS works natively in PyTorch.
+*   [AutoML: A Survey of the State-of-the-Art](https://arxiv.org/abs/1908.00709): An excellent academic overview classifying NAS into RL, Evolutionary, and Differentiable methods.
+*   PyTorch Documentation on `torch.autograd`: Understanding how gradients flow through continuous sums is key to understanding why DARTS works natively in PyTorch.

@@ -171,9 +171,9 @@ class CrossAttention(nn.Module):
     """
     Cross-attention that lets image features (query) attend to text embeddings (key/value).
     
-    Q: image features  (B, H*W, d_model) — spatial tokens
-    K: text embeddings (B, seq_len, context_dim) — text tokens
-    V: text embeddings (B, seq_len, context_dim) — text tokens
+    Q: image features  (B, H*W, d_model) - spatial tokens
+    K: text embeddings (B, seq_len, context_dim) - text tokens
+    V: text embeddings (B, seq_len, context_dim) - text tokens
     """
     def __init__(self, d_model: int, context_dim: int, num_heads: int = 8):
         super().__init__()
@@ -363,7 +363,7 @@ def generate_image(
 ```
 
 :::warning
-**Classifier-Free Guidance (CFG)** is not in the original LDM paper — it was added by Ho & Salimans (2021). It doubles inference cost but dramatically improves text alignment. `guidance_scale=7.5` is the Stable Diffusion default, but values 5–15 are all commonly used.
+**Classifier-Free Guidance (CFG)** is not in the original LDM paper, it was added by Ho & Salimans (2021). It doubles inference cost but dramatically improves text alignment. `guidance_scale=7.5` is the Stable Diffusion default, but values 5–15 are all commonly used.
 :::
 
 </Milestone>
@@ -408,13 +408,13 @@ Text Embeddings (77 tokens × 768 dim)
 ## Production Notes
 
 **Memory at Inference:**
-- VAE: ~80MB, CLIP: ~300MB, U-Net: ~3.4GB — total ~3.8GB VRAM minimum
+- VAE: ~80MB, CLIP: ~300MB, U-Net: ~3.4GB: total ~3.8GB VRAM minimum
 - `torch.float16` halves memory: `model.half()` before inference
 - `pipe.enable_attention_slicing()` (Diffusers) reduces attention memory peak
 
 **Common Bugs:**
-- Wrong latent scale factor — SD uses `0.18215`, not 1.0
-- Using DDPM scheduler (1000 steps) for inference instead of DDIM (50 steps) — DDIM is 20× faster
+- Wrong latent scale factor: SD uses `0.18215`, not 1.0
+- Using DDPM scheduler (1000 steps) for inference instead of DDIM (50 steps), DDIM is 20× faster
 - Forgetting to normalize text inputs with the CLIP tokenizer's correct max length (77 tokens)
 
 ---

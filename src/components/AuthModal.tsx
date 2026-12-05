@@ -1,15 +1,16 @@
 'use client';
 
-import { X } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuthModal } from './AuthModalContext';
 import { useAuthActions } from './useAuthActions';
 import { MfaChallenge } from './MfaChallenge';
+import { SlidingPill } from './anim/SlidingPill';
 import { warmUpBackend } from '@/lib/api';
+import { Icon } from '@/components/ui/Icon';
 
-const inp ='w-full bg-[#111111] border border-[#262626] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#525252] outline-none focus:border-[#A78BFA] transition-colors';
-const COLD_BACKEND_MESSAGE = 'Waking up the server (it sleeps when idle) — this can take up to a minute…';
+const inp ='w-full bg-[#262421] border border-[#383530] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E] transition-colors';
+const COLD_BACKEND_MESSAGE = 'Waking up the server (it sleeps when idle). This can take up to a minute…';
 
 export function AuthModal() {
   const { isOpen, tab, setTab, close, signIn } = useAuthModal();
@@ -90,7 +91,7 @@ export function AuthModal() {
       {isOpen && (
         <motion.div
           key="auth-backdrop"
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-black/70"
           onClick={close}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -99,7 +100,7 @@ export function AuthModal() {
         >
           <motion.div
             key="auth-card"
-            className="relative mx-auto mt-[12vh] w-full max-w-[420px] rounded-2xl border border-[#262626] bg-[#111111] p-8"
+            className="relative mx-auto mt-[12vh] w-full max-w-[420px] rounded-2xl border border-[#383530] bg-[#262421] p-8"
             onClick={e => e.stopPropagation()}
             variants={cardVariants}
             initial="hidden"
@@ -113,16 +114,17 @@ export function AuthModal() {
             }}
           >
             <button type="button" onClick={close} aria-label="Close"
-              className="absolute right-4 top-4 text-[#525252] transition-colors hover:text-white">
-              <X size={18} />
+              className="absolute right-4 top-4 text-[#787269] transition-colors hover:text-white">
+              <Icon name="x" size={18} />
             </button>
 
             {mfaChallenge ? <MfaChallenge verify={async code => { signIn(await verifyMfa(code)); }} cancel={cancelMfa} /> : <>
-            <div className="mb-6 flex items-center gap-2">
+            <div className="relative mb-6 grid w-fit grid-cols-2 items-center">
+              <SlidingPill index={tab === 'signin' ? 0 : 1} count={2} className="rounded bg-[#D4825E]" />
               {(['signin', 'signup'] as const).map(t => (
                 <button key={t} type="button" onClick={() => setTab(t)}
-                  className={'rounded-full px-4 py-1.5 text-sm transition-colors ' +
-                    (tab === t ? 'bg-[#A78BFA] font-semibold text-black' : 'text-[#A3A3A3] hover:text-white')}>
+                  className={'relative z-10 rounded px-4 py-1.5 text-sm transition-colors ' +
+                    (tab === t ? 'font-semibold text-black' : 'text-[#B3AEA8] hover:text-white')}>
                   {t === 'signin' ? 'Sign In' : 'Sign Up'}
                 </button>
               ))}
@@ -140,38 +142,38 @@ export function AuthModal() {
                 minLength={tab === 'signup' ? 10 : undefined}
                 autoComplete={tab === 'signup' ? 'new-password' : 'current-password'} />
               {tab === 'signup' && (
-                <div className="text-[11px] text-[#525252] -mt-1.5">At least 10 characters</div>
+                <div className="text-[11px] text-[#787269] -mt-1.5">At least 10 characters</div>
               )}
               {tab === 'signin' && (
                 <div className="flex justify-end">
-                  <a href="/auth/forgot-password" className="text-xs text-[#A3A3A3] transition-colors hover:text-[#A78BFA]">
+                  <a href="/auth/forgot-password" className="text-xs text-[#B3AEA8] transition-colors hover:text-[#D4825E]">
                     Forgot password?
                   </a>
                 </div>
               )}
-              {error && <div className="text-xs text-red-500 bg-red-500/10 border border-red-500/20 p-2 rounded">{error}</div>}
+              {error && <div className="text-xs text-[#CF6F66] bg-[#CF6F66]/10 border border-[#CF6F66]/20 p-2 rounded">{error}</div>}
               {showWakeStatus && !error && (
-                <div role="status" aria-live="polite" className="text-xs text-[#A3A3A3]">
+                <div role="status" aria-live="polite" className="text-xs text-[#B3AEA8]">
                   {COLD_BACKEND_MESSAGE}
                 </div>
               )}
               <button type="submit" disabled={loading}
-                className="mt-4 w-full rounded-lg bg-[#A78BFA] py-2.5 font-semibold text-black transition-colors hover:bg-[#C4B5FD] disabled:opacity-50">
+                className="mt-4 w-full rounded-lg bg-[#D4825E] py-2.5 font-semibold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50">
                 {loading ? 'Processing...' : (tab === 'signin' ? 'Sign In' : 'Create Account')}
               </button>
             </form>
 
             <div className="mt-6 mb-6 flex items-center gap-4">
-              <div className="h-px flex-1 bg-[#262626]"></div>
-              <span className="text-xs text-[#525252]">OR</span>
-              <div className="h-px flex-1 bg-[#262626]"></div>
+              <div className="h-px flex-1 bg-[#383530]"></div>
+              <span className="text-xs text-[#787269]">OR</span>
+              <div className="h-px flex-1 bg-[#383530]"></div>
             </div>
 
             <div className="flex flex-col gap-3">
               <button
                 onClick={handleGoogleSignIn}
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#262626] bg-[#111111] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1A1A1A] hover:border-[#404040] disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#383530] bg-[#262421] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2D2B28] hover:border-[#524E48] disabled:opacity-50"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

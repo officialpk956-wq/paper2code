@@ -2,7 +2,7 @@ Design a multi-agent system where an orchestrator LLM decomposes complex tasks a
 
 ## Business Problem
 
-Complex tasks (research reports, software projects, data analysis pipelines) exceed what a single agent can accomplish — either due to context limits, domain specialization requirements, or parallelism opportunities.
+Complex tasks (research reports, software projects, data analysis pipelines) exceed what a single agent can accomplish, either due to context limits, domain specialization requirements, or parallelism opportunities.
 
 ## Architecture
 
@@ -56,7 +56,7 @@ Agents must share context without overloading each other's context windows:
 | Artifacts (files, code) | Object Storage (S3) | Referenced by URL |
 
 :::warning
-Never inject all agent outputs into one LLM's context — you'll overflow the context window on complex tasks. Use summaries + on-demand retrieval.
+Never inject all agent outputs into one LLM's context: you'll overflow the context window on complex tasks. Use summaries + on-demand retrieval.
 :::
 
 ## Communication Patterns

@@ -4,14 +4,11 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 
 interface Props {
   className?: string;
-  /** CSS gradient for the bar. Defaults to cyan->violet. */
-  gradient?: string;
+  /** Bar color. */
+  color?: string;
 }
 
-export function ScrollProgressBar({
-  className,
-  gradient = 'linear-gradient(90deg, #00E5FF, #7C5CFF)',
-}: Props) {
+export function ScrollProgressBar({ className, color = '#D4825E' }: Props) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 20, mass: 0.3 });
 
@@ -27,7 +24,7 @@ export function ScrollProgressBar({
         right: 0,
         height: 2,
         zIndex: 60,
-        background: gradient,
+        background: color,
         pointerEvents: 'none',
       }}
       aria-hidden

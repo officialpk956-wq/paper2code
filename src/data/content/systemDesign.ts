@@ -67,8 +67,8 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Hybrid search: dense vector score + BM25 score → RRF fusion → reranked result"
         ],
         "caseStudies": [
-          "Airbnb: how they combine listing embeddings with metadata filters (price range, location) — why post-filter fails at scale and why they moved to HNSW-native filtering",
-          "LinkedIn: Skills graph — embedding 900M member profiles, handling real-time updates to embeddings on profile edit",
+          "Airbnb: how they combine listing embeddings with metadata filters (price range, location), why post-filter fails at scale and why they moved to HNSW-native filtering",
+          "LinkedIn: Skills graph, embedding 900M member profiles, handling real-time updates to embeddings on profile edit",
           "Elastic (Elasticsearch): migration story from BM25-only to hybrid dense+sparse search"
         ],
         "handsOnProjects": [],
@@ -84,7 +84,7 @@ export const SD_SYSTEMS: SDSystem[] = [
         "level": "Advanced",
         "learningObjectives": [
           "Design a distributed vector database serving 100M QPS with 10ms p99 latency",
-          "Implement index compression strategies: PQ, SQ, binary quantization — and reason about quality/memory tradeoffs",
+          "Implement index compression strategies: PQ, SQ, binary quantization, and reason about quality/memory tradeoffs",
           "Design multi-tenancy: per-tenant index isolation vs shared indexes with namespace filtering",
           "Build a vector DB observability stack: recall monitoring, latency percentiles, drift detection",
           "Handle embedding model updates without full re-indexing (incremental migration strategies)"
@@ -97,14 +97,14 @@ export const SD_SYSTEMS: SDSystem[] = [
         "diagramsNeeded": [
           "Full production vector DB cluster: write path (primary + replicas + WAL) + read path (coordinator + shards + cache)",
           "Tiered index storage: hot (HNSW in DRAM) → warm (PQ-compressed on SSD) → cold (flat index on object storage)",
-          "Multi-tenancy: tenant-per-collection vs namespace-per-tenant vs shared index with payload filtering — memory and latency profile of each",
+          "Multi-tenancy: tenant-per-collection vs namespace-per-tenant vs shared index with payload filtering, memory and latency profile of each",
           "Embedding pipeline at scale: batch embedding service → queue → index update worker → version-stamped index",
           "Recall monitoring dashboard: ground truth sampling, approximate recall@K tracking over time"
         ],
         "caseStudies": [
-          "Pinecone: architecture of their serverless tier — how they achieve sub-10ms latency without pinning HNSW in RAM (lazy loading + caching strategy)",
-          "Weaviate: multi-tenancy architecture — how they isolated 10K tenants without proportional memory overhead",
-          "Meta FAISS at scale: how Instagram uses FAISS for 500M photo embeddings — sharding strategy, replication, the GPU index tier"
+          "Pinecone: architecture of their serverless tier, how they achieve sub-10ms latency without pinning HNSW in RAM (lazy loading + caching strategy)",
+          "Weaviate: multi-tenancy architecture, how they isolated 10K tenants without proportional memory overhead",
+          "Meta FAISS at scale: how Instagram uses FAISS for 500M photo embeddings, sharding strategy, replication, the GPU index tier"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -128,15 +128,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Read: HNSW (Malkov 2018), FAISS (Johnson 2019), DiskANN (Microsoft 2019), SPFresh (2022), CAPS (2023)"
         ],
         "diagramsNeeded": [
-          "DiskANN: SSD-resident Vamana graph with beam search — I/O pattern analysis vs HNSW",
+          "DiskANN: SSD-resident Vamana graph with beam search, I/O pattern analysis vs HNSW",
           "Hybrid sparse-dense index: SPLADE sparse encoder + dense HNSW, unified scoring",
-          "Learned index: neural network as approximate KNN oracle — training pipeline + fallback strategy",
+          "Learned index: neural network as approximate KNN oracle, training pipeline + fallback strategy",
           "Streaming HNSW: concurrent insert/delete with epoch-based garbage collection"
         ],
         "caseStudies": [
-          "Microsoft DiskANN: how they serve 1B-vector search from commodity SSDs at 1ms latency — the Vamana graph construction algorithm vs HNSW construction complexity",
+          "Microsoft DiskANN: how they serve 1B-vector search from commodity SSDs at 1ms latency, the Vamana graph construction algorithm vs HNSW construction complexity",
           "Qdrant's sparse vector support: implementing SPLADE-compatible sparse index alongside dense HNSW for hybrid search",
-          "Google ScaNN: learned quantization via anisotropic quantization loss — how it outperforms standard PQ on inner product spaces"
+          "Google ScaNN: learned quantization via anisotropic quantization loss, how it outperforms standard PQ on inner product spaces"
         ],
         "handsOnProjects": [
           "What are the fundamental limits of graph-based ANN search? Is there a theoretical lower bound on the index size / recall tradeoff?",
@@ -172,8 +172,8 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Search result page (SERP) anatomy: organic results, featured snippets, ads, knowledge panels"
         ],
         "caseStudies": [
-          "Google's first architecture (Brin & Page 1998): PageRank + inverted index on commodity hardware — what made it better than AltaVista",
-          "Elasticsearch: how it made Lucene accessible as a distributed search platform — usage at Wikipedia for article search",
+          "Google's first architecture (Brin & Page 1998): PageRank + inverted index on commodity hardware, what made it better than AltaVista",
+          "Elasticsearch: how it made Lucene accessible as a distributed search platform, usage at Wikipedia for article search",
           "Algolia: how they built a developer-friendly search API for e-commerce (instant search, typo tolerance)"
         ],
         "handsOnProjects": [],
@@ -200,20 +200,20 @@ export const SD_SYSTEMS: SDSystem[] = [
         "diagramsNeeded": [
           "Two-stage ranking: L1 (BM25 → top-1000) + L2 (LTR model → top-10) + L3 (neural re-ranker → top-3)",
           "Query understanding pipeline: spell check → tokenization → NER → intent classifier → query rewriter → expansion",
-          "Index partition strategy: document-partitioned (horizontal sharding) vs term-partitioned — fanout diagrams for each",
+          "Index partition strategy: document-partitioned (horizontal sharding) vs term-partitioned, fanout diagrams for each",
           "Freshness architecture: real-time index (recent documents) + batch index (historical) → merged result set",
           "Relevance feedback loop: click data → implicit labels → LTR training → model deployment"
         ],
         "caseStudies": [
-          "Bing: their two-phase ranking with LambdaMART for L2 and a BERT-based L3 re-ranker — how they balance latency with quality",
-          "DoorDash: restaurant search with freshness signals (open now, estimated delivery time) + relevance — hybrid ranking",
+          "Bing: their two-phase ranking with LambdaMART for L2 and a BERT-based L3 re-ranker, how they balance latency with quality",
+          "DoorDash: restaurant search with freshness signals (open now, estimated delivery time) + relevance, hybrid ranking",
           "Shopify: product search with faceted filtering + full-text search + vector search unified under a single query planner"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
           "Design a search system for Twitter/X: 500M tweets/day. How do you index real-time content?",
           "Walk me through a Learning to Rank pipeline. What features would you use?",
-          "A user searches for \"python\" — they might mean the language, the snake, or the movie. How do you handle this?",
+          "A user searches for \"python\": they might mean the language, the snake, or the movie. How do you handle this?",
           "Explain the difference between document-partitioned and term-partitioned indexing. When does each fail?",
           "How do you measure relevance? What is NDCG and why do we use it?"
         ]
@@ -239,9 +239,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Search quality dashboard: MRR@10, NDCG@10 per query segment, p50/p99/p999 latency, zero-result rate, query abandonment rate"
         ],
         "caseStudies": [
-          "Google MUM and Search Generative Experience: transition from ten blue links to AI-generated answers — architecture of the generative layer sitting on top of the traditional stack",
-          "Pinterest: visual search — how they combine text + image queries, embedding image uploads for similarity search, personalization signals mixed with relevance signals",
-          "Meilisearch: building a typo-tolerant, sub-50ms full-text search engine on a single node — architecture decisions that enabled this"
+          "Google MUM and Search Generative Experience: transition from ten blue links to AI-generated answers, architecture of the generative layer sitting on top of the traditional stack",
+          "Pinterest: visual search, how they combine text + image queries, embedding image uploads for similarity search, personalization signals mixed with relevance signals",
+          "Meilisearch: building a typo-tolerant, sub-50ms full-text search engine on a single node, architecture decisions that enabled this"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -255,7 +255,7 @@ export const SD_SYSTEMS: SDSystem[] = [
       {
         "level": "Research",
         "learningObjectives": [
-          "Analyze the frontier of learned sparse retrieval: SPLADE, DeepImpact, uniCOIL — and their relationship to BM25",
+          "Analyze the frontier of learned sparse retrieval: SPLADE, DeepImpact, uniCOIL, and their relationship to BM25",
           "Design a research contribution to query understanding or re-ranking",
           "Critically evaluate multi-vector retrieval models (ColBERT) vs bi-encoders vs cross-encoders",
           "Formulate a research question about search and sketch an experimental protocol"
@@ -267,12 +267,12 @@ export const SD_SYSTEMS: SDSystem[] = [
         "diagramsNeeded": [
           "ColBERT MaxSim: per-token embeddings, late interaction, MaxSim scoring vs bi-encoder single-vector retrieval",
           "SPLADE: BERT → MLM head → FLOPS-regularized sparse activations → inverted index with learned weights",
-          "Generative retrieval: DSI — document ID generation from query without an explicit index — training and inference diagram",
-          "Multi-stage pipeline comparison: BM25 vs DPR vs ColBERT vs monoT5 — recall@100, MRR@10, latency tradeoff chart"
+          "Generative retrieval: DSI, document ID generation from query without an explicit index, training and inference diagram",
+          "Multi-stage pipeline comparison: BM25 vs DPR vs ColBERT vs monoT5, recall@100, MRR@10, latency tradeoff chart"
         ],
         "caseStudies": [
           "Google's BERT for re-ranking (2019): how they inserted BERT into the ranking stack, what the latency cost was, how they used knowledge distillation to make it practical",
-          "Facebook's DPR: why bi-encoders trained with in-batch negatives work so well — the importance of negative mining",
+          "Facebook's DPR: why bi-encoders trained with in-batch negatives work so well, the importance of negative mining",
           "Vespa.ai's approach to combining BM25 + neural retrieval: WAND algorithm for early termination in hybrid search"
         ],
         "handsOnProjects": [
@@ -341,14 +341,14 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Multi-objective ranking: relevance score + diversity score + freshness score → weighted combination → Pareto front"
         ],
         "caseStudies": [
-          "Spotify Discover Weekly: how they combined collaborative filtering (Matrix Factorization on play history) + NLP (word2vec on playlist co-occurrence) + audio features — the three-signal architecture",
-          "Pinterest: Pinnability model — training a two-tower model on 1B+ interactions with 10B items, how they handle extreme long-tail",
-          "Etsy: diversity in recommendations — how they penalize showing similar items from the same shop, the effect on user session length"
+          "Spotify Discover Weekly: how they combined collaborative filtering (Matrix Factorization on play history) + NLP (word2vec on playlist co-occurrence) + audio features, the three-signal architecture",
+          "Pinterest: Pinnability model, training a two-tower model on 1B+ interactions with 10B items, how they handle extreme long-tail",
+          "Etsy: diversity in recommendations, how they penalize showing similar items from the same shop, the effect on user session length"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
           "Walk me through a two-tower recommendation model from raw logs to serving.",
-          "How do you handle the popularity bias problem — when your model always recommends popular items?",
+          "How do you handle the popularity bias problem, when your model always recommends popular items?",
           "Design a recommendation system for a new e-commerce site with zero historical data.",
           "How would you detect if your recommendation model is causing a filter bubble?",
           "What's the difference between online and offline evaluation of a recommendation system?"
@@ -371,20 +371,20 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Industrial recommendation stack: log collection → feature store → retrieval (multiple candidate generators in parallel) → L2 ranking → business rules filter → experiment layer → serving",
           "SASRec / BERT4Rec: self-attention over item interaction sequence → next-item prediction → candidate generation",
           "Multi-task ranker: shared bottom tower + task-specific heads (CTR head, LTM head, share head) → Multi-gate Mixture of Experts (MMoE)",
-          "Position bias correction: propensity-weighted loss function — position propensity model training → debiased ranker training",
-          "Recommendation A/B test: orthogonal experiment layers (retrieval experiment / ranking experiment / UI experiment) — how Google's experimentation framework handles this"
+          "Position bias correction: propensity-weighted loss function, position propensity model training → debiased ranker training",
+          "Recommendation A/B test: orthogonal experiment layers (retrieval experiment / ranking experiment / UI experiment), how Google's experimentation framework handles this"
         ],
         "caseStudies": [
-          "YouTube Deep Ranking (2019): multi-task ranking with 1B+ users — the Mixture of Experts architecture, how they decompose \"satisfied\" users from \"engaged\" users (watch time ≠ satisfaction)",
-          "TikTok FYP (deep dive at this level): the dual-optimization of completion rate + like rate + follow rate + not-interested signals — how they weight them per user cohort",
-          "Alibaba: real-time personalization with reinforcement learning — updating user embeddings in real time during a shopping session using recurrent models"
+          "YouTube Deep Ranking (2019): multi-task ranking with 1B+ users, the Mixture of Experts architecture, how they decompose \"satisfied\" users from \"engaged\" users (watch time ≠ satisfaction)",
+          "TikTok FYP (deep dive at this level): the dual-optimization of completion rate + like rate + follow rate + not-interested signals, how they weight them per user cohort",
+          "Alibaba: real-time personalization with reinforcement learning, updating user embeddings in real time during a shopping session using recurrent models"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
           "Design YouTube's recommendation system. How do you generate candidates for 2.5B users with 800M videos?",
           "You notice your recommendation CTR is going up but user satisfaction scores are going down. What's happening and how do you fix it?",
           "How do you evaluate a recommendation system change when you can't run a proper A/B test (e.g., small user base, no control group)?",
-          "Walk me through how you'd implement real-time user modeling — updating user representations as they interact with the app.",
+          "Walk me through how you'd implement real-time user modeling: updating user representations as they interact with the app.",
           "What is position bias and how does it corrupt your training data?"
         ]
       },
@@ -402,14 +402,14 @@ export const SD_SYSTEMS: SDSystem[] = [
         ],
         "diagramsNeeded": [
           "P5: pretraining 5 recommendation tasks with a T5 model as a unified text-to-text framework",
-          "LLM as ranker: in-context learning with user history as context → LLM → ranked item list — analysis of why LLMs struggle with popularity bias",
-          "Causal recommendation: treatment (recommendation exposure) / outcome (conversion) / confounder (user intent) — do-calculus diagram for debiased recommendation",
+          "LLM as ranker: in-context learning with user history as context → LLM → ranked item list, analysis of why LLMs struggle with popularity bias",
+          "Causal recommendation: treatment (recommendation exposure) / outcome (conversion) / confounder (user intent), do-calculus diagram for debiased recommendation",
           "Contrastive self-supervised pre-training: item sequence → augmented views → contrastive loss → pre-trained encoder → fine-tuned recommendation model"
         ],
         "caseStudies": [
-          "Meta's DLRM at 1T parameters: embedding tables too large for GPU memory — the hybrid CPU/GPU pipeline, gradient compression for embedding tables",
-          "Google's \"Are We Really Making Much Progress? Revisiting, Benchmarking, and Refining Heterogeneous Graph Neural Networks\" — the case that GNN-based recommendation doesn't consistently outperform simpler baselines",
-          "RecSys reproducibility crisis: papers that claimed improvements on MovieLens but couldn't be reproduced — what went wrong in evaluation"
+          "Meta's DLRM at 1T parameters: embedding tables too large for GPU memory, the hybrid CPU/GPU pipeline, gradient compression for embedding tables",
+          "Google's \"Are We Really Making Much Progress? Revisiting, Benchmarking, and Refining Heterogeneous Graph Neural Networks\": the case that GNN-based recommendation doesn't consistently outperform simpler baselines",
+          "RecSys reproducibility crisis: papers that claimed improvements on MovieLens but couldn't be reproduced, what went wrong in evaluation"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -435,13 +435,13 @@ export const SD_SYSTEMS: SDSystem[] = [
         ],
         "diagramsNeeded": [
           "Basic RAG pipeline: document → chunker → embedding model → vector store → query → retrieve top-K → prompt template → LLM → answer",
-          "Chunking strategies: fixed-size, sentence-based, paragraph-based, semantic chunking — visual comparison",
-          "Retrieval quality spectrum: BM25 only / dense only / hybrid — Venn diagram of what each finds",
+          "Chunking strategies: fixed-size, sentence-based, paragraph-based, semantic chunking, visual comparison",
+          "Retrieval quality spectrum: BM25 only / dense only / hybrid, Venn diagram of what each finds",
           "Prompt augmentation template: [System prompt] + [Retrieved context chunks] + [User question] → [LLM answer with citations]"
         ],
         "caseStudies": [
-          "Notion AI Q&A: how they built a document Q&A system over user workspaces — chunk strategy, why they chose semantic chunking over fixed-size",
-          "Perplexity.ai: basic architecture of their retrieval-then-generate pipeline — how web search results become LLM context",
+          "Notion AI Q&A: how they built a document Q&A system over user workspaces, chunk strategy, why they chose semantic chunking over fixed-size",
+          "Perplexity.ai: basic architecture of their retrieval-then-generate pipeline, how web search results become LLM context",
           "GitHub Copilot Chat: how they retrieve relevant code context from the open repository to answer questions about a codebase"
         ],
         "handsOnProjects": [],
@@ -469,12 +469,12 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Production RAG architecture: document ingestion (async, queue-based) → chunk pipeline → embedding service → vector store + BM25 index → hybrid retrieval → re-ranker → LLM → response + citations",
           "HyDE pipeline: user query → LLM → hypothetical document → embed hypothetical doc → retrieve real docs similar to hypothetical",
           "Multi-query retrieval: query → LLM generates 5 query variations → retrieve for each → RRF merge → top-K unique",
-          "Parent-child chunking: large parent chunks (512 tokens) stored for context; small child chunks (128 tokens) embedded for retrieval — retrieve child, return parent",
+          "Parent-child chunking: large parent chunks (512 tokens) stored for context; small child chunks (128 tokens) embedded for retrieval, retrieve child, return parent",
           "RAGAS evaluation pipeline: question + ground truth → retrieved context (context precision, context recall) + generated answer (faithfulness, relevancy) → composite RAGAS score"
         ],
         "caseStudies": [
-          "Anthropic's Contextual Retrieval: how adding a contextual header to each chunk before embedding reduced retrieval failure rate by 49% — the implementation and the results",
-          "LangChain's production RAG patterns: the ensemble retriever (BM25 + vector), multi-query retriever, and document compressor — when each is appropriate",
+          "Anthropic's Contextual Retrieval: how adding a contextual header to each chunk before embedding reduced retrieval failure rate by 49%, the implementation and the results",
+          "LangChain's production RAG patterns: the ensemble retriever (BM25 + vector), multi-query retriever, and document compressor, when each is appropriate",
           "Financial services RAG at JPMorgan: compliance challenges (document access control, audit trails), how they implemented per-user retrieval filtering to prevent document leakage"
         ],
         "handsOnProjects": [],
@@ -507,8 +507,8 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Cache layer: query embedding → semantic cache (find similar past queries) → cache hit → return cached answer (no LLM call)"
         ],
         "caseStudies": [
-          "Microsoft GraphRAG: how they built community-level summarization on top of a knowledge graph — why flat vector retrieval fails for \"what are the main themes of this corpus\" questions",
-          "Perplexity Pro: multi-step reasoning with tool use — how they combine web search, code execution, and calculator within a RAG generation loop",
+          "Microsoft GraphRAG: how they built community-level summarization on top of a knowledge graph, why flat vector retrieval fails for \"what are the main themes of this corpus\" questions",
+          "Perplexity Pro: multi-step reasoning with tool use, how they combine web search, code execution, and calculator within a RAG generation loop",
           "Cohere's enterprise RAG platform: document access control at retrieval time, per-user filtering, compliance audit trails in financial services"
         ],
         "handsOnProjects": [],
@@ -532,15 +532,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Read: RAG (Lewis 2020), Self-RAG (Asai 2023), FLARE (Jiang 2023), GraphRAG (Edge 2024), Contextual Retrieval (Anthropic 2024)"
         ],
         "diagramsNeeded": [
-          "Self-RAG: training pipeline (SFT on special reflection tokens) → inference (adaptive retrieval + critique) — compare to naive always-retrieve",
-          "FLARE: active retrieval — generate until confidence drops below threshold → retrieve → continue generation — the confidence signal and retrieval trigger",
-          "Long-context vs RAG comparison: 1M-token context model directly vs hierarchical RAG — accuracy, cost, and latency comparison",
+          "Self-RAG: training pipeline (SFT on special reflection tokens) → inference (adaptive retrieval + critique), compare to naive always-retrieve",
+          "FLARE: active retrieval, generate until confidence drops below threshold → retrieve → continue generation, the confidence signal and retrieval trigger",
+          "Long-context vs RAG comparison: 1M-token context model directly vs hierarchical RAG, accuracy, cost, and latency comparison",
           "Speculative RAG: draft answer → retrieve supporting evidence → verify draft → revise if unsupported"
         ],
         "caseStudies": [
-          "CRAG (Corrective RAG): the retrieval evaluator that triggers web search fallback — how they trained the evaluator and what the threshold should be",
-          "Atlas (Izacard 2022): end-to-end jointly trained retriever + FiD generator — how training the retriever jointly with generation beats frozen DPR",
-          "Lost in the Middle (Liu 2023): the finding that LLMs perform poorly when relevant context is in the middle of a long context window — implications for chunk ordering in RAG"
+          "CRAG (Corrective RAG): the retrieval evaluator that triggers web search fallback, how they trained the evaluator and what the threshold should be",
+          "Atlas (Izacard 2022): end-to-end jointly trained retriever + FiD generator, how training the retriever jointly with generation beats frozen DPR",
+          "Lost in the Middle (Liu 2023): the finding that LLMs perform poorly when relevant context is in the middle of a long context window, implications for chunk ordering in RAG"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -568,12 +568,12 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Autoregressive generation loop: input tokens → KV cache → attention → feedforward → next token → append → repeat",
           "KV cache memory anatomy: batch_size × num_heads × seq_len × head_dim × num_layers × 2 (K+V) × dtype_bytes",
           "Single-request serving path: API call → tokenizer → model forward pass → sampling → detokenizer → streaming response",
-          "Memory hierarchy: GPU HBM (fast, scarce) → CPU DRAM (slow, abundant) — where KV cache lives"
+          "Memory hierarchy: GPU HBM (fast, scarce) → CPU DRAM (slow, abundant), where KV cache lives"
         ],
         "caseStudies": [
-          "HuggingFace Text Generation Inference (TGI): the reference architecture for serving a single Llama-3 model — batching, KV cache, streaming",
-          "Ollama: how they made local LLM serving accessible on consumer hardware — quantization defaults, memory mapping",
-          "OpenAI ChatGPT API: what's publicly known about request handling — batching, model routing, response streaming"
+          "HuggingFace Text Generation Inference (TGI): the reference architecture for serving a single Llama-3 model, batching, KV cache, streaming",
+          "Ollama: how they made local LLM serving accessible on consumer hardware, quantization defaults, memory mapping",
+          "OpenAI ChatGPT API: what's publicly known about request handling, batching, model routing, response streaming"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -589,7 +589,7 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Design an LLM serving system: batching strategy, concurrency control, memory management",
           "Understand continuous batching (Orca) and why it outperforms static batching",
           "Implement PagedAttention: why fragmentation destroys KV cache utilization without it",
-          "Reason about quantization: INT8, INT4, GPTQ, AWQ — quality vs throughput tradeoffs"
+          "Reason about quantization: INT8, INT4, GPTQ, AWQ, quality vs throughput tradeoffs"
         ],
         "prerequisites": [
           "Beginner module complete",
@@ -598,14 +598,14 @@ export const SD_SYSTEMS: SDSystem[] = [
         ],
         "diagramsNeeded": [
           "Static batching waste: pad tokens wasted for short sequences in a fixed-length batch",
-          "Continuous batching: token-level scheduling — new requests enter mid-batch as old ones complete",
+          "Continuous batching: token-level scheduling, new requests enter mid-batch as old ones complete",
           "PagedAttention: logical KV blocks → physical block table → non-contiguous physical memory → no fragmentation",
           "vLLM architecture: request pool → scheduler → block manager → model executor → sampler → detokenizer → streamer",
           "Quantization pipeline: FP16 weights → calibration dataset → INT4 quantization with scale factors → quantized inference"
         ],
         "caseStudies": [
-          "vLLM's PagedAttention paper: how they achieved 24× more throughput than Hugging Face TGI by solving KV cache fragmentation — the OS-inspired memory management approach",
-          "Orca's continuous batching: the throughput improvement from iteration-level scheduling — 36.9× over static batching in their paper",
+          "vLLM's PagedAttention paper: how they achieved 24× more throughput than Hugging Face TGI by solving KV cache fragmentation, the OS-inspired memory management approach",
+          "Orca's continuous batching: the throughput improvement from iteration-level scheduling, 36.9× over static batching in their paper",
           "Anyscale (Ray Serve): how they serve multiple LLM models with different resource requirements on the same cluster using fractional GPU allocation"
         ],
         "handsOnProjects": [],
@@ -621,7 +621,7 @@ export const SD_SYSTEMS: SDSystem[] = [
         "level": "Advanced",
         "learningObjectives": [
           "Design a production LLM serving cluster: multi-GPU tensor parallelism, pipeline parallelism, disaggregated prefill/decode",
-          "Implement speculative decoding with a draft model — understand when it wins and when it loses",
+          "Implement speculative decoding with a draft model: understand when it wins and when it loses",
           "Design a multi-model serving platform: routing, SLO management, cost optimization",
           "Build serving observability: GPU utilization, KV cache hit rate, request queue depth, SLO compliance"
         ],
@@ -633,14 +633,14 @@ export const SD_SYSTEMS: SDSystem[] = [
         "diagramsNeeded": [
           "Disaggregated prefill/decode: prefill cluster (large batch, compute-bound) + decode cluster (small batch, memory-bound) + KV migration between clusters",
           "Speculative decoding: draft model generates k tokens → target model verifies in parallel → accept prefix, reject tail → net speedup analysis",
-          "Multi-GPU tensor parallelism for serving: QKV split across GPUs, feedforward split, all-reduce between layers — latency modeling",
+          "Multi-GPU tensor parallelism for serving: QKV split across GPUs, feedforward split, all-reduce between layers, latency modeling",
           "Production serving cluster: load balancer → router (latency-aware) → serving pods (with autoscaling) → GPU fleet → observability stack",
           "Cost optimization architecture: spot instance tier (for non-latency-sensitive batch) + on-demand tier (for interactive) + reserved tier (for stable load)"
         ],
         "caseStudies": [
           "Google's SpecInfer (2024): how speculative decoding with tree verification achieves 2.5× throughput improvement for LLM serving at scale",
-          "Anyscale's disaggregated serving: separating prefill and decode phases onto different hardware — why prefill and decode have fundamentally different hardware requirements (compute-bound vs memory-bound)",
-          "Together.ai's multi-tenant serving: how they serve 50+ models to thousands of concurrent users — the routing logic, model co-location, and preemption strategy"
+          "Anyscale's disaggregated serving: separating prefill and decode phases onto different hardware, why prefill and decode have fundamentally different hardware requirements (compute-bound vs memory-bound)",
+          "Together.ai's multi-tenant serving: how they serve 50+ models to thousands of concurrent users, the routing logic, model co-location, and preemption strategy"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -664,10 +664,10 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Read: vLLM (2023), Orca (2022), Sarathi-Serve (2024), DistServe (2024), Mooncake (2024)"
         ],
         "diagramsNeeded": [
-          "Sarathi-Serve: chunked prefill — splitting long prefill across multiple iterations to prevent head-of-line blocking in decode",
-          "DistServe: memory pool disaggregation — global KV pool accessible by any decode worker, eliminating the memory-compute coupling",
-          "Mooncake: KV cache-centric scheduling across heterogeneous hardware (SSD + DRAM + HBM) — the prefetch pipeline",
-          "MegaScale architecture: ByteDance's LLM training/serving infrastructure at 10K+ GPU scale — the communication topology"
+          "Sarathi-Serve: chunked prefill, splitting long prefill across multiple iterations to prevent head-of-line blocking in decode",
+          "DistServe: memory pool disaggregation, global KV pool accessible by any decode worker, eliminating the memory-compute coupling",
+          "Mooncake: KV cache-centric scheduling across heterogeneous hardware (SSD + DRAM + HBM), the prefetch pipeline",
+          "MegaScale architecture: ByteDance's LLM training/serving infrastructure at 10K+ GPU scale, the communication topology"
         ],
         "caseStudies": [
           "Chunked prefill in Sarathi-Serve: the head-of-line blocking problem in mixed workloads (long prompts + short prompts), how chunking solves it, the optimal chunk size selection",
@@ -699,13 +699,13 @@ export const SD_SYSTEMS: SDSystem[] = [
         "diagramsNeeded": [
           "ReAct loop: user task → LLM reasons → tool call → tool result → LLM reasons again → final answer",
           "Agent component diagram: perception (input parsing) + memory (context/retrieval) + planning (next action) + action (tool execution)",
-          "Tool definition schema: name, description, parameters (JSON Schema), return type — how the LLM \"sees\" tools",
+          "Tool definition schema: name, description, parameters (JSON Schema), return type, how the LLM \"sees\" tools",
           "Agent vs pipeline comparison: pipeline (fixed DAG of steps) vs agent (dynamic decision about next step)"
         ],
         "caseStudies": [
-          "OpenAI ChatGPT with Code Interpreter: the simplest real-world agent — write code, execute it, observe output, revise",
+          "OpenAI ChatGPT with Code Interpreter: the simplest real-world agent, write code, execute it, observe output, revise",
           "LangChain's basic agent: how the ReAct prompt template structures tool use for a simple search + calculator agent",
-          "Anthropic's Claude with tool use: the computer use agent — how perception (screenshot) + action (click/type) creates a GUI agent"
+          "Anthropic's Claude with tool use: the computer use agent, how perception (screenshot) + action (click/type) creates a GUI agent"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -736,8 +736,8 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Cost tracking: per-agent token counter → per-task total cost → budget enforcement → auto-stop when budget exceeded"
         ],
         "caseStudies": [
-          "AutoGPT (2023) failure analysis: what went wrong — infinite loops, inability to recognize when done, cost explosion — and how later systems (OpenDevin, SWE-agent) fixed these",
-          "Devin: the first agent to score >13% on SWE-bench — the memory architecture (persistent workspace + scrollback), tool set (bash + browser + code editor), and planning approach",
+          "AutoGPT (2023) failure analysis: what went wrong (infinite loops, inability to recognize when done, cost explosion) and how later systems (OpenDevin, SWE-agent) fixed these",
+          "Devin: the first agent to score >13% on SWE-bench, the memory architecture (persistent workspace + scrollback), tool set (bash + browser + code editor), and planning approach",
           "Meta's Toolformer → Meta Llama with tool use: how they progressed from teaching models to use tools via self-supervised data to native function calling"
         ],
         "handsOnProjects": [],
@@ -770,9 +770,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Model router: complexity classifier (fast, cheap model) → route simple steps to Haiku, complex steps to Opus → per-step cost tracking"
         ],
         "caseStudies": [
-          "SWE-agent architecture: the Agent-Computer Interface (ACI) — custom tool set designed for software engineering (not generic bash) — why custom tools dramatically improve task completion vs raw terminal access",
-          "OpenDevin (2024): the open-source Devin — how they implemented the browser + code editor + bash environment with Docker isolation — security considerations",
-          "LangGraph: DAG-based agent orchestration with explicit state machines — why graph-based orchestration prevents the runaway agent problem"
+          "SWE-agent architecture: the Agent-Computer Interface (ACI), custom tool set designed for software engineering (not generic bash), why custom tools dramatically improve task completion vs raw terminal access",
+          "OpenDevin (2024): the open-source Devin (how they implemented the browser + code editor + bash environment with Docker isolation) security considerations",
+          "LangGraph: DAG-based agent orchestration with explicit state machines, why graph-based orchestration prevents the runaway agent problem"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -796,15 +796,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Read: ReAct (2022), Reflexion (2023), LATS (2023), SWE-agent (2024), AgentBench (2023), Scalable Oversight (Bowman 2022)"
         ],
         "diagramsNeeded": [
-          "Process reward model for agents: training PRMs to evaluate intermediate agent steps (not just final outcomes) — the verification-guided planning loop",
-          "Scalable oversight: agent with human spot-checking — debate protocol, amplification, recursive reward modeling",
-          "World model for planning: agent maintains a learned environment model → simulates plans before executing → selects highest-value plan — similar to MuZero applied to agentic tasks",
-          "Constitutional agent: agent with embedded value system — self-critique against principles before executing potentially harmful actions"
+          "Process reward model for agents: training PRMs to evaluate intermediate agent steps (not just final outcomes), the verification-guided planning loop",
+          "Scalable oversight: agent with human spot-checking, debate protocol, amplification, recursive reward modeling",
+          "World model for planning: agent maintains a learned environment model → simulates plans before executing → selects highest-value plan, similar to MuZero applied to agentic tasks",
+          "Constitutional agent: agent with embedded value system, self-critique against principles before executing potentially harmful actions"
         ],
         "caseStudies": [
-          "o1/o3 reasoning as agent planning: how inference-time search over reasoning chains relates to traditional agent MCTS — convergence in approach",
-          "Voyager's skill library: the emergent curriculum — what the 100th skill looks like vs the 10th skill, how complexity accumulates — lessons for open-ended agent design",
-          "METR's evaluations: how they test whether AI agents can autonomously replicate AI research — the task design challenges"
+          "o1/o3 reasoning as agent planning: how inference-time search over reasoning chains relates to traditional agent MCTS, convergence in approach",
+          "Voyager's skill library: the emergent curriculum (what the 100th skill looks like vs the 10th skill, how complexity accumulates) lessons for open-ended agent design",
+          "METR's evaluations: how they test whether AI agents can autonomously replicate AI research, the task design challenges"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -829,15 +829,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Basic databases: CRUD operations"
         ],
         "diagramsNeeded": [
-          "YouTube system overview: upload path + playback path + recommendation path — the 3 major flows",
+          "YouTube system overview: upload path + playback path + recommendation path, the 3 major flows",
           "Video upload pipeline: client upload → ingestion → transcoding farm → multiple resolutions (240p/480p/720p/1080p/4K) → storage → CDN distribution",
           "Adaptive bitrate streaming: video player monitors bandwidth → selects highest quality segment that fits → smooth quality switching",
           "CDN architecture: origin server (YouTube data centers) → edge PoPs globally → user's ISP → viewer"
         ],
         "caseStudies": [
           "YouTube's migration from monolith to microservices (2008–2012): what broke first, the order of decomposition, what stayed monolithic longest",
-          "YouTube's storage system: Google Colossus (successor to GFS) — how they store 500 hours of video uploaded every minute",
-          "YouTube Shorts: the engineering challenge of adding short-form video to a platform built for long-form — new recommendation models, new storage tiers, new encoding pipelines"
+          "YouTube's storage system: Google Colossus (successor to GFS), how they store 500 hours of video uploaded every minute",
+          "YouTube Shorts: the engineering challenge of adding short-form video to a platform built for long-form, new recommendation models, new storage tiers, new encoding pipelines"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -868,7 +868,7 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Creator Studio analytics: event stream (Kafka) → stream processing (Dataflow) → OLAP store (BigQuery) → creator dashboard with sub-minute delay"
         ],
         "caseStudies": [
-          "YouTube's recommendation paper (2016): the two-tower DNN architecture that replaced matrix factorization — the 80 features used, how watch time beats clicks as a label",
+          "YouTube's recommendation paper (2016): the two-tower DNN architecture that replaced matrix factorization, the 80 features used, how watch time beats clicks as a label",
           "YouTube's content ID: how they detect 99.9% of copyright infringing content in real time at upload using audio/video fingerprinting",
           "YouTube Chapters: how they extract chapter markers from video descriptions and transcripts, the accuracy challenges, the UX improvement in watch sessions"
         ],
@@ -887,7 +887,7 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Design YouTube Live: real-time streaming pipeline, sub-second latency mode, chat at scale",
           "Understand multi-region deployment: data replication strategy, disaster recovery, geo-routing",
           "Design the ads serving system: auction mechanics, targeting, billing, fraud detection",
-          "Build the creator monetization system: super chat, memberships, merch shelf — transaction integrity"
+          "Build the creator monetization system: super chat, memberships, merch shelf, transaction integrity"
         ],
         "prerequisites": [
           "Intermediate module complete",
@@ -903,8 +903,8 @@ export const SD_SYSTEMS: SDSystem[] = [
         ],
         "caseStudies": [
           "YouTube's \"Super Chat\" transaction system: how they handle real-time money collection + display in chat + creator revenue split with strict financial consistency",
-          "YouTube's abuse detection: how they detect view count manipulation (bot views) using behavioral signals — device fingerprinting, click patterns, IP anomalies",
-          "YouTube's move to VP9 and AV1 codecs: the 35–50% bandwidth reduction at equal quality — the transcoding backlog challenge when introducing a new codec for 800M+ videos"
+          "YouTube's abuse detection: how they detect view count manipulation (bot views) using behavioral signals, device fingerprinting, click patterns, IP anomalies",
+          "YouTube's move to VP9 and AV1 codecs: the 35–50% bandwidth reduction at equal quality, the transcoding backlog challenge when introducing a new codec for 800M+ videos"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -929,12 +929,12 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Video embedding pipeline: frame sampling → CLIP visual encoder → audio encoder → transcript encoder → late fusion → unified video embedding",
           "Multimodal video recommendation: video embedding + user history embedding → ANN retrieval → multimodal re-ranker using both visual and behavioral signals",
           "LLM-augmented content moderation: video transcript → toxicity classifier → visual frame analyzer → LLM-based policy adjudicator → human review queue prioritization",
-          "Temporal attention in video understanding: ViViT / TimeSFormer — spatial + temporal attention over frame sequence"
+          "Temporal attention in video understanding: ViViT / TimeSFormer, spatial + temporal attention over frame sequence"
         ],
         "caseStudies": [
-          "YouTube's VideoMAE: self-supervised video pretraining — how they learn video representations without labels by predicting masked spatiotemporal patches",
-          "YouTube's automated chapters using LLMs: using transcript + title + description → LLM → chapter timestamps — the evaluation challenge (no ground truth for most videos)",
-          "YouTube's responsible AI report: the algorithmic amplification problem — how recommendation systems can inadvertently promote harmful content and the technical mitigations"
+          "YouTube's VideoMAE: self-supervised video pretraining, how they learn video representations without labels by predicting masked spatiotemporal patches",
+          "YouTube's automated chapters using LLMs: using transcript + title + description → LLM → chapter timestamps, the evaluation challenge (no ground truth for most videos)",
+          "YouTube's responsible AI report: the algorithmic amplification problem, how recommendation systems can inadvertently promote harmful content and the technical mitigations"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -964,9 +964,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Microservices dependency graph: API gateway → title service → user service → recommendation service → streaming service → billing service"
         ],
         "caseStudies": [
-          "Netflix's AWS migration (2008–2016): moving from a single Oracle database to 700+ microservices — the 7-year journey, what forced them off the monolith (the database failure of 2008)",
-          "Netflix Open Connect: why they partnered with ISPs to put their hardware in ISP data centers — the 95% of traffic served locally, the cost reduction",
-          "Chaos Monkey (2011): why Netflix deliberately kills random production instances — the philosophy of building for failure"
+          "Netflix's AWS migration (2008–2016): moving from a single Oracle database to 700+ microservices, the 7-year journey, what forced them off the monolith (the database failure of 2008)",
+          "Netflix Open Connect: why they partnered with ISPs to put their hardware in ISP data centers, the 95% of traffic served locally, the cost reduction",
+          "Chaos Monkey (2011): why Netflix deliberately kills random production instances, the philosophy of building for failure"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -997,9 +997,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Content ranking algorithm: relevance score + freshness score + diversity constraint → ranked catalog per user per context (browsing vs searching vs autoplay)"
         ],
         "caseStudies": [
-          "Netflix's recommendation thumbnails: A/B testing showed that the thumbnail shown for a title is more important than the title's actual quality for click-through — how they personalize thumbnails per user with a contextual bandit",
-          "Netflix's password sharing crackdown (2023): the architecture change — device fingerprinting, household detection, account sharing detection — and the subscriber impact",
-          "Netflix's \"What we watch\" transparency report: how they decided on an 18-hour threshold for defining a \"view\" — the policy and technical implications"
+          "Netflix's recommendation thumbnails: A/B testing showed that the thumbnail shown for a title is more important than the title's actual quality for click-through, how they personalize thumbnails per user with a contextual bandit",
+          "Netflix's password sharing crackdown (2023): the architecture change (device fingerprinting, household detection, account sharing detection) and the subscriber impact",
+          "Netflix's \"What we watch\" transparency report: how they decided on an 18-hour threshold for defining a \"view\", the policy and technical implications"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1015,8 +1015,8 @@ export const SD_SYSTEMS: SDSystem[] = [
         "learningObjectives": [
           "Design Netflix's encoding pipeline at scale: VMAF quality metrics, per-title encoding, AV1 transition",
           "Understand Netflix's observability stack: metrics (Atlas), logging, distributed tracing (Edgar)",
-          "Design device-specific streaming: TVs, phones, smart TVs — different codec support, bitrate ladders, DRM requirements",
-          "Handle DRM at scale: Widevine, FairPlay, PlayReady — license server architecture"
+          "Design device-specific streaming: TVs, phones, smart TVs, different codec support, bitrate ladders, DRM requirements",
+          "Handle DRM at scale: Widevine, FairPlay, PlayReady, license server architecture"
         ],
         "prerequisites": [
           "Intermediate module complete",
@@ -1028,12 +1028,12 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Netflix Edgar (distributed tracing): service calls annotated with trace IDs → trace aggregation → waterfall visualization → latency bottleneck identification",
           "DRM architecture: client → license server request → verify entitlement (subscriber has right to this content) → generate encrypted key → client decrypts and plays",
           "Netflix device matrix: 2000+ supported devices → device capability registry → per-device streaming profile (codec, max resolution, HDR support, audio format)",
-          "Adaptive streaming quality: BOLA algorithm — buffer occupancy-based adaptation → select bitrate that maximizes quality given buffer level"
+          "Adaptive streaming quality: BOLA algorithm, buffer occupancy-based adaptation → select bitrate that maximizes quality given buffer level"
         ],
         "caseStudies": [
-          "Netflix per-title encoding: how encoding Animated content differently from Action movies saved 20% bandwidth at equal VMAF quality — the content-aware encoding pipeline",
-          "Netflix's VMAF metric: why they invented a better video quality metric than PSNR or SSIM — the human visual system model + machine learning on crowdsourced quality ratings",
-          "Netflix AV1 transition: migrating 800M hours/month of streaming to AV1 — the 30% bandwidth reduction, the encoding time cost, the device support challenges"
+          "Netflix per-title encoding: how encoding Animated content differently from Action movies saved 20% bandwidth at equal VMAF quality, the content-aware encoding pipeline",
+          "Netflix's VMAF metric: why they invented a better video quality metric than PSNR or SSIM, the human visual system model + machine learning on crowdsourced quality ratings",
+          "Netflix AV1 transition: migrating 800M hours/month of streaming to AV1, the 30% bandwidth reduction, the encoding time cost, the device support challenges"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1059,12 +1059,12 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Pensieve RL-based ABR: state (buffer level + bandwidth history + chunk sizes) → LSTM policy network → bitrate selection → reward (SSIM + rebuffering penalty + smoothness)",
           "360° video streaming: viewport prediction → selective encoding (higher quality in predicted viewport) → client-side viewport tracking → on-demand quality switch for new viewport",
           "Federated learning for recommendation: local model updates on Netflix devices → differential privacy noise → aggregation without raw data leaving device",
-          "Causal recommendation analysis: counterfactual reasoning — \"what would this user have watched without our recommendations?\" — the instrumental variable approach"
+          "Causal recommendation analysis: counterfactual reasoning, \"what would this user have watched without our recommendations?\", the instrumental variable approach"
         ],
         "caseStudies": [
           "Netflix's reinforcement learning for live streaming bitrate adaptation: how they improved startup time by 20% and reduced rebuffering by 12% vs heuristic ABR",
-          "Netflix's research into \"recommendation diversity vs engagement\" tradeoff — the internal study showing that users who see more diverse content have higher long-term retention despite lower short-term engagement",
-          "Netflix's COVID demand spike (2020): 70% traffic increase in 2 weeks — how the auto-scaling and Open Connect handled it, what failed first"
+          "Netflix's research into \"recommendation diversity vs engagement\" tradeoff: the internal study showing that users who see more diverse content have higher long-term retention despite lower short-term engagement",
+          "Netflix's COVID demand spike (2020): 70% traffic increase in 2 weeks, how the auto-scaling and Open Connect handled it, what failed first"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -1095,9 +1095,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Content moderation tiers: automated (ML classifier) → human review queue → appeal process"
         ],
         "caseStudies": [
-          "TikTok's cold-start solution: why they can make great recommendations to brand new users — the reliance on item-side signals (video content, audio, hashtags) rather than user history",
+          "TikTok's cold-start solution: why they can make great recommendations to brand new users, the reliance on item-side signals (video content, audio, hashtags) rather than user history",
           "ByteDance's recommendation research papers: the Monolith feature system, the GDBT-based ranking, how they evolved to deep learning",
-          "TikTok's global CDN: why they built a dedicated CDN for short video (different caching behavior than long-form video) — hot video 100% cache hit, long-tail delivery challenge"
+          "TikTok's global CDN: why they built a dedicated CDN for short video (different caching behavior than long-form video), hot video 100% cache hit, long-tail delivery challenge"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1127,8 +1127,8 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Social graph service: follow/follower storage (Cassandra) → friend video boost → following feed vs FYP blending → creator notification service"
         ],
         "caseStudies": [
-          "TikTok's \"completion rate\" signal: why watching 100% of a video is worth more than a like — the behavioral economics of attention — and how this shaped content length distribution on the platform",
-          "TikTok LIVE: the real-time gift economy — virtual currency, gift animation rendering, creator earnings calculation — the system design of a real-time money transfer product",
+          "TikTok's \"completion rate\" signal: why watching 100% of a video is worth more than a like, the behavioral economics of attention, and how this shaped content length distribution on the platform",
+          "TikTok LIVE: the real-time gift economy (virtual currency, gift animation rendering, creator earnings calculation) the system design of a real-time money transfer product",
           "Douyin (Chinese TikTok) architecture: how ByteDance runs Douyin and TikTok on shared infrastructure with content and data segmentation for regulatory compliance"
         ],
         "handsOnProjects": [],
@@ -1161,9 +1161,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Age verification: age gate at signup → behavioral signals for underage users → COPPA-compliant data handling → restricted feed for <13 users"
         ],
         "caseStudies": [
-          "TikTok's Project Texas: the US data sovereignty effort — Oracle Cloud infrastructure, US-based data governance, how they separated US user data from ByteDance access",
-          "TikTok's content moderation at scale: 1B users uploading 100M+ videos/day — the ratio of automated vs human moderation, regional policy differences (what's banned in Turkey vs US vs India)",
-          "TikTok's sound recommendation: how the audio signal drives discovery — recommending the same audio across creators (sounds go viral before videos) — the audio embedding and trending detection system"
+          "TikTok's Project Texas: the US data sovereignty effort, Oracle Cloud infrastructure, US-based data governance, how they separated US user data from ByteDance access",
+          "TikTok's content moderation at scale: 1B users uploading 100M+ videos/day, the ratio of automated vs human moderation, regional policy differences (what's banned in Turkey vs US vs India)",
+          "TikTok's sound recommendation: how the audio signal drives discovery, recommending the same audio across creators (sounds go viral before videos), the audio embedding and trending detection system"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1187,15 +1187,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Read: Algorithmic amplification papers (Huszár 2022), TikTok's own research disclosures, FYP audit papers"
         ],
         "diagramsNeeded": [
-          "Causal model of recommendation harm: recommendation → content exposure → attitude change → behavioral change — identifying the causal pathway for measurement",
+          "Causal model of recommendation harm: recommendation → content exposure → attitude change → behavioral change, identifying the causal pathway for measurement",
           "Counterfactual recommendation audit: compare FYP feed vs chronological feed vs random feed → measure downstream metrics (time spent, sentiment, information diversity)",
           "Value-sensitive recommendation: multi-objective optimization including wellbeing proxy signals (session length declining = user unhappy) + engagement signals",
           "Cross-cultural moderation: content policy ontology with 50 categories → region-specific thresholds per category → localized human review teams → appeal translations"
         ],
         "caseStudies": [
-          "Mozilla Foundation's TikTok algorithm audit (2023): their crowdsourced research on political content amplification — the methodology and findings",
-          "TikTok's \"Screen Time\" research: their own internal study on whether time limits improve user wellbeing — what they found and chose not to publish",
-          "Instagram/Facebook's internal research on recommendation effects on teenage girls — the parallel from Meta that informs TikTok design questions"
+          "Mozilla Foundation's TikTok algorithm audit (2023): their crowdsourced research on political content amplification, the methodology and findings",
+          "TikTok's \"Screen Time\" research: their own internal study on whether time limits improve user wellbeing, what they found and chose not to publish",
+          "Instagram/Facebook's internal research on recommendation effects on teenage girls: the parallel from Meta that informs TikTok design questions"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -1227,7 +1227,7 @@ export const SD_SYSTEMS: SDSystem[] = [
         ],
         "caseStudies": [
           "Uber's migration from monolith to microservices (2014–2018): the original architecture (Python monolith, MySQL) → the business logic that drove decomposition (separate domains: dispatch, pricing, payments, driver)",
-          "Uber's surge pricing PR crisis: the technical reality of dynamic pricing vs the public perception — how the algorithm actually works vs how it was explained",
+          "Uber's surge pricing PR crisis: the technical reality of dynamic pricing vs the public perception, how the algorithm actually works vs how it was explained",
           "Uber's H3 geospatial library: why they open-sourced their hexagonal hierarchical grid system and how it's now used by Airbnb, Safegraph, and others"
         ],
         "handsOnProjects": [],
@@ -1258,9 +1258,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Fraud detection: GPS trace analysis (impossible speed detection) → device fingerprinting → velocity checks (same card used in 2 cities simultaneously) → rules engine + ML model"
         ],
         "caseStudies": [
-          "Uber's DISCO (2017): the matchmaking system that optimized for batch matching instead of greedy matching — 20% improvement in ETA by considering global optimal assignments within 500ms",
+          "Uber's DISCO (2017): the matchmaking system that optimized for batch matching instead of greedy matching, 20% improvement in ETA by considering global optimal assignments within 500ms",
           "Uber's Michelangelo ML platform: how they built the ML infrastructure to serve 1M+ predictions/second for surge, ETA, fraud, and demand forecasting on a unified platform",
-          "Uber Eats architecture: how the same dispatch and routing infrastructure was adapted for food delivery — restaurant wait time as additional ETA component, multi-stop delivery"
+          "Uber Eats architecture: how the same dispatch and routing infrastructure was adapted for food delivery, restaurant wait time as additional ETA component, multi-stop delivery"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1291,9 +1291,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Disaster recovery: primary dispatch cluster fails → health check fails → traffic failover to secondary region → driver location state reconstructed from Kafka replay → < 60 second recovery"
         ],
         "caseStudies": [
-          "Uber's demand forecasting with Prophet: how they predict city-wide demand 5 minutes ahead — the feature importance (concerts, sports events, weather, historical patterns) and accuracy metrics",
-          "Uber's driver positioning: proactive driving incentives that position drivers near predicted demand before it materializes — 15% reduction in rider wait time",
-          "Uber's India launch: custom architecture for 2G network reliability — SMS-based fallback, reduced GPS accuracy handling, cash payment integration"
+          "Uber's demand forecasting with Prophet: how they predict city-wide demand 5 minutes ahead, the feature importance (concerts, sports events, weather, historical patterns) and accuracy metrics",
+          "Uber's driver positioning: proactive driving incentives that position drivers near predicted demand before it materializes, 15% reduction in rider wait time",
+          "Uber's India launch: custom architecture for 2G network reliability, SMS-based fallback, reduced GPS accuracy handling, cash payment integration"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1318,12 +1318,12 @@ export const SD_SYSTEMS: SDSystem[] = [
         "diagramsNeeded": [
           "Multi-objective matching: rider ETA + driver idle time + platform revenue + environmental cost (routing to minimize emissions) → Pareto optimal matching",
           "AV dispatch architecture: AV fleet management (charge level, maintenance status) + ride demand + routing → dispatch with vehicle state constraints",
-          "Counterfactual demand estimation: in a surge scenario, what would demand have been without the surge (price elasticity measurement) — instrumental variable approach using weather as instrument"
+          "Counterfactual demand estimation: in a surge scenario, what would demand have been without the surge (price elasticity measurement), instrumental variable approach using weather as instrument"
         ],
         "caseStudies": [
-          "Uber's DeepETA (2022): a graph neural network that models road network as a graph, achieved 15% MAPE improvement over gradient boosting — the architecture and training setup",
-          "Lyft's RL-based dispatch: how they framed matching as a reinforcement learning problem, with reward = driver earnings + rider satisfaction — the training environment setup",
-          "Shared rides (Uber Pool / UberX Share): the matching algorithm for grouping riders — the NP-hard nature of the problem, the approximation algorithms used, why shared rides remain a hard product problem"
+          "Uber's DeepETA (2022): a graph neural network that models road network as a graph, achieved 15% MAPE improvement over gradient boosting, the architecture and training setup",
+          "Lyft's RL-based dispatch: how they framed matching as a reinforcement learning problem, with reward = driver earnings + rider satisfaction, the training environment setup",
+          "Shared rides (Uber Pool / UberX Share): the matching algorithm for grouping riders, the NP-hard nature of the problem, the approximation algorithms used, why shared rides remain a hard product problem"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -1354,9 +1354,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Streaming token delivery: LLM generates token → Server-Sent Events (SSE) → browser receives partial response → renders incrementally"
         ],
         "caseStudies": [
-          "ChatGPT's launch (November 2022): the 1M users in 5 days moment — what the serving infrastructure had to handle, what actually broke (capacity limits, rate limiting)",
+          "ChatGPT's launch (November 2022): the 1M users in 5 days moment, what the serving infrastructure had to handle, what actually broke (capacity limits, rate limiting)",
           "OpenAI's API architecture: how the same underlying models serve both ChatGPT.com and the developer API with different SLOs",
-          "GPT-4V's multimodal serving: what changes when the input includes images — the vision encoder, increased compute per request, image upload handling"
+          "GPT-4V's multimodal serving: what changes when the input includes images, the vision encoder, increased compute per request, image upload handling"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1370,7 +1370,7 @@ export const SD_SYSTEMS: SDSystem[] = [
         "level": "Intermediate",
         "learningObjectives": [
           "Design ChatGPT's serving infrastructure: latency budget, concurrency model, load balancing",
-          "Understand OpenAI's model routing: GPT-4o vs GPT-4o-mini — the cost/quality routing decision",
+          "Understand OpenAI's model routing: GPT-4o vs GPT-4o-mini, the cost/quality routing decision",
           "Design the safety layer: content policy enforcement before generation and after generation",
           "Reason about the memory problem: why ChatGPT doesn't remember conversations across sessions"
         ],
@@ -1387,9 +1387,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Rate limiting: per-user token bucket (requests/minute + tokens/minute) → tier-based limits → queue for burst → 429 response when exceeded"
         ],
         "caseStudies": [
-          "OpenAI's outage retrospectives: the Dec 2022 capacity crisis, the March 2023 partial outage — what failed, how they communicated, what mitigations they put in place",
-          "ChatGPT's memory feature (2024): the architecture of long-term memory — how they decide what to save, where it's stored, how it's retrieved and injected into context",
-          "OpenAI's Custom Instructions: the persistent system prompt feature — how user preferences are stored and prepended to every conversation"
+          "OpenAI's outage retrospectives: the Dec 2022 capacity crisis, the March 2023 partial outage, what failed, how they communicated, what mitigations they put in place",
+          "ChatGPT's memory feature (2024): the architecture of long-term memory, how they decide what to save, where it's stored, how it's retrieved and injected into context",
+          "OpenAI's Custom Instructions: the persistent system prompt feature, how user preferences are stored and prepended to every conversation"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1397,7 +1397,7 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Walk me through the safety stack in ChatGPT. How does OpenAI prevent the model from producing harmful content?",
           "Design a conversation memory system for ChatGPT. What should be remembered? What should be forgotten?",
           "How does ChatGPT handle a user who is consuming 1000× more API calls than average?",
-          "What is the \"alignment tax\" — the tradeoff between making a model safer and making it more capable?"
+          "What is the \"alignment tax\": the tradeoff between making a model safer and making it more capable?"
         ]
       },
       {
@@ -1421,9 +1421,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Cost optimization: prefix caching (reuse KV cache for common system prompts) → batching similar requests → quantization for speed → spot GPU instances for batch jobs"
         ],
         "caseStudies": [
-          "OpenAI's Code Interpreter safety: the sandboxing approach — why they chose Docker, what operations are blocked (network, filesystem persistence), how they handle the 10-minute timeout",
-          "ChatGPT's \"memory\" rollout: the A/B test results showing that users with memory enabled have higher retention — the privacy considerations that delayed rollout",
-          "OpenAI's red-teaming process: how they use both automated and human red-teaming to find model failure modes before deployment — the pipeline from finding to fixing"
+          "OpenAI's Code Interpreter safety: the sandboxing approach, why they chose Docker, what operations are blocked (network, filesystem persistence), how they handle the 10-minute timeout",
+          "ChatGPT's \"memory\" rollout: the A/B test results showing that users with memory enabled have higher retention, the privacy considerations that delayed rollout",
+          "OpenAI's red-teaming process: how they use both automated and human red-teaming to find model failure modes before deployment, the pipeline from finding to fixing"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1447,15 +1447,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Read: InstructGPT (2022), Constitutional AI (2022), DPO (2023), Measuring Massive Multitask Language Understanding (2021), Sparks of AGI (2023)"
         ],
         "diagramsNeeded": [
-          "DPO vs RLHF comparison: RLHF (reward model + PPO) vs DPO (direct optimization on preference pairs without explicit reward model) — training stability and data efficiency",
-          "Scalable oversight: debate protocol — two AI models argue for/against claims, human judge (with limited time) evaluates — how this scales human oversight to superhuman tasks",
-          "Interpretability pipeline: activation analysis → sparse autoencoders → feature visualization → circuit tracing — the mechanistic interpretability toolchain",
+          "DPO vs RLHF comparison: RLHF (reward model + PPO) vs DPO (direct optimization on preference pairs without explicit reward model), training stability and data efficiency",
+          "Scalable oversight: debate protocol, two AI models argue for/against claims, human judge (with limited time) evaluates, how this scales human oversight to superhuman tasks",
+          "Interpretability pipeline: activation analysis → sparse autoencoders → feature visualization → circuit tracing, the mechanistic interpretability toolchain",
           "Emergent capability measurement: per-task accuracy across model scales → emergent threshold detection → sharp phase transition identification"
         ],
         "caseStudies": [
-          "DPO vs RLHF empirical comparison: where DPO wins (simpler, more stable) vs where RLHF wins (fine-grained reward modeling for complex tasks) — the Llama 3 instruction tuning report",
-          "Anthropic's interpretability research: golden gate Claude — how they found and steered a feature representing the \"Golden Gate Bridge\" in Claude's residual stream",
-          "The emergent capabilities debate: Schaeffer et al. (2023) arguing that emergence is a measurement artifact vs Wei et al. defending the phenomenon — the implications for capability prediction"
+          "DPO vs RLHF empirical comparison: where DPO wins (simpler, more stable) vs where RLHF wins (fine-grained reward modeling for complex tasks), the Llama 3 instruction tuning report",
+          "Anthropic's interpretability research: golden gate Claude, how they found and steered a feature representing the \"Golden Gate Bridge\" in Claude's residual stream",
+          "The emergent capabilities debate: Schaeffer et al. (2023) arguing that emergence is a measurement artifact vs Wei et al. defending the phenomenon, the implications for capability prediction"
         ],
         "handsOnProjects": [],
         "interviewQuestions": []
@@ -1471,7 +1471,7 @@ export const SD_SYSTEMS: SDSystem[] = [
         "level": "Beginner",
         "learningObjectives": [
           "Explain what makes DeepSeek architecturally novel vs GPT-4: MoE, MLA, DeepSeek-R1's reasoning approach",
-          "Understand the cost story: DeepSeek-V3 trained for $6M vs GPT-4's estimated $100M — what made this possible",
+          "Understand the cost story: DeepSeek-V3 trained for $6M vs GPT-4's estimated $100M, what made this possible",
           "Know what Mixture of Experts is and why it enables larger models without proportional compute increase",
           "Describe what Multi-Head Latent Attention (MLA) is at a conceptual level"
         ],
@@ -1480,15 +1480,15 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Basic scaling intuition: bigger model = more compute"
         ],
         "diagramsNeeded": [
-          "MoE vs dense transformer: dense (all feedforward neurons active) vs MoE (top-K experts selected, others inactive) — FLOPs comparison",
+          "MoE vs dense transformer: dense (all feedforward neurons active) vs MoE (top-K experts selected, others inactive), FLOPs comparison",
           "DeepSeek-V3 high-level architecture: transformer blocks with MoE feedforward layers + MLA attention",
-          "DeepSeek-R1 reasoning: base model → reasoning traces via RL → chain-of-thought before answering — the \"think before you speak\" architecture",
-          "Cost breakdown: pretraining compute (GPU-hours) → hardware (H800 cluster) → total cost — DeepSeek vs estimated GPT-4"
+          "DeepSeek-R1 reasoning: base model → reasoning traces via RL → chain-of-thought before answering, the \"think before you speak\" architecture",
+          "Cost breakdown: pretraining compute (GPU-hours) → hardware (H800 cluster) → total cost, DeepSeek vs estimated GPT-4"
         ],
         "caseStudies": [
-          "DeepSeek's disruption moment (Jan 2025): how a Chinese lab trained a GPT-4-class model for 1/10th the cost — the Nvidia stock drop, the geopolitical implications, what the technical report revealed",
-          "DeepSeek MoE architecture: why they use 256 experts with top-8 selection — the routing algorithm and load balancing challenges",
-          "DeepSeek-R1: the first open-source model to approach o1-level reasoning — how pure reinforcement learning without supervised reasoning traces produced chain-of-thought behavior"
+          "DeepSeek's disruption moment (Jan 2025): how a Chinese lab trained a GPT-4-class model for 1/10th the cost, the Nvidia stock drop, the geopolitical implications, what the technical report revealed",
+          "DeepSeek MoE architecture: why they use 256 experts with top-8 selection, the routing algorithm and load balancing challenges",
+          "DeepSeek-R1: the first open-source model to approach o1-level reasoning, how pure reinforcement learning without supervised reasoning traces produced chain-of-thought behavior"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1519,9 +1519,9 @@ export const SD_SYSTEMS: SDSystem[] = [
           "GRPO algorithm: group of output samples → compute relative rewards → group-normalized advantage → policy gradient update"
         ],
         "caseStudies": [
-          "DeepSeek MoE routing: the fine-grained expert design (256 experts vs 8 in Mixtral) — why more finer-grained experts with larger top-K works better — the token routing patterns observed in their paper",
-          "DeepSeek's hardware-aware design for H800 (not H100): the A100/H800 has half the NVLink bandwidth of H100 — their communication-computation overlap strategy compensated for this",
-          "DeepSeek-R1-Zero: training only with RL (no SFT cold start) — the emergent behaviors they observed (self-correction, \"aha moment\" when switching strategies mid-solution)"
+          "DeepSeek MoE routing: the fine-grained expert design (256 experts vs 8 in Mixtral), why more finer-grained experts with larger top-K works better, the token routing patterns observed in their paper",
+          "DeepSeek's hardware-aware design for H800 (not H100): the A100/H800 has half the NVLink bandwidth of H100, their communication-computation overlap strategy compensated for this",
+          "DeepSeek-R1-Zero: training only with RL (no SFT cold start), the emergent behaviors they observed (self-correction, \"aha moment\" when switching strategies mid-solution)"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1538,7 +1538,7 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Design DeepSeek-V3's training infrastructure: FP8 mixed precision, DualPipe pipeline parallelism, all-to-all communication for MoE",
           "Understand DeepSeek's speculative decoding with MTP (Multi-Token Prediction): how they generate 2+ tokens per forward pass",
           "Design the serving infrastructure for a 671B MoE model: tensor parallelism, expert parallelism, KV cache management for MLA",
-          "Analyze the cost structure: why $6M training cost was achievable — hardware utilization, precision, pipeline efficiency"
+          "Analyze the cost structure: why $6M training cost was achievable, hardware utilization, precision, pipeline efficiency"
         ],
         "prerequisites": [
           "Intermediate module complete",
@@ -1547,15 +1547,15 @@ export const SD_SYSTEMS: SDSystem[] = [
         ],
         "diagramsNeeded": [
           "FP8 mixed precision training: forward pass in FP8 → loss in BF16 → backward pass in FP8 → weight update in BF16 → FP8 quantization errors and how they accumulate",
-          "DualPipe: two pipeline directions (forward on one micro-batch, backward on another) interleaved — computation-communication overlap — bubble reduction vs 1F1B",
+          "DualPipe: two pipeline directions (forward on one micro-batch, backward on another) interleaved, computation-communication overlap, bubble reduction vs 1F1B",
           "Expert parallelism for serving: 256 experts distributed across 32 GPUs → all-to-all dispatch (token routing across GPUs) → expert compute → all-to-all combine → next layer",
           "MTP (Multi-Token Prediction) for speculative decoding: main model outputs next token + draft head outputs next-2 token prediction → verify in single forward pass → 1.8× throughput",
           "DeepSeek serving cost analysis: active parameters per forward pass (37B) × FP8 × H800 FLOPS → tokens/second/GPU → cost per million tokens"
         ],
         "caseStudies": [
-          "DeepSeek's FP8 training stability: how they maintained stable training at FP8 precision — the tile-wise quantization approach, the gradient scaling strategy, where they fell back to BF16",
-          "DualPipe vs 1F1B pipeline: DeepSeek's custom pipeline schedule that reduced bubble rate to near-zero — the communication-computation overlap that made it work on H800 (limited NVLink)",
-          "DeepSeek-V3 vs Llama 3.1 serving cost: at equal output quality, DeepSeek-V3 is 10-20× cheaper to serve — the breakdown of where the savings come from (MoE active parameters + MLA KV cache + MTP)"
+          "DeepSeek's FP8 training stability: how they maintained stable training at FP8 precision, the tile-wise quantization approach, the gradient scaling strategy, where they fell back to BF16",
+          "DualPipe vs 1F1B pipeline: DeepSeek's custom pipeline schedule that reduced bubble rate to near-zero, the communication-computation overlap that made it work on H800 (limited NVLink)",
+          "DeepSeek-V3 vs Llama 3.1 serving cost: at equal output quality, DeepSeek-V3 is 10-20× cheaper to serve, the breakdown of where the savings come from (MoE active parameters + MLA KV cache + MTP)"
         ],
         "handsOnProjects": [],
         "interviewQuestions": [
@@ -1572,22 +1572,22 @@ export const SD_SYSTEMS: SDSystem[] = [
           "Analyze the fundamental research contributions of DeepSeek-R1: RL for reasoning without reasoning supervision",
           "Design an experiment to understand why MoE scaling laws differ from dense scaling laws",
           "Propose a novel contribution to efficient LLM training or architecture",
-          "Understand the geopolitical and competitive implications for AI research — and why open weights matter"
+          "Understand the geopolitical and competitive implications for AI research, and why open weights matter"
         ],
         "prerequisites": [
           "Advanced module complete",
           "Read: DeepSeek-V3 Technical Report (2024), DeepSeek-R1 Technical Report (2025), MoE survey (2022), GRPO paper"
         ],
         "diagramsNeeded": [
-          "DeepSeek-R1 emergent reasoning analysis: distribution of response formats (thinking tokens vs direct answer) before vs after RL training — what the RL pressure produces",
-          "MoE scaling laws: dense scaling (chinchilla) vs MoE scaling (evidence from DeepSeek, Mixtral, Switch Transformer) — do the exponents differ?",
-          "Reasoning RL generalization: does RL training on math reasoning generalize to coding? Science? Commonsense? — transfer learning diagram",
+          "DeepSeek-R1 emergent reasoning analysis: distribution of response formats (thinking tokens vs direct answer) before vs after RL training, what the RL pressure produces",
+          "MoE scaling laws: dense scaling (chinchilla) vs MoE scaling (evidence from DeepSeek, Mixtral, Switch Transformer), do the exponents differ?",
+          "Reasoning RL generalization: does RL training on math reasoning generalize to coding? Science? Commonsense?, transfer learning diagram",
           "Open weights impact diagram: DeepSeek weights release → fine-tuning community → specialized models (medical, legal, code) → 6-month capability cascade"
         ],
         "caseStudies": [
-          "DeepSeek-R1 ablations: with cold start vs without, with rejection sampling vs without — the paper's own ablations that reveal which components are load-bearing",
-          "The distillation result: DeepSeek-R1 distilled into Qwen-7B and Llama-3-8B — that a 7B model trained on DeepSeek-R1 outputs beats o1-mini — the implications for scaling vs distillation as a capability vector",
-          "Community response to DeepSeek-R1 release: the fine-tuning wave (medical reasoning, code reasoning, math tutoring models) — what open weights enable that closed weights don't"
+          "DeepSeek-R1 ablations: with cold start vs without, with rejection sampling vs without, the paper's own ablations that reveal which components are load-bearing",
+          "The distillation result: DeepSeek-R1 distilled into Qwen-7B and Llama-3-8B, that a 7B model trained on DeepSeek-R1 outputs beats o1-mini, the implications for scaling vs distillation as a capability vector",
+          "Community response to DeepSeek-R1 release: the fine-tuning wave (medical reasoning, code reasoning, math tutoring models), what open weights enable that closed weights don't"
         ],
         "handsOnProjects": [
           "DeepSeek-R1 showed that RL alone (without supervised reasoning traces) can produce strong chain-of-thought reasoning. What is the theoretical explanation? Does this scale?",

@@ -12,7 +12,7 @@ In 2018, Pinterest was one of the world's largest visual discovery engines, cont
 
 Traditional visual recommendation relied solely on CNN image features or text embeddings of pin titles. However, visual features failed to capture user curation context (e.g., two images might look visually different but belong to the exact same "vintage wedding theme" board).
 
-Rex Ying et al. formulated Pinterest as a massive bipartite graph $G = (V, E)$ connecting Pins and Boards. They designed PinSage—a scalable Inductive Graph Convolutional Network capable of generating embeddings for 3 Billion nodes in parallel on GPU clusters.
+Rex Ying et al. formulated Pinterest as a massive bipartite graph $G = (V, E)$ connecting Pins and Boards. They designed PinSage: a scalable Inductive Graph Convolutional Network capable of generating embeddings for 3 Billion nodes in parallel on GPU clusters.
 
 ## 3. Problem It Solves
 PinSage resolves three fundamental scaling barriers of Graph Neural Networks in industry:
@@ -185,7 +185,7 @@ PinSage proved the industrial viability of GCNs, directly inspiring **GraphSAGE 
 **A1:** Standard GCNs require loading the entire graph adjacency matrix into GPU memory. PinSage uses **PinSearch Random-Walk Neighborhood Sampling**, selecting only the top $K=50$ most visited neighbor nodes per target node based on random walk visit counts, creating compact subgraphs for mini-batch SGD.
 
 **Q2: What is Hard Negative Mining in PinSage, and why is it necessary?**
-**A2:** Random negative samples (e.g., comparing a "sports car" pin to a "recipe" pin) are too easy for the model to separate. PinSage samples "hard negatives"—nodes ranked 2000–5000 in random-walk closeness to the query pin. Hard negatives force the model to learn fine-grained visual and semantic distinctions between items in the same broad category.
+**A2:** Random negative samples (e.g., comparing a "sports car" pin to a "recipe" pin) are too easy for the model to separate. PinSage samples "hard negatives": nodes ranked 2000–5000 in random-walk closeness to the query pin. Hard negatives force the model to learn fine-grained visual and semantic distinctions between items in the same broad category.
 
 **Q3: Explain the Producer-Consumer architecture in PinSage training.**
 **A3:** PinSage uses CPU worker pools as **Producers** to execute random walks, construct local computation subgraphs, and extract node features. The GPU serves as a **Consumer**, executing matrix multiplications for the GraphSAGE convolutions asynchronously without waiting for graph sampling.

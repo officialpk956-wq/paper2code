@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import KAGRelations from './KAGRelations';
 import CompareTrigger from './CompareTrigger';
+import { Icon } from '@/components/ui/Icon';
 
 function slugify(text: string): string {
   return text
@@ -46,10 +46,10 @@ export default function ArchSidebar({ sections, slug }: ArchSidebarProps) {
   }, [sections]);
 
   return (
-    <div className="w-[260px] border-r border-[#262626] bg-[#0A0A0A] flex-shrink-0 flex flex-col h-full">
-      <div className="p-4 border-b border-[#262626]">
-        <Link href="/architectures" className="text-[12px] text-[#A3A3A3] hover:text-white flex items-center gap-1.5 transition-colors">
-          <ArrowLeft size={14} /> Back to Library
+    <div className="w-[260px] border-r border-[#383530] bg-[#211F1C] flex-shrink-0 flex flex-col h-full">
+      <div className="p-4 border-b border-[#383530]">
+        <Link href="/architectures" className="text-[12px] text-[#B3AEA8] hover:text-white flex items-center gap-1.5 transition-colors">
+          <Icon name="arrow-left" size={14} /> Back to Library
         </Link>
       </div>
       <div className="flex-1 overflow-y-auto p-4 space-y-1">
@@ -62,8 +62,8 @@ export default function ArchSidebar({ sections, slug }: ArchSidebarProps) {
               href={`#${id}`}
               className={`block text-[12px] px-3 py-2 rounded-md transition-colors truncate ${
                 isActive
-                  ? 'text-[#A3E635] bg-[#A3E635]/10 font-medium'
-                  : 'text-[#A3A3A3] hover:text-white hover:bg-[#111111]'
+                  ? 'text-[#D4825E] bg-[#D4825E]/10 font-medium'
+                  : 'text-[#B3AEA8] hover:text-white hover:bg-[#262421]'
               }`}
             >
               {idx + 1}. {section}

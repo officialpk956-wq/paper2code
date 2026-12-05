@@ -145,7 +145,7 @@ To solve this, we use **Teacher Forcing**: during training, instead of feeding t
 ## 13. Common Interview Questions
 
 **Q: What was the critical limitation of the original Seq2Seq model, and how was it fixed?**
-The critical limitation was the "Information Bottleneck" — forcing the entire input sequence to be compressed into a single fixed-size context vector. It performed poorly on long sentences. This was fixed by Bahdanau et al. by introducing the **Attention Mechanism**, which allows the Decoder to "look back" at the entire sequence of Encoder hidden states ($h_1, h_2, \dots, h_T$) and dynamically compute a unique context vector for *each* decoding step.
+The critical limitation was the "Information Bottleneck": forcing the entire input sequence to be compressed into a single fixed-size context vector. It performed poorly on long sentences. This was fixed by Bahdanau et al. by introducing the **Attention Mechanism**, which allows the Decoder to "look back" at the entire sequence of Encoder hidden states ($h_1, h_2, \dots, h_T$) and dynamically compute a unique context vector for *each* decoding step.
 
 **Q: Why was reversing the input sequence a common trick in early Seq2Seq models?**
 Sutskever et al. found that feeding the input sequence to the Encoder in reverse order (e.g., "C B A" instead of "A B C") significantly improved performance. By reversing the input, the beginning of the source sentence (which is usually aligned with the beginning of the target sentence) is processed last by the Encoder. This means the start of the sentence is "fresh" in the context vector, making it much easier for the Decoder to get started generating the translation.
@@ -153,4 +153,4 @@ Sutskever et al. found that feeding the input sequence to the Encoder in reverse
 ## 14. Related Papers
 - **Sequence to Sequence Learning with Neural Networks (Sutskever et al., 2014)**
 - **Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation (Cho et al., 2014)**
-- **Neural Machine Translation by Jointly Learning to Align and Translate (Bahdanau et al., 2014)** — Introduced Attention.
+- **Neural Machine Translation by Jointly Learning to Align and Translate (Bahdanau et al., 2014)**: Introduced Attention.

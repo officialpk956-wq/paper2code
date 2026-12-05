@@ -12,7 +12,7 @@ $$
 
 where $\eta$ is the learning rate and $\nabla_\theta \mathcal{L}$ is the gradient of the loss with respect to the parameters.
 
-**The non-technical version**: you're on a foggy mountain trying to reach the valley. You can't see far, but you can feel the slope under your feet — so you repeatedly take a step downhill. Step size matters: too small and you'll take forever; too large and you'll leap across the valley and miss it.
+**The non-technical version**: you're on a foggy mountain trying to reach the valley. You can't see far, but you can feel the slope under your feet, so you repeatedly take a step downhill. Step size matters: too small and you'll take forever; too large and you'll leap across the valley and miss it.
 
 ## What Practitioners Are Expected to Know
 
@@ -41,11 +41,11 @@ for batch in dataloader:
 
 ### Momentum and Adam
 
-- **Momentum** accumulates a velocity vector — smooths oscillations, accelerates along consistent directions.
-- **Adam** maintains per-parameter learning rates from first and second moment estimates — the default for training Transformers (typically with weight decay, as AdamW).
+- **Momentum** accumulates a velocity vector: smooths oscillations, accelerates along consistent directions.
+- **Adam** maintains per-parameter learning rates from first and second moment estimates, the default for training Transformers (typically with weight decay, as AdamW).
 
 :::note
-A common follow-up: "Why does Adam usually need a learning-rate warmup for Transformers?" — early Adam steps have poorly-estimated second moments, producing destructively large updates.
+A common follow-up: "Why does Adam usually need a learning-rate warmup for Transformers?", early Adam steps have poorly-estimated second moments, producing destructively large updates.
 :::
 
 ## Red Flags

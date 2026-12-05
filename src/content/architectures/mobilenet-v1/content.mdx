@@ -2,7 +2,7 @@
 ## 1. Overview
 MobileNet v1, introduced by Andrew Howard et al. at Google in 2017, marked a paradigm shift in convolutional neural network design. Prior to this, the deep learning community was obsessed with achieving the highest possible accuracy on datasets like ImageNet, leading to massive, computationally heavy models like VGG and ResNet. These models were impossible to run efficiently on mobile devices, embedded systems, or edge hardware without powerful GPUs.
 
-MobileNet v1 pivoted the focus from absolute accuracy to *efficiency*. It introduced a streamlined architecture designed specifically for mobile vision applications. The defining innovation is the use of **Depthwise Separable Convolutions** as a drop-in replacement for standard convolutions. This factorization technique drastically reduces both the parameter count and the computational cost (multiply-adds) while sacrificing only a small amount of accuracy. Furthermore, MobileNet introduced two simple global hyperparameters—the width multiplier ($\alpha$) and the resolution multiplier ($\rho$)—allowing developers to easily trade off latency and accuracy depending on their specific hardware constraints.
+MobileNet v1 pivoted the focus from absolute accuracy to *efficiency*. It introduced a streamlined architecture designed specifically for mobile vision applications. The defining innovation is the use of **Depthwise Separable Convolutions** as a drop-in replacement for standard convolutions. This factorization technique drastically reduces both the parameter count and the computational cost (multiply-adds) while sacrificing only a small amount of accuracy. Furthermore, MobileNet introduced two simple global hyperparameters, the width multiplier ($\alpha$) and the resolution multiplier ($\rho$), allowing developers to easily trade off latency and accuracy depending on their specific hardware constraints.
 
 ## 2. Historical Context
 By 2016-2017, deep learning had conquered cloud computing. Companies were running massive ResNets and Inception models on server farms to process images. However, a major bottleneck emerged: bringing these capabilities to the edge. Running object detection on a smartphone, real-time facial recognition on a low-power security camera, or obstacle detection on a drone required models that were small (to fit in RAM) and fast (to run on mobile CPUs/DSPs without draining the battery).
@@ -237,7 +237,7 @@ if __name__ == '__main__':
 ## 12. Research Evolution
 MobileNet v1 established Depthwise Separable Convolutions as the undeniable standard for efficient network design. Its success spawned a massive wave of research focused on edge computing.
 
-However, researchers quickly identified its flaws—specifically the lack of residual connections and the "dead channel" problem caused by ReLUs bottlenecking thin single-channel flows. 
+However, researchers quickly identified its flaws: specifically the lack of residual connections and the "dead channel" problem caused by ReLUs bottlenecking thin single-channel flows. 
 
 This directly led to the development of **MobileNetV2**. MobileNetV2 solved these issues by introducing the **Inverted Residual Block** (which added skip connections) and the **Linear Bottleneck** (which removed the non-linear ReLU activation on the narrowest parts of the network to prevent information loss).
 
@@ -259,10 +259,10 @@ This directly led to the development of **MobileNetV2**. MobileNetV2 solved thes
 **A5:** Instead of using dedicated Max Pooling layers, MobileNet v1 achieves downsampling by setting the stride to 2 in the Depthwise convolution step of specific blocks. This allows the network to learn its own downsampling filters rather than relying on a fixed heuristic like taking the maximum value.
 
 ## 14. Related Papers
-*   **MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications** (Howard et al., 2017) — The foundational paper.
-*   **Xception: Deep Learning with Depthwise Separable Convolutions** (Chollet, 2016) — Released around the same time, proving that depthwise separation also benefits massive, high-accuracy cloud models.
-*   **MobileNetV2: Inverted Residuals and Linear Bottlenecks** (Sandler et al., 2018) — The direct successor that fixes the structural flaws of V1.
+*   **MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications** (Howard et al., 2017), The foundational paper.
+*   **Xception: Deep Learning with Depthwise Separable Convolutions** (Chollet, 2016), Released around the same time, proving that depthwise separation also benefits massive, high-accuracy cloud models.
+*   **MobileNetV2: Inverted Residuals and Linear Bottlenecks** (Sandler et al., 2018), The direct successor that fixes the structural flaws of V1.
 
 ## 15. Further Reading
-*   [TensorFlow Lite Guide](https://www.tensorflow.org/lite) — Learn how MobileNets are quantized and deployed to edge devices using TFLite.
-*   [Understanding Depthwise Separable Convolutions](https://towardsdatascience.com/a-basic-introduction-to-separable-convolutions-b99ec3102728) — A great visual intuition for how the channels are split and merged.
+*   [TensorFlow Lite Guide](https://www.tensorflow.org/lite): Learn how MobileNets are quantized and deployed to edge devices using TFLite.
+*   [Understanding Depthwise Separable Convolutions](https://towardsdatascience.com/a-basic-introduction-to-separable-convolutions-b99ec3102728): A great visual intuition for how the channels are split and merged.

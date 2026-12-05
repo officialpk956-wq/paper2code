@@ -8,7 +8,7 @@ MuZero's breakthrough idea: "Do NOT predict full future pixels or environment ru
 :::
 
 ## 2. Historical Context
-For decades, Model-Based RL attempted to learn a world model by predicting future sensory observations (e.g., predicting future $84 \times 84$ Atari pixel frames). However, predicting visual pixels is extremely difficult—networks waste parameter capacity modeling irrelevant background details (like cloud motion) rather than task-relevant mechanics (like ball velocity).
+For decades, Model-Based RL attempted to learn a world model by predicting future sensory observations (e.g., predicting future $84 \times 84$ Atari pixel frames). However, predicting visual pixels is extremely difficult: networks waste parameter capacity modeling irrelevant background details (like cloud motion) rather than task-relevant mechanics (like ball velocity).
 
 Schrittwieser et al. realized that MCTS tree search does NOT require predicting future visual pixels. It only requires predicting three quantities: **Policy probabilities $\mathbf{p}$**, **Value functions $v$**, and **Intermediate rewards $r$**. By restricting the learned latent world model to predict only these three quantities, MuZero achieved model-based planning in visual environments for the first time.
 

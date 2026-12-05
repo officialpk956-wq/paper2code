@@ -28,7 +28,7 @@ test.describe('real asynchronous paper upload', () => {
       localStorage.setItem('user_profile', JSON.stringify(session.user));
     }, auth);
 
-    await page.goto('/papers');
+    await page.goto('/papers?tab=workspace');
     await expect(page.getByText('My Workspace')).toBeVisible();
     await page.getByRole('checkbox').check();
 

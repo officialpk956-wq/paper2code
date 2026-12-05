@@ -44,7 +44,7 @@ Answer + Citations
 Instead of embedding the query, generate a **hypothetical answer** and embed that:
 
 1. LLM generates a plausible (possibly wrong) answer to the query
-2. Embed the hypothetical answer — it's in the same vocabulary as real documents
+2. Embed the hypothetical answer: it's in the same vocabulary as real documents
 3. Use this embedding for ANN search
 
 :::tip
@@ -63,11 +63,11 @@ No weights to tune. RRF empirically outperforms weighted averages in most settin
 
 ### Cross-Encoder Reranking
 
-Bi-encoder models (used for ANN) compute embeddings independently. Cross-encoders process query+document together — much higher quality but 100× slower. Use them on just the top 50 candidates after ANN.
+Bi-encoder models (used for ANN) compute embeddings independently. Cross-encoders process query+document together: much higher quality but 100× slower. Use them on just the top 50 candidates after ANN.
 
 ## Contextual Compression
 
-Retrieved chunks often contain 80% irrelevant text. A compression LLM (7B) removes sentences irrelevant to the query before passing to the main LLM — fits more relevant content into the context window.
+Retrieved chunks often contain 80% irrelevant text. A compression LLM (7B) removes sentences irrelevant to the query before passing to the main LLM, fits more relevant content into the context window.
 
 ## Evaluation Framework
 

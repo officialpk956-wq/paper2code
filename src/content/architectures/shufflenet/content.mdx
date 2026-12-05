@@ -9,7 +9,7 @@ In 2017, the race for mobile-efficient architectures was in full swing. MobileNe
 
 However, engineers designing models for the absolute lowest end of the hardware spectrum (smartwatches, IoT devices, ultra-cheap phones) hit a wall. On a budget of around 40 Mega-FLOPs, MobileNets had to be scaled down so severely (by reducing channels via the width multiplier) that their accuracy plummeted. 
 
-The Megvii team recognized that in MobileNet, the spatial filtering (depthwise) was practically free, while the channel mixing (pointwise $1 \times 1$) was prohibitively expensive. They realized they could apply ResNeXt's "grouped convolution" idea to the $1 \times 1$ layers themselves. But they needed a way to solve the isolation problem caused by group convolutions without adding mathematical operations. Their elegant solution—transposing the tensor axes to shuffle the channels—birthed ShuffleNet, proving that clever memory manipulation could substitute for expensive floating-point arithmetic.
+The Megvii team recognized that in MobileNet, the spatial filtering (depthwise) was practically free, while the channel mixing (pointwise $1 \times 1$) was prohibitively expensive. They realized they could apply ResNeXt's "grouped convolution" idea to the $1 \times 1$ layers themselves. But they needed a way to solve the isolation problem caused by group convolutions without adding mathematical operations. Their elegant solution, transposing the tensor axes to shuffle the channels, birthed ShuffleNet, proving that clever memory manipulation could substitute for expensive floating-point arithmetic.
 
 ## 3. Problem It Solves
 The core problem ShuffleNet solves is the computational dominance of $1 \times 1$ convolutions in highly efficient architectures, and the information isolation caused by grouped convolutions.
@@ -243,10 +243,10 @@ This direct realization led the same team to completely re-evaluate how they des
 **A5:** MAC stands for Memory Access Cost. While ShuffleNet V1 has incredibly low theoretical FLOPs, the complex operations (like Channel Shuffle and grouped $1 \times 1$ convolutions) require reading and writing fragmented data to memory frequently. On mobile hardware, memory bandwidth is often a harder bottleneck than the ALU (processing core). High MAC meant ShuffleNet V1 sometimes ran slower in real wall-clock time than models with higher FLOPs, prompting the redesign in V2.
 
 ## 14. Related Papers
-*   **ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices** (Zhang et al., 2017) — The original paper.
-*   **Aggregated Residual Transformations for Deep Neural Networks** (Xie et al., 2017) — The ResNeXt paper, which introduced the group convolution concept that ShuffleNet adapted for $1 \times 1$ layers.
-*   **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design** (Ma et al., 2018) — The direct successor that addresses the MAC latency flaws of V1.
+*   **ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices** (Zhang et al., 2017), The original paper.
+*   **Aggregated Residual Transformations for Deep Neural Networks** (Xie et al., 2017), The ResNeXt paper, which introduced the group convolution concept that ShuffleNet adapted for $1 \times 1$ layers.
+*   **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design** (Ma et al., 2018), The direct successor that addresses the MAC latency flaws of V1.
 
 ## 15. Further Reading
-*   [Understanding Grouped Convolutions](https://blog.yani.io/filter-group-tutorial/) — A good visualization of how standard convolutions break down into groups.
+*   [Understanding Grouped Convolutions](https://blog.yani.io/filter-group-tutorial/): A good visualization of how standard convolutions break down into groups.
 *   PyTorch Documentation on `torch.transpose` and `torch.view` to understand the mechanics of the Channel Shuffle operation in memory.

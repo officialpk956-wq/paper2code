@@ -8,7 +8,7 @@
 
 The Vision Transformer (ViT) answered a question that seemed settled: do CNNs have an inherent advantage for vision over sequence models? The answer, if you scale training data sufficiently, is **no**.
 
-By splitting an image into a grid of 16×16 pixel patches, flattening each into a vector, and treating the sequence of patches as tokens fed into a standard Transformer encoder, Dosovitskiy et al. demonstrated that the inductive biases of convolutions (locality, translation equivariance) are not necessary for high-accuracy vision — they are merely useful regularizers that reduce the amount of data needed.
+By splitting an image into a grid of 16×16 pixel patches, flattening each into a vector, and treating the sequence of patches as tokens fed into a standard Transformer encoder, Dosovitskiy et al. demonstrated that the inductive biases of convolutions (locality, translation equivariance) are not necessary for high-accuracy vision, they are merely useful regularizers that reduce the amount of data needed.
 
 ViT with large-scale pre-training (JFT-300M, 300M images) achieves results matching or exceeding state-of-the-art CNNs while requiring significantly less compute to fine-tune. This paper launched the **vision foundation model** era and directly enabled CLIP, DINO, SAM, and MAE.
 
@@ -16,15 +16,15 @@ ViT with large-scale pre-training (JFT-300M, 300M images) achieves results match
 
 ## 2. Historical Context
 
-From 2012 to 2020, CNNs dominated computer vision almost absolutely. AlexNet, VGG, ResNet, EfficientNet — every ImageNet breakthrough was convolutional. Attempts to apply Transformers directly to pixels (e.g., Parmar et al. 2018) required local attention to manage the quadratic cost over the full image and underperformed CNNs.
+From 2012 to 2020, CNNs dominated computer vision almost absolutely. AlexNet, VGG, ResNet, EfficientNet: every ImageNet breakthrough was convolutional. Attempts to apply Transformers directly to pixels (e.g., Parmar et al. 2018) required local attention to manage the quadratic cost over the full image and underperformed CNNs.
 
-The NLP world had proven Transformers could achieve SOTA with scale. The vision world hadn't found a clean way to apply Transformers. ViT's insight was elegantly simple: don't apply self-attention to every pixel — **treat image patches as tokens**. A 224×224 image divided into 16×16 patches gives a sequence of just 196 tokens. Standard Transformer attention is perfectly tractable.
+The NLP world had proven Transformers could achieve SOTA with scale. The vision world hadn't found a clean way to apply Transformers. ViT's insight was elegantly simple: don't apply self-attention to every pixel, **treat image patches as tokens**. A 224×224 image divided into 16×16 patches gives a sequence of just 196 tokens. Standard Transformer attention is perfectly tractable.
 
 ---
 
 ## 3. Research Problem
 
-Can a standard Transformer architecture — with **no convolutions** and **no CNN-specific inductive biases** — achieve competitive image classification accuracy?
+Can a standard Transformer architecture, with **no convolutions** and **no CNN-specific inductive biases**, achieve competitive image classification accuracy?
 
 The challenge: CNNs have strong inductive biases (locality, translation equivariance) that allow them to generalize from relatively small datasets. A pure Transformer must learn these biases from data, requiring much more training examples.
 
@@ -43,9 +43,9 @@ The challenge: CNNs have strong inductive biases (locality, translation equivari
 
 ## 5. Why Previous Methods Failed
 
-Applying attention to individual pixels: for a 224×224 image, that's 50,176 positions. Self-attention is $O(n^2)$ — 50,176² ≈ 2.5 billion operations per layer. Completely intractable.
+Applying attention to individual pixels: for a 224×224 image, that's 50,176 positions. Self-attention is $O(n^2)$: 50,176² ≈ 2.5 billion operations per layer. Completely intractable.
 
-Local attention approximations (Parmar 2018) helped computationally but lost the global receptive field that makes Transformers powerful. They essentially reinvented local convolutions in the Transformer framework — getting the worst of both worlds.
+Local attention approximations (Parmar 2018) helped computationally but lost the global receptive field that makes Transformers powerful. They essentially reinvented local convolutions in the Transformer framework: getting the worst of both worlds.
 
 ---
 
@@ -117,7 +117,7 @@ Evaluated on three pre-training regimes:
 
 | Model | ImageNet Top-1 | Training Compute |
 |:---|:---|:---|
-| EfficientNet-B7 (CNN) | 84.4% | — |
+| EfficientNet-B7 (CNN) | 84.4% | n/a |
 | BiT-L (ResNet-152x4) | 87.5% | ~14M TPU-days |
 | **ViT-H/14 (JFT-300M)** | **88.5%** | ~2.5M TPU-days |
 
@@ -136,7 +136,7 @@ ViT achieves better accuracy at ~5× lower training compute than BiT-L.
 Smaller patches → longer sequences → better accuracy (at higher compute). The quadratic attention cost limits how small you can go.
 
 **Hybrid model (CNN + Transformer):**
-Using ResNet50 feature map as patch embeddings → 84.3% — slightly better with small data, converges with pure ViT at large scale.
+Using ResNet50 feature map as patch embeddings → 84.3%: slightly better with small data, converges with pure ViT at large scale.
 
 ---
 
@@ -152,8 +152,8 @@ Using ResNet50 feature map as patch embeddings → 84.3% — slightly better wit
 
 ## 13. Engineering Insights
 
-- **Position embeddings learn grid structure.** When you visualize the learned 1D position embeddings (reshaped to 2D), the model learns approximate 2D spatial coordinates without explicit 2D biases — demonstrating that the Transformer can implicitly learn spatial structure from data.
-- **Fine-tuning at higher resolution improves accuracy.** ViT pre-trained at 224×224 can be fine-tuned at 384×384 by interpolating the position embeddings — the model handles sequences of different lengths naturally.
+- **Position embeddings learn grid structure.** When you visualize the learned 1D position embeddings (reshaped to 2D), the model learns approximate 2D spatial coordinates without explicit 2D biases, demonstrating that the Transformer can implicitly learn spatial structure from data.
+- **Fine-tuning at higher resolution improves accuracy.** ViT pre-trained at 224×224 can be fine-tuned at 384×384 by interpolating the position embeddings, the model handles sequences of different lengths naturally.
 - **No inductive bias = more data needed.** This is the core trade-off. ViT needs JFT-300M (300M images) to match ResNets trained on ImageNet (1.2M images). This was impractical before large-scale web data collection.
 
 ---
@@ -162,7 +162,7 @@ Using ResNet50 feature map as patch embeddings → 84.3% — slightly better wit
 
 - **Data-hungry.** Requires enormous pre-training datasets to overcome the lack of CNN inductive biases. Not practical for small-data domains without transfer from large-scale pre-training.
 - **$O(N^2)$ attention over patches.** For very high-resolution images (e.g., medical imaging at 2048×2048), even patch-level attention becomes expensive.
-- **No hierarchical features.** CNNs naturally build hierarchical representations (edges → textures → parts → objects). ViT operates at a single resolution throughout — addressed by Swin Transformer (2021).
+- **No hierarchical features.** CNNs naturally build hierarchical representations (edges → textures → parts → objects). ViT operates at a single resolution throughout: addressed by Swin Transformer (2021).
 
 ---
 
@@ -181,9 +181,9 @@ Using ResNet50 feature map as patch embeddings → 84.3% — slightly better wit
 
 ## 16. Related Architectures
 
-- [Transformer](/architectures/transformer) — base encoder architecture
-- [BERT](/architectures/bert) — shared encoder design (CLS token, LayerNorm)
-- [Swin Transformer](/architectures/swin-transformer) — hierarchical ViT variant
+- [Transformer](/architectures/transformer): base encoder architecture
+- [BERT](/architectures/bert): shared encoder design (CLS token, LayerNorm)
+- [Swin Transformer](/architectures/swin-transformer): hierarchical ViT variant
 
 ---
 

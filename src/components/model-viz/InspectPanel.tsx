@@ -1,8 +1,8 @@
 'use client';
 
-import { X } from 'lucide-react';
 import { getOpColor, formatFlops, severityColor } from '@/lib/model-viz-api';
 import type { ParsedNode } from '@/lib/model-viz-api';
+import { Icon } from '@/components/ui/Icon';
 
 type Props = {
   node: ParsedNode;
@@ -18,8 +18,8 @@ export default function InspectPanel({ node, onClose }: Props) {
       style={{
         width: 300,
         height: '100%',
-        background: '#0f0f0f',
-        borderLeft: '1px solid #1a1a1a',
+        background: '#252320',
+        borderLeft: '1px solid #2D2B28',
         display: 'flex',
         flexDirection: 'column',
         flexShrink: 0,
@@ -33,13 +33,13 @@ export default function InspectPanel({ node, onClose }: Props) {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '12px 14px',
-          borderBottom: '1px solid #1a1a1a',
+          borderBottom: '1px solid #2D2B28',
           flexShrink: 0,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{ width: 3, height: 16, background: color, borderRadius: 2 }} />
-          <span style={{ fontSize: 13, fontWeight: 600, color: '#f5f5f5' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: '#F0EDE7' }}>
             {node.op_type}
           </span>
         </div>
@@ -49,12 +49,12 @@ export default function InspectPanel({ node, onClose }: Props) {
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            color: '#525252',
+            color: '#787269',
             display: 'flex',
             padding: 2,
           }}
         >
-          <X size={14} />
+          <Icon name="x" size={14} />
         </button>
       </div>
 
@@ -114,19 +114,19 @@ export default function InspectPanel({ node, onClose }: Props) {
           <Section title="Compute Cost (est.)">
             {!!node.flops && node.flops > 0 && (
               <Row>
-                <span style={{ fontSize: 11, color: '#737373' }}>FLOPs</span>
+                <span style={{ fontSize: 11, color: '#8D877C' }}>FLOPs</span>
                 <Mono style={{ color: severityColor(node.severity) }}>{formatFlops(node.flops)}</Mono>
               </Row>
             )}
             {node.memory_mb !== undefined && (
               <Row>
-                <span style={{ fontSize: 11, color: '#737373' }}>Activation</span>
+                <span style={{ fontSize: 11, color: '#8D877C' }}>Activation</span>
                 <Mono>{node.memory_mb.toFixed(3)} MB</Mono>
               </Row>
             )}
             {node.severity && (
               <Row>
-                <span style={{ fontSize: 11, color: '#737373' }}>Severity</span>
+                <span style={{ fontSize: 11, color: '#8D877C' }}>Severity</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: severityColor(node.severity) }} />
                   <Mono style={{ color: severityColor(node.severity) }}>{node.severity}</Mono>
@@ -141,7 +141,7 @@ export default function InspectPanel({ node, onClose }: Props) {
           <Section title="Attributes">
             {Object.entries(node.attrs).map(([k, v]) => (
               <Row key={k}>
-                <span style={{ fontSize: 11, color: '#737373', fontFamily: 'monospace' }}>{k}</span>
+                <span style={{ fontSize: 11, color: '#8D877C', fontFamily: 'monospace' }}>{k}</span>
                 <Mono style={{ textAlign: 'right', maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {truncateAttr(v)}
                 </Mono>
@@ -153,7 +153,7 @@ export default function InspectPanel({ node, onClose }: Props) {
         {/* Node name / internal label */}
         {node.label && node.label !== node.op_type && (
           <Section title="Internal Name">
-            <span style={{ fontSize: 11, color: '#525252', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+            <span style={{ fontSize: 11, color: '#787269', fontFamily: 'monospace', wordBreak: 'break-all' }}>
               {node.label}
             </span>
           </Section>
@@ -172,7 +172,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         style={{
           fontSize: 9,
           fontWeight: 700,
-          color: '#404040',
+          color: '#524E48',
           textTransform: 'uppercase',
           letterSpacing: '0.1em',
           marginBottom: 6,
@@ -195,7 +195,7 @@ function Row({ children }: { children: React.ReactNode }) {
 
 function Mono({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
-    <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#a3a3a3', ...style }}>
+    <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#B3AEA8', ...style }}>
       {children}
     </span>
   );
@@ -207,7 +207,7 @@ function TensorName({ children }: { children: React.ReactNode }) {
       style={{
         fontFamily: 'monospace',
         fontSize: 10,
-        color: '#525252',
+        color: '#787269',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
@@ -219,7 +219,7 @@ function TensorName({ children }: { children: React.ReactNode }) {
 }
 
 function Gray({ children }: { children: React.ReactNode }) {
-  return <span style={{ fontSize: 11, color: '#525252' }}>{children}</span>;
+  return <span style={{ fontSize: 11, color: '#787269' }}>{children}</span>;
 }
 
 function truncate(s: string, n: number) {

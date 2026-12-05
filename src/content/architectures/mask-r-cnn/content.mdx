@@ -1,7 +1,7 @@
 # Mask R-CNN
 
 ## 1. Overview
-Mask R-CNN, introduced by Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross Girshick (FAIR) in 2017, is a landmark architecture that extended Faster R-CNN to solve **Instance Segmentation**—simultaneously detecting objects in an image while generating a high-quality pixel-level segmentation mask for each instance. Mask R-CNN won the COCO 2016 Challenge by introducing two critical technical innovations:
+Mask R-CNN, introduced by Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross Girshick (FAIR) in 2017, is a landmark architecture that extended Faster R-CNN to solve **Instance Segmentation**, simultaneously detecting objects in an image while generating a high-quality pixel-level segmentation mask for each instance. Mask R-CNN won the COCO 2016 Challenge by introducing two critical technical innovations:
 1. **RoIAlign:** A quantization-free spatial feature extraction layer that replaces RoIPool. By using bilinear interpolation instead of rounding spatial coordinates, RoIAlign eliminates misalignments between region proposals and feature maps, preserving sub-pixel precision essential for pixel-level masks.
 2. **Decoupled Mask Branch:** A small Fully Convolutional Network (FCN) branch added in parallel to the existing classification and bounding box regression branches. The mask branch predicts a binary mask for each class independently (without cross-class competition), decoupling mask generation from class prediction.
 
@@ -112,7 +112,7 @@ $$w' = \lfloor w / S \rfloor = \lfloor 200 / 16 \rfloor = 12$$
 
 When dividing this $12 \times 12$ feature region into $7 \times 7$ bins, each bin size is again quantized:
 $$\text{bin\_width} = \lfloor 12 / 7 \rfloor = 1$$
-This double quantization introduces spatial shifts up to $1.5$ feature pixels, which equals $1.5 \times 16 = 24$ original image pixels—catastrophic for pixel-level mask alignment.
+This double quantization introduces spatial shifts up to $1.5$ feature pixels, which equals $1.5 \times 16 = 24$ original image pixels, catastrophic for pixel-level mask alignment.
 
 #### 2. RoIAlign Bilinear Interpolation Derivation
 RoIAlign avoids quantization entirely. The continuous feature map boundaries are:

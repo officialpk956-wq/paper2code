@@ -51,7 +51,7 @@ The GPT architecture is a **Decoder-Only Transformer**. It removes the Encoder e
 Text is tokenized using Byte Pair Encoding (BPE), ensuring the model can handle any text (including code and unseen words) by breaking them into subword tokens. Learned absolute positional embeddings are added to the token embeddings.
 
 ### Masked Self-Attention (Causal Attention)
-This is the heart of GPT. Because the model must predict token $t+1$ given tokens $1 \dots t$, the attention mechanism uses a **causal mask**—an upper triangular matrix of $-\infty$. When passed through the [Softmax](/dojo/ml-softmax), these become 0 probabilities. This guarantees that token $t$ can only attend to itself and previous tokens, strictly enforcing left-to-right information flow.
+This is the heart of GPT. Because the model must predict token $t+1$ given tokens $1 \dots t$, the attention mechanism uses a **causal mask**, an upper triangular matrix of $-\infty$. When passed through the [Softmax](/dojo/ml-softmax), these become 0 probabilities. This guarantees that token $t$ can only attend to itself and previous tokens, strictly enforcing left-to-right information flow.
 
 ### Feed-Forward Network
 Like the original Transformer, the FFN expands the hidden dimension by $4\times$ (e.g., $12288 \to 49152$ in GPT-3), applies a non-linearity (GELU, rather than ReLU), and projects back down. 
@@ -130,7 +130,7 @@ However, **Inference is strictly autoregressive and sequential:**
 | GPT-3 (2020) | 175B | 96 | 12288 | ~3.14 x 10^23 FLOPs |
 
 **The Inference Bottleneck:**
-During autoregressive generation, memory bandwidth—not compute—is the bottleneck. Fetching the massive 175B parameter matrix and the growing KV-Cache from GPU VRAM into the compute cores for *every single token generated* requires massive memory bandwidth (e.g., 8x A100 GPUs connected via NVLink).
+During autoregressive generation, memory bandwidth, not compute, is the bottleneck. Fetching the massive 175B parameter matrix and the growing KV-Cache from GPU VRAM into the compute cores for *every single token generated* requires massive memory bandwidth (e.g., 8x A100 GPUs connected via NVLink).
 
 ## 11. Advantages
 

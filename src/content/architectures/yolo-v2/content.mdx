@@ -1,7 +1,7 @@
 # YOLO v2
 
 ## 1. Overview
-YOLO v2 (also published as **YOLO9000: Better, Faster, Stronger**), introduced in 2016 by Joseph Redmon and Ali Farhadi, addressed the major criticisms of YOLO v1—specifically high localization errors and low recall. Instead of abandoning the single-stage paradigm, Redmon systematically incorporated modern deep learning techniques to make YOLO v2 **Better** (higher accuracy), **Faster** (Darknet-19 backbone), and **Stronger** (joint training on 9,000 object categories via WordTree). Key innovations include:
+YOLO v2 (also published as **YOLO9000: Better, Faster, Stronger**), introduced in 2016 by Joseph Redmon and Ali Farhadi, addressed the major criticisms of YOLO v1, specifically high localization errors and low recall. Instead of abandoning the single-stage paradigm, Redmon systematically incorporated modern deep learning techniques to make YOLO v2 **Better** (higher accuracy), **Faster** (Darknet-19 backbone), and **Stronger** (joint training on 9,000 object categories via WordTree). Key innovations include:
 1. **Anchor Boxes via k-means Clustering:** Replaced YOLO v1's unconstrained FC box regression with anchor boxes whose initial dimensions are discovered automatically via k-means clustering on bounding box training data.
 2. **Direct Location Prediction:** Constrained bounding box center predictions to grid cell boundaries using sigmoid activation, eliminating training instability.
 3. **High-Resolution Classifier & Passthrough Layer:** Added fine-grained feature passthrough (resembling identity skip connections) to combine $13 \times 13$ deep features with $26 \times 26$ high-resolution features for small object detection.
@@ -286,7 +286,7 @@ YOLO v2 proved that anchor boxes combined with k-means clustering and direct loc
 **A4:** Every 10 training batches, the network randomly changes its input resolution to a new size sampled from $\{320, 352, 384, \dots, 608\}$ (multiples of 32). Because YOLO v2 is fully convolutional, this forces the model to generalize across different resolutions.
 
 **Q5: What is YOLO9000 and how does WordTree enable joint classification and detection?**
-**A5:** YOLO9000 is a variant trained jointly on COCO (detection) and ImageNet (classification). It uses **WordTree**—a hierarchical tree structure based on WordNet concepts—to predict conditional probabilities at concept nodes, enabling the model to detect over 9,000 categories without explicit bounding box annotations for all classes.
+**A5:** YOLO9000 is a variant trained jointly on COCO (detection) and ImageNet (classification). It uses **WordTree**, a hierarchical tree structure based on WordNet concepts, to predict conditional probabilities at concept nodes, enabling the model to detect over 9,000 categories without explicit bounding box annotations for all classes.
 
 ## 14. Related Papers
 - **YOLO v2 Paper:** *YOLO9000: Better, Faster, Stronger* (Redmon & Farhadi, CVPR 2017)

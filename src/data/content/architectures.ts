@@ -29,7 +29,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "LeNet-5",
     "derivedInto": "VGG, ZFNet",
-    "keyInnovation": "GPU training, ReLU, dropout — won ImageNet by 10% margin",
+    "keyInnovation": "GPU training, ReLU, dropout: won ImageNet by 10% margin",
     "industryUsage": "Image classification baselines"
   },
   {
@@ -52,7 +52,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "AlexNet",
     "derivedInto": "ResNet, FCN",
-    "keyInnovation": "3×3 conv stacking — depth over filter size",
+    "keyInnovation": "3×3 conv stacking: depth over filter size",
     "industryUsage": "Transfer learning, feature extraction"
   },
   {
@@ -99,7 +99,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "VGGNet",
     "derivedInto": "ResNeXt, WideResNet, DenseNet",
-    "keyInnovation": "Skip connections — vanishing gradient solution, 152-layer training",
+    "keyInnovation": "Skip connections: vanishing gradient solution, 152-layer training",
     "industryUsage": "Medical imaging, detection backbones"
   },
   {
@@ -110,7 +110,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "CNN Architectures",
     "parent": "ResNet",
-    "keyInnovation": "Wider (more filters) rather than deeper — better GPU utilization",
+    "keyInnovation": "Wider (more filters) rather than deeper: better GPU utilization",
     "industryUsage": "CIFAR benchmarks"
   },
   {
@@ -122,7 +122,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "ResNet",
     "derivedInto": "SENet",
-    "keyInnovation": "Grouped convolutions — \"cardinality\" as third dimension",
+    "keyInnovation": "Grouped convolutions: \"cardinality\" as third dimension",
     "industryUsage": "Facebook vision systems"
   },
   {
@@ -133,7 +133,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "CNN Architectures",
     "parent": "ResNet",
-    "keyInnovation": "Every layer connects to all subsequent layers — maximal gradient flow",
+    "keyInnovation": "Every layer connects to all subsequent layers: maximal gradient flow",
     "industryUsage": "Medical segmentation"
   },
   {
@@ -157,7 +157,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "Inception v3",
     "derivedInto": "MobileNet",
-    "keyInnovation": "Depthwise separable convolutions — fully factorized Inception",
+    "keyInnovation": "Depthwise separable convolutions: fully factorized Inception",
     "industryUsage": "Keras default backbone"
   },
   {
@@ -169,7 +169,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "Xception",
     "derivedInto": "MobileNet v2",
-    "keyInnovation": "Depthwise separable conv for mobile — 9× fewer operations",
+    "keyInnovation": "Depthwise separable conv for mobile: 9× fewer operations",
     "industryUsage": "On-device inference"
   },
   {
@@ -204,7 +204,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "ResNeXt",
     "derivedInto": "ShuffleNet v2",
-    "keyInnovation": "Channel shuffle + group conv — ultra-efficient",
+    "keyInnovation": "Channel shuffle + group conv: ultra-efficient",
     "industryUsage": "Edge devices"
   },
   {
@@ -226,7 +226,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "CNN Architectures",
     "parent": "AlexNet",
-    "keyInnovation": "Fire modules (squeeze + expand) — AlexNet accuracy at 50× fewer params",
+    "keyInnovation": "Fire modules (squeeze + expand): AlexNet accuracy at 50× fewer params",
     "industryUsage": "IoT inference"
   },
   {
@@ -238,7 +238,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "MobileNet v2",
     "derivedInto": "EfficientNet, DARTS",
-    "keyInnovation": "Neural architecture search — learned cell structure",
+    "keyInnovation": "Neural architecture search: learned cell structure",
     "industryUsage": "AutoML pipelines"
   },
   {
@@ -250,7 +250,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "NASNet",
     "derivedInto": "PC-DARTS",
-    "keyInnovation": "Differentiable architecture search — gradient-based NAS",
+    "keyInnovation": "Differentiable architecture search: gradient-based NAS",
     "industryUsage": "Research NAS"
   },
   {
@@ -262,7 +262,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "MobileNet v2, NASNet",
     "derivedInto": "EfficientNetV2, EfficientDet",
-    "keyInnovation": "Compound scaling (width × depth × resolution) — state of art per FLOP",
+    "keyInnovation": "Compound scaling (width × depth × resolution): state of art per FLOP",
     "industryUsage": "GCP Vision API"
   },
   {
@@ -284,7 +284,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "CNN Architectures",
     "parent": "ResNet, NASNet",
-    "keyInnovation": "Network design space — analytical width/depth scaling laws",
+    "keyInnovation": "Network design space: analytical width/depth scaling laws",
     "industryUsage": "FAIR research"
   },
   {
@@ -296,7 +296,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "CNN Architectures",
     "parent": "ResNet",
     "derivedInto": "ConvNeXt V2",
-    "keyInnovation": "\"Modernized\" ResNet matching Swin Transformer — inverted bottleneck, GELU, LN",
+    "keyInnovation": "\"Modernized\" ResNet matching Swin Transformer: inverted bottleneck, GELU, LN",
     "industryUsage": "ViT-era CNN alternative"
   },
   {
@@ -307,7 +307,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "Sequence Models",
     "derivedInto": "LSTM, GRU, Seq2Seq",
-    "keyInnovation": "Hidden state recurrence — sequential memory",
+    "keyInnovation": "Hidden state recurrence: sequential memory",
     "industryUsage": "Time series, legacy NLP"
   },
   {
@@ -319,7 +319,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "RNN",
     "derivedInto": "GRU, Bi-LSTM",
-    "keyInnovation": "Gated memory cells — solve vanishing gradient in long sequences",
+    "keyInnovation": "Gated memory cells: solve vanishing gradient in long sequences",
     "industryUsage": "Speech recognition, financial forecasting"
   },
   {
@@ -330,7 +330,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "Sequence Models",
     "parent": "LSTM",
-    "keyInnovation": "Reset + update gates — simpler LSTM, comparable performance",
+    "keyInnovation": "Reset + update gates: simpler LSTM, comparable performance",
     "industryUsage": "Lightweight sequence tasks"
   },
   {
@@ -342,7 +342,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "RNN",
     "derivedInto": "ELMo, Bi-LSTM",
-    "keyInnovation": "Forward + backward passes — bidirectional context",
+    "keyInnovation": "Forward + backward passes: bidirectional context",
     "industryUsage": "Named entity recognition"
   },
   {
@@ -354,7 +354,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "LSTM",
     "derivedInto": "Attention Seq2Seq, Transformer",
-    "keyInnovation": "Encoder-decoder LSTM — sequence-to-sequence mapping",
+    "keyInnovation": "Encoder-decoder LSTM: sequence-to-sequence mapping",
     "industryUsage": "Machine translation"
   },
   {
@@ -366,7 +366,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "Seq2Seq",
     "derivedInto": "Transformer",
-    "keyInnovation": "Additive attention — dynamic alignment over encoder states",
+    "keyInnovation": "Additive attention: dynamic alignment over encoder states",
     "industryUsage": "NMT, ASR"
   },
   {
@@ -378,7 +378,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "CNN",
     "derivedInto": "WaveRNN, Parallel WaveNet",
-    "keyInnovation": "Dilated causal convolutions — high-quality audio generation",
+    "keyInnovation": "Dilated causal convolutions: high-quality audio generation",
     "industryUsage": "Google TTS, DeepMind"
   },
   {
@@ -389,7 +389,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Sequence Models",
     "parent": "WaveNet",
-    "keyInnovation": "Temporal convolutional network — outperforms RNN on sequence tasks",
+    "keyInnovation": "Temporal convolutional network: outperforms RNN on sequence tasks",
     "industryUsage": "Time series classification"
   },
   {
@@ -401,7 +401,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "Transformer",
     "derivedInto": "XLNet",
-    "keyInnovation": "Segment recurrence + relative position encoding — long-context attention",
+    "keyInnovation": "Segment recurrence + relative position encoding: long-context attention",
     "industryUsage": "Long document modeling"
   },
   {
@@ -413,7 +413,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "SSM (State Space Model)",
     "derivedInto": "Mamba, S5",
-    "keyInnovation": "Structured State Space — linear-time sequence modeling with HiPPO matrices",
+    "keyInnovation": "Structured State Space: linear-time sequence modeling with HiPPO matrices",
     "industryUsage": "Long-context, audio, genomics"
   },
   {
@@ -425,7 +425,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Sequence Models",
     "parent": "S4",
     "derivedInto": "Mamba-2, Jamba",
-    "keyInnovation": "Selective state spaces — input-dependent transitions, hardware-aware scan",
+    "keyInnovation": "Selective state spaces: input-dependent transitions, hardware-aware scan",
     "industryUsage": "Efficient LLM alternative"
   },
   {
@@ -436,7 +436,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Sequence Models",
     "parent": "Transformer, RNN",
-    "keyInnovation": "Recurrent attention — transformer-quality with RNN inference cost",
+    "keyInnovation": "Recurrent attention: transformer-quality with RNN inference cost",
     "industryUsage": "Open-source efficient LLM"
   },
   {
@@ -447,7 +447,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "NLP Architectures",
     "derivedInto": "GloVe, FastText, ELMo",
-    "keyInnovation": "Skip-gram / CBOW — dense word embeddings from cooccurrence",
+    "keyInnovation": "Skip-gram / CBOW: dense word embeddings from cooccurrence",
     "industryUsage": "NLP preprocessing"
   },
   {
@@ -469,7 +469,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "NLP Architectures",
     "parent": "Word2Vec",
-    "keyInnovation": "Subword (character n-gram) embeddings — handles OOV words",
+    "keyInnovation": "Subword (character n-gram) embeddings: handles OOV words",
     "industryUsage": "Low-resource NLP, Facebook"
   },
   {
@@ -481,7 +481,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "NLP Architectures",
     "parent": "Bi-LSTM",
     "derivedInto": "BERT",
-    "keyInnovation": "Contextual embeddings from deep Bi-LSTM — word meaning changes by context",
+    "keyInnovation": "Contextual embeddings from deep Bi-LSTM: word meaning changes by context",
     "industryUsage": "NLP benchmarks (AllenNLP)"
   },
   {
@@ -493,7 +493,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "NLP Architectures",
     "parent": "Attention Seq2Seq",
     "derivedInto": "BERT, GPT, T5, nearly all",
-    "keyInnovation": "Self-attention + FFN — eliminated recurrence entirely",
+    "keyInnovation": "Self-attention + FFN: eliminated recurrence entirely",
     "industryUsage": "Foundation of modern AI"
   },
   {
@@ -505,7 +505,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "NLP Architectures",
     "parent": "Transformer",
     "derivedInto": "RoBERTa, ALBERT, DeBERTa",
-    "keyInnovation": "Masked Language Modeling + NSP — bidirectional pre-training",
+    "keyInnovation": "Masked Language Modeling + NSP: bidirectional pre-training",
     "industryUsage": "Google Search, NLU tasks"
   },
   {
@@ -516,7 +516,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "NLP Architectures",
     "parent": "BERT",
-    "keyInnovation": "Longer training, larger batches, dynamic masking — BERT done right",
+    "keyInnovation": "Longer training, larger batches, dynamic masking: BERT done right",
     "industryUsage": "NLP benchmarks"
   },
   {
@@ -527,7 +527,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "NLP Architectures",
     "parent": "BERT",
-    "keyInnovation": "Factorized embedding + cross-layer parameter sharing — 18× fewer params",
+    "keyInnovation": "Factorized embedding + cross-layer parameter sharing: 18× fewer params",
     "industryUsage": "Mobile NLU"
   },
   {
@@ -538,7 +538,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "NLP Architectures",
     "parent": "BERT",
-    "keyInnovation": "Knowledge distillation — 40% smaller, 60% faster, 97% BERT quality",
+    "keyInnovation": "Knowledge distillation: 40% smaller, 60% faster, 97% BERT quality",
     "industryUsage": "Edge NLP inference"
   },
   {
@@ -549,7 +549,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "NLP Architectures",
     "parent": "Transformer-XL, BERT",
-    "keyInnovation": "Permutation language modeling — bidirectional + autoregressive",
+    "keyInnovation": "Permutation language modeling: bidirectional + autoregressive",
     "industryUsage": "NLP research"
   },
   {
@@ -561,7 +561,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "NLP Architectures",
     "parent": "BERT",
     "derivedInto": "XLM-RoBERTa",
-    "keyInnovation": "Cross-lingual masked LM — shared vocab across languages",
+    "keyInnovation": "Cross-lingual masked LM: shared vocab across languages",
     "industryUsage": "Facebook multilingual NLP"
   },
   {
@@ -572,7 +572,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "NLP Architectures",
     "parent": "XLM, RoBERTa",
-    "keyInnovation": "100-language RoBERTa — cross-lingual transfer",
+    "keyInnovation": "100-language RoBERTa: cross-lingual transfer",
     "industryUsage": "Multilingual production NLP"
   },
   {
@@ -584,7 +584,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "NLP Architectures",
     "parent": "Transformer",
     "derivedInto": "T5 v1.1, Flan-T5",
-    "keyInnovation": "Text-to-Text: every NLP task as seq2seq — unified interface",
+    "keyInnovation": "Text-to-Text: every NLP task as seq2seq, unified interface",
     "industryUsage": "Google production NLP"
   },
   {
@@ -596,7 +596,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "NLP Architectures",
     "parent": "Transformer",
     "derivedInto": "mBART",
-    "keyInnovation": "Denoising autoencoder — seq2seq with encoder/decoder — excellent for generation",
+    "keyInnovation": "Denoising autoencoder, seq2seq with encoder/decoder, excellent for generation",
     "industryUsage": "Summarization, translation"
   },
   {
@@ -607,7 +607,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "NLP Architectures",
     "parent": "BERT",
-    "keyInnovation": "Replaced token detection — more efficient pre-training signal",
+    "keyInnovation": "Replaced token detection: more efficient pre-training signal",
     "industryUsage": "Sample-efficient NLP pre-training"
   },
   {
@@ -655,7 +655,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "GPT-2",
     "derivedInto": "Codex, InstructGPT, ChatGPT",
-    "keyInnovation": "175B params + few-shot in-context learning — emergent capabilities",
+    "keyInnovation": "175B params + few-shot in-context learning: emergent capabilities",
     "industryUsage": "OpenAI API, ChatGPT"
   },
   {
@@ -679,7 +679,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "GPT-3",
     "derivedInto": "ChatGPT, GPT-4",
-    "keyInnovation": "RLHF — aligning LLM to follow instructions",
+    "keyInnovation": "RLHF: aligning LLM to follow instructions",
     "industryUsage": "ChatGPT predecessor"
   },
   {
@@ -714,7 +714,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "Transformer",
     "derivedInto": "PaLM 2, Flan-PaLM",
-    "keyInnovation": "540B params + pathways — multi-task, multi-lingual at massive scale",
+    "keyInnovation": "540B params + pathways: multi-task, multi-lingual at massive scale",
     "industryUsage": "Google Cloud AI"
   },
   {
@@ -738,7 +738,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "PaLM 2",
     "derivedInto": "Gemini 1.5",
-    "keyInnovation": "Natively multimodal — trained jointly on text, image, audio, video",
+    "keyInnovation": "Natively multimodal: trained jointly on text, image, audio, video",
     "industryUsage": "Google products, API"
   },
   {
@@ -761,7 +761,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "Gopher",
     "derivedInto": "All post-2022 LLMs",
-    "keyInnovation": "Scaling laws: compute-optimal is 20 tokens/param — overturned GPT-3 training recipe",
+    "keyInnovation": "Scaling laws: compute-optimal is 20 tokens/param, overturned GPT-3 training recipe",
     "industryUsage": "Research only (Chinchilla laws)"
   },
   {
@@ -773,7 +773,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "Transformer",
     "derivedInto": "Chinchilla",
-    "keyInnovation": "280B dense model — large-scale DeepMind research",
+    "keyInnovation": "280B dense model: large-scale DeepMind research",
     "industryUsage": "DeepMind research"
   },
   {
@@ -785,7 +785,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "GPT-3",
     "derivedInto": "LLaMA 2, Alpaca, Vicuna",
-    "keyInnovation": "Open-weights decoder — outperforms GPT-3 at 13B via better data",
+    "keyInnovation": "Open-weights decoder: outperforms GPT-3 at 13B via better data",
     "industryUsage": "Open-source LLM ecosystem"
   },
   {
@@ -820,7 +820,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "LLaMA 2",
     "derivedInto": "Mixtral",
-    "keyInnovation": "Sliding window attention + GQA — outperforms LLaMA 2 13B",
+    "keyInnovation": "Sliding window attention + GQA: outperforms LLaMA 2 13B",
     "industryUsage": "Open-source serving"
   },
   {
@@ -831,7 +831,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "LLM Architectures",
     "parent": "Mistral 7B",
-    "keyInnovation": "Sparse MoE — 8 experts, 2 active per token — GPT-3.5 class at 12B active params",
+    "keyInnovation": "Sparse MoE (8 experts, 2 active per token) GPT-3.5 class at 12B active params",
     "industryUsage": "Production MoE inference"
   },
   {
@@ -843,7 +843,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "GPT-3",
     "derivedInto": "Falcon 2",
-    "keyInnovation": "Multi-query attention + FlashAttention — trained on RefinedWeb",
+    "keyInnovation": "Multi-query attention + FlashAttention: trained on RefinedWeb",
     "industryUsage": "Open-source LLM"
   },
   {
@@ -854,7 +854,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "LLM Architectures",
     "parent": "GPT-3",
-    "keyInnovation": "Open pre-trained transformer — full training reproducibility",
+    "keyInnovation": "Open pre-trained transformer: full training reproducibility",
     "industryUsage": "Research"
   },
   {
@@ -865,7 +865,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "LLM Architectures",
     "parent": "Transformer",
-    "keyInnovation": "176B multilingual — 46 languages — open community model",
+    "keyInnovation": "176B multilingual, 46 languages, open community model",
     "industryUsage": "Multilingual NLP"
   },
   {
@@ -877,7 +877,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "Phi-1",
     "derivedInto": "Phi-3",
-    "keyInnovation": "Small 2.7B model trained on textbook-quality data — punches above weight",
+    "keyInnovation": "Small 2.7B model trained on textbook-quality data: punches above weight",
     "industryUsage": "On-device, Azure"
   },
   {
@@ -889,7 +889,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "LLaMA",
     "derivedInto": "Qwen-VL, Qwen 2",
-    "keyInnovation": "Strong multilingual + code + math — Chinese AI",
+    "keyInnovation": "Strong multilingual + code + math: Chinese AI",
     "industryUsage": "Alibaba Cloud, open source"
   },
   {
@@ -901,7 +901,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "LLM Architectures",
     "parent": "LLaMA",
     "derivedInto": "DeepSeek-V3",
-    "keyInnovation": "MLA (Multi-head Latent Attention) + MoE — 236B params, 21B active",
+    "keyInnovation": "MLA (Multi-head Latent Attention) + MoE: 236B params, 21B active",
     "industryUsage": "Open-weights, research"
   },
   {
@@ -913,7 +913,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "Transformer",
     "derivedInto": "DeiT, BEiT, Swin, MAE",
-    "keyInnovation": "Patch embeddings + class token — pure transformer for images",
+    "keyInnovation": "Patch embeddings + class token: pure transformer for images",
     "industryUsage": "Google Brain, vision backbone"
   },
   {
@@ -925,7 +925,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "ViT",
     "derivedInto": "DeiT III",
-    "keyInnovation": "Distillation token — train ViT without huge JFT data",
+    "keyInnovation": "Distillation token: train ViT without huge JFT data",
     "industryUsage": "Efficient ViT training"
   },
   {
@@ -937,7 +937,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "ViT",
     "derivedInto": "Swin v2",
-    "keyInnovation": "Shifted window attention — hierarchical feature maps, O(N) complexity",
+    "keyInnovation": "Shifted window attention: hierarchical feature maps, O(N) complexity",
     "industryUsage": "Object detection backbone (COCO SOTA)"
   },
   {
@@ -948,7 +948,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Vision Architectures",
     "parent": "Swin",
-    "keyInnovation": "3B params, cosine attention, log-spaced CPB — scales to higher resolution",
+    "keyInnovation": "3B params, cosine attention, log-spaced CPB: scales to higher resolution",
     "industryUsage": "Large-scale vision"
   },
   {
@@ -960,7 +960,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "ViT, BERT",
     "derivedInto": "BEiT v2, BEiT-3",
-    "keyInnovation": "Masked Image Modeling — visual tokenizer + BERT-style pre-training",
+    "keyInnovation": "Masked Image Modeling: visual tokenizer + BERT-style pre-training",
     "industryUsage": "Self-supervised vision"
   },
   {
@@ -972,7 +972,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "ViT",
     "derivedInto": "MAE-based downstream",
-    "keyInnovation": "Masked Autoencoder — 75% masking ratio + lightweight decoder",
+    "keyInnovation": "Masked Autoencoder: 75% masking ratio + lightweight decoder",
     "industryUsage": "FAIR self-supervised learning"
   },
   {
@@ -984,7 +984,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "ViT, Transformer",
     "derivedInto": "ALIGN, CoCa, BLIP",
-    "keyInnovation": "Contrastive image-text pre-training — zero-shot image classification",
+    "keyInnovation": "Contrastive image-text pre-training: zero-shot image classification",
     "industryUsage": "OpenAI, search, retrieval"
   },
   {
@@ -996,7 +996,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "CLIP",
     "derivedInto": "CoCa",
-    "keyInnovation": "Noisy 1.8B image-text pairs + EfficientNet + BERT — scale over curation",
+    "keyInnovation": "Noisy 1.8B image-text pairs + EfficientNet + BERT: scale over curation",
     "industryUsage": "Google noisy contrastive learning"
   },
   {
@@ -1007,7 +1007,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Vision Architectures",
     "parent": "CLIP, ALIGN",
-    "keyInnovation": "Contrastive + captioning loss in single model — no task-specific fine-tuning needed",
+    "keyInnovation": "Contrastive + captioning loss in single model: no task-specific fine-tuning needed",
     "industryUsage": "Google unified vision-language"
   },
   {
@@ -1018,7 +1018,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Vision Architectures",
     "parent": "ViT, Swin",
-    "keyInnovation": "Multi-axis attention: local window + dilated global — best ImageNet without extra data",
+    "keyInnovation": "Multi-axis attention: local window + dilated global, best ImageNet without extra data",
     "industryUsage": "Vision backbone research"
   },
   {
@@ -1030,7 +1030,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Vision Architectures",
     "parent": "ViT",
     "derivedInto": "PVT v2",
-    "keyInnovation": "Pyramid Vision Transformer — spatial reduction attention for dense prediction",
+    "keyInnovation": "Pyramid Vision Transformer: spatial reduction attention for dense prediction",
     "industryUsage": "Detection + segmentation backbone"
   },
   {
@@ -1041,7 +1041,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Vision Architectures",
     "parent": "ViT",
-    "keyInnovation": "Convolutional token embedding — adds CNN inductive bias to ViT",
+    "keyInnovation": "Convolutional token embedding: adds CNN inductive bias to ViT",
     "industryUsage": "Efficient vision transformers"
   },
   {
@@ -1052,7 +1052,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Vision Architectures",
     "parent": "ConvNeXt",
-    "keyInnovation": "FCMAE pre-training + Global Response Normalization — best pure-CNN vs. ViT",
+    "keyInnovation": "FCMAE pre-training + Global Response Normalization: best pure-CNN vs. ViT",
     "industryUsage": "CNN-as-ViT alternative"
   },
   {
@@ -1064,7 +1064,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "VGGNet",
     "derivedInto": "SegNet, U-Net, DeepLab",
-    "keyInnovation": "Fully Convolutional Network — first end-to-end trainable segmentation",
+    "keyInnovation": "Fully Convolutional Network: first end-to-end trainable segmentation",
     "industryUsage": "Medical imaging, autonomous driving"
   },
   {
@@ -1075,7 +1075,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "Segmentation Architectures",
     "parent": "FCN",
-    "keyInnovation": "Encoder-decoder with max-pooling indices — efficient upsampling",
+    "keyInnovation": "Encoder-decoder with max-pooling indices: efficient upsampling",
     "industryUsage": "Embedded segmentation"
   },
   {
@@ -1087,7 +1087,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "FCN",
     "derivedInto": "U-Net++, nnU-Net, Attention U-Net",
-    "keyInnovation": "Skip connections across encoder-decoder — precise localization",
+    "keyInnovation": "Skip connections across encoder-decoder: precise localization",
     "industryUsage": "Medical image segmentation (gold standard)"
   },
   {
@@ -1098,7 +1098,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Segmentation Architectures",
     "parent": "U-Net",
-    "keyInnovation": "Nested dense skip connections — re-designs skip path",
+    "keyInnovation": "Nested dense skip connections: re-designs skip path",
     "industryUsage": "Medical image benchmarks"
   },
   {
@@ -1109,7 +1109,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Segmentation Architectures",
     "parent": "U-Net",
-    "keyInnovation": "Attention gates focus on relevant regions — improved medical segmentation",
+    "keyInnovation": "Attention gates focus on relevant regions: improved medical segmentation",
     "industryUsage": "Pancreas, prostate CT segmentation"
   },
   {
@@ -1121,7 +1121,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "VGGNet, FCN",
     "derivedInto": "DeepLab v2",
-    "keyInnovation": "Atrous (dilated) convolutions — larger receptive field without downsampling",
+    "keyInnovation": "Atrous (dilated) convolutions: larger receptive field without downsampling",
     "industryUsage": "Semantic segmentation"
   },
   {
@@ -1133,7 +1133,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "DeepLab v1",
     "derivedInto": "DeepLab v3",
-    "keyInnovation": "ASPP (Atrous Spatial Pyramid Pooling) — multi-scale context",
+    "keyInnovation": "ASPP (Atrous Spatial Pyramid Pooling): multi-scale context",
     "industryUsage": "PASCAL VOC SOTA"
   },
   {
@@ -1145,7 +1145,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "DeepLab v2",
     "derivedInto": "DeepLab v3+",
-    "keyInnovation": "Improved ASPP + batch norm — no CRF needed",
+    "keyInnovation": "Improved ASPP + batch norm: no CRF needed",
     "industryUsage": "Semantic segmentation SOTA"
   },
   {
@@ -1156,7 +1156,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Segmentation Architectures",
     "parent": "DeepLab v3, Xception",
-    "keyInnovation": "Encoder-decoder with atrous separable conv — Xception backbone",
+    "keyInnovation": "Encoder-decoder with atrous separable conv: Xception backbone",
     "industryUsage": "Cityscapes, ADE20K"
   },
   {
@@ -1167,7 +1167,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Segmentation Architectures",
     "parent": "ResNet, FCN",
-    "keyInnovation": "Pyramid Pooling Module — global context aggregation",
+    "keyInnovation": "Pyramid Pooling Module: global context aggregation",
     "industryUsage": "ADE20K winner 2016"
   },
   {
@@ -1179,7 +1179,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "Faster R-CNN",
     "derivedInto": "PANet, HTC",
-    "keyInnovation": "RoIAlign + mask head — instance segmentation",
+    "keyInnovation": "RoIAlign + mask head: instance segmentation",
     "industryUsage": "COCO instance seg baseline"
   },
   {
@@ -1191,7 +1191,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "Mask R-CNN, FPN",
     "derivedInto": "Panoptic DeepLab",
-    "keyInnovation": "Unified stuff + things — single panoptic segmentation model",
+    "keyInnovation": "Unified stuff + things: single panoptic segmentation model",
     "industryUsage": "Panoptic segmentation baseline"
   },
   {
@@ -1213,7 +1213,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Segmentation Architectures",
     "parent": "DETR, ViT",
-    "keyInnovation": "Masked attention — single model for semantic/instance/panoptic",
+    "keyInnovation": "Masked attention: single model for semantic/instance/panoptic",
     "industryUsage": "COCO panoptic SOTA"
   },
   {
@@ -1225,7 +1225,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Segmentation Architectures",
     "parent": "ViT, CLIP",
     "derivedInto": "SAM 2",
-    "keyInnovation": "Promptable segmentation — point, box, or text prompt → mask",
+    "keyInnovation": "Promptable segmentation: point, box, or text prompt → mask",
     "industryUsage": "Meta's segment-anything tool"
   },
   {
@@ -1236,7 +1236,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Segmentation Architectures",
     "parent": "SAM",
-    "keyInnovation": "Video object segmentation — streaming memory attention",
+    "keyInnovation": "Video object segmentation: streaming memory attention",
     "industryUsage": "Meta, video editing tools"
   },
   {
@@ -1248,7 +1248,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "AlexNet",
     "derivedInto": "Fast R-CNN",
-    "keyInnovation": "Region proposals → CNN features → SVM — first deep object detection",
+    "keyInnovation": "Region proposals → CNN features → SVM: first deep object detection",
     "industryUsage": "Detection research baseline"
   },
   {
@@ -1260,7 +1260,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "R-CNN",
     "derivedInto": "Faster R-CNN",
-    "keyInnovation": "RoI Pooling — end-to-end training, shared conv features",
+    "keyInnovation": "RoI Pooling: end-to-end training, shared conv features",
     "industryUsage": "Detection speed improvement"
   },
   {
@@ -1272,7 +1272,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "Fast R-CNN",
     "derivedInto": "Mask R-CNN, FPN",
-    "keyInnovation": "Region Proposal Network — region proposals inside the network",
+    "keyInnovation": "Region Proposal Network: region proposals inside the network",
     "industryUsage": "Two-stage detection gold standard"
   },
   {
@@ -1284,7 +1284,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "Faster R-CNN",
     "derivedInto": "Mask R-CNN, EfficientDet",
-    "keyInnovation": "Feature Pyramid Network — multi-scale feature hierarchy",
+    "keyInnovation": "Feature Pyramid Network: multi-scale feature hierarchy",
     "industryUsage": "Detection backbone standard"
   },
   {
@@ -1296,7 +1296,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "GoogLeNet",
     "derivedInto": "YOLO v2",
-    "keyInnovation": "Single-pass detection — grid cells predict boxes + classes simultaneously",
+    "keyInnovation": "Single-pass detection: grid cells predict boxes + classes simultaneously",
     "industryUsage": "Real-time detection"
   },
   {
@@ -1308,7 +1308,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "YOLO v1",
     "derivedInto": "YOLO v3",
-    "keyInnovation": "Anchor boxes + BatchNorm + Darknet-19 — 9000-class detection",
+    "keyInnovation": "Anchor boxes + BatchNorm + Darknet-19: 9000-class detection",
     "industryUsage": "Real-time object detection"
   },
   {
@@ -1320,7 +1320,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "YOLO v2",
     "derivedInto": "YOLO v4",
-    "keyInnovation": "Multi-scale prediction — Darknet-53 backbone, class prediction sigmoid",
+    "keyInnovation": "Multi-scale prediction: Darknet-53 backbone, class prediction sigmoid",
     "industryUsage": "Industry real-time detection"
   },
   {
@@ -1332,7 +1332,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "YOLO v3",
     "derivedInto": "YOLO v5",
-    "keyInnovation": "CSPDarknet53, PANet, CIoU loss — optimal speed/accuracy",
+    "keyInnovation": "CSPDarknet53, PANet, CIoU loss: optimal speed/accuracy",
     "industryUsage": "Production detection"
   },
   {
@@ -1367,7 +1367,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "VGGNet",
     "derivedInto": "EfficientDet",
-    "keyInnovation": "Multi-scale default boxes — single-shot, no RPN, various aspect ratios",
+    "keyInnovation": "Multi-scale default boxes: single-shot, no RPN, various aspect ratios",
     "industryUsage": "Mobile detection, real-time"
   },
   {
@@ -1379,7 +1379,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "FPN, ResNet",
     "derivedInto": "EfficientDet",
-    "keyInnovation": "Focal loss — solves class imbalance in dense detection",
+    "keyInnovation": "Focal loss: solves class imbalance in dense detection",
     "industryUsage": "One-stage detection baseline"
   },
   {
@@ -1390,7 +1390,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Detection Architectures",
     "parent": "EfficientNet, BiFPN",
-    "keyInnovation": "BiFPN + compound scaling — Pareto-optimal detection",
+    "keyInnovation": "BiFPN + compound scaling: Pareto-optimal detection",
     "industryUsage": "Google Cloud Vision"
   },
   {
@@ -1402,7 +1402,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "Transformer, ResNet",
     "derivedInto": "Deformable DETR, DAB-DETR",
-    "keyInnovation": "End-to-end detection via bipartite matching + transformer — no NMS",
+    "keyInnovation": "End-to-end detection via bipartite matching + transformer: no NMS",
     "industryUsage": "Anchor-free detection paradigm shift"
   },
   {
@@ -1414,7 +1414,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "DETR",
     "derivedInto": "DN-DETR, DINO",
-    "keyInnovation": "Deformable attention — attends to sparse key points, 10× faster convergence",
+    "keyInnovation": "Deformable attention: attends to sparse key points, 10× faster convergence",
     "industryUsage": "COCO detection research"
   },
   {
@@ -1426,7 +1426,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Detection Architectures",
     "parent": "Deformable DETR",
     "derivedInto": "RT-DETR",
-    "keyInnovation": "Contrastive denoising training — COCO SOTA for transformer detection",
+    "keyInnovation": "Contrastive denoising training: COCO SOTA for transformer detection",
     "industryUsage": "Detection SOTA (COCO)"
   },
   {
@@ -1449,7 +1449,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Detection Architectures",
     "parent": "CornerNet",
-    "keyInnovation": "Objects as points — center heatmap + size/offset regression",
+    "keyInnovation": "Objects as points: center heatmap + size/offset regression",
     "industryUsage": "Efficient anchor-free detection"
   },
   {
@@ -1471,7 +1471,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Detection Architectures",
     "parent": "DINO, Deformable DETR",
-    "keyInnovation": "Real-time end-to-end detection — efficient encoder + uncertainty-minimal queries",
+    "keyInnovation": "Real-time end-to-end detection: efficient encoder + uncertainty-minimal queries",
     "industryUsage": "Baidu, real-time DETR"
   },
   {
@@ -1483,7 +1483,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "Score Matching, VAE",
     "derivedInto": "DDIM, LDM, Imagen",
-    "keyInnovation": "Denoising diffusion — forward/reverse Markov chain, simple objective",
+    "keyInnovation": "Denoising diffusion: forward/reverse Markov chain, simple objective",
     "industryUsage": "Foundation of all modern diffusion"
   },
   {
@@ -1495,7 +1495,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "DDPM",
     "derivedInto": "Consistency Models",
-    "keyInnovation": "Deterministic sampling — 10–50× faster inference via non-Markovian process",
+    "keyInnovation": "Deterministic sampling: 10–50× faster inference via non-Markovian process",
     "industryUsage": "All production diffusion pipelines"
   },
   {
@@ -1519,7 +1519,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "DDPM, VAE",
     "derivedInto": "Stable Diffusion",
-    "keyInnovation": "Latent space diffusion — 4–8× smaller diffusion space via VQ-VAE perceptual compression",
+    "keyInnovation": "Latent space diffusion: 4–8× smaller diffusion space via VQ-VAE perceptual compression",
     "industryUsage": "Stable Diffusion core"
   },
   {
@@ -1531,7 +1531,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "LDM, CLIP",
     "derivedInto": "SDXL, ControlNet",
-    "keyInnovation": "Open-source latent diffusion + CLIP conditioning — democratized image generation",
+    "keyInnovation": "Open-source latent diffusion + CLIP conditioning: democratized image generation",
     "industryUsage": "Most widely used generative model"
   },
   {
@@ -1554,7 +1554,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "DDPM, T5",
     "derivedInto": "Imagen 2",
-    "keyInnovation": "Large frozen T5 language model + cascaded diffusion — text fidelity focus",
+    "keyInnovation": "Large frozen T5 language model + cascaded diffusion: text fidelity focus",
     "industryUsage": "Google image synthesis research"
   },
   {
@@ -1566,7 +1566,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "DDPM, ViT",
     "derivedInto": "Stable Diffusion 3, Flux",
-    "keyInnovation": "Diffusion Transformer — replaces U-Net backbone with ViT + adaLN-Zero",
+    "keyInnovation": "Diffusion Transformer: replaces U-Net backbone with ViT + adaLN-Zero",
     "industryUsage": "Sora's architecture basis"
   },
   {
@@ -1578,7 +1578,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "Stable Diffusion",
     "derivedInto": "SD3",
-    "keyInnovation": "Larger UNet, dual CLIP text encoders, refinement stage — 1024px native",
+    "keyInnovation": "Larger UNet, dual CLIP text encoders, refinement stage: 1024px native",
     "industryUsage": "Stability AI, production"
   },
   {
@@ -1590,7 +1590,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "Stable Diffusion",
     "derivedInto": "T2I-Adapter",
-    "keyInnovation": "Trainable copy of SD encoder — conditional control (pose, depth, edge)",
+    "keyInnovation": "Trainable copy of SD encoder: conditional control (pose, depth, edge)",
     "industryUsage": "Production image editing"
   },
   {
@@ -1602,7 +1602,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Diffusion Architectures",
     "parent": "Score SDE, DDIM",
     "derivedInto": "Consistency Trajectory Models",
-    "keyInnovation": "Single-step generation via self-consistency — 100× faster inference",
+    "keyInnovation": "Single-step generation via self-consistency: 100× faster inference",
     "industryUsage": "Research, fast generation"
   },
   {
@@ -1613,7 +1613,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Diffusion Architectures",
     "parent": "DiT, SD3",
-    "keyInnovation": "Flow matching + rectified flows + MMDiT — 12B param open diffusion",
+    "keyInnovation": "Flow matching + rectified flows + MMDiT: 12B param open diffusion",
     "industryUsage": "Open-source, high-quality generation"
   },
   {
@@ -1624,7 +1624,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Diffusion Architectures",
     "parent": "DiT, Flux",
-    "keyInnovation": "Multimodal diffusion transformer (MMDiT) — separate text/image streams",
+    "keyInnovation": "Multimodal diffusion transformer (MMDiT): separate text/image streams",
     "industryUsage": "Stability AI production"
   },
   {
@@ -1635,7 +1635,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "GAN Architectures",
     "derivedInto": "DCGAN, CGAN, WGAN",
-    "keyInnovation": "Adversarial min-max game — generator vs. discriminator",
+    "keyInnovation": "Adversarial min-max game: generator vs. discriminator",
     "industryUsage": "Foundational generative model"
   },
   {
@@ -1647,7 +1647,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "GAN",
     "derivedInto": "ProGAN, StyleGAN",
-    "keyInnovation": "Deep convolutional GAN — architecture guidelines for stable training",
+    "keyInnovation": "Deep convolutional GAN: architecture guidelines for stable training",
     "industryUsage": "Image synthesis baseline"
   },
   {
@@ -1659,7 +1659,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "GAN",
     "derivedInto": "Pix2Pix, SPADE",
-    "keyInnovation": "Class label conditioning — controlled generation",
+    "keyInnovation": "Class label conditioning: controlled generation",
     "industryUsage": "Conditional image synthesis"
   },
   {
@@ -1671,7 +1671,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "CGAN",
     "derivedInto": "CycleGAN, GauGAN",
-    "keyInnovation": "Paired image-to-image translation — PatchGAN discriminator",
+    "keyInnovation": "Paired image-to-image translation: PatchGAN discriminator",
     "industryUsage": "Image translation applications"
   },
   {
@@ -1694,7 +1694,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "DCGAN",
     "derivedInto": "StyleGAN",
-    "keyInnovation": "Progressive growing — start small, add layers — stable high-res training",
+    "keyInnovation": "Progressive growing (start small, add layers) stable high-res training",
     "industryUsage": "Celebrity face generation"
   },
   {
@@ -1706,7 +1706,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "GAN",
     "derivedInto": "WGAN-GP",
-    "keyInnovation": "Wasserstein distance as training objective — meaningful gradient everywhere",
+    "keyInnovation": "Wasserstein distance as training objective: meaningful gradient everywhere",
     "industryUsage": "Stable GAN training"
   },
   {
@@ -1717,7 +1717,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "GAN Architectures",
     "parent": "WGAN",
-    "keyInnovation": "Gradient penalty instead of weight clipping — improved Wasserstein GAN",
+    "keyInnovation": "Gradient penalty instead of weight clipping: improved Wasserstein GAN",
     "industryUsage": "Standard stable GAN training"
   },
   {
@@ -1728,7 +1728,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "GAN Architectures",
     "parent": "DCGAN",
-    "keyInnovation": "Class-conditional GAN at scale — truncation trick, orthogonal regularization",
+    "keyInnovation": "Class-conditional GAN at scale: truncation trick, orthogonal regularization",
     "industryUsage": "High-fidelity class-conditioned synthesis"
   },
   {
@@ -1740,7 +1740,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "ProGAN",
     "derivedInto": "StyleGAN2",
-    "keyInnovation": "Mapping network + AdaIN style injection — disentangled latent space",
+    "keyInnovation": "Mapping network + AdaIN style injection: disentangled latent space",
     "industryUsage": "Photorealistic face generation"
   },
   {
@@ -1752,7 +1752,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "StyleGAN",
     "derivedInto": "StyleGAN3",
-    "keyInnovation": "Weight demodulation — removes water droplet artifacts from StyleGAN",
+    "keyInnovation": "Weight demodulation: removes water droplet artifacts from StyleGAN",
     "industryUsage": "Production portrait generation"
   },
   {
@@ -1763,7 +1763,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Expert",
     "category": "GAN Architectures",
     "parent": "StyleGAN2",
-    "keyInnovation": "Alias-free GAN — translation equivariance via continuous signal theory",
+    "keyInnovation": "Alias-free GAN: translation equivariance via continuous signal theory",
     "industryUsage": "Research-grade generation"
   },
   {
@@ -1774,7 +1774,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "GAN Architectures",
     "parent": "Pix2Pix",
-    "keyInnovation": "SPADE normalization — spatially adaptive denormalization from semantic layout",
+    "keyInnovation": "SPADE normalization: spatially adaptive denormalization from semantic layout",
     "industryUsage": "NVIDIA Canvas, semantic image synthesis"
   },
   {
@@ -1786,7 +1786,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "GAN Architectures",
     "parent": "DCGAN, VQ-VAE",
     "derivedInto": "Stable Diffusion, DALL-E",
-    "keyInnovation": "Vector-quantized GAN — discrete codebook + perceptual loss + transformer",
+    "keyInnovation": "Vector-quantized GAN: discrete codebook + perceptual loss + transformer",
     "industryUsage": "Latent diffusion predecessor"
   },
   {
@@ -1798,7 +1798,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "Q-Learning (tabular)",
     "derivedInto": "Double DQN, Dueling DQN, Rainbow",
-    "keyInnovation": "Experience replay + target network — stable deep Q-learning",
+    "keyInnovation": "Experience replay + target network: stable deep Q-learning",
     "industryUsage": "Atari benchmark baseline"
   },
   {
@@ -1810,7 +1810,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "DQN",
     "derivedInto": "Rainbow",
-    "keyInnovation": "Separate action selection and evaluation — reduces overestimation bias",
+    "keyInnovation": "Separate action selection and evaluation: reduces overestimation bias",
     "industryUsage": "Standard DQN improvement"
   },
   {
@@ -1822,7 +1822,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "DQN",
     "derivedInto": "Rainbow",
-    "keyInnovation": "Separate value + advantage streams — better state value estimation",
+    "keyInnovation": "Separate value + advantage streams: better state value estimation",
     "industryUsage": "Atari games"
   },
   {
@@ -1833,7 +1833,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "RL Architectures",
     "parent": "DQN family",
-    "keyInnovation": "Combines 6 DQN improvements — prioritized replay, n-step, distributional, noisy",
+    "keyInnovation": "Combines 6 DQN improvements: prioritized replay, n-step, distributional, noisy",
     "industryUsage": "Atari benchmark SOTA"
   },
   {
@@ -1845,7 +1845,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "Policy gradient, DQN",
     "derivedInto": "A2C, PPO",
-    "keyInnovation": "Asynchronous actor-critic — parallel agents, no replay buffer",
+    "keyInnovation": "Asynchronous actor-critic: parallel agents, no replay buffer",
     "industryUsage": "Continuous control, games"
   },
   {
@@ -1857,7 +1857,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "Policy gradient",
     "derivedInto": "PPO",
-    "keyInnovation": "Trust region constraint — guaranteed monotonic policy improvement",
+    "keyInnovation": "Trust region constraint: guaranteed monotonic policy improvement",
     "industryUsage": "Robotic control research"
   },
   {
@@ -1869,7 +1869,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "TRPO",
     "derivedInto": "PPO2",
-    "keyInnovation": "Clipped surrogate objective — simpler TRPO, robust, scalable",
+    "keyInnovation": "Clipped surrogate objective: simpler TRPO, robust, scalable",
     "industryUsage": "OpenAI Gym, InstructGPT, game AI"
   },
   {
@@ -1881,7 +1881,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "DQN, Actor-Critic",
     "derivedInto": "TD3, SAC",
-    "keyInnovation": "Deterministic policy gradient — continuous action spaces",
+    "keyInnovation": "Deterministic policy gradient: continuous action spaces",
     "industryUsage": "Robotic manipulation"
   },
   {
@@ -1892,7 +1892,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "RL Architectures",
     "parent": "DDPG",
-    "keyInnovation": "Twin critics + delayed policy update + target smoothing — addresses DDPG overestimation",
+    "keyInnovation": "Twin critics + delayed policy update + target smoothing: addresses DDPG overestimation",
     "industryUsage": "Continuous control benchmark"
   },
   {
@@ -1904,7 +1904,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "DDPG, MaxEnt RL",
     "derivedInto": "SAC v2",
-    "keyInnovation": "Maximum entropy RL — entropy bonus + twin critics — sample efficient + stable",
+    "keyInnovation": "Maximum entropy RL, entropy bonus + twin critics, sample efficient + stable",
     "industryUsage": "Robotic locomotion, sim-to-real"
   },
   {
@@ -1916,7 +1916,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "CNN, MCTS",
     "derivedInto": "AlphaGo Zero, AlphaZero",
-    "keyInnovation": "Policy network + value network + MCTS — beat world champion",
+    "keyInnovation": "Policy network + value network + MCTS: beat world champion",
     "industryUsage": "DeepMind, game AI"
   },
   {
@@ -1928,7 +1928,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "AlphaGo",
     "derivedInto": "MuZero",
-    "keyInnovation": "Self-play only — no human data — mastered Go, Chess, Shogi",
+    "keyInnovation": "Self-play only, no human data, mastered Go, Chess, Shogi",
     "industryUsage": "DeepMind tabula rasa RL"
   },
   {
@@ -1952,7 +1952,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "RSSM, Latent RL",
     "derivedInto": "Dreamer v2, Dreamer v3",
-    "keyInnovation": "World model in latent space — imagine trajectories, train actor-critic in imagination",
+    "keyInnovation": "World model in latent space: imagine trajectories, train actor-critic in imagination",
     "industryUsage": "Sample-efficient visual RL"
   },
   {
@@ -1964,7 +1964,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "RL Architectures",
     "parent": "GPT, Offline RL",
     "derivedInto": "Gato",
-    "keyInnovation": "Sequence modeling as RL — returns-conditioned autoregressive policy",
+    "keyInnovation": "Sequence modeling as RL: returns-conditioned autoregressive policy",
     "industryUsage": "Offline RL as language modeling"
   },
   {
@@ -1975,7 +1975,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Expert",
     "category": "RL Architectures",
     "parent": "Decision Transformer",
-    "keyInnovation": "Single generalist agent — 604 tasks across text, image, action in one model",
+    "keyInnovation": "Single generalist agent: 604 tasks across text, image, action in one model",
     "industryUsage": "DeepMind generalist agent research"
   },
   {
@@ -2021,7 +2021,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Recommendation Architectures",
     "parent": "Wide & Deep, FM",
-    "keyInnovation": "FM replaces wide part — no manual feature engineering",
+    "keyInnovation": "FM replaces wide part: no manual feature engineering",
     "industryUsage": "Huawei App Store, CTR prediction"
   },
   {
@@ -2032,7 +2032,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Recommendation Architectures",
     "parent": "MF",
-    "keyInnovation": "Neural Collaborative Filtering — MLP replaces dot product",
+    "keyInnovation": "Neural Collaborative Filtering: MLP replaces dot product",
     "industryUsage": "Academic RecSys benchmark"
   },
   {
@@ -2044,7 +2044,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Recommendation Architectures",
     "parent": "Wide & Deep",
     "derivedInto": "DIEN",
-    "keyInnovation": "Attention over user behavior history — interest activation by candidate item",
+    "keyInnovation": "Attention over user behavior history: interest activation by candidate item",
     "industryUsage": "Alibaba Taobao, CTR"
   },
   {
@@ -2055,7 +2055,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Recommendation Architectures",
     "parent": "DIN",
-    "keyInnovation": "Interest evolution network — GRU with attention over temporal behavior",
+    "keyInnovation": "Interest evolution network: GRU with attention over temporal behavior",
     "industryUsage": "Alibaba, interest dynamics"
   },
   {
@@ -2067,7 +2067,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Recommendation Architectures",
     "parent": "Transformer",
     "derivedInto": "BERT4Rec",
-    "keyInnovation": "Self-attentive sequential recommendation — unidirectional transformer",
+    "keyInnovation": "Self-attentive sequential recommendation: unidirectional transformer",
     "industryUsage": "Sequential recommendation"
   },
   {
@@ -2078,7 +2078,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Recommendation Architectures",
     "parent": "BERT, SASRec",
-    "keyInnovation": "Bidirectional transformer for recommendation — Cloze task",
+    "keyInnovation": "Bidirectional transformer for recommendation: Cloze task",
     "industryUsage": "Session-based recommendation"
   },
   {
@@ -2089,7 +2089,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Recommendation Architectures",
     "parent": "GraphSAGE",
-    "keyInnovation": "Industrial graph neural network for pins — random walk + GNN on billion-node graph",
+    "keyInnovation": "Industrial graph neural network for pins: random walk + GNN on billion-node graph",
     "industryUsage": "Pinterest, item recommendation"
   },
   {
@@ -2101,7 +2101,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Recommendation Architectures",
     "parent": "Wide & Deep",
     "derivedInto": "DCN v2",
-    "keyInnovation": "Cross network — explicit feature crossing of arbitrary order",
+    "keyInnovation": "Cross network: explicit feature crossing of arbitrary order",
     "industryUsage": "Google production recommendation"
   },
   {
@@ -2112,7 +2112,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Recommendation Architectures",
     "parent": "DCN",
-    "keyInnovation": "Mixture of low-rank cross layers — improved expressivity + efficiency",
+    "keyInnovation": "Mixture of low-rank cross layers: improved expressivity + efficiency",
     "industryUsage": "Google Search ads"
   },
   {
@@ -2123,7 +2123,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Recommendation Architectures",
     "parent": "Transformer, FM",
-    "keyInnovation": "Multi-head self-attention for feature interactions — automatic feature crossing",
+    "keyInnovation": "Multi-head self-attention for feature interactions: automatic feature crossing",
     "industryUsage": "CTR prediction research"
   },
   {
@@ -2134,7 +2134,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Recommendation Architectures",
     "parent": "Wide & Deep",
-    "keyInnovation": "Facebook's production RecSys — embedding tables + MLP + dot product interactions",
+    "keyInnovation": "Facebook's production RecSys: embedding tables + MLP + dot product interactions",
     "industryUsage": "Meta ads ranking"
   },
   {
@@ -2145,7 +2145,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Recommendation Architectures",
     "parent": "NCF",
-    "keyInnovation": "Separate user tower + item tower — efficient retrieval via ANN",
+    "keyInnovation": "Separate user tower + item tower: efficient retrieval via ANN",
     "industryUsage": "YouTube recommendations, retrieval stage"
   },
   {
@@ -2157,7 +2157,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Graph Neural Networks",
     "parent": "Word2Vec",
     "derivedInto": "Node2Vec",
-    "keyInnovation": "Random walks + Word2Vec on graph — learns node embeddings",
+    "keyInnovation": "Random walks + Word2Vec on graph: learns node embeddings",
     "industryUsage": "Social network analysis"
   },
   {
@@ -2168,7 +2168,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "Graph Neural Networks",
     "parent": "DeepWalk",
-    "keyInnovation": "Biased random walks (BFS/DFS balance) — flexible neighborhood sampling",
+    "keyInnovation": "Biased random walks (BFS/DFS balance): flexible neighborhood sampling",
     "industryUsage": "Link prediction, node classification"
   },
   {
@@ -2180,7 +2180,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Graph Neural Networks",
     "parent": "Spectral GNN",
     "derivedInto": "GCN",
-    "keyInnovation": "Chebyshev polynomial filters — efficient spectral graph convolution",
+    "keyInnovation": "Chebyshev polynomial filters: efficient spectral graph convolution",
     "industryUsage": "Graph signal processing"
   },
   {
@@ -2192,7 +2192,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Graph Neural Networks",
     "parent": "ChebNet",
     "derivedInto": "GraphSAGE, GAT, GIN",
-    "keyInnovation": "Spectral simplified 1st-order — message passing on graph neighborhoods",
+    "keyInnovation": "Spectral simplified 1st-order: message passing on graph neighborhoods",
     "industryUsage": "Node classification, citation networks"
   },
   {
@@ -2203,7 +2203,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Graph Neural Networks",
     "parent": "GCN",
-    "keyInnovation": "Inductive learning via neighborhood sampling + aggregation — scales to new nodes",
+    "keyInnovation": "Inductive learning via neighborhood sampling + aggregation: scales to new nodes",
     "industryUsage": "Pinterest PinSage, large graphs"
   },
   {
@@ -2215,7 +2215,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Graph Neural Networks",
     "parent": "GCN",
     "derivedInto": "GATv2",
-    "keyInnovation": "Attention-based aggregation — weight neighbors by importance",
+    "keyInnovation": "Attention-based aggregation: weight neighbors by importance",
     "industryUsage": "Knowledge graphs, molecular graphs"
   },
   {
@@ -2226,7 +2226,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Graph Neural Networks",
     "parent": "GAT",
-    "keyInnovation": "Dynamic graph attention — fixed expressivity limitation in GAT",
+    "keyInnovation": "Dynamic graph attention: fixed expressivity limitation in GAT",
     "industryUsage": "Graph classification"
   },
   {
@@ -2238,7 +2238,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Graph Neural Networks",
     "parent": "GCN",
     "derivedInto": "DimeNet, SchNet",
-    "keyInnovation": "Message Passing Neural Network — unifying framework for molecular graphs",
+    "keyInnovation": "Message Passing Neural Network: unifying framework for molecular graphs",
     "industryUsage": "Quantum chemistry, drug discovery"
   },
   {
@@ -2249,7 +2249,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Graph Neural Networks",
     "parent": "GCN, MPNN",
-    "keyInnovation": "Graph Isomorphism Network — theoretically as powerful as Weisfeiler-Leman test",
+    "keyInnovation": "Graph Isomorphism Network: theoretically as powerful as Weisfeiler-Leman test",
     "industryUsage": "Graph classification benchmark"
   },
   {
@@ -2260,7 +2260,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Intermediate",
     "category": "Graph Neural Networks",
     "parent": "GCN",
-    "keyInnovation": "Relational GCN — different weight matrices per edge type",
+    "keyInnovation": "Relational GCN: different weight matrices per edge type",
     "industryUsage": "Knowledge graph completion"
   },
   {
@@ -2271,7 +2271,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Beginner",
     "category": "Graph Neural Networks",
     "derivedInto": "RotatE, ComplEx",
-    "keyInnovation": "h + r ≈ t in embedding space — simple relational learning",
+    "keyInnovation": "h + r ≈ t in embedding space: simple relational learning",
     "industryUsage": "Knowledge graph embeddings"
   },
   {
@@ -2282,7 +2282,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Graph Neural Networks",
     "parent": "GCN",
-    "keyInnovation": "Differentiable graph pooling — learns hierarchical representations",
+    "keyInnovation": "Differentiable graph pooling: learns hierarchical representations",
     "industryUsage": "Graph classification (hierarchical)"
   },
   {
@@ -2294,7 +2294,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Graph Neural Networks",
     "parent": "Transformer, GCN",
     "derivedInto": "Graphormer, GraphGPS",
-    "keyInnovation": "Full transformer on graphs — Laplacian positional encodings",
+    "keyInnovation": "Full transformer on graphs: Laplacian positional encodings",
     "industryUsage": "Graph-level tasks"
   },
   {
@@ -2305,7 +2305,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Graph Neural Networks",
     "parent": "Graph Transformer",
-    "keyInnovation": "Centrality + spatial encoding — won OGB graph-level prediction",
+    "keyInnovation": "Centrality + spatial encoding: won OGB graph-level prediction",
     "industryUsage": "Molecular property prediction (Microsoft)"
   },
   {
@@ -2316,7 +2316,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Expert",
     "category": "Graph Neural Networks",
     "parent": "Graphormer, MPNN",
-    "keyInnovation": "General, Powerful, Scalable — local MPNN + global attention + positional encoding",
+    "keyInnovation": "General, Powerful, Scalable: local MPNN + global attention + positional encoding",
     "industryUsage": "Unified graph learning benchmark"
   },
   {
@@ -2328,7 +2328,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "GPT-3, dVAE",
     "derivedInto": "DALL-E 2",
-    "keyInnovation": "Transformer over text+image tokens — zero-shot text-to-image",
+    "keyInnovation": "Transformer over text+image tokens: zero-shot text-to-image",
     "industryUsage": "OpenAI image generation"
   },
   {
@@ -2340,7 +2340,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "Chinchilla, NFNet",
     "derivedInto": "OpenFlamingo, IDEFICS",
-    "keyInnovation": "Perceiver resampler + cross-attention into frozen LLM — few-shot multimodal",
+    "keyInnovation": "Perceiver resampler + cross-attention into frozen LLM: few-shot multimodal",
     "industryUsage": "DeepMind vision-language"
   },
   {
@@ -2352,7 +2352,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "CLIP, BERT",
     "derivedInto": "BLIP-2",
-    "keyInnovation": "Bootstrapped language-image pre-training — noisy web data + ITC+ITM+LM",
+    "keyInnovation": "Bootstrapped language-image pre-training: noisy web data + ITC+ITM+LM",
     "industryUsage": "Salesforce, multimodal retrieval"
   },
   {
@@ -2375,7 +2375,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Multimodal Architectures",
     "parent": "BLIP-2",
-    "keyInnovation": "Instruction-tuned Q-Former — state-of-art zero-shot VQA",
+    "keyInnovation": "Instruction-tuned Q-Former: state-of-art zero-shot VQA",
     "industryUsage": "Salesforce multimodal assistant"
   },
   {
@@ -2399,7 +2399,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "LLaVA",
     "derivedInto": "LLaVA-Next",
-    "keyInnovation": "MLP connector + higher-res + better instruction data — 10× more efficient",
+    "keyInnovation": "MLP connector + higher-res + better instruction data: 10× more efficient",
     "industryUsage": "Multimodal LLM research standard"
   },
   {
@@ -2422,7 +2422,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "GPT-4",
     "derivedInto": "GPT-4o",
-    "keyInnovation": "Vision inputs natively integrated in GPT-4 — vision reasoning",
+    "keyInnovation": "Vision inputs natively integrated in GPT-4: vision reasoning",
     "industryUsage": "OpenAI API, enterprise AI"
   },
   {
@@ -2434,7 +2434,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "PaLM 2",
     "derivedInto": "Gemini 1.5",
-    "keyInnovation": "Natively multimodal from pre-training — text+image+audio+video",
+    "keyInnovation": "Natively multimodal from pre-training: text+image+audio+video",
     "industryUsage": "Google products"
   },
   {
@@ -2445,7 +2445,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Expert",
     "category": "Multimodal Architectures",
     "parent": "CLIP",
-    "keyInnovation": "Single embedding space for 6 modalities — audio, video, text, image, depth, IMU",
+    "keyInnovation": "Single embedding space for 6 modalities: audio, video, text, image, depth, IMU",
     "industryUsage": "Meta AI, cross-modal retrieval"
   },
   {
@@ -2457,7 +2457,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "Transformer",
     "derivedInto": "Whisper v3",
-    "keyInnovation": "Weakly supervised speech recognition — 680K hours, multilingual, multitask",
+    "keyInnovation": "Weakly supervised speech recognition: 680K hours, multilingual, multitask",
     "industryUsage": "OpenAI, production transcription"
   },
   {
@@ -2468,7 +2468,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Multimodal Architectures",
     "parent": "Whisper, NLLB",
-    "keyInnovation": "Speech + text translation in 100+ languages — single multimodal model",
+    "keyInnovation": "Speech + text translation in 100+ languages: single multimodal model",
     "industryUsage": "Meta speech translation"
   },
   {
@@ -2479,7 +2479,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "difficulty": "Advanced",
     "category": "Multimodal Architectures",
     "parent": "DALL-E 2, GPT-4",
-    "keyInnovation": "GPT-4 as recaptioner — dramatically improved prompt following",
+    "keyInnovation": "GPT-4 as recaptioner: dramatically improved prompt following",
     "industryUsage": "ChatGPT image generation"
   },
   {
@@ -2491,7 +2491,7 @@ export const ARCHITECTURES: ArchEntry[] = [
     "category": "Multimodal Architectures",
     "parent": "LLaMA 2, EVA-ViT",
     "derivedInto": "CogVLM2",
-    "keyInnovation": "Visual expert — dedicated trainable parameters per transformer layer",
+    "keyInnovation": "Visual expert: dedicated trainable parameters per transformer layer",
     "industryUsage": "Deep visual understanding"
   },
   {

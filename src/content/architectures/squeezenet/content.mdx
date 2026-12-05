@@ -4,7 +4,7 @@ SqueezeNet, introduced by Forrest Iandola et al. in late 2016 (collaborators fro
 
 They asked a simple question: *Can we build a neural network that achieves AlexNet-level accuracy, but with 50x fewer parameters?*
 
-The answer was yes. By introducing the **Fire Module**—a structural block that carefully "squeezes" the channel dimensionality with $1 \times 1$ convolutions before "expanding" it back out—SqueezeNet achieved AlexNet's top-5 accuracy on ImageNet with only 1.2 million parameters. Furthermore, by applying post-training compression techniques like Deep Compression, they reduced the total model file size to less than 0.5 MB. SqueezeNet proved that high accuracy did not mandate massive memory footprints, paving the way for deploying AI on mobile apps, self-driving car edge systems, and over-the-air (OTA) software updates.
+The answer was yes. By introducing the **Fire Module** (a structural block that carefully "squeezes" the channel dimensionality with $1 \times 1$ convolutions before "expanding" it back out) SqueezeNet achieved AlexNet's top-5 accuracy on ImageNet with only 1.2 million parameters. Furthermore, by applying post-training compression techniques like Deep Compression, they reduced the total model file size to less than 0.5 MB. SqueezeNet proved that high accuracy did not mandate massive memory footprints, paving the way for deploying AI on mobile apps, self-driving car edge systems, and over-the-air (OTA) software updates.
 
 ## 2. Historical Context
 In 2016, the standard for computer vision was either AlexNet (the 2012 champion, 240MB file) or VGG (the 2014 runner-up, 500+ MB file). These models were exclusively run on cloud servers with powerful GPUs. 
@@ -227,10 +227,10 @@ However, its focus strictly on *parameter count* (file size) was soon superseded
 **A5:** Following the Network in Network (NiN) design, SqueezeNet entirely drops the massive dense linear layers at the end of the network. Instead, the final convolutional layer uses exactly 1000 $1 \times 1$ filters (one for each class). A Global Average Pooling layer then averages the spatial dimensions of these 1000 feature maps, resulting directly in a 1000-dimensional vector that can be fed into a Softmax function.
 
 ## 14. Related Papers
-*   **SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and &lt;0.5MB model size** (Iandola et al., 2016) — The primary paper.
-*   **Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding** (Han et al., 2015) — The compression technique used in conjunction with SqueezeNet to reach the 0.47MB size.
-*   **Network In Network** (Lin et al., 2013) — The paper that pioneered the use of $1 \times 1$ convolutions and Global Average Pooling to replace fully connected layers.
+*   **SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and &lt;0.5MB model size** (Iandola et al., 2016), The primary paper.
+*   **Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding** (Han et al., 2015), The compression technique used in conjunction with SqueezeNet to reach the 0.47MB size.
+*   **Network In Network** (Lin et al., 2013): The paper that pioneered the use of $1 \times 1$ convolutions and Global Average Pooling to replace fully connected layers.
 
 ## 15. Further Reading
-*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/squeezenet.py) — View the official PyTorch implementation of the Fire module.
-*   [A Review of SqueezeNet](https://towardsdatascience.com/review-squeezenet-image-classification-e7414825581a) — A helpful blog post breaking down the specific parameter savings layer by layer.
+*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/squeezenet.py): View the official PyTorch implementation of the Fire module.
+*   [A Review of SqueezeNet](https://towardsdatascience.com/review-squeezenet-image-classification-e7414825581a): A helpful blog post breaking down the specific parameter savings layer by layer.

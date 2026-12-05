@@ -12,9 +12,9 @@ Each word in a sentence builds its meaning by looking at other words. In "The an
 
 Each token emits three vectors via learned projections:
 
-- **Query** — what am I looking for?
-- **Key** — what do I contain?
-- **Value** — what do I contribute if selected?
+- **Query**: what am I looking for?
+- **Key**: what do I contain?
+- **Value**: what do I contribute if selected?
 
 Relevance between token $i$ and $j$ is the dot product $q_i \cdot k_j$. Softmax turns the scores into weights, and the output is the weighted sum of values:
 
@@ -22,7 +22,7 @@ $$
 \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 $$
 
-A good analogy: a soft, differentiable hash-map lookup — instead of retrieving one value, you retrieve a weighted blend of all values.
+A good analogy: a soft, differentiable hash-map lookup, instead of retrieving one value, you retrieve a weighted blend of all values.
 
 ## Level 3: The Details (follow-up depth)
 
@@ -33,7 +33,7 @@ A good analogy: a soft, differentiable hash-map lookup — instead of retrieving
 **Why is it $O(n^2)$?** The score matrix $QK^T$ has an entry for every token pair. This is the bottleneck FlashAttention (better memory access) and sparse/linear attention variants (approximation) attack.
 
 :::tip
-Interviewers consistently reward candidates who *volunteer the why* — why scaling, why softmax, why multiple heads — without being prompted.
+Interviewers consistently reward candidates who *volunteer the why* (why scaling, why softmax, why multiple heads) without being prompted.
 :::
 
 ## Red Flags Interviewers Watch For

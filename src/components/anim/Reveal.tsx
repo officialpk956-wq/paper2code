@@ -4,7 +4,7 @@ import { motion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
-type Direction = 'up' | 'down' | 'left' | 'right' | 'none';
+type Direction = 'up' | 'down' | 'left' | 'right' | 'scale' | 'none';
 
 interface RevealProps {
   children: ReactNode;
@@ -22,6 +22,7 @@ const offsetFor = (d: Direction, dist: number) => {
     case 'down': return { y: -dist };
     case 'left': return { x: dist };
     case 'right': return { x: -dist };
+    case 'scale': return { scale: 0.96 };
     default: return {};
   }
 };
@@ -41,7 +42,7 @@ export function Reveal({
 
   const variants: Variants = {
     hidden: { opacity: 0, ...offsetFor(direction, distance) },
-    visible: { opacity: 1, x: 0, y: 0, transition: { duration, delay, ease: [0.22, 1, 0.36, 1] } },
+    visible: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration, delay, ease: [0.22, 1, 0.36, 1] } },
   };
 
   return (

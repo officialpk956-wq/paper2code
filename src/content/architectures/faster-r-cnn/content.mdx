@@ -1,7 +1,7 @@
 # Faster R-CNN
 
 ## 1. Overview
-Faster R-CNN, introduced in 2015 by Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun (Microsoft Research), is one of the most influential architectures in computer vision history. It established the definitive two-stage deep object detection paradigm. Faster R-CNN eliminated the final remaining computational bottleneck of two-stage detectors—CPU-based region proposal generation (Selective Search)—by introducing a **Region Proposal Network (RPN)**. The RPN is a fully convolutional network that shares the backbone's feature map with the detection head, generating high-quality region proposals directly on the GPU in just 10ms. By introducing **Anchor Boxes** (multi-scale, multi-aspect reference frames evaluated at every spatial location), Faster R-CNN unified proposal generation and object classification into a single, fully trainable neural network operating at real-time speeds (5–17 FPS).
+Faster R-CNN, introduced in 2015 by Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun (Microsoft Research), is one of the most influential architectures in computer vision history. It established the definitive two-stage deep object detection paradigm. Faster R-CNN eliminated the final remaining computational bottleneck of two-stage detectors, CPU-based region proposal generation (Selective Search), by introducing a **Region Proposal Network (RPN)**. The RPN is a fully convolutional network that shares the backbone's feature map with the detection head, generating high-quality region proposals directly on the GPU in just 10ms. By introducing **Anchor Boxes** (multi-scale, multi-aspect reference frames evaluated at every spatial location), Faster R-CNN unified proposal generation and object classification into a single, fully trainable neural network operating at real-time speeds (5–17 FPS).
 
 :::note
 Faster R-CNN's key insight: "The convolutional feature map used by the detector for classification can also be used to generate region proposals for free via a lightweight Region Proposal Network (RPN)."
@@ -11,16 +11,16 @@ Faster R-CNN's key insight: "The convolutional feature map used by the detector 
 ### The R-CNN → Fast R-CNN → Faster R-CNN Story: Eliminating Bottlenecks (Part 3)
 The saga of two-stage object detection reaches its natural completion with Faster R-CNN.
 
-1. **R-CNN (2013):** Proved deep learning works for object detection, but had a massive **CNN Computation Bottleneck**—running AlexNet 2,000 times per image (47s/image).
+1. **R-CNN (2013):** Proved deep learning works for object detection, but had a massive **CNN Computation Bottleneck**, running AlexNet 2,000 times per image (47s/image).
 2. **Fast R-CNN (2015):** Eliminated the CNN computation bottleneck by sharing a single feature map across all proposals via RoI Pooling. This sped up GPU execution from 47 seconds to 0.3 seconds. However, Fast R-CNN suffered from a glaring **CPU Proposal Bottleneck**: it still relied on Selective Search, an offline CPU algorithm taking **2.0 seconds per image** to compute proposals.
-3. **Faster R-CNN (2015):** Eliminated the CPU proposal bottleneck completely. Ren et al. asked: *Why use an external CPU algorithm when the GPU feature map already contains rich semantic features?* They designed the **Region Proposal Network (RPN)**—a small 3x3 convolutional head sliding over the GPU feature map. The RPN evaluates 9 **Anchor Boxes** (3 scales $\times$ 3 aspect ratios) at every grid cell, outputting objectness scores and bounding box deltas.
+3. **Faster R-CNN (2015):** Eliminated the CPU proposal bottleneck completely. Ren et al. asked: *Why use an external CPU algorithm when the GPU feature map already contains rich semantic features?* They designed the **Region Proposal Network (RPN)**, a small 3x3 convolutional head sliding over the GPU feature map. The RPN evaluates 9 **Anchor Boxes** (3 scales $\times$ 3 aspect ratios) at every grid cell, outputting objectness scores and bounding box deltas.
 
 By replacing Selective Search with the RPN, proposal generation time dropped from **2,000ms to 10ms**, enabling true end-to-end GPU object detection at 17 FPS.
 
 ## 3. Problem It Solves
 Faster R-CNN solves three critical engineering problems:
 1. **CPU Region Proposal Latency:** Replaces CPU Selective Search (~2,000ms per image) with GPU-native RPN (~10ms per image).
-2. **Fixed Anchorless Proposal Generation:** Introduces **Anchor Boxes**—a fixed multi-scale, multi-aspect reference frame grid that avoids multi-scale image pyramids or sliding window scale resampling.
+2. **Fixed Anchorless Proposal Generation:** Introduces **Anchor Boxes**, a fixed multi-scale, multi-aspect reference frame grid that avoids multi-scale image pyramids or sliding window scale resampling.
 3. **Disjoint Network Optimization:** Provides a 4-Step Alternating Training strategy (later simplified to end-to-end joint training) that allows the RPN and Fast R-CNN detection heads to share a single convolutional backbone without degrading performance.
 
 ## 4. Architecture Diagram Data

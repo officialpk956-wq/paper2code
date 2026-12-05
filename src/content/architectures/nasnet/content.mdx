@@ -9,7 +9,7 @@ By 2017, the deep learning community was hitting a wall with manual architecture
 
 In 2016, Zoph and Le published the first major Neural Architecture Search (NAS) paper. It used a Recurrent Neural Network (RNN) as a "Controller" to generate the architectural hyperparameters of a neural network, trained the generated network, and used the resulting accuracy as a reward signal to update the Controller via Policy Gradient (REINFORCE). However, that original search was insanely expensive, requiring 800 GPUs running for 28 days just to find a model for CIFAR-10. 
 
-The 2018 NASNet paper was created to solve this scalability issue. The Google Brain team needed a way to use NAS to find architectures for ImageNet, which is vastly larger than CIFAR-10. Their solution—searching for small, transferable "cells" rather than entire macro-architectures—made NAS viable for production-scale models and triggered an explosion of automated network design research.
+The 2018 NASNet paper was created to solve this scalability issue. The Google Brain team needed a way to use NAS to find architectures for ImageNet, which is vastly larger than CIFAR-10. Their solution (searching for small, transferable "cells" rather than entire macro-architectures) made NAS viable for production-scale models and triggered an explosion of automated network design research.
 
 ## 3. Problem It Solves
 The core problem NASNet solves is the immense computational cost of searching for large-scale neural network architectures, and the sub-optimality of human-designed heuristics.
@@ -261,10 +261,10 @@ Furthermore, the realization that NASNet's fragmented cells were slow on actual 
 **A5:** NASNet optimizes for theoretical FLOPs and parameters. As a result, the RL agent built highly fragmented cells with many parallel branches, varying kernel sizes, and complex routing (concatenations and additions). As established by ShuffleNet v2, network fragmentation drastically increases the Memory Access Cost (MAC) and prevents GPUs from utilizing large, contiguous matrix multiplications. Therefore, NASNet is often bottlenecked by memory bandwidth rather than computation.
 
 ## 14. Related Papers
-*   **Learning Transferable Architectures for Scalable Image Recognition** (Zoph et al., 2018) — The primary NASNet paper.
-*   **Neural Architecture Search with Reinforcement Learning** (Zoph & Le, 2016) — The original, highly expensive RL-based NAS paper.
-*   **DARTS: Differentiable Architecture Search** (Liu et al., 2018) — The direct successor that solved the 2000 GPU-day search cost by making NAS differentiable.
+*   **Learning Transferable Architectures for Scalable Image Recognition** (Zoph et al., 2018), The primary NASNet paper.
+*   **Neural Architecture Search with Reinforcement Learning** (Zoph & Le, 2016), The original, highly expensive RL-based NAS paper.
+*   **DARTS: Differentiable Architecture Search** (Liu et al., 2018): The direct successor that solved the 2000 GPU-day search cost by making NAS differentiable.
 
 ## 15. Further Reading
-*   [Google AI Blog: AutoML for large scale image classification and object detection](https://blog.research.google/2017/11/automl-for-large-scale-image.html) — The official announcement of NASNet.
-*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/nasnet.py) — (If available in legacy repositories) Look at how insanely verbose the hand-coded definitions for `NASNet-A` are due to the machine-generated routing.
+*   [Google AI Blog: AutoML for large scale image classification and object detection](https://blog.research.google/2017/11/automl-for-large-scale-image.html), The official announcement of NASNet.
+*   [PyTorch Torchvision Source Code](https://github.com/pytorch/vision/blob/main/torchvision/models/nasnet.py): (If available in legacy repositories) Look at how insanely verbose the hand-coded definitions for `NASNet-A` are due to the machine-generated routing.

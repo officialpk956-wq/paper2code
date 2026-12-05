@@ -13,7 +13,7 @@ Before 2021, computer vision maintained rigid architectural divides:
 - **Instance Segmentation:** Solved via region proposals and bounding boxes (e.g., Mask R-CNN) predicting RoI-aligned masks.
 - **Panoptic Segmentation:** Solved via hybrid multi-head networks (e.g., Panoptic FPN) fusing stuff and thing branches.
 
-MaskFormer (Cheng et al., 2021) broke this divide by proving that per-pixel classification is unnecessary; all three tasks can be formulated as predicting a set of $N$ binary masks and associated class labels. However, MaskFormer suffered from slow training convergence (requiring 300+ epochs) because its Transformer decoder used global cross-attention—allowing every query token to attend to every pixel in the entire image. Mask2Former resolved this convergence bottleneck by replacing global cross-attention with **Masked Attention**, restricting each query's receptive field to its own predicted foreground region.
+MaskFormer (Cheng et al., 2021) broke this divide by proving that per-pixel classification is unnecessary; all three tasks can be formulated as predicting a set of $N$ binary masks and associated class labels. However, MaskFormer suffered from slow training convergence (requiring 300+ epochs) because its Transformer decoder used global cross-attention, allowing every query token to attend to every pixel in the entire image. Mask2Former resolved this convergence bottleneck by replacing global cross-attention with **Masked Attention**, restricting each query's receptive field to its own predicted foreground region.
 
 ## 3. Problem It Solves
 Mask2Former resolves four core limitations of prior segmentation networks:

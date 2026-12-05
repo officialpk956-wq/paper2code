@@ -35,14 +35,14 @@ export default function KAGRelations({ slug }: { slug: string }) {
 
   if (loading) {
     return (
-      <div className="bg-[#111111] border border-[#1A1A1A] rounded-xl p-4 mb-4">
-        <h3 className="text-[10px] uppercase font-bold text-[#A78BFA] tracking-widest mb-3">
+      <div className="bg-[#262421] border border-[#2D2B28] rounded-xl p-4 mb-4">
+        <h3 className="text-[10px] uppercase font-bold text-[#D4825E] tracking-widest mb-3">
           Architecture Constraints
         </h3>
         <div className="space-y-3">
-          <div className="h-4 bg-[#1A1A1A] rounded w-3/4 animate-pulse"></div>
-          <div className="h-4 bg-[#1A1A1A] rounded w-1/2 animate-pulse"></div>
-          <div className="h-4 bg-[#1A1A1A] rounded w-5/6 animate-pulse"></div>
+          <div className="h-4 bg-[#2D2B28] rounded w-3/4 animate-pulse"></div>
+          <div className="h-4 bg-[#2D2B28] rounded w-1/2 animate-pulse"></div>
+          <div className="h-4 bg-[#2D2B28] rounded w-5/6 animate-pulse"></div>
         </div>
       </div>
     );
@@ -53,8 +53,8 @@ export default function KAGRelations({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="bg-[#111111] border border-[#1A1A1A] rounded-xl p-4 mb-4">
-      <h3 className="text-[10px] uppercase font-bold text-[#A78BFA] tracking-widest mb-3">
+    <div className="bg-[#262421] border border-[#2D2B28] rounded-xl p-4 mb-4">
+      <h3 className="text-[10px] uppercase font-bold text-[#D4825E] tracking-widest mb-3">
         Architecture Constraints
       </h3>
       <div className="space-y-3">
@@ -65,13 +65,13 @@ export default function KAGRelations({ slug }: { slug: string }) {
               <div className="flex items-center gap-2">
                 <span 
                   className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ backgroundColor: isCompatible ? '#22c55e' : '#ef4444' }}
+                  style={{ backgroundColor: isCompatible ? '#7DB37D' : '#CF6F66' }}
                 ></span>
-                <span className="text-[12px] text-[#A3A3A3]">
+                <span className="text-[12px] text-[#B3AEA8]">
                   {c.from} &rarr; {c.to}
                 </span>
               </div>
-              <span className="text-[11px] text-[#525252] ml-3.5 mt-0.5">
+              <span className="text-[11px] text-[#787269] ml-3.5 mt-0.5">
                 {c.reason}
               </span>
             </div>

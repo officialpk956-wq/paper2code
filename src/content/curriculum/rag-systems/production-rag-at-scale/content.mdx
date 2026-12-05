@@ -6,7 +6,7 @@ Building a research prototype of RAG (retriever + generator) is one thing; opera
 
 ## 2. Prerequisites in Context
 
-**Retrieval Fundamentals**, **Dense Retrieval**, and **Hybrid Search** provide the retrieval component. **Information Retrieval at Scale** is helpful context — understanding indexing, distributed search, and the infrastructure of systems like Google Search or Elasticsearch. **Monitoring and Observability** in ML systems is essential — production RAG requires detecting degradation in both retriever and generator quality. **Caching and Performance Optimization** matter because latency is a hard constraint: users expect sub-second responses.
+**Retrieval Fundamentals**, **Dense Retrieval**, and **Hybrid Search** provide the retrieval component. **Information Retrieval at Scale** is helpful context: understanding indexing, distributed search, and the infrastructure of systems like Google Search or Elasticsearch. **Monitoring and Observability** in ML systems is essential: production RAG requires detecting degradation in both retriever and generator quality. **Caching and Performance Optimization** matter because latency is a hard constraint: users expect sub-second responses.
 
 ## 3. Core Concept
 
@@ -14,7 +14,7 @@ A production RAG system is a **multi-stage pipeline** with strict latency budget
 
 ## 4. Theoretical Foundations
 
-**Latency budgeting**: if a system has a target latency of 200ms and four stages (query processing 5ms, retrieval 50ms, generation 130ms, post-processing 15ms), exceeding any stage's budget cascades downstream. Retrieval latency is dominated by network I/O (querying a remote index) and index traversal (ANN algorithms); generation latency is dominated by LLM inference. **Approximate nearest neighbor indexing** (HNSW, IVF, learned indices) reduces $O(N)$ exact search to $O(\log N)$ or $O(\sqrt{N})$, with a recall-latency tradeoff: tighter thresholds (more exact) increase latency; looser thresholds (approximate) reduce latency but miss some relevant documents. **Query expansion** (generating multiple queries from a single user query) improves retrieval recall but increases latency proportionally — a 3x query expansion adds ~3x retrieval latency. **Batch processing** and **throughput optimization** (serving multiple queries concurrently, amortizing LLM inference via batching) help systems achieve high throughput while respecting individual query latency budgets through careful scheduling.
+**Latency budgeting**: if a system has a target latency of 200ms and four stages (query processing 5ms, retrieval 50ms, generation 130ms, post-processing 15ms), exceeding any stage's budget cascades downstream. Retrieval latency is dominated by network I/O (querying a remote index) and index traversal (ANN algorithms); generation latency is dominated by LLM inference. **Approximate nearest neighbor indexing** (HNSW, IVF, learned indices) reduces $O(N)$ exact search to $O(\log N)$ or $O(\sqrt{N})$, with a recall-latency tradeoff: tighter thresholds (more exact) increase latency; looser thresholds (approximate) reduce latency but miss some relevant documents. **Query expansion** (generating multiple queries from a single user query) improves retrieval recall but increases latency proportionally, a 3x query expansion adds ~3x retrieval latency. **Batch processing** and **throughput optimization** (serving multiple queries concurrently, amortizing LLM inference via batching) help systems achieve high throughput while respecting individual query latency budgets through careful scheduling.
 
 ## 5. Worked Example
 
@@ -156,7 +156,7 @@ OpenAI's ChatGPT uses retrieval to ground generation on web content for current-
 
 ## 8. Common Pitfalls & Misconceptions
 
-A common misconception is that "RAG works" means the system is production-ready — many research RAG systems fail at scale due to latency, infrastructure complexity, or quality degradation under load. Another pitfall is ignoring cache hit rates — at scale, even 10-20% cache hit rate translates to 50-100ms latency savings and dramatic cost reduction. A third pitfall is treating retrieval and generation latency independently — they interact: if retrieval is slow, downstream generation must be faster to hit total budgets, forcing use of smaller/faster LLMs, which impacts quality. A fourth pitfall is insufficient monitoring — retrieval quality and generation quality can degrade silently; continuous evaluation is necessary to detect issues.
+A common misconception is that "RAG works" means the system is production-ready, many research RAG systems fail at scale due to latency, infrastructure complexity, or quality degradation under load. Another pitfall is ignoring cache hit rates: at scale, even 10-20% cache hit rate translates to 50-100ms latency savings and dramatic cost reduction. A third pitfall is treating retrieval and generation latency independently, they interact: if retrieval is slow, downstream generation must be faster to hit total budgets, forcing use of smaller/faster LLMs, which impacts quality. A fourth pitfall is insufficient monitoring: retrieval quality and generation quality can degrade silently; continuous evaluation is necessary to detect issues.
 
 ## 9. How This Connects
 
@@ -168,24 +168,24 @@ This topic requires **Retrieval Fundamentals**, **Dense Retrieval**, **Hybrid Se
 Users expect sub-second responses, and each stage (retrieval, generation) has a latency budget. If retrieval uses all the budget, generation must be instantaneous (impossible). Budgeting ensures each stage completes in time while maintaining quality across all stages.
 
 **Q2: How does distributed indexing enable retrieval at billion-scale?**
-A single machine can index ~10-100M embeddings; billions require sharding across machines. Distributed indexing partitions the index across machines, parallelizes nearest-neighbor search, and enables horizontal scaling — adding more machines increases throughput.
+A single machine can index ~10-100M embeddings; billions require sharding across machines. Distributed indexing partitions the index across machines, parallelizes nearest-neighbor search, and enables horizontal scaling, adding more machines increases throughput.
 
 **Q3: Why is caching so effective in production RAG?**
 User queries have high overlap (many variations of "what is X?"). Caching retrieved documents for common queries reduces latency from 50ms to &lt;1ms and dramatically reduces compute. Even 10-20% cache hit rate significantly improves latency and cost.
 
 **Q4: What is the tradeoff between retrieval recall and latency?**
-Approximate nearest-neighbor indexing trades exact recall for latency — looser thresholds (fewer iterations in HNSW, larger bucket sizes in IVF) reduce latency but miss some relevant documents. Production systems typically optimize for 95-99% recall at acceptable latency.
+Approximate nearest-neighbor indexing trades exact recall for latency: looser thresholds (fewer iterations in HNSW, larger bucket sizes in IVF) reduce latency but miss some relevant documents. Production systems typically optimize for 95-99% recall at acceptable latency.
 
 **Q5: How do you detect when a production RAG system's quality is degrading?**
 Monitor retrieval quality (% relevant documents in top-k), generation quality (factuality, coherence), end-to-end metrics (user satisfaction, query success), and latency. Automatic evaluation (using another LLM to judge generation quality) enables continuous monitoring.
 
 ## 11. Further Reading
 
-- Antol et al., "VQA: Visual Question Answering" (2015) — foundational multimodal retrieval-generation task
-- Thakur et al., "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation" (2021) — evaluation framework
+- Antol et al., "VQA: Visual Question Answering" (2015): foundational multimodal retrieval-generation task
+- Thakur et al., "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation" (2021), evaluation framework
 - Malkov & Yashunin, "Efficient Approximate Nearest Neighbor Search with Hierarchical Navigable Small World Graphs" (HNSW, 2018)
-- https://milvus.io — open-source vector database for production RAG
-- https://docs.pinecone.io — managed vector database documentation
+- https://milvus.io: open-source vector database for production RAG
+- https://docs.pinecone.io: managed vector database documentation
 - See also: the entire `rag-systems` domain and applications in `chatbots`, `question-answering`
 
 ## Related Platform Content

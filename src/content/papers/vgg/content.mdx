@@ -19,7 +19,7 @@ After AlexNet (2012), a year of rapid innovation produced:
 - **Network-in-Network (NiN, 2014):** Proposed 1×1 convolutions for channel mixing; replaced FC layers with Global Average Pooling.
 - **GoogLeNet (2014):** Inception modules, auxiliary classifiers; focused on efficiency via multi-scale convolutions.
 
-All three tweaked AlexNet's architecture without systematically answering the depth question. VGG's insight was to isolate depth as the sole variable. Everything else — filter size (3×3), stride (1), pooling (2×2 max), activation (ReLU) — was held constant across all model variants (A through E, 11–19 layers).
+All three tweaked AlexNet's architecture without systematically answering the depth question. VGG's insight was to isolate depth as the sole variable. Everything else, filter size (3×3), stride (1), pooling (2×2 max), activation (ReLU), was held constant across all model variants (A through E, 11–19 layers).
 
 ---
 
@@ -39,7 +39,7 @@ Specifically:
 |:---|:---|:---|
 | AlexNet (2012) | 11×11, 5×5, 3×3 filters; ReLU; dropout | Why mix filter sizes? Try uniform 3×3 |
 | ZFNet (2013) | Deconvolution visualization; larger stride-1 filters | Visualization shows smaller filters capture better features |
-| NiN (2014) | 1×1 conv; Global Avg Pool | Good idea — but what is the optimal spatial filter size? |
+| NiN (2014) | 1×1 conv; Global Avg Pool | Good idea, but what is the optimal spatial filter size? |
 | GoogLeNet (2014) | Parallel multi-scale convolutions | Multi-scale is complex; does simple depth beat it? |
 
 ---
@@ -48,7 +48,7 @@ Specifically:
 
 The problem with large filters (11×11, 7×7, 5×5) is twofold:
 
-**Computational waste:** A single 5×5 conv layer has $25C^2$ parameters (where $C$ is channel count). Two stacked 3×3 conv layers have $2 \times 9C^2 = 18C^2$ parameters — **28% fewer** — while covering the exact same 5×5 receptive field.
+**Computational waste:** A single 5×5 conv layer has $25C^2$ parameters (where $C$ is channel count). Two stacked 3×3 conv layers have $2 \times 9C^2 = 18C^2$ parameters, **28% fewer**, while covering the exact same 5×5 receptive field.
 
 **Lack of non-linearity:** A 5×5 conv applies a single linear transform over the 5×5 neighborhood. Two stacked 3×3 convs have a ReLU in between, making the mapping non-linear over the 5×5 region. This strictly increases representational power.
 
@@ -86,15 +86,15 @@ VGG16 (Config D):
 
 | Block | Layers | Output Size | Channels |
 |:---|:---|:---|:---|
-| Input | — | 224×224×3 | 3 |
+| Input | n/a | 224×224×3 | 3 |
 | Block 1 | 2× Conv3×3 + MaxPool | 112×112 | 64 |
 | Block 2 | 2× Conv3×3 + MaxPool | 56×56 | 128 |
 | Block 3 | 3× Conv3×3 + MaxPool | 28×28 | 256 |
 | Block 4 | 3× Conv3×3 + MaxPool | 14×14 | 512 |
 | Block 5 | 3× Conv3×3 + MaxPool | 7×7 | 512 |
-| FC6 | Dense + ReLU + Dropout | 4096 | — |
-| FC7 | Dense + ReLU + Dropout | 4096 | — |
-| FC8 | Softmax | 1000 | — |
+| FC6 | Dense + ReLU + Dropout | 4096 | n/a |
+| FC7 | Dense + ReLU + Dropout | 4096 | n/a |
+| FC8 | Softmax | 1000 | n/a |
 
 **Total parameters: 138M** (VGG16). The three FC layers dominate (~123M params).
 
@@ -116,7 +116,7 @@ $$P = n^2 \cdot C_{in} \cdot C_{out}$$
 Replacing with $k$ stacked 3×3 conv layers (same RF: $n = 2k+1$):
 $$P = k \cdot 9 \cdot C_{in} \cdot C_{out}$$
 
-For $n=7$ ($k=3$): $49C^2$ vs $27C^2$ — a **45% reduction** in parameters, with 3× more non-linearities.
+For $n=7$ ($k=3$): $49C^2$ vs $27C^2$, a **45% reduction** in parameters, with 3× more non-linearities.
 
 ---
 
@@ -131,7 +131,7 @@ For $n=7$ ($k=3$): $49C^2$ vs $27C^2$ — a **45% reduction** in parameters, wit
 | Config E / VGG19 (19 layers) | 26.9% |
 | VGG16 ensemble (multi-scale) | **23.7%** |
 
-**Observation:** Performance improves monotonically with depth up to 16 layers. Beyond VGG19, gains plateau — this motivated the skip connections of ResNet.
+**Observation:** Performance improves monotonically with depth up to 16 layers. Beyond VGG19, gains plateau: this motivated the skip connections of ResNet.
 
 ---
 
@@ -145,7 +145,7 @@ For $n=7$ ($k=3$): $49C^2$ vs $27C^2$ — a **45% reduction** in parameters, wit
 | **VGGNet (2nd place)** | **7.32%** |
 | AlexNet (2012) | 15.3% |
 
-VGG placed second to GoogLeNet but became far more influential — GoogLeNet's Inception modules were too complex to understand and extend. VGG's simplicity made it the preferred transfer learning backbone for years.
+VGG placed second to GoogLeNet but became far more influential, GoogLeNet's Inception modules were too complex to understand and extend. VGG's simplicity made it the preferred transfer learning backbone for years.
 
 ---
 
@@ -154,7 +154,7 @@ VGG placed second to GoogLeNet but became far more influential — GoogLeNet's I
 The VGG paper is essentially one large ablation study:
 - **Scale Jitter (multi-scale training):** Training with images rescaled to random sizes between 256–512 improved accuracy by ~1.5%.
 - **Dense evaluation:** Converting FC layers to conv layers for dense (sliding window) predictions.
-- **1×1 convolutions in Config C:** Slightly worse than pure 3×3 (Config D) — confirmed that spatial context from 3×3 matters.
+- **1×1 convolutions in Config C:** Slightly worse than pure 3×3 (Config D), confirmed that spatial context from 3×3 matters.
 
 ---
 
@@ -175,16 +175,16 @@ The VGG paper is essentially one large ablation study:
 
 - **VGG16 became the universal transfer learning backbone** for the next several years. Tasks from object detection (Faster R-CNN backbone) to semantic segmentation (FCN) to medical imaging used VGG16 features. The uniformity of 3×3 conv blocks made swapping in VGG trivially easy.
 - **The FC layer bottleneck was identified as a problem.** 123M/138M parameters are in three FC layers. This directly inspired GoogLeNet's Global Average Pooling and later ResNets. For a model trained on 1000 classes, having 123M parameters in classification heads is excessive.
-- **Depth ≠ width:** VGG showed depth was the key variable, not filter width. Every 3×3 layer adds one non-linearity and doubles the effective receptive field — a very parameter-efficient way to increase model capacity.
+- **Depth ≠ width:** VGG showed depth was the key variable, not filter width. Every 3×3 layer adds one non-linearity and doubles the effective receptive field, a very parameter-efficient way to increase model capacity.
 
 ---
 
 ## 14. Limitations
 
-- **138M parameters** — enormous for 2014, and heavy to deploy even today on edge devices.
-- **No skip connections** — VGG19 showed the ceiling of this approach. Beyond ~19 layers, gradients vanish in the earliest blocks and training degrades. This motivated ResNet.
-- **FC layers are not translation-invariant** — the three FC layers assume a fixed input size (224×224), preventing the network from processing arbitrary-size images without conversion to conv layers.
-- **Memory intensive** — inference on a single 224×224 image requires ~14.7GB of intermediate feature maps (forward pass), making real-time applications expensive.
+- **138M parameters**: enormous for 2014, and heavy to deploy even today on edge devices.
+- **No skip connections**: VGG19 showed the ceiling of this approach. Beyond ~19 layers, gradients vanish in the earliest blocks and training degrades. This motivated ResNet.
+- **FC layers are not translation-invariant**: the three FC layers assume a fixed input size (224×224), preventing the network from processing arbitrary-size images without conversion to conv layers.
+- **Memory intensive**: inference on a single 224×224 image requires ~14.7GB of intermediate feature maps (forward pass), making real-time applications expensive.
 
 ---
 
@@ -202,10 +202,10 @@ The VGG paper is essentially one large ablation study:
 
 ## 16. Related Architectures
 
-- [AlexNet](/architectures/alexnet) — predecessor
-- [VGGNet](/architectures/vggnet) — covers both VGG16 and VGG19 variants
-- [ResNet](/architectures/resnet) — solved VGG's depth limit with skip connections
-- [GoogLeNet](/architectures/googlenet-inception-v1) — contemporary with different philosophy
+- [AlexNet](/architectures/alexnet): predecessor
+- [VGGNet](/architectures/vggnet): covers both VGG16 and VGG19 variants
+- [ResNet](/architectures/resnet): solved VGG's depth limit with skip connections
+- [GoogLeNet](/architectures/googlenet-inception-v1): contemporary with different philosophy
 
 ---
 

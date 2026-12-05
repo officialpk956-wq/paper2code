@@ -3,7 +3,7 @@ import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — paper2code',
+  title: 'Terms of Service | paper2code',
   description: 'The terms that govern your use of paper2code.',
 };
 

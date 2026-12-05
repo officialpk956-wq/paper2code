@@ -4,13 +4,13 @@
 
 Fully Convolutional Networks (FCNs) were introduced by Long, Shelhamer, and Darrell in their landmark 2015 paper, "Fully Convolutional Networks for Semantic Segmentation." This architecture revolutionized computer vision by demonstrating how standard classification networks (like AlexNet, VGG, or ResNet) could be transformed to produce dense, pixel-wise predictions.
 
-Prior to FCNs, image segmentation was largely handled by patching—extracting thousands of small patches from an image, passing each patch through a CNN independently to classify its central pixel, and stitching the results together. This was incredibly slow and ignored global context. FCNs solved this by discarding fully connected layers, allowing the network to process an entire image of arbitrary size in a single forward pass and output a spatial heatmap of predictions.
+Prior to FCNs, image segmentation was largely handled by patching, extracting thousands of small patches from an image, passing each patch through a CNN independently to classify its central pixel, and stitching the results together. This was incredibly slow and ignored global context. FCNs solved this by discarding fully connected layers, allowing the network to process an entire image of arbitrary size in a single forward pass and output a spatial heatmap of predictions.
 
 ## 2. Historical Context
 
 In the early 2010s, deep CNNs were dominating image classification (e.g., "Is this an image of a cat?"). These networks consisted of convolutional feature extractors followed by massive Fully Connected (FC) layers.
 
-The FC layers required fixed-size inputs. If VGG16 was trained on $224 \times 224$ images, it could *only* accept $224 \times 224$ images because the flattened feature map had to exactly match the weights of the first FC layer. Furthermore, the FC layers destroyed all spatial information—they output a 1D vector of class probabilities.
+The FC layers required fixed-size inputs. If VGG16 was trained on $224 \times 224$ images, it could *only* accept $224 \times 224$ images because the flattened feature map had to exactly match the weights of the first FC layer. Furthermore, the FC layers destroyed all spatial information: they output a 1D vector of class probabilities.
 
 To perform semantic segmentation (e.g., "Which exact pixels belong to the cat?"), the field needed a way to retain spatial dimensions. Long et al. realized that fully connected layers are mathematically equivalent to $1 \times 1$ (or sometimes larger) convolutions that cover the entire input feature map. By "convolutionalizing" these layers, the network could output spatial maps instead of 1D vectors.
 
@@ -136,8 +136,8 @@ FCN-32s takes a feature map that has been downsampled by a factor of 32. At this
 ## 13. Related Papers
 
 - **Fully Convolutional Networks for Semantic Segmentation (Long et al., 2015)**
-- **U-Net: Convolutional Networks for Biomedical Image Segmentation (Ronneberger et al., 2015)** — Greatly expanded on the skip connection concept.
-- **DeepLab: Semantic Image Segmentation with Deep Convolutional Nets... (Chen et al., 2014/2017)** — Addressed FCN's blurry boundaries using atrous (dilated) convolutions and Conditional Random Fields.
+- **U-Net: Convolutional Networks for Biomedical Image Segmentation (Ronneberger et al., 2015)**: Greatly expanded on the skip connection concept.
+- **DeepLab: Semantic Image Segmentation with Deep Convolutional Nets... (Chen et al., 2014/2017)**: Addressed FCN's blurry boundaries using atrous (dilated) convolutions and Conditional Random Fields.
 
 ## 14. Related Problems
 - Converting a pre-trained VGG16 classification model into an FCN in PyTorch.

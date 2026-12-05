@@ -87,7 +87,7 @@ ZFNet closely follows the blueprint of AlexNet, consisting of five convolutional
 ## 6. Tensor Flow Walkthrough
 Let's trace the shape of a single image tensor through the network. We assume a batch size of $B$.
 
-*   **Input**: `(B, 3, 224, 224)` — Standard RGB ImageNet input.
+*   **Input**: `(B, 3, 224, 224)`: Standard RGB ImageNet input.
 *   **Conv1**: $7 \times 7$ filters, stride 2, padding 1 $\rightarrow$ $\lfloor (224 - 7 + 2(1)) / 2 \rfloor + 1 = 110$. Shape: `(B, 96, 110, 110)`.
 *   **Pool1**: $3 \times 3$ window, stride 2 $\rightarrow$ $\lfloor (110 - 3) / 2 \rfloor + 1 = 54$ (often padded to 55 in implementations). Let's assume shape: `(B, 96, 55, 55)`.
 *   **Conv2**: $5 \times 5$ filters, stride 2, padding 0 $\rightarrow$ $\lfloor (55 - 5) / 2 \rfloor + 1 = 26$. Shape: `(B, 256, 26, 26)`.
@@ -232,11 +232,11 @@ By demonstrating that smaller filters and smaller strides in early layers lead t
 **A5:** LRN was intended to introduce "lateral inhibition," a concept borrowed from neurobiology where an active neuron suppresses its neighbors. In practice, it normalized responses across feature channels, supposedly helping the network generalize better. However, subsequent research (and architectures like VGG) showed that LRN provided minimal to no performance benefit while adding computational overhead. It was eventually entirely superseded by Batch Normalization, which is far more effective at stabilizing training and accelerating convergence.
 
 ## 14. Related Papers
-*   **AlexNet**: *ImageNet Classification with Deep Convolutional Neural Networks* (Krizhevsky et al., 2012) — The direct predecessor that ZFNet analyzed and improved upon.
-*   **VGGNet**: *Very Deep Convolutional Networks for Large-Scale Image Recognition* (Simonyan & Zisserman, 2014) — Takes ZFNet's observation about smaller filters to the extreme, using only $3 \times 3$ convolutions.
-*   **Visualizing and Understanding Convolutional Networks** (Zeiler & Fergus, 2013) — The foundational paper introducing ZFNet and the Deconvnet visualization technique.
+*   **AlexNet**: *ImageNet Classification with Deep Convolutional Neural Networks* (Krizhevsky et al., 2012), The direct predecessor that ZFNet analyzed and improved upon.
+*   **VGGNet**: *Very Deep Convolutional Networks for Large-Scale Image Recognition* (Simonyan & Zisserman, 2014), Takes ZFNet's observation about smaller filters to the extreme, using only $3 \times 3$ convolutions.
+*   **Visualizing and Understanding Convolutional Networks** (Zeiler & Fergus, 2013), The foundational paper introducing ZFNet and the Deconvnet visualization technique.
 
 ## 15. Further Reading
-*   [CS231n Convolutional Neural Networks for Visual Recognition](http://cs231n.stanford.edu/) — Stanford's excellent course notes detailing the evolution of CNN architectures.
-*   [Understanding Neural Networks Through Deep Visualization](http://yosinski.com/deepvis) (Yosinski et al.) — Further exploration of CNN interpretability building on Zeiler and Fergus's work.
+*   [CS231n Convolutional Neural Networks for Visual Recognition](http://cs231n.stanford.edu/): Stanford's excellent course notes detailing the evolution of CNN architectures.
+*   [Understanding Neural Networks Through Deep Visualization](http://yosinski.com/deepvis) (Yosinski et al.), Further exploration of CNN interpretability building on Zeiler and Fergus's work.
 *   PyTorch Documentation on `nn.LocalResponseNorm` to understand the mathematical implementation of LRN used in these early networks.

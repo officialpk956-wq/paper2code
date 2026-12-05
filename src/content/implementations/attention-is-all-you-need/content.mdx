@@ -61,7 +61,7 @@ The paper scales embeddings by √d_model to prevent the embedding vectors from 
 
 Inject information about token positions since attention is order-agnostic.
 
-**Tensor Shape:** `(seq_len, d_model)` — broadcast added to embeddings
+**Tensor Shape:** `(seq_len, d_model)`, broadcast added to embeddings
 
 ```python
 class PositionalEncoding(nn.Module):
@@ -96,7 +96,7 @@ class PositionalEncoding(nn.Module):
 ```
 
 :::tip
-`register_buffer` is critical here — it ensures the positional encoding moves to GPU with `.to(device)` but is NOT updated by the optimizer.
+`register_buffer` is critical here: it ensures the positional encoding moves to GPU with `.to(device)` but is NOT updated by the optimizer.
 :::
 
 </Milestone>
@@ -124,7 +124,7 @@ def scaled_dot_product_attention(
     """
     d_k = Q.size(-1)
 
-    # Step 1: Compute similarity scores — (batch, heads, seq_len, seq_len)
+    # Step 1: Compute similarity scores - (batch, heads, seq_len, seq_len)
     scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k)
 
     # Step 2: Apply optional mask (used in decoder to prevent peeking ahead)
@@ -234,7 +234,7 @@ class FeedForward(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # x: (batch, seq_len, d_model)
         return self.net(x)
-        # output: (batch, seq_len, d_model) — each position processed independently
+        # output: (batch, seq_len, d_model) - each position processed independently
 ```
 
 :::tip
@@ -313,7 +313,7 @@ class TransformerEncoder(nn.Module):
         self.norm = nn.LayerNorm(d_model)
 
     def forward(self, src: torch.Tensor, src_mask: torch.Tensor = None) -> torch.Tensor:
-        # src: (batch, seq_len) — token indices
+        # src: (batch, seq_len) - token indices
         x = self.embedding(src)             # (batch, seq_len, d_model)
         x = self.positional_encoding(x)     # (batch, seq_len, d_model)
 
@@ -478,7 +478,7 @@ def create_causal_mask(seq_len, device):
 :::
 
 **Memory Considerations:**
-- Attention matrices are O(n²) in sequence length — 512-token sequences are fine; 10K-token sequences require Flash Attention
+- Attention matrices are O(n²) in sequence length: 512-token sequences are fine; 10K-token sequences require Flash Attention
 - Store attention weights only if you need them for visualization; otherwise use `torch.nn.functional.scaled_dot_product_attention` (PyTorch 2.0+) with fused kernel
 
 **Training Considerations:**

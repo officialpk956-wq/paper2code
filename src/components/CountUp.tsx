@@ -31,7 +31,7 @@ export function CountUp({ value, className }: CountUpProps) {
     if (!inView || hasAnimated.current || prefersReducedMotion()) return;
 
     hasAnimated.current = true;
-    const duration = 1200;
+    const duration = 1400;
     const startTime = performance.now();
     setDisplayed(0);
 

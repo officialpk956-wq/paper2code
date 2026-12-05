@@ -20,7 +20,7 @@ While keypoint detectors (CornerNet, CenterNet) eliminated anchors, they require
 FCOS eliminates anchor boxes to streamline single-stage object detection:
 1. **Eliminating Anchor Box Hyperparameters:** Removes anchor scale ratios, aspect ratios, and manual AutoAnchor tuning scripts. Coordinates are predicted directly as 4 continuous distances $(l, t, r, b)$ relative to spatial cell centers.
 2. **Eliminating Negative Anchor Domination:** Replaces IoU anchor matching rules with spatial inclusion: any cell $(x, y)$ falling inside a ground-truth box is a positive sample, eliminating extreme negative anchor imbalance.
-3. **Low-Quality Off-Center Bounding Boxes:** Cells near the boundary of an object predict inaccurate box edges. FCOS solves this by introducing **Centerness**—a single-channel branch that down-weights off-center bounding boxes during NMS post-processing.
+3. **Low-Quality Off-Center Bounding Boxes:** Cells near the boundary of an object predict inaccurate box edges. FCOS solves this by introducing **Centerness**: a single-channel branch that down-weights off-center bounding boxes during NMS post-processing.
 
 ## 4. Architecture Diagram Data
 Below is the full FCOS architecture featuring the ResNet + FPN backbone and Decoupled Head with Centerness Branch.

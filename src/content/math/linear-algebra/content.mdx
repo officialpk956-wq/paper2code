@@ -4,15 +4,15 @@ Every forward pass of every neural network is a chain of matrix multiplications 
 
 ## Vectors as Representations
 
-In deep learning, a vector $x \in \mathbb{R}^d$ *is* the representation — a word embedding, an image patch, a hidden state. Two operations matter constantly:
+In deep learning, a vector $x \in \mathbb{R}^d$ *is* the representation: a word embedding, an image patch, a hidden state. Two operations matter constantly:
 
-**Dot product** — measures alignment, the basis of attention scores:
+**Dot product**: measures alignment, the basis of attention scores:
 
 $$
 x \cdot y = \sum_{i=1}^{d} x_i y_i = \|x\| \|y\| \cos\theta
 $$
 
-**Norm** — measures magnitude, the basis of normalization layers:
+**Norm**: measures magnitude, the basis of normalization layers:
 
 $$
 \|x\|_2 = \sqrt{\sum_i x_i^2}
@@ -37,7 +37,7 @@ Y = X @ W                       # (32, 2048)
 ```
 
 :::warning
-The #1 beginner bug is shape mismatch. Before writing any layer, write the expected shapes as comments — `(batch, seq, d_model)` — and assert them.
+The #1 beginner bug is shape mismatch. Before writing any layer, write the expected shapes as comments, `(batch, seq, d_model)`, and assert them.
 :::
 
 ## Where This Appears in the Transformer
@@ -51,4 +51,4 @@ The #1 beginner bug is shape mismatch. Before writing any layer, write the expec
 
 ## Practice
 
-Implement matrix multiplication from scratch in the linked problem — then never do it again, and use `@` like everyone else.
+Implement matrix multiplication from scratch in the linked problem, then never do it again, and use `@` like everyone else.

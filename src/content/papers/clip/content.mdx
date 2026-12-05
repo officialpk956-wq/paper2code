@@ -6,9 +6,9 @@
 
 ## 1. Overview
 
-CLIP (Contrastive Language-Image Pre-training) is one of the most practically impactful papers in the history of computer vision. By training an image encoder and a text encoder jointly on 400 million image-text pairs scraped from the internet — using contrastive loss to align matching pairs and push apart non-matching pairs — CLIP learned a rich joint embedding space where images and their text descriptions occupy nearby positions.
+CLIP (Contrastive Language-Image Pre-training) is one of the most practically impactful papers in the history of computer vision. By training an image encoder and a text encoder jointly on 400 million image-text pairs scraped from the internet, using contrastive loss to align matching pairs and push apart non-matching pairs, CLIP learned a rich joint embedding space where images and their text descriptions occupy nearby positions.
 
-The result: zero-shot image classification on any category you can describe in natural language, without a single labeled example for that category. On ImageNet, CLIP achieved 76.2% top-1 accuracy zero-shot — matching the performance of a fully supervised ResNet-50, despite never seeing a single ImageNet label during training.
+The result: zero-shot image classification on any category you can describe in natural language, without a single labeled example for that category. On ImageNet, CLIP achieved 76.2% top-1 accuracy zero-shot: matching the performance of a fully supervised ResNet-50, despite never seeing a single ImageNet label during training.
 
 CLIP became the foundational image understanding engine for Stable Diffusion, DALL-E 2, GPT-4V, and virtually every text-to-image and vision-language model released since 2021.
 
@@ -21,7 +21,7 @@ Before CLIP, computer vision models were trained with:
 - **Self-supervised learning** (SimCLR, MoCo): learned visual representations but still required task-specific fine-tuning
 - **Transfer learning** (ImageNet → fine-tune): good representations but always required labeled target data
 
-The field knew that vast amounts of image-text pairs existed on the internet (product listings, image captions, news photos). Nobody had successfully trained a vision model at scale using this noisy, naturally occurring supervision — until CLIP.
+The field knew that vast amounts of image-text pairs existed on the internet (product listings, image captions, news photos). Nobody had successfully trained a vision model at scale using this noisy, naturally occurring supervision, until CLIP.
 
 ---
 
@@ -49,9 +49,9 @@ Two sub-problems:
 
 ## 5. Why Previous Methods Failed
 
-**Captioning objectives (predicting exact text from image) don't scale well.** The language space is enormous — predicting exact word sequences for millions of image-text pairs creates an intractable learning problem. You need to perfectly generate "A photo of a golden retriever playing fetch on a sunny afternoon at a dog park" — a near-impossible sequence prediction task.
+**Captioning objectives (predicting exact text from image) don't scale well.** The language space is enormous, predicting exact word sequences for millions of image-text pairs creates an intractable learning problem. You need to perfectly generate "A photo of a golden retriever playing fetch on a sunny afternoon at a dog park", a near-impossible sequence prediction task.
 
-**Contrastive learning on images alone** (SimCLR, MoCo) produces excellent visual representations but has no language grounding — you can't ask "which image shows a cat" because the model has no text encoder.
+**Contrastive learning on images alone** (SimCLR, MoCo) produces excellent visual representations but has no language grounding, you can't ask "which image shows a cat" because the model has no text encoder.
 
 ---
 
@@ -65,7 +65,7 @@ For a batch of $N$ image-text pairs:
 3. Compute the $N \times N$ pairwise cosine similarity matrix
 4. Train with symmetric cross-entropy loss to maximize similarity for matching pairs $(I_i, T_i)$ and minimize for non-matching pairs $(I_i, T_j)$ where $i \neq j$
 
-The contrastive objective predicts *which* text matches *which* image in the batch — a much simpler task than generating exact text, but still sufficient to learn rich multimodal representations.
+The contrastive objective predicts *which* text matches *which* image in the batch, a much simpler task than generating exact text, but still sufficient to learn rich multimodal representations.
 
 **Zero-shot inference:**
 
@@ -109,7 +109,7 @@ $$\text{sim}(I, T) = \frac{I \cdot T}{\|I\| \|T\|}$$
 **InfoNCE Loss (the contrastive objective):**
 $$L_{i2t} = -\log\frac{\exp(\text{sim}(I_i, T_i)/\tau)}{\sum_{j=1}^N \exp(\text{sim}(I_i, T_j)/\tau)}$$
 
-This is exactly cross-entropy over $N$ classes, where the "class" is the correct text match. Large batch sizes (32,768) are critical — larger $N$ means more negative examples, making the task harder and the representations more discriminative.
+This is exactly cross-entropy over $N$ classes, where the "class" is the correct text match. Large batch sizes (32,768) are critical: larger $N$ means more negative examples, making the task harder and the representations more discriminative.
 
 **Zero-shot prediction:**
 
@@ -143,7 +143,7 @@ $$p(y = k | x) = \frac{\exp(\text{sim}(I_x, T_k)/\tau)}{\sum_{j=1}^K \exp(\text{
 | STL-10 | 99.3% | 97.8% (supervised) |
 | MNIST | 76.0% | 99.7% (supervised) |
 
-**CLIP is notably weak on MNIST** — because internet image-text pairs rarely discuss handwritten digits in context. Zero-shot requires the pre-training distribution to cover the task.
+**CLIP is notably weak on MNIST**, because internet image-text pairs rarely discuss handwritten digits in context. Zero-shot requires the pre-training distribution to cover the task.
 
 ---
 
@@ -164,7 +164,7 @@ Prompt engineering matters significantly:
 
 ## 12. Implementation Details
 
-- **Dataset:** WebImageText (WIT) — 400M image-text pairs from internet search
+- **Dataset:** WebImageText (WIT): 400M image-text pairs from internet search
 - **Training:** 32 epochs (32K batch size); ~600M steps on 256 V100 GPUs for ViT-L/14
 - **Training duration:** ~18 days for ViT-B/32; longer for ViT-L/14
 - **Temperature $\tau$:** Learned; initialized to 0.07
@@ -175,7 +175,7 @@ Prompt engineering matters significantly:
 
 ## 13. Engineering Insights
 
-- **Batch size is the hyperparameter.** InfoNCE's effectiveness scales with batch size. The 32,768 batch CLIP used requires 256 GPUs just to hold the batch — this is why CLIP-level training wasn't accessible to academic labs until years later.
+- **Batch size is the hyperparameter.** InfoNCE's effectiveness scales with batch size. The 32,768 batch CLIP used requires 256 GPUs just to hold the batch, this is why CLIP-level training wasn't accessible to academic labs until years later.
 - **Prompt engineering is required for best zero-shot.** "A photo of a {label}" consistently outperforms bare label names. The 80-prompt ensemble CLIP uses for official evaluation is non-trivial engineering.
 - **CLIP embeddings are universal features.** The image embeddings transfer to object detection (ViLD), segmentation (SAM uses CLIP-aligned representations), video understanding (VideoCLIP), and audio (AudioCLIP). No single feature extractor before CLIP had this breadth.
 - **CLIP text encoder is the de facto standard for text conditioning.** Stable Diffusion, DALL-E 2, and most text-to-image models use CLIP's text encoder as the conditioning signal, frozen.
@@ -184,7 +184,7 @@ Prompt engineering matters significantly:
 
 ## 14. Limitations
 
-- **Weak on fine-grained or specialized tasks.** Differentiating dog breeds, counting objects, reading text in images — tasks that don't appear in natural image-text pairs on the internet.
+- **Weak on fine-grained or specialized tasks.** Differentiating dog breeds, counting objects, reading text in images, tasks that don't appear in natural image-text pairs on the internet.
 - **Biased toward internet data distribution.** Western-centric, English-centric, skewed toward common objects and concepts.
 - **Not generative.** CLIP generates embeddings, not images. You need a generative model (diffusion, autoregressive) conditioned on CLIP embeddings.
 - **Prompt sensitivity.** Small changes in prompt wording can dramatically affect zero-shot accuracy.
@@ -206,8 +206,8 @@ Prompt engineering matters significantly:
 
 ## 16. Related Architectures
 
-- [Stable Diffusion](/architectures/stable-diffusion) — uses frozen CLIP text encoder for conditioning
-- [Transformer](/architectures/transformer) — text encoder backbone
+- [Stable Diffusion](/architectures/stable-diffusion): uses frozen CLIP text encoder for conditioning
+- [Transformer](/architectures/transformer): text encoder backbone
 
 ---
 

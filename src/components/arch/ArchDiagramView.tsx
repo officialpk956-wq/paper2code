@@ -19,7 +19,7 @@ const ArchDiagram3D = dynamic(() => import('./ArchDiagram3D'), {
   loading: () => (
     <div
       aria-label="Loading 3D architecture diagram"
-      className="h-[360px] w-full animate-pulse rounded-xl border border-[#262626] bg-gradient-to-br from-[#111111] to-[#0A0A0A]"
+      className="h-[360px] w-full animate-pulse rounded-xl border border-[#383530] bg-[#262421]"
     />
   ),
 });
@@ -54,7 +54,7 @@ export default function ArchDiagramView({ slug }: ArchDiagramViewProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-[#262626] bg-[#0A0A0A] p-1" aria-label="Diagram view">
+        <div className="inline-flex rounded-lg border border-[#383530] bg-[#211F1C] p-1" aria-label="Diagram view">
           {(['2d', '3d'] as const).map((option) => {
             const active = effectiveMode === option;
             const unavailable = option === '3d' && !has3DFlow;
@@ -69,8 +69,8 @@ export default function ArchDiagramView({ slug }: ArchDiagramViewProps) {
                 className={
                   'rounded-md px-3 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors ' +
                   (active
-                    ? 'bg-[#A78BFA] text-black'
-                    : 'text-[#737373] hover:text-white disabled:cursor-not-allowed disabled:opacity-35')
+                    ? 'bg-[#D4825E] text-black'
+                    : 'text-[#8D877C] hover:text-white disabled:cursor-not-allowed disabled:opacity-35')
                 }
               >
                 {option.toUpperCase()}
@@ -79,7 +79,7 @@ export default function ArchDiagramView({ slug }: ArchDiagramViewProps) {
           })}
         </div>
         {!has3DFlow && (
-          <span className="text-right text-[11px] text-[#525252]">Showing the available 2D blueprint</span>
+          <span className="text-right text-[11px] text-[#787269]">Showing the available 2D blueprint</span>
         )}
       </div>
 

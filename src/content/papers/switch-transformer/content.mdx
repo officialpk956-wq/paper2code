@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-Switch Transformers proved that trillion-parameter models could be trained with constant per-token compute cost by replacing the Feed-Forward Network (FFN) in each Transformer layer with a **Mixture of Experts (MoE)** that routes each token to exactly **one** expert — not two. This Top-1 routing (the "switch" in Switch Transformer) simplified prior MoE designs, eliminated routing complexity, and enabled 7× faster pre-training compared to a T5-equivalent dense baseline.
+Switch Transformers proved that trillion-parameter models could be trained with constant per-token compute cost by replacing the Feed-Forward Network (FFN) in each Transformer layer with a **Mixture of Experts (MoE)** that routes each token to exactly **one** expert, not two. This Top-1 routing (the "switch" in Switch Transformer) simplified prior MoE designs, eliminated routing complexity, and enabled 7× faster pre-training compared to a T5-equivalent dense baseline.
 
 The paper broke the $10^{11}$ (100B) parameter barrier cleanly, training a 1.6 trillion parameter model on Google's TPU infrastructure. It established MoE as the path to efficiently scaling beyond the density constraints of hardware SRAM.
 
@@ -94,7 +94,7 @@ Switch T5 Layer (alternate layers):
 |:---|:---|:---|:---|
 | Switch-Base | 7.4B | 223M | 128 |
 | Switch-Large | 26.3B | 739M | 128 |
-| Switch-C | **1.571T** | — | 2048 |
+| Switch-C | **1.571T** | n/a | 2048 |
 
 ---
 
@@ -107,7 +107,7 @@ Let $N$ be number of experts, $W_r \in \mathbb{R}^{d \times N}$ be router weight
 $$h_i = \text{softmax}(W_r x)_i \quad \text{(routing probabilities)}$$
 $$\text{output} = h_{\arg\max h} \cdot E_{\arg\max h}(x)$$
 
-Only one expert FFN is evaluated — all others contribute 0 FLOPs.
+Only one expert FFN is evaluated: all others contribute 0 FLOPs.
 
 **Capacity Factor $C$:**
 
@@ -141,7 +141,7 @@ Fine-tuned on SuperGLUE:
 | **Switch-Base (7.4B sparse, 223M active)** | **81.3** |
 | T5-11B (11B) | 88.9 |
 
-Switch-Base matches T5-Large in quality while using T5-Base compute — 3.5× more efficient.
+Switch-Base matches T5-Large in quality while using T5-Base compute: 3.5× more efficient.
 
 ---
 
@@ -151,7 +151,7 @@ Switch-Base matches T5-Large in quality while using T5-Base compute — 3.5× mo
 |:---|:---|:---|
 | K=1 (Switch) | Best | Good |
 | K=2 (Top-2) | Similar | More complex |
-| Random routing | Much worse | — |
+| Random routing | Much worse | n/a |
 | Expert choice (experts pick tokens) | Good | Better load balance |
 
 ---
@@ -195,9 +195,9 @@ Switch-Base matches T5-Large in quality while using T5-Base compute — 3.5× mo
 
 ## 16. Related Architectures
 
-- [Mixtral 8x7B](/architectures/mixtral-8x7b) — a production-oriented sparse MoE architecture
-- [Transformer](/architectures/transformer) — base architecture
-- [T5](/architectures/t5) — dense baseline Switch was built from
+- [Mixtral 8x7B](/architectures/mixtral-8x7b): a production-oriented sparse MoE architecture
+- [Transformer](/architectures/transformer): base architecture
+- [T5](/architectures/t5): dense baseline Switch was built from
 
 ---
 

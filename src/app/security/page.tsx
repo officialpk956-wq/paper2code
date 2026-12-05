@@ -3,7 +3,7 @@ import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
-  title: 'Security — paper2code',
+  title: 'Security | paper2code',
   description: 'How paper2code protects your data and how to report a vulnerability.',
 };
 
@@ -15,18 +15,18 @@ export default function SecurityPage() {
     >
       <LegalSection heading="How we protect your data">
         <ul className="list-disc space-y-1.5 pl-5">
-          <li><span className="text-white">Encryption in transit</span> — all traffic between your browser and our servers is served over HTTPS/TLS.</li>
-          <li><span className="text-white">Password protection</span> — passwords are hashed with a strong, salted algorithm (Argon2). We never store or log plaintext passwords.</li>
-          <li><span className="text-white">Sandboxed code execution</span> — code you run in the Dojo executes in an isolated sandbox with strict CPU, memory, and time limits, on a network segment that cannot reach our application secrets or database.</li>
-          <li><span className="text-white">Access controls</span> — authenticated requests use short-lived tokens, and sensitive actions are checked against ownership and permissions.</li>
-          <li><span className="text-white">Rate limiting and abuse protection</span> — sensitive endpoints are rate-limited to reduce brute-force and denial-of-service risk.</li>
-          <li><span className="text-white">Reputable infrastructure</span> — we host on established cloud providers with their own physical and network security programs.</li>
+          <li><span className="text-white">Encryption in transit</span>: all traffic between your browser and our servers is served over HTTPS/TLS.</li>
+          <li><span className="text-white">Password protection</span>: passwords are hashed with a strong, salted algorithm (Argon2). We never store or log plaintext passwords.</li>
+          <li><span className="text-white">Sandboxed code execution</span>: code you run in the Dojo executes in an isolated sandbox with strict CPU, memory, and time limits, on a network segment that cannot reach our application secrets or database.</li>
+          <li><span className="text-white">Access controls</span>: authenticated requests use short-lived tokens, and sensitive actions are checked against ownership and permissions.</li>
+          <li><span className="text-white">Rate limiting and abuse protection</span>: sensitive endpoints are rate-limited to reduce brute-force and denial-of-service risk.</li>
+          <li><span className="text-white">Reputable infrastructure</span>: we host on established cloud providers with their own physical and network security programs.</li>
         </ul>
       </LegalSection>
 
       <LegalSection heading="Reporting a vulnerability">
         <p>If you believe you have found a security vulnerability, we want to hear from you. Please email{' '}
-          <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#A78BFA] hover:underline">{LEGAL.contactEmail}</a>{' '}
+          <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#D4825E] hover:underline">{LEGAL.contactEmail}</a>{' '}
           with:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">

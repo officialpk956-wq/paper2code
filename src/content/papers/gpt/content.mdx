@@ -8,7 +8,7 @@
 
 GPT-1 established the **pre-train then fine-tune** paradigm that would define NLP for the next decade. Published by OpenAI in June 2018, four months before BERT, it demonstrated that a large decoder-only Transformer trained on unsupervised language modeling could transfer to diverse supervised tasks with minimal architectural modification.
 
-While BERT would surpass GPT-1's scores two months later, GPT-1 planted the seed for GPT-2, GPT-3, and ChatGPT. More importantly, it made the foundational architectural choice that has proven most consequential: the **decoder-only Transformer**, trained autoregressively. Every frontier language model today — GPT-4, Claude, LLaMA, Gemini, Mistral — descends from this paper's architectural blueprint.
+While BERT would surpass GPT-1's scores two months later, GPT-1 planted the seed for GPT-2, GPT-3, and ChatGPT. More importantly, it made the foundational architectural choice that has proven most consequential: the **decoder-only Transformer**, trained autoregressively. Every frontier language model today (GPT-4, Claude, LLaMA, Gemini, Mistral) descends from this paper's architectural blueprint.
 
 ---
 
@@ -45,7 +45,7 @@ Two fundamental challenges:
 
 ## 5. Why Previous Methods Failed
 
-**Shallow architectures:** Word2Vec and GloVe produce fixed embeddings — the same "bank" regardless of context. They can't learn the compositional semantics required for complex NLP tasks.
+**Shallow architectures:** Word2Vec and GloVe produce fixed embeddings, the same "bank" regardless of context. They can't learn the compositional semantics required for complex NLP tasks.
 
 **Feature-based approach:** ELMo generates contextual representations but the model is frozen. The downstream task model can't leverage the full depth of the representation through gradient flow.
 
@@ -57,11 +57,11 @@ Two fundamental challenges:
 
 **Two-stage training framework:**
 
-**Stage 1 — Unsupervised Pre-training (Language Modeling):**
+**Stage 1: Unsupervised Pre-training (Language Modeling):**
 Train a multi-layer Transformer decoder on a large text corpus to predict the next token:
 $$L_1(\mathcal{U}) = \sum_i \log P(u_i | u_{i-k}, \dots, u_{i-1}; \Theta)$$
 
-**Stage 2 — Supervised Fine-tuning:**
+**Stage 2: Supervised Fine-tuning:**
 Add a simple linear classification head on top of the final Transformer layer's output at the last token. Minimize:
 $$L_2(\mathcal{C}) = \sum_{(x,y)} \log P(y | x^1, \dots, x^m)$$
 
@@ -77,7 +77,7 @@ $$L_3(\mathcal{C}) = L_2(\mathcal{C}) + \lambda \cdot L_1(\mathcal{C})$$
 
 ## 7. Architecture Breakdown
 
-GPT-1 is a 12-layer Transformer **decoder** (masked self-attention only — no cross-attention):
+GPT-1 is a 12-layer Transformer **decoder** (masked self-attention only: no cross-attention):
 
 | Component | Value |
 |:---|:---|
@@ -170,13 +170,13 @@ GPT-1 was evaluated on 12 tasks across 4 categories:
 
 - **The input transformation trick is the paper's most practical contribution.** By defining simple text delimiters (`[Start]`, `[Delim]`, `[Extract]`) and adapting the task input into a token sequence, you can apply the same pre-trained model to classification, entailment, similarity, and multiple-choice tasks with zero architectural changes.
 - **Auxiliary LM loss ($\lambda=0.5$) consistently improves fine-tuning.** Keeping the LM objective alive during fine-tuning prevents catastrophic forgetting of the pre-trained knowledge.
-- **BPE tokenization over word-level tokenization.** BPE subword units handle rare words and morphological variations without an OOV problem — this tokenization approach became universal (GPT-2 extended it; LLaMA's SentencePiece is equivalent).
+- **BPE tokenization over word-level tokenization.** BPE subword units handle rare words and morphological variations without an OOV problem, this tokenization approach became universal (GPT-2 extended it; LLaMA's SentencePiece is equivalent).
 
 ---
 
 ## 14. Limitations
 
-- **Unidirectional context.** The causal mask means GPT-1 can't see right context — demonstrably worse than BERT on many understanding tasks requiring bidirectional comprehension.
+- **Unidirectional context.** The causal mask means GPT-1 can't see right context, demonstrably worse than BERT on many understanding tasks requiring bidirectional comprehension.
 - **117M parameters.** This was large in 2018 but small by GPT-3 standards (175B). Most of GPT-1's fine-tuning gains are within ~2% of task-specific models trained from scratch.
 - **BooksCorpus only.** 800M words is tiny. GPT-2 would show that scale of pre-training data is the primary lever.
 - **Fixed context window (512 tokens).** Long documents must be truncated.
@@ -197,9 +197,9 @@ GPT-1 was evaluated on 12 tasks across 4 categories:
 
 ## 16. Related Architectures
 
-- [GPT-1 Architecture](/architectures/gpt-1) — full original decoder-only breakdown
-- [Transformer](/architectures/transformer) — base architecture
-- [BERT](/architectures/bert) — bidirectional encoder counterpart
+- [GPT-1 Architecture](/architectures/gpt-1): full original decoder-only breakdown
+- [Transformer](/architectures/transformer): base architecture
+- [BERT](/architectures/bert): bidirectional encoder counterpart
 
 ---
 

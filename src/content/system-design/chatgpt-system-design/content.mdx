@@ -20,7 +20,7 @@ Design a conversational LLM product serving 100M+ users. This case covers the fu
 Client ⇄ API Gateway ⇄ Router
                         ├→ Moderation (parallel)
                         └→ Inference Scheduler
-                              ├→ GPU Pod (model A) — continuous batching
+                              ├→ GPU Pod (model A) - continuous batching
                               ├→ GPU Pod (model B)
                               └→ KV-Cache (per-conversation)
         Conversation Store (Postgres + object storage)
@@ -33,7 +33,7 @@ A single LLM request can occupy a multi-GPU server for seconds. Naive request-pe
 
 ### Continuous Batching
 
-Don't wait for a batch to fully finish — as soon as one sequence completes, swap a queued request into its slot. This raises GPU utilization from ~10% to 70%+.
+Don't wait for a batch to fully finish, as soon as one sequence completes, swap a queued request into its slot. This raises GPU utilization from ~10% to 70%+.
 
 ### KV-Cache
 
@@ -49,7 +49,7 @@ Route by query complexity: a classifier sends simple queries to a small model, h
 
 ## Streaming
 
-Tokens stream over **Server-Sent Events** — chosen over WebSockets because the flow is one-directional, plays well with HTTP infrastructure, and reconnects trivially.
+Tokens stream over **Server-Sent Events**: chosen over WebSockets because the flow is one-directional, plays well with HTTP infrastructure, and reconnects trivially.
 
 ## Conversation State
 
@@ -60,5 +60,5 @@ Tokens stream over **Server-Sent Events** — chosen over WebSockets because the
 ## Interview Discussion Points
 
 1. How do you handle a conversation longer than the context window?
-2. Where do you place moderation — pre-generation, post-generation, or streamed? What are the latency tradeoffs?
+2. Where do you place moderation: pre-generation, post-generation, or streamed? What are the latency tradeoffs?
 3. How does speculative decoding change the latency/cost picture?

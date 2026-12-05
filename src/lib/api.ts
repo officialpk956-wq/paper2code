@@ -8,7 +8,7 @@ const REQUEST_TIMEOUT_MS = 15000;
 // default 15s limit aborted client-side while the server was still working.
 export const SANDBOX_REQUEST_TIMEOUT_MS = 150000;
 
-const TIMEOUT_MESSAGE = 'Request timed out — check your connection and try again';
+const TIMEOUT_MESSAGE = 'Request timed out. Check your connection and try again';
 
 export class ApiTimeoutError extends Error {
   constructor(message = TIMEOUT_MESSAGE) {

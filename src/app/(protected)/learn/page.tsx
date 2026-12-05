@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
+import { withSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { CURRICULUM } from '@/data/content/curriculum';
 import StaggerList from '@/components/StaggerList';
-import TiltCard from '@/components/TiltCard';
 import { MotionDiv } from '@/components/anim/MotionDiv';
 import { Reveal } from '@/components/anim';
-import { AuthGuard } from '@/components/AuthGuard';
 import { PageSummary } from '@/components/PageSummary';
 
-export const metadata: Metadata = {
-  title: `Curriculum — ${CURRICULUM.length} ML Learning Domains | paper2code`,
+export const metadata: Metadata = withSeo('/learn', {
+  title: `Curriculum: ${CURRICULUM.length} ML Learning Domains | paper2code`,
   description: `A structured path from basics to advanced ML research, across ${CURRICULUM.length} domains from mathematics to production deployment.`,
-};
+});
 
 export default function LearnPage() {
   return (
@@ -20,12 +19,11 @@ export default function LearnPage() {
       title="Curriculum"
       description={`A structured path from basics to advanced research, across ${CURRICULUM.length} domains.`}
     />
-    <AuthGuard>
     <div className="min-h-screen bg-transparent text-white p-8">
       <div className="max-w-6xl mx-auto">
         <Reveal className="mb-8">
           <h1 className="text-[26px] font-bold text-white mb-2">Curriculum</h1>
-          <p className="text-[13px] text-[#A3A3A3]">
+          <p className="text-[13px] text-[#B3AEA8]">
             A structured path from basics to advanced research.
           </p>
         </Reveal>
@@ -39,34 +37,34 @@ export default function LearnPage() {
             const expertCount = domain.topics.filter(t => t.level === 'Expert').length;
 
             return (
-              <TiltCard key={domain.slug} className="relative h-full">
+              <div key={domain.slug} className="relative h-full">
                 <Link 
                   href={`/learn/${domain.slug}`}
-                  className="bg-[#111111] border border-[#262626] rounded-xl p-5 hover:border-[#60A5FA]/40 transition-colors flex flex-col h-full block"
+                  className="bg-[#262421] border border-[#383530] rounded-xl p-5 hover:border-[#D4825E]/40 transition-colors flex flex-col h-full block"
                 >
-                  <div className="text-[11px] font-semibold text-[#60A5FA] mb-2 uppercase tracking-wider">
+                  <div className="text-[11px] font-semibold text-[#D4825E] mb-2 uppercase tracking-wider">
                     Domain {domain.number}
                   </div>
                   <h2 className="text-[18px] font-bold text-white mb-4 leading-tight">{domain.name}</h2>
                   <div className="mt-auto">
                     <div className="flex justify-between items-end mb-2">
-                      <span className="text-[12px] font-medium text-[#A3A3A3]">{topicCount} Topics</span>
+                      <span className="text-[12px] font-medium text-[#B3AEA8]">{topicCount} Topics</span>
                     </div>
                     
                     {/* 4-segment level bar */}
                     <div className="flex gap-1 h-1.5 w-full">
                       {topicCount > 0 ? (
                         <>
-                          <MotionDiv className="h-full bg-[#4ADE80] rounded-l-sm" initial={{ width: 0 }} whileInView={{ width: `${(beginnerCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0 * 0.08 }} title={`Beginner: ${beginnerCount}`} />
-                          <MotionDiv className="h-full bg-[#FACC15]" initial={{ width: 0 }} whileInView={{ width: `${(intermediateCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 1 * 0.08 }} title={`Intermediate: ${intermediateCount}`} />
-                          <MotionDiv className="h-full bg-[#F87171]" initial={{ width: 0 }} whileInView={{ width: `${(advancedCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 2 * 0.08 }} title={`Advanced: ${advancedCount}`} />
-                          <MotionDiv className="h-full bg-[#A78BFA] rounded-r-sm" initial={{ width: 0 }} whileInView={{ width: `${(expertCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 3 * 0.08 }} title={`Expert: ${expertCount}`} />
+                          <MotionDiv className="h-full bg-[#7DB37D] rounded-l-sm" initial={{ width: 0 }} whileInView={{ width: `${(beginnerCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0 * 0.08 }} title={`Beginner: ${beginnerCount}`} />
+                          <MotionDiv className="h-full bg-[#D2A64A]" initial={{ width: 0 }} whileInView={{ width: `${(intermediateCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 1 * 0.08 }} title={`Intermediate: ${intermediateCount}`} />
+                          <MotionDiv className="h-full bg-[#CF6F66]" initial={{ width: 0 }} whileInView={{ width: `${(advancedCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 2 * 0.08 }} title={`Advanced: ${advancedCount}`} />
+                          <MotionDiv className="h-full bg-[#D4825E] rounded-r-sm" initial={{ width: 0 }} whileInView={{ width: `${(expertCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 3 * 0.08 }} title={`Expert: ${expertCount}`} />
                         </>
                       ) : (
-                        <div className="h-full w-full bg-[#262626] rounded-sm" />
+                        <div className="h-full w-full bg-[#383530] rounded-sm" />
                       )}
                     </div>
-                    <div className="flex justify-between text-[10px] text-[#525252] mt-1">
+                    <div className="flex justify-between text-[10px] text-[#787269] mt-1">
                       <span>Beg</span>
                       <span>Int</span>
                       <span>Adv</span>
@@ -74,19 +72,18 @@ export default function LearnPage() {
                     </div>
                   </div>
                 </Link>
-              </TiltCard>
+              </div>
             );
           })}
         </StaggerList>
 
         {CURRICULUM.length === 0 && (
-          <div className="py-20 text-center text-[#525252] border border-[#262626] border-dashed rounded-xl">
+          <div className="py-20 text-center text-[#787269] border border-[#383530] border-dashed rounded-xl">
             No results found.
           </div>
         )}
       </div>
     </div>
-    </AuthGuard>
     </>
   );
 }

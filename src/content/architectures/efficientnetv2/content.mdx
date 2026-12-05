@@ -1,6 +1,6 @@
 # EfficientNetV2
 ## 1. Overview
-EfficientNetV2, introduced by Mingxing Tan and Quoc V. Le at Google Research in 2021, is a major upgrade to the profoundly successful EfficientNet architecture. The original EfficientNet (2019) revolutionized CNNs by introducing "Compound Scaling"—a mathematical rule for scaling up a network's depth, width, and resolution simultaneously to achieve state-of-the-art accuracy with significantly fewer parameters. However, the original EfficientNet suffered from extremely slow training times and high memory usage, largely due to its heavy reliance on high-resolution images and depthwise separable convolutions in the early layers.
+EfficientNetV2, introduced by Mingxing Tan and Quoc V. Le at Google Research in 2021, is a major upgrade to the profoundly successful EfficientNet architecture. The original EfficientNet (2019) revolutionized CNNs by introducing "Compound Scaling", a mathematical rule for scaling up a network's depth, width, and resolution simultaneously to achieve state-of-the-art accuracy with significantly fewer parameters. However, the original EfficientNet suffered from extremely slow training times and high memory usage, largely due to its heavy reliance on high-resolution images and depthwise separable convolutions in the early layers.
 
 EfficientNetV2 solves these practical training bottlenecks. By utilizing a modernized Neural Architecture Search (NAS) that jointly optimizes for accuracy, parameter count, and *training speed*, the authors discovered that standard dense convolutions are actually faster than depthwise convolutions in the early stages of a network. This led to the introduction of the **Fused-MBConv** block. Furthermore, EfficientNetV2 introduces **Progressive Learning**: dynamically increasing both the image resolution and the regularization strength (dropout/data augmentation) as training progresses. The combination of the Fused-MBConv architecture and Progressive Learning allows EfficientNetV2 to train up to 4x faster and become up to 6.8x smaller than original EfficientNets, while achieving even higher accuracy on ImageNet.
 
@@ -213,7 +213,7 @@ However, by 2021, the landscape was already shifting. Vision Transformers (ViTs)
 **A2:** A standard MBConv block uses a $1 \times 1$ expansion convolution followed by a $3 \times 3$ depthwise convolution. A Fused-MBConv merges these two operations into a single, standard $3 \times 3$ dense convolution. While this mathematically increases the FLOP count, it is significantly faster in real-world wall-clock time in early layers because dense convolutions fully utilize the parallel matrix-multiply units of modern hardware, whereas fragmented depthwise operations are memory-bound.
 
 **Q3: Describe the core concept of Progressive Learning used in EfficientNetV2.**
-**A3:** Progressive Learning aims to drastically speed up training by starting with small image resolutions and gradually increasing the resolution as training progresses. To prevent the network from overfitting the larger capacity later in training, Progressive Learning couples the image size with regularization strength—as the image size increases, the strength of Dropout, Mixup, and RandAugment is simultaneously and dynamically increased.
+**A3:** Progressive Learning aims to drastically speed up training by starting with small image resolutions and gradually increasing the resolution as training progresses. To prevent the network from overfitting the larger capacity later in training, Progressive Learning couples the image size with regularization strength, as the image size increases, the strength of Dropout, Mixup, and RandAugment is simultaneously and dynamically increased.
 
 **Q4: Why does EfficientNetV2 still use standard MBConv (Depthwise Separable) blocks in the later stages of the network?**
 **A4:** In the later stages of a CNN, the spatial dimensions are small (e.g., $7 \times 7$), but the channel counts are massive (e.g., 1024). In these deep layers, the parameter savings and FLOP reduction of depthwise separable convolutions are enormous. Applying a Fused-MBConv (dense $3 \times 3$ convolution) on 1024 channels would cause the parameter count to explode, erasing the efficiency gains of the architecture.
@@ -222,10 +222,10 @@ However, by 2021, the landscape was already shifting. Vision Transformers (ViTs)
 **A5:** In V1, NAS was heavily focused on optimizing for high accuracy and low FLOPs. In V2, the authors redesigned the NAS reward function to jointly optimize for accuracy, parameter efficiency, and actual *training speed* on hardware accelerators. This hardware-aware reward signal is what led the NAS agent to discover that Fused-MBConv blocks were optimal for the early layers.
 
 ## 14. Related Papers
-*   **EfficientNetV2: Smaller Models and Faster Training** (Tan & Le, 2021) — The primary paper.
-*   **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks** (Tan & Le, 2019) — The V1 predecessor that introduced compound scaling.
-*   **Fixing the train-test resolution discrepancy** (Touvron et al., 2019) — A foundational paper that explored the relationship between image resolution and regularization, heavily inspiring Progressive Learning.
+*   **EfficientNetV2: Smaller Models and Faster Training** (Tan & Le, 2021), The primary paper.
+*   **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks** (Tan & Le, 2019), The V1 predecessor that introduced compound scaling.
+*   **Fixing the train-test resolution discrepancy** (Touvron et al., 2019), A foundational paper that explored the relationship between image resolution and regularization, heavily inspiring Progressive Learning.
 
 ## 15. Further Reading
-*   [Google AI Blog: EfficientNetV2](https://blog.research.google/2021/09/toward-fast-and-accurate-neural.html) — The official Google Research summary of the architecture and training pipeline.
-*   PyTorch Image Models (timm) Documentation — A great resource for seeing how Progressive Learning and Mixup are implemented in modern training loops.
+*   [Google AI Blog: EfficientNetV2](https://blog.research.google/2021/09/toward-fast-and-accurate-neural.html): The official Google Research summary of the architecture and training pipeline.
+*   PyTorch Image Models (timm) Documentation: A great resource for seeing how Progressive Learning and Mixup are implemented in modern training loops.

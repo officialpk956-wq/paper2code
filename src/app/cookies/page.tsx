@@ -3,7 +3,7 @@ import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { LEGAL } from '@/lib/legal';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy — paper2code',
+  title: 'Cookie Policy | paper2code',
   description: 'How paper2code uses cookies and browser storage.',
 };
 
@@ -15,8 +15,8 @@ export default function CookiesPage() {
     >
       <LegalSection heading="What we store">
         <ul className="list-disc space-y-1.5 pl-5">
-          <li><span className="text-white">Essential authentication</span> — when you sign in, we store access and refresh tokens in your browser&apos;s local storage so you stay logged in between visits. Without these, the service cannot keep you signed in.</li>
-          <li><span className="text-white">Preferences</span> — small values that remember your interface choices and in-progress work (such as unsaved code in an editor).</li>
+          <li><span className="text-white">Essential authentication</span>: when you sign in, we store access and refresh tokens in your browser&apos;s local storage so you stay logged in between visits. Without these, the service cannot keep you signed in.</li>
+          <li><span className="text-white">Preferences</span>: small values that remember your interface choices and in-progress work (such as unsaved code in an editor).</li>
         </ul>
         <p>These are stored locally in your browser and are sent to our servers only when needed to authenticate your requests.</p>
       </LegalSection>
@@ -30,7 +30,7 @@ export default function CookiesPage() {
       </LegalSection>
 
       <LegalSection heading="Changes">
-        <p>We may update this policy as the service evolves. Material changes will be reflected in the effective date above. For more on how we handle your data overall, see our <a href="/privacy" className="text-[#A78BFA] hover:underline">Privacy Policy</a>.</p>
+        <p>We may update this policy as the service evolves. Material changes will be reflected in the effective date above. For more on how we handle your data overall, see our <a href="/privacy" className="text-[#D4825E] hover:underline">Privacy Policy</a>.</p>
       </LegalSection>
     </LegalPageLayout>
   );

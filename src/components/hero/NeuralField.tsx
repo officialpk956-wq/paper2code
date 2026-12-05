@@ -12,7 +12,7 @@ const FIELD_RADIUS = 9;
 /**
  * Full-bleed neural-network particle field for the hero background.
  * Renders nothing (and does no WebGL work) if the user prefers reduced
- * motion or the browser has no WebGL context — the caller's existing
+ * motion or the browser has no WebGL context - the caller's existing
  * gradient glow behind it serves as the fallback in both cases.
  */
 export function NeuralField() {
@@ -33,7 +33,7 @@ export function NeuralField() {
       try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       } catch {
-        return; // no WebGL support — DOM fallback (hero glow) stays visible
+        return; // no WebGL support - DOM fallback (hero glow) stays visible
       }
 
       const scene = new THREE.Scene();
@@ -61,7 +61,7 @@ export function NeuralField() {
       const particleGeo = new THREE.BufferGeometry();
       particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const particleMat = new THREE.PointsMaterial({
-        color: 0x00e5ff,
+        color: 0xd4825e,
         size: 0.09,
         transparent: true,
         opacity: 0.85,
@@ -72,7 +72,7 @@ export function NeuralField() {
       const points = new THREE.Points(particleGeo, particleMat);
       group.add(points);
 
-      // static connection lines between nearby particles — computed once
+      // static connection lines between nearby particles - computed once
       const linePositions: number[] = [];
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         for (let j = i + 1; j < PARTICLE_COUNT; j++) {
@@ -91,7 +91,7 @@ export function NeuralField() {
       const lineGeo = new THREE.BufferGeometry();
       lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
       const lineMat = new THREE.LineBasicMaterial({
-        color: 0x7c5cff,
+        color: 0xd4825e,
         transparent: true,
         opacity: 0.12,
       });

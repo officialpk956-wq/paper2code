@@ -95,7 +95,7 @@ function normalizePaperMeta(payload: unknown): PaperMeta | null {
     authors: normalizeAuthors(metadata.authors),
     year: year ?? null,
     abstract: plain(optionalString(metadata.abstract) ?? 'No abstract is available for this paper yet.'),
-    color: optionalString(metadata.color) ?? '#A78BFA',
+    color: optionalString(metadata.color) ?? '#D4825E',
     archSlug: optionalString(metadata.archSlug) ?? optionalString(metadata.arch_slug),
     archName: optionalString(metadata.archName) ?? optionalString(metadata.arch_name),
     contributions: normalizeContributions(payload, metadata),
@@ -212,34 +212,34 @@ function EvidencePanel({ evidence, title = 'Evidence', legacyLabels = false }: {
   const hasCitations = items.some(([, item]) => item.status === 'cited');
 
   return (
-    <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
+    <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="text-[13px] font-semibold text-white">{title}</div>
-        <span className="text-[10px] text-[#737373]">Verified quotes only</span>
+        <span className="text-[10px] text-[#8D877C]">Verified quotes only</span>
       </div>
       {!hasCitations && (
-        <p className="mb-3 text-[12px] leading-relaxed text-[#FACC15]">
-          No verified citations — values were inferred from the model&apos;s reading of the paper.
+        <p className="mb-3 text-[12px] leading-relaxed text-[#D2A64A]">
+          No verified citations: values were inferred from the model&apos;s reading of the paper.
         </p>
       )}
       {items.length > 0 && (
-        <div className="space-y-2 text-[11px] text-[#A3A3A3]">
+        <div className="space-y-2 text-[11px] text-[#B3AEA8]">
           {items.map(([field, item]) => (
-            <div key={field} className="rounded bg-[#1A1A1A] px-3 py-2.5">
+            <div key={field} className="rounded bg-[#2D2B28] px-3 py-2.5">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-white font-medium">{field}</span>
-                {item.value !== undefined && <span className="font-mono text-[#D4D4D4]">= {String(item.value)}</span>}
-                <span className={'rounded-full px-2 py-0.5 text-[10px] font-semibold ' +
-                  (item.status === 'cited' ? 'bg-[#4ADE80]/10 text-[#4ADE80]' : 'bg-[#FACC15]/10 text-[#FACC15]')}>
+                {item.value !== undefined && <span className="font-mono text-[#E4DDD4]">= {String(item.value)}</span>}
+                <span className={'rounded px-2 py-0.5 text-[10px] font-semibold ' +
+                  (item.status === 'cited' ? 'bg-[#7DB37D]/10 text-[#7DB37D]' : 'bg-[#D2A64A]/10 text-[#D2A64A]')}>
                   {legacyLabels && item.status === 'cited'
                     ? `Cited${item.pages && item.pages.length > 0 ? ` (page ${item.pages.join(', ')})` : ''}`
                     : item.status === 'cited' ? 'cited' : 'inferred'}
                 </span>
               </div>
               {item.status === 'cited' && item.pages && item.pages.length > 0 && (
-                <div className="mt-1 text-[#737373]">Page {item.pages.join(', ')}</div>
+                <div className="mt-1 text-[#8D877C]">Page {item.pages.join(', ')}</div>
               )}
-              {item.status === 'cited' && item.quote && <p className="mt-1.5 italic text-[#A3A3A3]">“{item.quote}”</p>}
+              {item.status === 'cited' && item.quote && <p className="mt-1.5 italic text-[#B3AEA8]">“{item.quote}”</p>}
             </div>
           ))}
         </div>
@@ -257,9 +257,9 @@ function GenerationPanel({ report, codeSource }: { report: VerificationReport | 
     : [];
 
   return (
-    <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
+    <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
       <div className="text-[13px] font-semibold text-white mb-3">Generation</div>
-      <div className="grid gap-2 text-[12px] text-[#A3A3A3] sm:grid-cols-3">
+      <div className="grid gap-2 text-[12px] text-[#B3AEA8] sm:grid-cols-3">
         <div>Attempts: <span className="text-white">{totalAttempts} / 3</span></div>
         <div>Source: <span className="text-white">{codeSource || 'unavailable'}</span></div>
         <div>Fidelity: <span className="text-white">{typeof fidelity?.score === 'number' ? `${Math.round(fidelity.score * 100)}%` : 'unavailable'}</span></div>
@@ -269,34 +269,34 @@ function GenerationPanel({ report, codeSource }: { report: VerificationReport | 
           {attempts.map((attempt, index) => {
             const attemptError = attempt.error ?? attempt.report?.error;
             return (
-              <div key={`${attempt.attempt ?? index}-${attempt.code_source ?? 'unknown'}`} className="rounded bg-[#1A1A1A] px-3 py-2 text-[11px] text-[#A3A3A3]">
+              <div key={`${attempt.attempt ?? index}-${attempt.code_source ?? 'unknown'}`} className="rounded bg-[#2D2B28] px-3 py-2 text-[11px] text-[#B3AEA8]">
                 Attempt {attempt.attempt ?? index + 1}{attempt.code_source ? ` · ${attempt.code_source}` : ''}
-                {attemptError ? <div className="mt-1 text-[#F87171]">{attemptError}</div> : <div className="mt-1 text-[#4ADE80]">No reported error</div>}
+                {attemptError ? <div className="mt-1 text-[#CF6F66]">{attemptError}</div> : <div className="mt-1 text-[#7DB37D]">No reported error</div>}
               </div>
             );
           })}
         </div>
       )}
-      {failedChecks.length > 0 && <div className="mt-3 text-[11px] text-[#FACC15]">Fidelity mismatches: {failedChecks.join(', ')}</div>}
-      {Array.isArray(fidelity?.mismatches) && fidelity.mismatches.length > 0 && <div className="mt-1 text-[11px] text-[#A3A3A3]">{fidelity.mismatches.join(' · ')}</div>}
+      {failedChecks.length > 0 && <div className="mt-3 text-[11px] text-[#D2A64A]">Fidelity mismatches: {failedChecks.join(', ')}</div>}
+      {Array.isArray(fidelity?.mismatches) && fidelity.mismatches.length > 0 && <div className="mt-1 text-[11px] text-[#B3AEA8]">{fidelity.mismatches.join(' · ')}</div>}
     </div>
   );
 }
 
 function ChunkPanel({ chunks, textSource }: { chunks: PaperChunk[]; textSource?: string }) {
   return (
-    <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
+    <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="text-[13px] font-semibold text-white">Retrieved source chunks</div>
-        {textSource && <span className="text-[10px] uppercase tracking-wide text-[#A3A3A3]">Text source: {textSource}</span>}
+        {textSource && <span className="text-[10px] uppercase tracking-wide text-[#B3AEA8]">Text source: {textSource}</span>}
       </div>
-      {textSource === 'ocr' && <p className="mb-3 text-[12px] text-[#FACC15]">OCR&apos;d text can be noisier than the original PDF text layer.</p>}
-      {chunks.length === 0 ? <p className="text-[12px] text-[#737373]">No persisted source chunks are available for this paper.</p> : (
+      {textSource === 'ocr' && <p className="mb-3 text-[12px] text-[#D2A64A]">OCR&apos;d text can be noisier than the original PDF text layer.</p>}
+      {chunks.length === 0 ? <p className="text-[12px] text-[#8D877C]">No persisted source chunks are available for this paper.</p> : (
         <div className="space-y-2">
           {chunks.slice(0, 12).map((chunk, index) => (
-            <div key={chunk.id ?? index} className="rounded bg-[#1A1A1A] px-3 py-2.5 text-[11px] text-[#A3A3A3]">
+            <div key={chunk.id ?? index} className="rounded bg-[#2D2B28] px-3 py-2.5 text-[11px] text-[#B3AEA8]">
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#A78BFA]/10 px-2 py-0.5 text-[#C4B5FD]">{chunk.chunk_type || 'text'}</span>
+                <span className="rounded bg-[#D4825E]/10 px-2 py-0.5 text-[#E8A98C]">{chunk.chunk_type || 'text'}</span>
                 {chunk.section && <span>{chunk.section}</span>}
                 {chunk.page != null && <span>Page {chunk.page}</span>}
               </div>
@@ -362,7 +362,7 @@ const DEFAULT_CHALLENGES: Challenge[] = [
 ];
 
 const DIFF_COLOR: Record<string, string> = {
-  Easy: 'text-[#4ADE80]', Medium: 'text-[#FACC15]', Hard: 'text-[#F87171]',
+  Easy: 'text-[#7DB37D]', Medium: 'text-[#D2A64A]', Hard: 'text-[#CF6F66]',
 };
 
 const FLAGSHIP_TITLE_WORDS: Record<string, string> = {
@@ -613,9 +613,9 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
     return (
       <div className="flex flex-col bg-transparent text-white p-8" style={{ height: 'calc(100vh - 56px)' }}>
         <div className="animate-pulse space-y-4">
-          <div className="h-4 bg-[#262626] rounded w-1/4" />
-          <div className="h-8 bg-[#262626] rounded w-1/2" />
-          <div className="h-4 bg-[#262626] rounded w-1/3" />
+          <div className="h-4 bg-[#383530] rounded w-1/4" />
+          <div className="h-8 bg-[#383530] rounded w-1/2" />
+          <div className="h-4 bg-[#383530] rounded w-1/3" />
         </div>
       </div>
     );
@@ -625,12 +625,12 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 bg-transparent p-8 text-center text-white" style={{ height: 'calc(100vh - 56px)' }}>
         <h1 className="text-lg font-semibold">Paper workspace unavailable</h1>
-        <p className="max-w-lg text-sm leading-relaxed text-[#A3A3A3]">
+        <p className="max-w-lg text-sm leading-relaxed text-[#B3AEA8]">
           {error
             ? `We couldn't load this paper workspace: ${error}`
             : 'No paper data is available for this workspace yet.'}
         </p>
-        <Link href="/papers" className="mt-2 rounded-lg border border-[#262626] px-4 py-2 text-sm text-[#A3A3A3] hover:text-white">
+        <Link href="/papers" className="mt-2 rounded-lg border border-[#383530] px-4 py-2 text-sm text-[#B3AEA8] hover:text-white">
           Back to papers
         </Link>
       </div>
@@ -643,18 +643,18 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
   return (
     <div className="flex flex-col bg-transparent text-white" style={{ height: 'calc(100vh - 56px)' }}>
       {/* HEADER */}
-      <div className="border-b border-[#1A1A1A] bg-[#0A0A0A] px-6 py-4 flex-shrink-0">
+      <div className="border-b border-[#2D2B28] bg-[#211F1C] px-6 py-4 flex-shrink-0">
         {error && (
-          <div className="mb-4 bg-red-500/10 border border-red-500/20 px-4 py-2 text-xs text-red-500 rounded">
+          <div className="mb-4 bg-[#CF6F66]/10 border border-[#CF6F66]/20 px-4 py-2 text-xs text-[#CF6F66] rounded">
             Could not load data ({error})
           </div>
         )}
-        <Link href="/papers" className="inline-flex items-center gap-1 text-[11px] text-[#525252] hover:text-white mb-3">← Research Hub</Link>
+        <Link href="/papers" className="inline-flex items-center gap-1 text-[11px] text-[#787269] hover:text-white mb-3">← Research Hub</Link>
         <div className="flex items-start justify-between">
           <div>
             <div className="h-0.5 w-8 rounded-full mb-2" style={{ backgroundColor: meta.color }} />
             <h1 className="text-[18px] font-bold text-white leading-tight max-w-2xl">{meta.title}</h1>
-            <div className="text-[12px] text-[#525252] mt-1">
+            <div className="text-[12px] text-[#787269] mt-1">
               {meta.authors}{meta.year ? ` · ${meta.year}` : ''}
             </div>
             {(() => {
@@ -671,12 +671,12 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
               return (
                 <div className="mt-3 flex gap-2">
                   <Link href="/papers?tab=library"
-                    className="inline-flex items-center gap-1.5 text-[11px] font-medium rounded-full px-2.5 py-0.5 border border-[#2E4436] bg-[#1A1A1A] text-[#A3A3A3] hover:text-white hover:border-[#525252]">
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium rounded px-2.5 py-0.5 border border-[#38523E] bg-[#2D2B28] text-[#B3AEA8] hover:text-white hover:border-[#787269]">
                     View in Library →
                   </Link>
                   {archEntry && (
                     <Link href={`/architectures/${archEntry.slug}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium rounded-full px-2.5 py-0.5 border"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-medium rounded px-2.5 py-0.5 border"
                       style={{ color: meta.color, borderColor: meta.color + '40', backgroundColor: meta.color + '10' }}>
                       Architecture: {archEntry.name} →
                     </Link>
@@ -692,7 +692,7 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
           {TAB_LIST.map(t => (
             <button key={t.id} type="button" onClick={() => setTab(t.id)}
               className={'px-3 py-1.5 text-[12px] rounded-md transition-colors ' +
-                (tab === t.id ? 'bg-[#1A1A1A] text-white font-semibold' : 'text-[#525252] hover:text-white')}>
+                (tab === t.id ? 'bg-[#2D2B28] text-white font-semibold' : 'text-[#787269] hover:text-white')}>
               {t.label}
             </button>
           ))}
@@ -702,8 +702,8 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
       {/* BODY */}
       <div className="flex-1 overflow-y-auto p-6 relative">
         {tabLoading && (
-          <div className="absolute inset-0 bg-[#0A120D]/50 z-10 flex items-center justify-center">
-            <div className="animate-pulse bg-[#111111] border border-[#262626] p-4 rounded-xl text-sm">Loading...</div>
+          <div className="absolute inset-0 bg-[#24221F]/50 z-10 flex items-center justify-center">
+            <div className="animate-pulse bg-[#262421] border border-[#383530] p-4 rounded-xl text-sm">Loading...</div>
           </div>
         )}
 
@@ -715,14 +715,14 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
                 <ArchDiagramView slug={archSlug} />
               </div>
             )}
-            <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
+            <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
               <div className="text-[13px] font-semibold text-white mb-3">Abstract</div>
-              <p className="text-[13px] leading-relaxed text-[#A3A3A3]">{meta.abstract}</p>
+              <p className="text-[13px] leading-relaxed text-[#B3AEA8]">{meta.abstract}</p>
             </div>
             {meta.contributions && meta.contributions.length > 0 && (
-              <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
+              <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
                 <div className="text-[13px] font-semibold text-white mb-3">Key Contributions</div>
-                <ul className="space-y-2 text-[13px] text-[#A3A3A3]">
+                <ul className="space-y-2 text-[13px] text-[#B3AEA8]">
                   {meta.contributions.map((c: string) => (
                     <li key={c} className="flex gap-2">
                       <span style={{ color: meta.color }}>→</span> {c}
@@ -738,28 +738,28 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
         )}
 
         {tab === 'graph' && graphData?.status === 'processing' && (
-          <div className="flex flex-col items-center justify-center h-full text-[#A3A3A3] text-sm">
-            <div className="animate-spin mb-4 border-2 border-t-[#A78BFA] border-r-transparent border-b-transparent border-l-transparent rounded-full w-8 h-8" />
+          <div className="flex flex-col items-center justify-center h-full text-[#B3AEA8] text-sm">
+            <div className="animate-spin mb-4 border-2 border-t-[#D4825E] border-r-transparent border-b-transparent border-l-transparent rounded-full w-8 h-8" />
             Still processing...
-            <div className="w-64 bg-[#111111] rounded-full h-2 mt-4 overflow-hidden">
-              <div className="bg-[#A78BFA] h-full rounded-full animate-pulse w-1/2"></div>
+            <div className="w-64 bg-[#262421] rounded-full h-2 mt-4 overflow-hidden">
+              <div className="bg-[#D4825E] h-full rounded-full animate-pulse w-1/2"></div>
             </div>
           </div>
         )}
         {tab === 'graph' && graphData?.status !== 'processing' && graphData?.nodes && (
-          <div className="rounded-xl border border-[#262626] bg-[#111111] p-4" style={{ height: 520 }}>
+          <div className="rounded-xl border border-[#383530] bg-[#262421] p-4" style={{ height: 520 }}>
             <div className="text-[13px] font-semibold text-white mb-4">Concept Graph</div>
             <svg viewBox="0 0 600 480" className="w-full h-[440px]">
               {graphData.edges?.map((edge: GraphEdge) => {
                 const na = graphData.nodes?.find((n: GraphNode) => n.id === edge.source);
                 const nb = graphData.nodes?.find((n: GraphNode) => n.id === edge.target);
                 if (!na || !nb) return null;
-                return <line key={edge.source + edge.target} x1={na.x || Math.random()*500} y1={na.y || Math.random()*400} x2={nb.x || Math.random()*500} y2={nb.y || Math.random()*400} stroke="#262626" strokeWidth={1.5} />;
+                return <line key={edge.source + edge.target} x1={na.x || Math.random()*500} y1={na.y || Math.random()*400} x2={nb.x || Math.random()*500} y2={nb.y || Math.random()*400} stroke="#383530" strokeWidth={1.5} />;
               })}
               {graphData.nodes?.map((n: GraphNode) => {
                 const nx = n.x || (Math.random() * 400 + 100);
                 const ny = n.y || (Math.random() * 300 + 100);
-                const color = n.color || '#A78BFA';
+                const color = n.color || '#D4825E';
                 return (
                   <g key={n.id}>
                     <circle cx={nx} cy={ny} r={36} fill={color + '18'} stroke={color + '60'} strokeWidth={1.5} />
@@ -774,31 +774,31 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
         )}
 
         {(tab === 'blueprint' || tab === 'executable') && notGenerated[tab] && (
-          <div className="rounded-xl border border-[#262626] bg-[#111111] p-6 text-sm text-[#A3A3A3]">
+          <div className="rounded-xl border border-[#383530] bg-[#262421] p-6 text-sm text-[#B3AEA8]">
             No {tab === 'blueprint' ? 'blueprint' : 'executable code'} has been generated for this library paper.
             Upload a PDF in the Research Hub to generate one.
           </div>
         )}
         {tab === 'blueprint' && blueprintData?.status === 'processing' && (
-          <div className="flex flex-col items-center justify-center h-full text-[#A3A3A3] text-sm">
-            <div className="animate-spin mb-4 border-2 border-t-[#A78BFA] border-r-transparent border-b-transparent border-l-transparent rounded-full w-8 h-8" />
+          <div className="flex flex-col items-center justify-center h-full text-[#B3AEA8] text-sm">
+            <div className="animate-spin mb-4 border-2 border-t-[#D4825E] border-r-transparent border-b-transparent border-l-transparent rounded-full w-8 h-8" />
             Still processing...
           </div>
         )}
         {tab === 'blueprint' && blueprintData?.status !== 'processing' && blueprintData?.components && (
-          <div className="rounded-xl border border-[#262626] bg-[#111111] p-6">
-            <div className="flex items-center justify-between border-b border-[#1A1A1A] pb-4 mb-4">
+          <div className="rounded-xl border border-[#383530] bg-[#262421] p-6">
+            <div className="flex items-center justify-between border-b border-[#2D2B28] pb-4 mb-4">
               <div className="text-[13px] font-semibold text-white">Architecture Blueprint</div>
               {blueprintData.confidence_score !== undefined && blueprintData.confidence_score < 0.70 && (
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EF4444]/12 text-[#F87171] text-[11px] font-semibold border border-[#EF4444]/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] animate-pulse" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#CF6F66]/12 text-[#CF6F66] text-[11px] font-semibold border border-[#CF6F66]/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#CF6F66] animate-pulse" />
                   Approximate match ({Math.round(blueprintData.confidence_score * 100)}% confidence)
                 </div>
               )}
             </div>
-            <div className="text-sm text-[#A3A3A3]">
+            <div className="text-sm text-[#B3AEA8]">
               {blueprintData.components?.map((c: BlueprintComponent) => (
-                <div key={c.name} className="mb-2 p-2 bg-[#1A1A1A] rounded">
+                <div key={c.name} className="mb-2 p-2 bg-[#2D2B28] rounded">
                   <span className="font-semibold">{c.name}</span>: {describeComponent(c)}
                 </div>
               ))}
@@ -807,41 +807,41 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
         )}
 
         {tab === 'executable' && executableData?.status === 'processing' && (
-          <div className="flex flex-col items-center justify-center h-full text-[#A3A3A3] text-sm">
-            <div className="animate-spin mb-4 border-2 border-t-[#A78BFA] border-r-transparent border-b-transparent border-l-transparent rounded-full w-8 h-8" />
+          <div className="flex flex-col items-center justify-center h-full text-[#B3AEA8] text-sm">
+            <div className="animate-spin mb-4 border-2 border-t-[#D4825E] border-r-transparent border-b-transparent border-l-transparent rounded-full w-8 h-8" />
             Still processing...
           </div>
         )}
         {tab === 'executable' && executableData?.status !== 'processing' && executableData?.code && (
-          <div className="rounded-xl border border-[#262626] bg-[#0A0A0A] overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#1A1A1A] px-4 py-2.5">
+          <div className="rounded-xl border border-[#383530] bg-[#211F1C] overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#2D2B28] px-4 py-2.5">
               <div>
                 <div className="text-[13px] font-semibold text-white">implementation.{executableData.language === 'python' ? 'py' : 'txt'}</div>
                 <div className={'mt-1 text-[10px] font-semibold uppercase tracking-wide ' +
-                  (executableData.verification_report?.passed ? 'text-[#4ADE80]' : 'text-[#FACC15]')}>
+                  (executableData.verification_report?.passed ? 'text-[#7DB37D]' : 'text-[#D2A64A]')}>
                   {executableData.verification_report?.passed ? 'Phase 1 verified' : (executableData.status || 'Needs review')}
                 </div>
               </div>
-              <button type="button" onClick={runGeneratedCode} disabled={generatedRunState === 'running'} className="text-[12px] px-3 py-1 rounded-lg bg-[#A78BFA] disabled:opacity-50 text-black font-semibold hover:brightness-110">
+              <button type="button" onClick={runGeneratedCode} disabled={generatedRunState === 'running'} className="text-[12px] px-3 py-1 rounded-lg bg-[#D4825E] disabled:opacity-50 text-black font-semibold hover:bg-[#E8A98C]">
                 {generatedRunState === 'running' ? 'Running…' : 'Run'}
               </button>
             </div>
             {executableData.verification_report && (
-              <div className="border-b border-[#1A1A1A] px-4 py-3 text-[11px] text-[#A3A3A3]">
+              <div className="border-b border-[#2D2B28] px-4 py-3 text-[11px] text-[#B3AEA8]">
                 {executableData.verification_report.entrypoint_class && <span className="mr-4">Entrypoint: <span className="text-white">{executableData.verification_report.entrypoint_class}</span></span>}
                 {executableData.verification_report.input_shape && executableData.verification_report.output_shape && (
                   <span>Shape: <span className="text-white">({executableData.verification_report.input_shape.join(', ')}) → ({executableData.verification_report.output_shape.join(', ')})</span></span>
                 )}
                 {(executableData.verification_report.error || executableData.last_generation_error) && (
-                  <div className="mt-2 text-[#F87171]">{executableData.verification_report.error || executableData.last_generation_error}</div>
+                  <div className="mt-2 text-[#CF6F66]">{executableData.verification_report.error || executableData.last_generation_error}</div>
                 )}
               </div>
             )}
-            <pre className="p-4 text-[12px] text-[#A3A3A3] overflow-x-auto leading-relaxed font-mono whitespace-pre-wrap">
+            <pre className="p-4 text-[12px] text-[#B3AEA8] overflow-x-auto leading-relaxed font-mono whitespace-pre-wrap">
               {executableData.code}
             </pre>
             {generatedRunOutput && (
-              <pre className={'border-t border-[#1A1A1A] p-4 text-[12px] whitespace-pre-wrap ' + (generatedRunState === 'passed' ? 'text-[#4ADE80]' : 'text-[#F87171]')}>
+              <pre className={'border-t border-[#2D2B28] p-4 text-[12px] whitespace-pre-wrap ' + (generatedRunState === 'passed' ? 'text-[#7DB37D]' : 'text-[#CF6F66]')}>
                 {generatedRunOutput}
               </pre>
             )}
@@ -856,18 +856,18 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
 
         {tab === 'challenges' && (
           <div className="space-y-3 max-w-2xl">
-            <div className="text-[12px] text-[#525252] mb-4">
+            <div className="text-[12px] text-[#787269] mb-4">
               Coding challenges derived from <span className="text-white">{meta.title}</span>
             </div>
             {challenges.map(p => (
-              <div key={p.num} className="flex items-center justify-between rounded-xl border border-[#262626] bg-[#111111] px-4 py-3">
+              <div key={p.num} className="flex items-center justify-between rounded-xl border border-[#383530] bg-[#262421] px-4 py-3">
                 <div>
-                  <span className="text-[11px] text-[#525252] mr-2">{p.num}</span>
+                  <span className="text-[11px] text-[#787269] mr-2">{p.num}</span>
                   <span className="text-[14px] font-semibold text-white">{p.title}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={DIFF_COLOR[p.difficulty] + ' text-[12px]'}>{p.difficulty}</span>
-                  <Link href={p.href} className="text-[12px] px-3 py-1 rounded-lg bg-[#A78BFA] text-black font-semibold hover:brightness-110">
+                  <Link href={p.href} className="text-[12px] px-3 py-1 rounded-lg bg-[#D4825E] text-black font-semibold hover:bg-[#E8A98C]">
                     Solve →
                   </Link>
                 </div>
@@ -878,15 +878,15 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
 
         {tab === 'tutor' && (
           <div className="flex flex-col gap-3 max-w-2xl h-[480px]">
-            <div className="flex-1 overflow-y-auto space-y-3 rounded-xl border border-[#262626] bg-[#111111] p-4">
+            <div className="flex-1 overflow-y-auto space-y-3 rounded-xl border border-[#383530] bg-[#262421] p-4">
               {chat.map((msg, i) => (
                 <div key={i} className={msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
                   <div className={'max-w-[80%] rounded-xl px-4 py-2.5 text-[13px] leading-relaxed ' +
-                    (msg.role === 'user' ? 'bg-[#A78BFA] text-black font-medium' : 'bg-[#1A1A1A] text-[#A3A3A3]')}>
+                    (msg.role === 'user' ? 'bg-[#D4825E] text-black font-medium' : 'bg-[#2D2B28] text-[#B3AEA8]')}>
                     {msg.role === 'user' ? (
                       msg.text
                     ) : (
-                      <div className="[&_p]:mb-2 [&_p:last-child]:mb-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1 [&_strong]:text-white [&_code]:text-[#A78BFA]">
+                      <div className="[&_p]:mb-2 [&_p:last-child]:mb-0 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1 [&_strong]:text-white [&_code]:text-[#D4825E]">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.text}</ReactMarkdown>
                       </div>
                     )}
@@ -895,10 +895,10 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
               ))}
               {tutorLoading && (
                 <div className="flex justify-start">
-                  <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-[13px] bg-[#1A1A1A] text-[#A3A3A3] flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-[#525252] rounded-full animate-bounce" />
-                    <div className="w-1.5 h-1.5 bg-[#525252] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }} />
-                    <div className="w-1.5 h-1.5 bg-[#525252] rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
+                  <div className="max-w-[80%] rounded-xl px-4 py-2.5 text-[13px] bg-[#2D2B28] text-[#B3AEA8] flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 bg-[#787269] rounded-full animate-bounce" />
+                    <div className="w-1.5 h-1.5 bg-[#787269] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }} />
+                    <div className="w-1.5 h-1.5 bg-[#787269] rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
                   </div>
                 </div>
               )}
@@ -908,9 +908,9 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
                 onKeyDown={e => e.key === 'Enter' && sendMessage()}
                 placeholder="Ask about this paper..."
                 disabled={tutorLoading}
-                className="flex-1 bg-[#111111] border border-[#262626] rounded-xl px-4 py-2.5 text-[13px] text-white placeholder:text-[#525252] outline-none focus:border-[#A78BFA]" />
+                className="flex-1 bg-[#262421] border border-[#383530] rounded-xl px-4 py-2.5 text-[13px] text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E]" />
               <button onClick={sendMessage} disabled={tutorLoading}
-                className="px-4 py-2.5 rounded-xl bg-[#A78BFA] text-black text-[13px] font-semibold hover:brightness-110 disabled:opacity-50">Send</button>
+                className="px-4 py-2.5 rounded-xl bg-[#D4825E] text-black text-[13px] font-semibold hover:bg-[#E8A98C] disabled:opacity-50">Send</button>
             </div>
           </div>
         )}
@@ -918,12 +918,12 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
         {tab === 'implement' && (
           <div className="flex h-full gap-4">
             {/* Left Pane: Editor */}
-            <div className="flex flex-col w-[60%] h-full rounded-xl border border-[#262626] bg-[#0A0A0A] overflow-hidden">
-              <div className="flex flex-col border-b border-[#1A1A1A] px-4 py-3">
+            <div className="flex flex-col w-[60%] h-full rounded-xl border border-[#383530] bg-[#211F1C] overflow-hidden">
+              <div className="flex flex-col border-b border-[#2D2B28] px-4 py-3">
                 <div className="text-[14px] font-bold text-white">Implement {meta.title}</div>
-                <div className="text-[12px] text-[#A3A3A3] mt-1">Starter code generated from the architecture graph. Edit freely.</div>
+                <div className="text-[12px] text-[#B3AEA8] mt-1">Starter code generated from the architecture graph. Edit freely.</div>
                 {implData?.status === "no_graph" && (
-                  <div className="mt-2 bg-[#F59E0B]/10 border border-[#F59E0B]/20 text-[#F59E0B] px-3 py-2 text-[12px] rounded-lg">
+                  <div className="mt-2 bg-[#D2A64A]/10 border border-[#D2A64A]/20 text-[#D2A64A] px-3 py-2 text-[12px] rounded-lg">
                     No architecture graph available for this paper. Upload the paper PDF to extract architecture data.
                   </div>
                 )}
@@ -943,10 +943,10 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
                   }}
                 />
               </div>
-              <div className="border-t border-[#1A1A1A] p-3 flex items-center justify-between">
+              <div className="border-t border-[#2D2B28] p-3 flex items-center justify-between">
                 <Link
                   href={`/papers/${id}/implement`}
-                  className="text-[12px] px-4 py-2 rounded-lg bg-[#A78BFA] text-black font-semibold hover:brightness-110"
+                  className="text-[12px] px-4 py-2 rounded-lg bg-[#D4825E] text-black font-semibold hover:bg-[#E8A98C]"
                 >
                   Start Guided Implementation →
                 </Link>
@@ -956,40 +956,40 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
 
             {/* Right Pane: Shape Hints & Layer Guide */}
             <div className="flex flex-col w-[40%] h-full overflow-y-auto space-y-4">
-              <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
-                <div className="text-[10px] uppercase font-bold text-[#A78BFA] tracking-wider mb-4">Tensor Shapes</div>
+              <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
+                <div className="text-[10px] uppercase font-bold text-[#D4825E] tracking-wider mb-4">Tensor Shapes</div>
                 {implData?.shapes && Object.keys(implData.shapes).length > 0 ? (
                   <div className="space-y-2">
                     {Object.entries(implData.shapes).map(([nodeId, shape]) => {
                       const inStr = Array.isArray(shape.input) ? `(${shape.input.join(', ')})` : String(shape.input);
                       const outStr = Array.isArray(shape.output) ? `(${shape.output.join(', ')})` : String(shape.output);
                       return (
-                        <div key={nodeId} className="flex flex-col py-1 border-b border-[#1A1A1A] last:border-0">
+                        <div key={nodeId} className="flex flex-col py-1 border-b border-[#2D2B28] last:border-0">
                           <span className="text-[11px] font-semibold text-white mb-1">{nodeId}</span>
-                          <span className="text-[11px] font-mono text-[#A3A3A3]">{inStr} → {outStr}</span>
+                          <span className="text-[11px] font-mono text-[#B3AEA8]">{inStr} → {outStr}</span>
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="text-[12px] text-[#525252]">No shape information available.</div>
+                  <div className="text-[12px] text-[#787269]">No shape information available.</div>
                 )}
               </div>
 
-              <div className="rounded-xl border border-[#262626] bg-[#111111] p-5">
-                <div className="text-[10px] uppercase font-bold text-[#A78BFA] tracking-wider mb-4">Layer Guide</div>
+              <div className="rounded-xl border border-[#383530] bg-[#262421] p-5">
+                <div className="text-[10px] uppercase font-bold text-[#D4825E] tracking-wider mb-4">Layer Guide</div>
                 {implData?.layer_docs && Object.keys(implData.layer_docs).length > 0 ? (
                   <div className="space-y-4">
                     {Object.entries(implData.layer_docs).map(([nodeId, doc]) => (
-                      <div key={nodeId} className="flex flex-col pb-3 border-b border-[#1A1A1A] last:border-0 last:pb-0">
-                        <span className="text-[12px] font-semibold text-[#D4D4D4] mb-1">{nodeId}</span>
-                        <span className="text-[11px] leading-relaxed text-[#525252]">{doc.summary}</span>
-                        {doc.use_case && <span className="text-[11px] leading-relaxed text-[#525252] italic mt-1">Use case: {doc.use_case}</span>}
+                      <div key={nodeId} className="flex flex-col pb-3 border-b border-[#2D2B28] last:border-0 last:pb-0">
+                        <span className="text-[12px] font-semibold text-[#E4DDD4] mb-1">{nodeId}</span>
+                        <span className="text-[11px] leading-relaxed text-[#787269]">{doc.summary}</span>
+                        {doc.use_case && <span className="text-[11px] leading-relaxed text-[#787269] italic mt-1">Use case: {doc.use_case}</span>}
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-[12px] text-[#525252]">No layer documentation available.</div>
+                  <div className="text-[12px] text-[#787269]">No layer documentation available.</div>
                 )}
               </div>
             </div>

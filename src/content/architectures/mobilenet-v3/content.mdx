@@ -61,7 +61,7 @@ Input Image (224 x 224 x 3)
 [ Conv2d 1x1 (Classifier) ]
   - 1000 channels
 ```
-*(Notice the heterogeneous architecture—expansion sizes fluctuate wildly, filter sizes alternate between $3 \times 3$ and $5 \times 5$, and SE blocks are placed sporadically. This is the hallmark of a NAS-designed network).*
+*(Notice the heterogeneous architecture: expansion sizes fluctuate wildly, filter sizes alternate between $3 \times 3$ and $5 \times 5$, and SE blocks are placed sporadically. This is the hallmark of a NAS-designed network).*
 
 ## 5. Layer-by-Layer Breakdown
 The core block is an upgraded version of the MobileNet v2 Inverted Residual.
@@ -240,10 +240,10 @@ Following MobileNetV3, the EfficientNet family took this concept even further, f
 **A5:** The standard SE block uses a Sigmoid activation to generate the final attention weights (between 0 and 1) for the channels. For the same latency reasons that led to Hard-Swish, MobileNetV3 replaces this Sigmoid with a "Hard-Sigmoid" approximation (based on ReLU6). Additionally, V3 fixes the reduction ratio in the SE block to be relative to the expansion size rather than the input size.
 
 ## 14. Related Papers
-*   **Searching for MobileNetV3** (Howard et al., 2019) — The primary paper.
-*   **MnasNet: Platform-Aware Neural Architecture Search for Mobile** (Tan et al., 2019) — The NAS methodology that generated the V3 architecture.
-*   **Searching for Activation Functions** (Ramachandran et al., 2017) — The paper that discovered the Swish activation function.
+*   **Searching for MobileNetV3** (Howard et al., 2019): The primary paper.
+*   **MnasNet: Platform-Aware Neural Architecture Search for Mobile** (Tan et al., 2019), The NAS methodology that generated the V3 architecture.
+*   **Searching for Activation Functions** (Ramachandran et al., 2017): The paper that discovered the Swish activation function.
 
 ## 15. Further Reading
-*   [NetAdapt: Platform-Aware Neural Network Adaptation for Mobile Applications](https://arxiv.org/abs/1804.03230) — Learn how the algorithm mathematically pruned the channels in MobileNetV3.
-*   PyTorch Documentation on `nn.Hardswish` — See how this custom activation function is implemented natively in modern frameworks.
+*   [NetAdapt: Platform-Aware Neural Network Adaptation for Mobile Applications](https://arxiv.org/abs/1804.03230), Learn how the algorithm mathematically pruned the channels in MobileNetV3.
+*   PyTorch Documentation on `nn.Hardswish`: See how this custom activation function is implemented natively in modern frameworks.

@@ -101,13 +101,13 @@ where $\epsilon = 0.2$ is the clipping hyperparameter.
 ### 2. Analysis of the Pessimistic Minimum & Case Breakdown
 The $\min(\cdot)$ operator takes the **pessimistic lower bound** (worst-case estimate) of the unclipped and clipped objectives:
 
-#### Case 1: Positive Advantage ($\hat{A}_t > 0$) — The action was BETTER than average
+#### Case 1: Positive Advantage ($\hat{A}_t > 0$), The action was BETTER than average
 - Increasing $r_t(\theta)$ increases the objective.
 - When $r_t(\theta) > 1 + \epsilon$, the clipped term becomes $(1 + \epsilon) \hat{A}_t$.
 - The $\min(\cdot)$ operator clamps the objective: $\min(r_t \hat{A}_t, (1+\epsilon) \hat{A}_t) = (1+\epsilon) \hat{A}_t$.
 - **Effect:** The gradient becomes ZERO when $r_t > 1 + \epsilon$. The policy is NOT rewarded for moving further away from $\pi_{\theta_{\text{old}}}$.
 
-#### Case 2: Negative Advantage ($\hat{A}_t < 0$) — The action was WORSE than average
+#### Case 2: Negative Advantage ($\hat{A}_t < 0$), The action was WORSE than average
 - Decreasing $r_t(\theta)$ increases the objective (makes loss less negative).
 - When $r_t(\theta) < 1 - \epsilon$, the clipped term becomes $(1 - \epsilon) \hat{A}_t$.
 - The $\min(\cdot)$ operator clamps the objective: $\min(r_t \hat{A}_t, (1-\epsilon) \hat{A}_t) = r_t \hat{A}_t$ if $r_t$ went up, but if $r_t$ drops below $1-\epsilon$, the minimum prevents over-penalizing.

@@ -64,12 +64,12 @@ function saveProgress(id: string, completed: Set<number>) {
 
 function PassCelebration() {
   const dots = [
-    { x: -28, y: -24, color: '#4ADE80' },
-    { x:  28, y: -24, color: '#A78BFA' },
-    { x: -32, y:   8, color: '#00E5FF' },
-    { x:  32, y:   8, color: '#FACC15' },
-    { x:   0, y: -32, color: '#4ADE80' },
-    { x:   0, y:  20, color: '#A78BFA' },
+    { x: -28, y: -24, color: '#7DB37D' },
+    { x:  28, y: -24, color: '#D4825E' },
+    { x: -32, y:   8, color: '#D4825E' },
+    { x:  32, y:   8, color: '#D2A64A' },
+    { x:   0, y: -32, color: '#7DB37D' },
+    { x:   0, y:  20, color: '#D4825E' },
   ]
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -238,13 +238,13 @@ export default function ImplementClient({ id }: { id: string }) {
 
     return (
 
-      <div className="flex items-center justify-center h-screen bg-[#0A0A0A] text-white">
+      <div className="flex items-center justify-center h-screen bg-[#211F1C] text-white">
 
         <div className="text-center">
 
-          <div className="text-[#525252] text-sm mb-4">No guided implementation available for this paper yet.</div>
+          <div className="text-[#787269] text-sm mb-4">No guided implementation available for this paper yet.</div>
 
-          <Link href={`/papers/${id}`} className="text-[#A78BFA] text-sm hover:underline">← Back to Paper</Link>
+          <Link href={`/papers/${id}`} className="text-[#D4825E] text-sm hover:underline">← Back to Paper</Link>
 
         </div>
 
@@ -258,7 +258,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
   const paperTitle = paperMeta?.title ?? impl.paperTitle;
 
-  const accentColor = paperMeta?.color ?? '#A78BFA';
+  const accentColor = paperMeta?.color ?? '#D4825E';
 
   const isUnlocked = (idx: number) => idx === 0 || completed.has(idx - 1);
 
@@ -270,7 +270,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
     if (idx === stepIdx) return '→';
 
-    if (!isUnlocked(idx)) return '🔒';
+    if (!isUnlocked(idx)) return '-';
 
     return String(idx + 1);
 
@@ -280,15 +280,15 @@ export default function ImplementClient({ id }: { id: string }) {
 
   const consoleColor: Record<RunState, string> = {
 
-    idle: '#525252',
+    idle: '#787269',
 
-    running: '#FACC15',
+    running: '#D2A64A',
 
-    passed: '#4ADE80',
+    passed: '#7DB37D',
 
-    failed: '#F87171',
+    failed: '#CF6F66',
 
-    error: '#F87171',
+    error: '#CF6F66',
 
   };
 
@@ -296,15 +296,15 @@ export default function ImplementClient({ id }: { id: string }) {
 
   return (
 
-    <div className="flex flex-col bg-[#0A0A0A] text-white" style={{ height: '100vh' }}>
+    <div className="flex flex-col bg-[#211F1C] text-white" style={{ height: '100vh' }}>
 
       {/* Top bar */}
 
-      <div className="flex-shrink-0 border-b border-[#1A1A1A] bg-[#0A0A0A] px-6 py-3 flex items-center justify-between">
+      <div className="flex-shrink-0 border-b border-[#2D2B28] bg-[#211F1C] px-6 py-3 flex items-center justify-between">
 
         <div className="flex items-center gap-4">
 
-          <Link href={`/papers/${id}`} className="text-[11px] text-[#525252] hover:text-white">← {paperTitle}</Link>
+          <Link href={`/papers/${id}`} className="text-[11px] text-[#787269] hover:text-white">← {paperTitle}</Link>
 
           <div className="h-0.5 w-6 rounded-full" style={{ backgroundColor: accentColor }} />
 
@@ -312,7 +312,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
         </div>
 
-        <div className="text-[11px] text-[#525252]">
+        <div className="text-[11px] text-[#787269]">
 
           {completed.size}/{impl.totalSteps} steps complete
 
@@ -322,7 +322,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
 
 
-      <p className="shrink-0 px-6 py-2 text-xs text-[#A3A3A3]">Saved only in this browser: step completion. It is not synced to your account; clearing browser data removes it, and others using this browser can see it.</p>
+      <p className="shrink-0 px-6 py-2 text-xs text-[#B3AEA8]">Saved only in this browser: step completion. It is not synced to your account; clearing browser data removes it, and others using this browser can see it.</p>
 
       {/* Body: 3 columns */}
 
@@ -330,7 +330,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
         {/* Column 1: Step sidebar */}
 
-        <div className="w-[200px] flex-shrink-0 border-r border-[#1A1A1A] overflow-y-auto py-4">
+        <div className="w-[200px] flex-shrink-0 border-r border-[#2D2B28] overflow-y-auto py-4">
 
           {impl.steps.map((step, idx) => {
 
@@ -362,21 +362,21 @@ export default function ImplementClient({ id }: { id: string }) {
 
                 className={
 
-                  'w-full text-left px-4 py-3 text-[12px] border-l-2 transition-colors ' +
+                  'w-full text-left px-4 py-3 text-[12px] transition-colors ' +
 
                   (active
 
-                    ? 'border-l-[#A78BFA] bg-[#1A1A1A] text-white'
+                    ? 'bg-[#2D2B28] text-white font-semibold'
 
                     : done
 
-                    ? 'border-l-[#4ADE80] text-[#4ADE80] hover:bg-[#111111]'
+                    ? 'text-[#7DB37D] hover:bg-[#262421]'
 
                     : unlocked
 
-                    ? 'border-l-transparent text-[#A3A3A3] hover:bg-[#111111] hover:text-white'
+                    ? 'text-[#B3AEA8] hover:bg-[#262421] hover:text-white'
 
-                    : 'border-l-transparent text-[#3A3A3A] cursor-not-allowed')
+                    : 'text-[#4B4741] cursor-not-allowed')
 
                 }
 
@@ -436,9 +436,9 @@ export default function ImplementClient({ id }: { id: string }) {
 
             {/* Console */}
 
-            <div className="flex-shrink-0 border-t border-[#1A1A1A] bg-[#0A0A0A]" style={{ height: 160 }}>
+            <div className="flex-shrink-0 border-t border-[#2D2B28] bg-[#211F1C]" style={{ height: 160 }}>
 
-              <div className="relative flex items-center justify-between px-4 py-2 border-b border-[#1A1A1A]">
+              <div className="relative flex items-center justify-between px-4 py-2 border-b border-[#2D2B28]">
                 <AnimatePresence>
                   {runState === 'passed' && <PassCelebration key="celebrate" />}
                 </AnimatePresence>
@@ -477,7 +477,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
                       }}
 
-                      className="text-[12px] px-3 py-1 rounded-lg bg-[#4ADE80] text-black font-semibold hover:brightness-110"
+                      className="text-[12px] px-3 py-1 rounded-lg bg-[#7DB37D] text-black font-semibold hover:bg-[#93C29F]"
 
                     >
 
@@ -489,7 +489,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
                   {runState === 'passed' && stepIdx === impl.steps.length - 1 && (
 
-                    <span className="text-[12px] text-[#4ADE80] font-semibold">Implementation complete!</span>
+                    <span className="text-[12px] text-[#7DB37D] font-semibold">Implementation complete!</span>
 
                   )}
 
@@ -499,7 +499,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
                     disabled={runState === 'running'}
 
-                    className="text-[12px] px-4 py-1 rounded-lg bg-[#A78BFA] text-black font-semibold hover:brightness-110 disabled:opacity-50"
+                    className="text-[12px] px-4 py-1 rounded-lg bg-[#D4825E] text-black font-semibold hover:bg-[#E8A98C] disabled:opacity-50"
 
                   >
 
@@ -511,7 +511,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
               </div>
 
-              <pre className="px-4 py-2 text-[12px] font-mono text-[#A3A3A3] overflow-auto h-[112px] whitespace-pre-wrap">
+              <pre className="px-4 py-2 text-[12px] font-mono text-[#B3AEA8] overflow-auto h-[112px] whitespace-pre-wrap">
 
                 {stdout || (runState === 'idle' ? 'Press Run or Cmd+Enter to execute' : '')}
 
@@ -529,7 +529,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
         {currentStep && (
 
-          <div className="w-[280px] flex-shrink-0 border-l border-[#1A1A1A] overflow-y-auto p-5 space-y-5">
+          <div className="w-[280px] flex-shrink-0 border-l border-[#2D2B28] overflow-y-auto p-5 space-y-5">
 
             <div>
 
@@ -541,7 +541,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
               <div className="text-[14px] font-bold text-white mb-3">{currentStep.title}</div>
 
-              <p className="text-[12px] leading-relaxed text-[#A3A3A3]">{currentStep.description}</p>
+              <p className="text-[12px] leading-relaxed text-[#B3AEA8]">{currentStep.description}</p>
 
             </div>
 
@@ -551,13 +551,13 @@ export default function ImplementClient({ id }: { id: string }) {
 
               <div>
 
-                <div className="text-[10px] uppercase font-bold text-[#525252] tracking-wider mb-2">Concepts</div>
+                <div className="text-[10px] uppercase font-bold text-[#787269] tracking-wider mb-2">Concepts</div>
 
                 <div className="flex flex-wrap gap-1">
 
                   {currentStep.concepts.map(c => (
 
-                    <span key={c} className="text-[11px] px-2 py-0.5 rounded-full bg-[#1A1A1A] border border-[#262626] text-[#A3A3A3]">
+                    <span key={c} className="text-[11px] px-2 py-0.5 rounded bg-[#2D2B28] border border-[#383530] text-[#B3AEA8]">
 
                       {c}
 
@@ -575,7 +575,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
             <div>
 
-              <div className="text-[10px] uppercase font-bold text-[#525252] tracking-wider mb-2">Hints</div>
+              <div className="text-[10px] uppercase font-bold text-[#787269] tracking-wider mb-2">Hints</div>
 
               <div className="space-y-2">
 
@@ -585,7 +585,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
                     {showHint >= i ? (
 
-                      <div className="text-[12px] text-[#A3A3A3] bg-[#1A1A1A] rounded-lg px-3 py-2">{hint}</div>
+                      <div className="text-[12px] text-[#B3AEA8] bg-[#2D2B28] rounded-lg px-3 py-2">{hint}</div>
 
                     ) : (
 
@@ -593,7 +593,7 @@ export default function ImplementClient({ id }: { id: string }) {
 
                         onClick={() => setShowHint(i)}
 
-                        className="text-[12px] text-[#525252] hover:text-[#A78BFA] underline"
+                        className="text-[12px] text-[#787269] hover:text-[#D4825E] underline"
 
                       >
 
@@ -613,9 +613,9 @@ export default function ImplementClient({ id }: { id: string }) {
 
 
 
-            <div className="pt-4 border-t border-[#1A1A1A]">
+            <div className="pt-4 border-t border-[#2D2B28]">
 
-              <Link href={`/papers/${id}`} className="text-[12px] text-[#525252] hover:text-white">
+              <Link href={`/papers/${id}`} className="text-[12px] text-[#787269] hover:text-white">
 
                 ← Back to {paperTitle}
 

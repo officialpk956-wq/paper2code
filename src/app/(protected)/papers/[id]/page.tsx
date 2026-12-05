@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import { withSeo, NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
 import { getMdxContent, getMethodology } from '@/lib/mdx';
 import MdxRenderer from '@/components/MdxRenderer';
 import MethodologyTrack from '@/components/paper/MethodologyTrack';
@@ -14,6 +14,7 @@ import { PAPERS } from '@/data/content/papers';
 import { FLAGSHIP_META } from '@/data/flagship-papers';
 import { AuthGuard } from '@/components/AuthGuard';
 import { PageSummary } from '@/components/PageSummary';
+import { Icon } from '@/components/ui/Icon';
 
 // PAPERS (the 200-paper library) and FLAGSHIP_META (the 6 curated workspace
 // papers) use different slug spellings for overlapping papers, so a real
@@ -41,9 +42,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return {
       title: 'Paper Workspace | paper2code',
       description: 'Upload and analyze any ML paper: extract its architecture, generate runnable code, and get AI tutoring.',
+      ...NOINDEX,
     };
   }
-  return { title: `${info.title} — Paper Deep Dive | paper2code`, description: info.description.slice(0, 155) };
+  const meta = { title: `${info.title}: Paper Deep Dive | paper2code`, description: info.description.slice(0, 155) };
+  // Only papers with MDX render publicly; the rest is the sign-in-gated workspace.
+  return getMdxContent('papers', canonicalId) ? withSeo(`/papers/${canonicalId}`, meta) : { ...meta, ...NOINDEX };
 }
 
 function getPaperMethodology(id: string) {
@@ -73,15 +77,14 @@ export default async function PaperWorkspacePage({ params }: { params: Promise<{
     return (
       <>
         {info && <PageSummary eyebrow="Paper" title={info.title} description={info.description} />}
-        <AuthGuard>
         <div className="min-h-screen bg-transparent text-white overflow-y-auto">
           <div className="max-w-4xl mx-auto p-12">
-            <Link href="/papers?tab=library" className="text-[#A3A3A3] hover:text-white text-[13px] flex items-center gap-1.5 mb-6 transition-colors inline-flex">
-              <ArrowLeft size={16} /> Back to Library
+            <Link href="/papers?tab=library" className="text-[#B3AEA8] hover:text-white text-[13px] flex items-center gap-1.5 mb-6 transition-colors inline-flex">
+              <Icon name="arrow-left" size={16} /> Back to Library
             </Link>
             {archSlug && (
               <Reveal className="mb-10">
-                <div className="text-[11px] font-bold text-[#A3A3A3] uppercase tracking-wider mb-4">
+                <div className="text-[11px] font-bold text-[#B3AEA8] uppercase tracking-wider mb-4">
                   Architecture
                 </div>
                 <ArchDiagramView slug={archSlug} />
@@ -95,7 +98,6 @@ export default async function PaperWorkspacePage({ params }: { params: Promise<{
             <MdxRenderer source={mdxContent} />
           </div>
         </div>
-        </AuthGuard>
       </>
     );
   }

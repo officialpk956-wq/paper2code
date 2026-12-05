@@ -2,12 +2,13 @@
 
 import { useState, useCallback, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Share2, Check, Loader2, Search } from 'lucide-react';
 import { formatParams, formatFlops, saveGraph, fetchGraph, matchNodes, dataPath } from '@/lib/model-viz-api';
 import type { ParsedGraph, ParsedNode } from '@/lib/model-viz-api';
 import UploadZone from '@/components/model-viz/UploadZone';
 import GraphCanvas from '@/components/model-viz/GraphCanvas';
 import InspectPanel from '@/components/model-viz/InspectPanel';
+import { Icon } from '@/components/ui/Icon';
+import { Spinner } from '@/components/ui/Spinner';
 
 // ── inner page (needs useSearchParams → must be inside <Suspense>) ────────────
 
@@ -126,7 +127,7 @@ function ModelVizContent() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0a0a0a',
+          background: '#211F1C',
           overflowY: 'auto',
         }}
       >
@@ -143,7 +144,7 @@ function ModelVizContent() {
         height: 'calc(100vh - 56px)',
         display: 'flex',
         flexDirection: 'column',
-        background: '#0a0a0a',
+        background: '#211F1C',
         overflow: 'hidden',
       }}
     >
@@ -155,7 +156,7 @@ function ModelVizContent() {
           alignItems: 'center',
           gap: 12,
           padding: '0 16px',
-          borderBottom: '1px solid #1a1a1a',
+          borderBottom: '1px solid #2D2B28',
           flexShrink: 0,
         }}
       >
@@ -164,7 +165,7 @@ function ModelVizContent() {
           style={{
             fontSize: 13,
             fontWeight: 600,
-            color: '#f5f5f5',
+            color: '#F0EDE7',
             maxWidth: 220,
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -179,11 +180,11 @@ function ModelVizContent() {
           style={{
             fontSize: 9,
             fontFamily: 'monospace',
-            color: modelFormat === 'pytorch' ? '#f97316' : '#A78BFA',
-            background: modelFormat === 'pytorch' ? 'rgba(249,115,22,0.1)' : 'rgba(167,139,250,0.1)',
-            border: `1px solid ${modelFormat === 'pytorch' ? 'rgba(249,115,22,0.2)' : 'rgba(167,139,250,0.2)'}`,
+            color: modelFormat === 'pytorch' ? '#C1844E' : '#D4825E',
+            background: modelFormat === 'pytorch' ? 'rgba(193,132,78,0.1)' : 'rgba(212,130,94,0.1)',
+            border: `1px solid ${modelFormat === 'pytorch' ? 'rgba(193,132,78,0.2)' : 'rgba(212,130,94,0.2)'}`,
             padding: '2px 8px',
-            borderRadius: 4,
+            borderRadius: 2,
             letterSpacing: '0.06em',
             textTransform: 'uppercase',
           }}
@@ -207,16 +208,16 @@ function ModelVizContent() {
         )}
 
         {/* Node search — highlights matches, dims the rest */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#111', border: '1px solid #2a2a2a', borderRadius: 6, padding: '3px 8px' }}>
-          <Search size={12} style={{ color: '#525252', flexShrink: 0 }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#262421', border: '1px solid #3B3833', borderRadius: 3, padding: '3px 8px' }}>
+          <Icon name="search" size={12} style={{ color: '#787269', flexShrink: 0 }} />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search layers…"
-            style={{ background: 'none', border: 'none', outline: 'none', color: '#e5e5e5', fontSize: 11, width: 120 }}
+            style={{ background: 'none', border: 'none', outline: 'none', color: '#EBE6E0', fontSize: 11, width: 120 }}
           />
           {searchMatches && (
-            <span style={{ fontSize: 10, color: searchMatches.size ? '#A78BFA' : '#737373', flexShrink: 0 }}>
+            <span style={{ fontSize: 10, color: searchMatches.size ? '#D4825E' : '#8D877C', flexShrink: 0 }}>
               {searchMatches.size}
             </span>
           )}
@@ -229,11 +230,11 @@ function ModelVizContent() {
             title={`${graph.meta.grouped_nodes ?? 0} nodes across ${graph.meta.motif_count ?? 0} repeated block type(s)`}
             style={{
               fontSize: 11,
-              color: grouping ? '#0a0a0a' : '#a3a3a3',
-              background: grouping ? '#A78BFA' : 'none',
-              border: `1px solid ${grouping ? '#A78BFA' : '#2a2a2a'}`,
+              color: grouping ? '#211F1C' : '#B3AEA8',
+              background: grouping ? '#D4825E' : 'none',
+              border: `1px solid ${grouping ? '#D4825E' : '#3B3833'}`,
               padding: '4px 12px',
-              borderRadius: 6,
+              borderRadius: 3,
               cursor: 'pointer',
               fontWeight: 600,
             }}
@@ -252,11 +253,11 @@ function ModelVizContent() {
           onClick={handleNewUpload}
           style={{
             fontSize: 11,
-            color: '#737373',
+            color: '#8D877C',
             background: 'none',
-            border: '1px solid #2a2a2a',
+            border: '1px solid #3B3833',
             padding: '4px 12px',
-            borderRadius: 6,
+            borderRadius: 3,
             cursor: 'pointer',
           }}
         >
@@ -301,9 +302,9 @@ export default function ModelVizClient() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#0a0a0a',
+        background: '#211F1C',
       }}>
-        <Loader2 size={24} style={{ color: '#525252' }} className="animate-spin" />
+        <Spinner size={24} style={{ color: '#787269' }} />
       </div>
     }>
       <ModelVizContent />
@@ -321,15 +322,15 @@ function StatBadge({ label, value }: { label: string; value: string | number }) 
         alignItems: 'center',
         gap: 5,
         padding: '3px 8px',
-        background: '#111',
-        borderRadius: 6,
-        border: '1px solid #1a1a1a',
+        background: '#262421',
+        borderRadius: 3,
+        border: '1px solid #2D2B28',
       }}
     >
-      <span style={{ fontSize: 9, color: '#404040', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+      <span style={{ fontSize: 9, color: '#524E48', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
         {label}
       </span>
-      <span style={{ fontSize: 11, fontWeight: 600, color: '#a3a3a3', fontFamily: 'monospace' }}>
+      <span style={{ fontSize: 11, fontWeight: 600, color: '#B3AEA8', fontFamily: 'monospace' }}>
         {value}
       </span>
     </div>
@@ -350,15 +351,15 @@ function ShareButton({
   if (state === 'saved') {
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <Check size={12} style={{ color: '#22c55e' }} />
-        <span style={{ fontSize: 11, color: '#22c55e' }}>Link copied!</span>
+        <Icon name="check" size={12} style={{ color: '#7DB37D' }} />
+        <span style={{ fontSize: 11, color: '#7DB37D' }}>Link copied!</span>
         <a
           href={shareUrl}
           target="_blank"
           rel="noopener noreferrer"
           style={{
             fontSize: 11,
-            color: '#737373',
+            color: '#8D877C',
             fontFamily: 'monospace',
             maxWidth: 160,
             overflow: 'hidden',
@@ -375,7 +376,7 @@ function ShareButton({
 
   if (state === 'error') {
     return (
-      <span style={{ fontSize: 11, color: '#f87171' }}>Save failed</span>
+      <span style={{ fontSize: 11, color: '#CF6F66' }}>Save failed</span>
     );
   }
 
@@ -388,19 +389,19 @@ function ShareButton({
         alignItems: 'center',
         gap: 6,
         fontSize: 11,
-        color: state === 'saving' ? '#525252' : '#A78BFA',
+        color: state === 'saving' ? '#787269' : '#D4825E',
         background: 'none',
-        border: `1px solid ${state === 'saving' ? '#2a2a2a' : 'rgba(167,139,250,0.3)'}`,
+        border: `1px solid ${state === 'saving' ? '#3B3833' : 'rgba(212,130,94,0.3)'}`,
         padding: '4px 12px',
-        borderRadius: 6,
+        borderRadius: 3,
         cursor: state === 'saving' ? 'default' : 'pointer',
         transition: 'all 0.1s',
       }}
     >
       {state === 'saving' ? (
-        <Loader2 size={11} className="animate-spin" />
+        <Spinner size={11} />
       ) : (
-        <Share2 size={11} />
+        null
       )}
       {state === 'saving' ? 'Saving…' : 'Share'}
     </button>

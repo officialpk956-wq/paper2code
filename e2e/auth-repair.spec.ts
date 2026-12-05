@@ -91,7 +91,8 @@ for (const scenario of ['valid', 'wrong', 'expired', 'backup'] as const) {
   test(`MFA ${scenario}: no session before challenge, correct result after code`, async ({ page }) => {
     const user = await command({ action: 'seed', mfa: true });
     await connect(page, scenario === 'expired');
-    await page.goto('/learn');
+    // /labs still sits behind the inline sign-in wall (catalog pages like /learn are public now).
+    await page.goto('/labs');
     await page.getByPlaceholder('Email', { exact: true }).fill(user.email);
     await page.getByPlaceholder('Password', { exact: true }).fill(user.password);
     const loginDone = page.waitForResponse(r => r.url().endsWith('/api/auth/login'));

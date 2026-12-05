@@ -4,7 +4,7 @@ Design an Agentic RAG system where an LLM plans and executes multiple adaptive r
 
 **Query**: "Compare the transformer architecture's attention mechanism to BERT's and explain how GPT differs in its training objective."
 
-Basic RAG retrieves chunks for this as a single query — and likely misses the nuanced comparison. Agentic RAG breaks this into **planned retrieval steps**.
+Basic RAG retrieves chunks for this as a single query, and likely misses the nuanced comparison. Agentic RAG breaks this into **planned retrieval steps**.
 
 ## Architecture
 
@@ -38,7 +38,7 @@ The Planner is prompted with:
 - Available tools: `retrieve(query)`, `web_search(query)`, `summarize(text)`, `compare(item_a, item_b)`
 - The retrieval corpus description
 
-It outputs a **retrieval plan** — an ordered or parallel list of tool calls — before any retrieval happens. This is more efficient than interleaved planning (ReAct style) for retrieval-heavy tasks.
+It outputs a **retrieval plan**, an ordered or parallel list of tool calls, before any retrieval happens. This is more efficient than interleaved planning (ReAct style) for retrieval-heavy tasks.
 
 ## Adaptive Retrieval
 
@@ -67,10 +67,10 @@ Cap retries at 2-3 per sub-task to prevent infinite retrieval loops. Unanswered 
 
 | Scenario | Basic RAG | Agentic RAG |
 |---------|----------|-------------|
-| Simple factual lookup | ✅ Sufficient | Overkill |
-| Multi-hop question | ❌ Fails | ✅ Required |
-| Comparison query | ❌ Fragmented | ✅ Required |
-| Real-time + corpus hybrid | ❌ No web | ✅ Mixed retrieval |
+| Simple factual lookup | Sufficient | Overkill |
+| Multi-hop question | Fails | Required |
+| Comparison query | Fragmented | Required |
+| Real-time + corpus hybrid | No web | Mixed retrieval |
 
 ## Interview Questions
 

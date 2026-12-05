@@ -22,8 +22,8 @@ export default function GlobalError({
           margin: 0,
           padding: '24px',
           minHeight: '100vh',
-          backgroundColor: '#0A0A0A',
-          color: '#EDEDED',
+          backgroundColor: '#211F1C',
+          color: '#EDE9E4',
           fontFamily:
             '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
           display: 'flex',
@@ -34,30 +34,13 @@ export default function GlobalError({
           boxSizing: 'border-box',
         }}
       >
-        <div
-          style={{
-            width: '64px',
-            height: '64px',
-            borderRadius: '16px',
-            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-            border: '1px solid rgba(239, 68, 68, 0.2)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: '24px',
-            color: '#EF4444',
-            fontSize: '28px',
-          }}
-        >
-          ⚠️
-        </div>
 
         <h1 style={{ fontSize: '24px', fontWeight: 'bold', margin: '0 0 8px 0' }}>
           Application Error
         </h1>
         <p
           style={{
-            color: '#A1A1AA',
+            color: '#B5B1AA',
             maxWidth: '440px',
             margin: '0 0 32px 0',
             fontSize: '14px',
@@ -74,8 +57,8 @@ export default function GlobalError({
             alignItems: 'center',
             gap: '8px',
             padding: '10px 20px',
-            borderRadius: '12px',
-            backgroundColor: '#A78BFA',
+            borderRadius: '4px',
+            backgroundColor: '#D4825E',
             color: '#000000',
             fontWeight: 600,
             fontSize: '14px',
@@ -91,7 +74,7 @@ export default function GlobalError({
             style={{
               marginTop: '32px',
               fontSize: '12px',
-              color: '#71717A',
+              color: '#8F897F',
               fontFamily: 'monospace',
             }}
           >

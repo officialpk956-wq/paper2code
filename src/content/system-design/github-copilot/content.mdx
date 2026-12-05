@@ -1,8 +1,8 @@
-Design the AI pair programmer that serves millions of developers inside VS Code, JetBrains, and Neovim — completing lines, functions, and whole files in under 100ms.
+Design the AI pair programmer that serves millions of developers inside VS Code, JetBrains, and Neovim, completing lines, functions, and whole files in under 100ms.
 
 ## Business Problem
 
-Developers spend 30-40% of time on boilerplate. Copilot cuts this while keeping latency low enough to feel instantaneous — the hard constraint is **time-to-first-token < 100ms at p50**.
+Developers spend 30-40% of time on boilerplate. Copilot cuts this while keeping latency low enough to feel instantaneous, the hard constraint is **time-to-first-token < 100ms at p50**.
 
 ## Scale Assumptions
 
@@ -37,7 +37,7 @@ Streaming Response → IDE Plugin
 ## The Latency Problem
 
 ### Prefix Caching
-90%+ of requests share common prefixes (imports, function signatures, boilerplate). Cache the KV state for these prefixes on GPU RAM — turning a 100ms prefill into a 2ms cache lookup.
+90%+ of requests share common prefixes (imports, function signatures, boilerplate). Cache the KV state for these prefixes on GPU RAM, turning a 100ms prefill into a 2ms cache lookup.
 
 :::tip
 Prefix caches are invalidated when the surrounding file changes. A versioned hash of the prefix is the cache key.
@@ -48,7 +48,7 @@ A small draft model (1B) proposes 4-6 tokens at once. The large verifier model c
 
 ## Data Flow: A Single Completion
 
-1. User pauses typing — IDE debounce fires after 50ms
+1. User pauses typing: IDE debounce fires after 50ms
 2. Plugin assembles context: cursor line ± N lines, imports, open files
 3. Request hits nearest edge PoP (adds ~5ms RTT vs origin)
 4. Context assembler trims to token budget, adds file-type prompt

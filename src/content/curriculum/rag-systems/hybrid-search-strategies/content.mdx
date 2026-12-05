@@ -6,7 +6,7 @@ Classical keyword-based search (BM25) and dense neural retrieval each have compl
 
 ## 2. Prerequisites in Context
 
-**Retrieval Fundamentals** is essential — you need to understand both classical IR (BM25) and dense retrieval as separate approaches before understanding how to combine them. **Ranking and Re-Ranking** is the key technical prerequisite — hybrid systems are fundamentally multi-stage ranking systems, first using one ranker, then using another. **Score Normalization** and **Fusion Methods** matter because combining scores from different retrievers (one bounded 0-1, another potentially unbounded) requires careful normalization to avoid one ranker dominating.
+**Retrieval Fundamentals** is essential: you need to understand both classical IR (BM25) and dense retrieval as separate approaches before understanding how to combine them. **Ranking and Re-Ranking** is the key technical prerequisite: hybrid systems are fundamentally multi-stage ranking systems, first using one ranker, then using another. **Score Normalization** and **Fusion Methods** matter because combining scores from different retrievers (one bounded 0-1, another potentially unbounded) requires careful normalization to avoid one ranker dominating.
 
 ## 3. Core Concept
 
@@ -14,11 +14,11 @@ The simplest hybrid approach is **sequential ranking** or **multi-stage retrieva
 
 ## 4. Theoretical Foundations
 
-The **Condorcet criterion** and **merge paradox** from voting theory inform fusion: different rankers may rank documents differently because they capture different relevance signals (keywords vs. semantics). Combining rankings via fusion can, counterintuitively, produce a better final ranking than either individual ranker because they disagree on different documents — a document ranked high by both BM25 and dense retrieval is likely to be highly relevant. **Information retrieval theory** shows that hybrid systems achieve higher **mean average precision (MAP)** and other metrics than individual rankers, especially when the rankers are somewhat independent (keyword-based and semantic-based are sufficiently different). The optimal fusion weight for combining BM25 and dense retrieval is typically around 0.5-0.7 for dense, 0.3-0.5 for BM25, though this depends on corpus and query distributions.
+The **Condorcet criterion** and **merge paradox** from voting theory inform fusion: different rankers may rank documents differently because they capture different relevance signals (keywords vs. semantics). Combining rankings via fusion can, counterintuitively, produce a better final ranking than either individual ranker because they disagree on different documents, a document ranked high by both BM25 and dense retrieval is likely to be highly relevant. **Information retrieval theory** shows that hybrid systems achieve higher **mean average precision (MAP)** and other metrics than individual rankers, especially when the rankers are somewhat independent (keyword-based and semantic-based are sufficiently different). The optimal fusion weight for combining BM25 and dense retrieval is typically around 0.5-0.7 for dense, 0.3-0.5 for BM25, though this depends on corpus and query distributions.
 
 ## 5. Worked Example
 
-Searching a technical documentation corpus for "how do I configure a reverse proxy?" — BM25 search finds documents with "reverse," "proxy," "configure," ranking them by term overlap. Dense retrieval encodes the query semantically and ranks documents by semantic similarity, potentially finding a document about "setting up a load balancer in front of your server" because it's semantically similar to reverse proxying. Neither alone is perfect: BM25 might miss the load-balancer document (different terminology); dense retrieval might rank a document about "proxy servers" highly even if it's not about reverse proxying specifically (semantic false positive). Hybrid approach: BM25 returns top-100 candidates, dense re-ranker picks the best 5, combining the strengths: BM25 ensures relevant documents are in top-100 (recall), dense re-ranker picks the most semantically appropriate (precision).
+Searching a technical documentation corpus for "how do I configure a reverse proxy?", BM25 search finds documents with "reverse," "proxy," "configure," ranking them by term overlap. Dense retrieval encodes the query semantically and ranks documents by semantic similarity, potentially finding a document about "setting up a load balancer in front of your server" because it's semantically similar to reverse proxying. Neither alone is perfect: BM25 might miss the load-balancer document (different terminology); dense retrieval might rank a document about "proxy servers" highly even if it's not about reverse proxying specifically (semantic false positive). Hybrid approach: BM25 returns top-100 candidates, dense re-ranker picks the best 5, combining the strengths: BM25 ensures relevant documents are in top-100 (recall), dense re-ranker picks the most semantically appropriate (precision).
 
 ## 6. Code / Implementation
 
@@ -103,7 +103,7 @@ Elasticsearch's hybrid search combines BM25 with dense retrieval (via vectors) i
 
 ## 8. Common Pitfalls & Misconceptions
 
-A common misconception is that hybrid search is more complex without clear benefits — in practice, hybrid often outperforms individual rankers on standard metrics (MAP, NDCG), and the complexity (two rankers, fusion logic) is offset by better accuracy. Another pitfall is assuming score normalization is trivial — BM25 scores can be unbounded, dense scores typically [-1, 1], and naive combination (alpha * dense + (1-alpha) * BM25) can let BM25 dominate if BM25 scores are systematically higher. A third pitfall is ignoring latency in hybrid systems — while multi-stage retrieval is faster than pure dense retrieval at billion scale, it's still slower than pure BM25, so systems need careful optimization (parallelization, caching, approximate indexing).
+A common misconception is that hybrid search is more complex without clear benefits, in practice, hybrid often outperforms individual rankers on standard metrics (MAP, NDCG), and the complexity (two rankers, fusion logic) is offset by better accuracy. Another pitfall is assuming score normalization is trivial: BM25 scores can be unbounded, dense scores typically [-1, 1], and naive combination (alpha * dense + (1-alpha) * BM25) can let BM25 dominate if BM25 scores are systematically higher. A third pitfall is ignoring latency in hybrid systems, while multi-stage retrieval is faster than pure dense retrieval at billion scale, it's still slower than pure BM25, so systems need careful optimization (parallelization, caching, approximate indexing).
 
 ## 9. How This Connects
 
@@ -118,17 +118,17 @@ Two-stage achieves recall (finding relevant documents) efficiently via a fast re
 RRF avoids the need to normalize raw scores (which can have different scales and distributions). It combines rankings (not raw scores) using the formula 1/(constant+rank), automatically balancing the influence of different rankers regardless of their score distributions.
 
 **Q3: What is a common pitfall when combining BM25 and dense retrieval scores with a weighted average?**
-BM25 scores and dense similarity scores are on different scales — naive alpha-weighting can let one ranker dominate, especially if BM25 scores are systematically higher. Score normalization to a common range (like [0, 1]) is necessary before weighted fusion.
+BM25 scores and dense similarity scores are on different scales, naive alpha-weighting can let one ranker dominate, especially if BM25 scores are systematically higher. Score normalization to a common range (like [0, 1]) is necessary before weighted fusion.
 
 **Q4: Why might different rankers (BM25 vs. dense) produce different rankings for the same query?**
-BM25 ranks by keyword overlap and term importance; dense retrieval ranks by semantic similarity. These are fundamentally different signals — a document with exact keyword matches (high BM25) might have low semantic similarity if it's not actually relevant, and vice versa.
+BM25 ranks by keyword overlap and term importance; dense retrieval ranks by semantic similarity. These are fundamentally different signals: a document with exact keyword matches (high BM25) might have low semantic similarity if it's not actually relevant, and vice versa.
 
 **Q5: How does hybrid retrieval maintain efficiency at billion-scale corpus sizes?**
 By using a fast retriever (BM25, inverted index) as stage 1 to filter to a smaller candidate set (top-1000), then applying a more expensive retriever (dense re-ranker) only to candidates, avoiding the need to run dense retrieval over billions of documents.
 
 ## 11. Further Reading
 
-- Craswell, Mitra & Yilmaz, "Overview of the TREC 2020 Deep Learning Track" (2020) — hybrid retrieval evaluation
+- Craswell, Mitra & Yilmaz, "Overview of the TREC 2020 Deep Learning Track" (2020), hybrid retrieval evaluation
 - Gordon et al., "Simple Python Library for Hybrid Search" (Pinecone, 2023)
 - Zendel & Wolz, "Parameter Tuning for Hybrid Search" (2023)
 - Gordon et al., "Hybrid Search for RAG: Combining Dense and Sparse Retrieval" (2023)

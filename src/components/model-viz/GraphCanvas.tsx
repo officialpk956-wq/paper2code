@@ -152,11 +152,11 @@ export default function GraphCanvas({
         elementsSelectable
         panOnScroll={false}
         zoomOnScroll
-        style={{ background: '#0a0a0a' }}
-        defaultEdgeOptions={{ type: 'smoothstep', style: { stroke: '#2a2a2a', strokeWidth: 1.5 }, animated: false }}
+        style={{ background: '#211F1C' }}
+        defaultEdgeOptions={{ type: 'smoothstep', style: { stroke: '#3B3833', strokeWidth: 1.5 }, animated: false }}
       >
         <Background
-          color="#1c1c1c"
+          color="#2F2D29"
           variant={BackgroundVariant.Dots}
           gap={20}
           size={1}
@@ -164,16 +164,16 @@ export default function GraphCanvas({
         <Controls
           showInteractive={false}
           style={{
-            background: '#111',
-            border: '1px solid #2a2a2a',
-            borderRadius: 8,
+            background: '#262421',
+            border: '1px solid #3B3833',
+            borderRadius: 3,
           }}
         />
         <MiniMap
           style={{
-            background: '#111',
-            border: '1px solid #2a2a2a',
-            borderRadius: 8,
+            background: '#262421',
+            border: '1px solid #3B3833',
+            borderRadius: 3,
           }}
           nodeColor={(n) => {
             const d = n.data as { group?: MotifGroup } & Partial<ParsedNode>;

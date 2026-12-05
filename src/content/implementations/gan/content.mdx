@@ -16,7 +16,7 @@ $$
 - They train alternately, each improving against the other.
 
 **Key Ideas:**
-- The generator never sees real data — it learns only via the discriminator's gradient
+- The generator never sees real data: it learns only via the discriminator's gradient
 - Training is adversarial and notoriously unstable
 - Mode collapse: the generator produces only a few types of outputs
 
@@ -72,7 +72,7 @@ class Generator(nn.Module):
             # Output: 32×32 → 64×64 (final layer: no BN, use Tanh)
             nn.ConvTranspose2d(feature_maps, channels,
                                kernel_size=4, stride=2, padding=1, bias=False),
-            nn.Tanh(),  # Output in [-1, 1] — matches normalized input images
+            nn.Tanh(),  # Output in [-1, 1] - matches normalized input images
         )
         self._init_weights()
 
@@ -101,7 +101,7 @@ The final layer uses `Tanh` to output values in [-1, 1]. Your training images mu
 
 Classifies images as real or fake using strided convolutions (downsampling).
 
-**Tensor Shape:** `(batch, 3, 64, 64) → (batch, 1)` — a probability
+**Tensor Shape:** `(batch, 3, 64, 64) → (batch, 1)`, a probability
 
 ```python
 class Discriminator(nn.Module):
@@ -139,7 +139,7 @@ class Discriminator(nn.Module):
             nn.BatchNorm2d(feature_maps * 8),
             nn.LeakyReLU(0.2, inplace=True),
 
-            # Output: 4×4 → 1×1 — a single logit
+            # Output: 4×4 → 1×1 - a single logit
             nn.Conv2d(feature_maps * 8, 1,
                       kernel_size=4, stride=1, padding=0, bias=False),
             nn.Sigmoid(),  # Output a probability in [0, 1]
@@ -156,7 +156,7 @@ class Discriminator(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # x: (batch, 3, 64, 64)
-        return self.main(x).view(-1)  # (batch,) — probability of being real
+        return self.main(x).view(-1)  # (batch,) - probability of being real
 ```
 
 :::warning
@@ -252,11 +252,11 @@ def train_gan(
 
 **Modern GAN Improvements:**
 ```python
-# Spectral Normalization (Miyato 2018) — stabilizes discriminator
+# Spectral Normalization (Miyato 2018) - stabilizes discriminator
 from torch.nn.utils import spectral_norm
 
 nn.Conv2d(...)  # before
-spectral_norm(nn.Conv2d(...))  # after — wraps any linear layer
+spectral_norm(nn.Conv2d(...))  # after - wraps any linear layer
 ```
 
 ---
@@ -271,4 +271,4 @@ spectral_norm(nn.Conv2d(...))  # after — wraps any linear layer
 | Loss | BCE | Non-saturating + R1 regularization |
 | Resolution | 28×28 (MNIST) | 1024×1024 |
 | Training | Alternating SGD | ADAM + gradient penalty |
-| Applications replaced by | — | Diffusion Models (2022+) |
+| Applications replaced by | n/a | Diffusion Models (2022+) |

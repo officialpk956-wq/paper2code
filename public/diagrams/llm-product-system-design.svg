@@ -1,18 +1,18 @@
 <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
-  <rect width="720" height="200" fill="#0f1115" rx="8"/>
+  <rect width="720" height="200" fill="#272522" rx="8"/>
   <style>
-    text { font-family: monospace; font-size: 13px; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
-    .box { fill: #1a1d24; stroke-width: 2; rx: 6; }
-    .box-gateway { stroke: #0ea5e9; }
-    .box-cache { stroke: #10b981; fill: #10b981; fill-opacity: 0.1; }
-    .box-llm { stroke: #7c3aed; }
-    .arrow { stroke: #4b5563; stroke-width: 2; marker-end: url(#arrowhead); }
-    .title { font-size: 14px; font-weight: bold; fill: #9ca3af; }
-    .label { font-size: 11px; fill: #9ca3af; }
+    text { font-family: monospace; font-size: 13px; fill: #F3F0EC; text-anchor: middle; dominant-baseline: middle; }
+    .box { fill: #322F2B; stroke-width: 2; rx: 6; }
+    .box-gateway { stroke: #BC603B; }
+    .box-cache { stroke: #7DB37D; fill: #7DB37D; fill-opacity: 0.1; }
+    .box-llm { stroke: #CB7B5C; }
+    .arrow { stroke: #7C756B; stroke-width: 2; marker-end: url(#arrowhead); }
+    .title { font-size: 14px; font-weight: bold; fill: #B5B1AA; }
+    .label { font-size: 11px; fill: #B5B1AA; }
   </style>
   <defs>
     <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4b5563" />
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7C756B" />
     </marker>
   </defs>
 
@@ -25,7 +25,7 @@
 
   <!-- API Gateway -->
   <rect x="140" y="50" width="120" height="80" class="box box-gateway" />
-  <text x="200" y="70" fill="#0ea5e9">API Gateway</text>
+  <text x="200" y="70" fill="#BC603B">API Gateway</text>
   <text x="200" y="95" class="label">Rate Limiter</text>
   <text x="200" y="115" class="label">Cost Tracker</text>
 
@@ -33,22 +33,22 @@
 
   <!-- Semantic Cache -->
   <rect x="300" y="60" width="100" height="60" class="box box-cache" />
-  <text x="350" y="80" fill="#10b981">Sem. Cache</text>
+  <text x="350" y="80" fill="#7DB37D">Sem. Cache</text>
   <text x="350" y="100" class="label">(Redis)</text>
   
-  <path d="M 350 120 L 350 150 L 100 150 L 100 110" fill="none" stroke="#10b981" stroke-dasharray="4" marker-end="url(#arrowhead)"/>
-  <text x="220" y="140" class="label" fill="#10b981">Cache Hit (Fast Return)</text>
+  <path d="M 350 120 L 350 150 L 100 150 L 100 110" fill="none" stroke="#7DB37D" stroke-dasharray="4" marker-end="url(#arrowhead)"/>
+  <text x="220" y="140" class="label" fill="#7DB37D">Cache Hit (Fast Return)</text>
 
   <line x1="400" y1="90" x2="440" y2="90" class="arrow"/>
 
   <!-- LLM Provider -->
   <rect x="440" y="50" width="120" height="80" class="box box-llm" />
-  <text x="500" y="70" fill="#7c3aed">LLM Server</text>
+  <text x="500" y="70" fill="#CB7B5C">LLM Server</text>
   <text x="500" y="95" class="label">vLLM / TGI</text>
   <text x="500" y="115" class="label">Guardrails</text>
 
   <!-- Streaming Output -->
-  <path d="M 560 70 C 620 70, 620 180, 60 180 L 60 110" fill="none" stroke="#f59e0b" stroke-dasharray="2" marker-end="url(#arrowhead)"/>
-  <text x="360" y="170" class="label" fill="#f59e0b">Server-Sent Events (SSE) Token Streaming</text>
+  <path d="M 560 70 C 620 70, 620 180, 60 180 L 60 110" fill="none" stroke="#D2A64A" stroke-dasharray="2" marker-end="url(#arrowhead)"/>
+  <text x="360" y="170" class="label" fill="#D2A64A">Server-Sent Events (SSE) Token Streaming</text>
 
 </svg>

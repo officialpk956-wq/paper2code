@@ -4,7 +4,7 @@
 
 GPT's core insight: **pre-train a Transformer decoder with causal language modeling, then fine-tune**.
 
-Unlike BERT (bidirectional), GPT reads left-to-right. Each token can only attend to **previous** tokens — this is the causal constraint.
+Unlike BERT (bidirectional), GPT reads left-to-right. Each token can only attend to **previous** tokens: this is the causal constraint.
 
 **Training Objective:**
 
@@ -52,7 +52,7 @@ class CausalSelfAttention(nn.Module):
         self.attn_drop = nn.Dropout(dropout)
         self.resid_drop = nn.Dropout(dropout)
 
-        # Causal mask: lower-triangular matrix — precomputed once, not a parameter
+        # Causal mask: lower-triangular matrix - precomputed once, not a parameter
         mask = torch.tril(torch.ones(seq_len, seq_len))
         self.register_buffer("mask", mask.view(1, 1, seq_len, seq_len))
 
@@ -84,7 +84,7 @@ class CausalSelfAttention(nn.Module):
 ```
 
 :::warning
-The causal mask must be registered as a buffer (not a parameter) — it moves to GPU with the model but is never updated. Many beginner implementations create it in `forward()`, which reallocates memory every forward pass.
+The causal mask must be registered as a buffer (not a parameter), it moves to GPU with the model but is never updated. Many beginner implementations create it in `forward()`, which reallocates memory every forward pass.
 :::
 
 </Milestone>
@@ -187,7 +187,7 @@ class GPT(nn.Module):
             nn.init.zeros_(module.bias)
 
     def forward(self, idx: torch.Tensor) -> torch.Tensor:
-        # idx: (batch, seq_len) — token indices
+        # idx: (batch, seq_len) - token indices
         B, L = idx.shape
         assert L <= self.seq_len, f"Sequence length {L} exceeds max {self.seq_len}"
 
@@ -202,7 +202,7 @@ class GPT(nn.Module):
             x = block(x)
 
         x = self.ln_f(x)              # (B, L, d_model)
-        return self.lm_head(x)        # (B, L, vocab_size) — logits for next token
+        return self.lm_head(x)        # (B, L, vocab_size) - logits for next token
 ```
 
 </Milestone>
@@ -215,7 +215,7 @@ Use the trained model to generate text token by token.
 @torch.no_grad()
 def generate(
     model: GPT,
-    idx: torch.Tensor,          # (1, prompt_len) — starting token indices
+    idx: torch.Tensor,          # (1, prompt_len) - starting token indices
     max_new_tokens: int = 100,
     temperature: float = 1.0,   # >1 = more random, <1 = more focused
     top_k: int = None,          # sample from top-k tokens only
@@ -275,10 +275,10 @@ self.lm_head.weight = self.token_emb.weight
 This reduces parameter count by `vocab_size × d_model` (50K × 768 ≈ 38M for GPT-2) and improves convergence because the embedding and output spaces are forced to be consistent.
 
 **Common Bugs:**
-- Not cropping the context window — passing sequences longer than `seq_len` causes an index error in the causal mask
-- Missing weight tying — results in larger model and slower convergence
-- Using argmax instead of sampling — generates repetitive, degenerate text
-- Forgetting `@torch.no_grad()` during generation — wastes memory computing gradients
+- Not cropping the context window: passing sequences longer than `seq_len` causes an index error in the causal mask
+- Missing weight tying: results in larger model and slower convergence
+- Using argmax instead of sampling: generates repetitive, degenerate text
+- Forgetting `@torch.no_grad()` during generation: wastes memory computing gradients
 
 **Memory Considerations:**
 - KV-cache: During generation, re-computing K/V for the entire prefix every step is wasteful. Production systems cache K/V for already-generated tokens and only compute attention for the new token

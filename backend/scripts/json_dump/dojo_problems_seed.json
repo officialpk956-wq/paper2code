@@ -2,6 +2,7 @@
   {
     "id": "numpy-array-creation",
     "slug": "numpy-array-creation",
+    "order": 1,
     "title": "Create a NumPy Array",
     "category": "NumPy",
     "difficulty": "Easy",
@@ -58,11 +59,31 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef create_array():\n    return np.array([1, 2, 3, 4, 5])\n"
+    "reference_solution": "import numpy as np\ndef create_array():\n    return np.array([1, 2, 3, 4, 5])\n",
+    "display": {
+      "description": "Return a 1D NumPy array containing the integers 1 through 5.\n\nNumPy arrays are the fundamental data structure for numerical computing in Python. They are faster and more memory-efficient than Python lists for mathematical operations, and nearly every ML framework builds on top of them.",
+      "constraints": [
+        "Do not use a Python list as the final return value",
+        "The returned object must be a numpy.ndarray",
+        "Values must be exactly [1, 2, 3, 4, 5] in that order"
+      ],
+      "examples": [
+        {
+          "input": "create_array()",
+          "output": "array([1, 2, 3, 4, 5])"
+        }
+      ],
+      "hints": [
+        "Use np.array([...]) to create an array from a Python list"
+      ],
+      "test_input": "import numpy as np\nprint(create_array())",
+      "acceptance": "87.3%"
+    }
   },
   {
     "id": "ml-sigmoid",
     "slug": "ml-sigmoid",
+    "order": 2,
     "title": "Sigmoid Activation",
     "category": "Activation Functions",
     "difficulty": "Easy",
@@ -81,7 +102,7 @@
       "tolerance": 1e-06,
       "depth": "L2",
       "statement": {
-        "motivation": "Squashes any real number into (0,1) — the classic probability gate.",
+        "motivation": "Squashes any real number into (0,1): the classic probability gate.",
         "task": "Implement sigmoid(x) for a scalar or array; stay finite for large |x|.",
         "math": "\\sigma(x) = 1/(1+e^{-x})",
         "paper_ref": null
@@ -130,15 +151,41 @@
             1.0,
             0.0
           ],
-          "feedback": "stay finite for large |x| — branch on the sign of x"
+          "feedback": "stay finite for large |x|: branch on the sign of x"
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef sigmoid(x):\n    x = np.asarray(x, dtype=float)\n    return np.where(x >= 0, 1/(1+np.exp(-x)), np.exp(x)/(1+np.exp(x)))\n"
+    "reference_solution": "import numpy as np\ndef sigmoid(x):\n    x = np.asarray(x, dtype=float)\n    return np.where(x >= 0, 1/(1+np.exp(-x)), np.exp(x)/(1+np.exp(x)))\n",
+    "display": {
+      "description": "Implement the sigmoid activation function.\n\nThe sigmoid function maps any real number to a value between 0 and 1, making it useful for binary classification outputs and as a squashing function:\n\n  σ(x) = 1 / (1 + e^(-x))\n\nFor very negative x, sigmoid approaches 0. For very positive x, it approaches 1. At x = 0, sigmoid equals exactly 0.5.",
+      "constraints": [
+        "Input x can be a scalar or numpy array of any shape",
+        "Must handle large positive and negative values without overflow",
+        "Return type must match input type (array in → array out)"
+      ],
+      "examples": [
+        {
+          "input": "sigmoid(0)",
+          "output": "0.5",
+          "explanation": "At x=0: 1 / (1 + e^0) = 1 / 2 = 0.5"
+        },
+        {
+          "input": "sigmoid(np.array([-1, 0, 1]))",
+          "output": "array([0.2689, 0.5, 0.7311])"
+        }
+      ],
+      "hints": [
+        "Use np.exp() for the exponential function",
+        "sigmoid(x) = 1 / (1 + np.exp(-x))"
+      ],
+      "test_input": "import numpy as np\nprint(round(float(sigmoid(0)), 4))\nprint(np.round(sigmoid(np.array([-1, 0, 1])), 4))",
+      "acceptance": "79.4%"
+    }
   },
   {
     "id": "ml-relu",
     "slug": "ml-relu",
+    "order": 3,
     "title": "ReLU Activation",
     "category": "Activation Functions",
     "difficulty": "Easy",
@@ -157,7 +204,7 @@
       "tolerance": 1e-09,
       "depth": "L1",
       "statement": {
-        "motivation": "The default activation in modern nets — cheap and non-saturating.",
+        "motivation": "The default activation in modern nets: cheap and non-saturating.",
         "task": "Implement ReLU(x) = max(0, x), elementwise.",
         "math": "\\mathrm{ReLU}(x)=\\max(0,x)",
         "paper_ref": null
@@ -208,11 +255,36 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef relu(x):\n    return np.maximum(0.0, np.asarray(x, dtype=float))\n"
+    "reference_solution": "import numpy as np\ndef relu(x):\n    return np.maximum(0.0, np.asarray(x, dtype=float))\n",
+    "display": {
+      "description": "Implement the Rectified Linear Unit (ReLU) activation function.\n\nReLU is the most widely used activation function in deep learning. It introduces non-linearity while being computationally efficient:\n\n  ReLU(x) = max(0, x)\n\nFor negative inputs, ReLU returns 0. For positive inputs, it returns the value unchanged. This avoids the vanishing gradient problem associated with sigmoid/tanh.",
+      "constraints": [
+        "Input x can be a scalar or numpy array of any shape",
+        "Negative values must become exactly 0",
+        "Positive values pass through unchanged"
+      ],
+      "examples": [
+        {
+          "input": "relu(np.array([-2, -1, 0, 1, 2]))",
+          "output": "array([0, 0, 0, 1, 2])"
+        },
+        {
+          "input": "relu(-5.0)",
+          "output": "0.0"
+        }
+      ],
+      "hints": [
+        "np.maximum(0, x) is the cleanest approach",
+        "You can also use np.clip(x, 0, None)"
+      ],
+      "test_input": "import numpy as np\nprint(relu(np.array([-2, -1, 0, 1, 2])))",
+      "acceptance": "84.7%"
+    }
   },
   {
     "id": "ml-mse",
     "slug": "ml-mse",
+    "order": 4,
     "title": "Mean Squared Error",
     "category": "Loss Functions",
     "difficulty": "Medium",
@@ -293,11 +365,37 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef mse(y_true, y_pred):\n    y_true = np.asarray(y_true, float); y_pred = np.asarray(y_pred, float)\n    return np.mean((y_pred - y_true) ** 2)\n"
+    "reference_solution": "import numpy as np\ndef mse(y_true, y_pred):\n    y_true = np.asarray(y_true, float); y_pred = np.asarray(y_pred, float)\n    return np.mean((y_pred - y_true) ** 2)\n",
+    "display": {
+      "description": "Implement the Mean Squared Error (MSE) loss function.\n\nMSE is the standard loss for regression tasks. It measures the average squared difference between predictions and ground truth:\n\n  MSE = (1/n) * Σ(y_pred - y_true)²\n\nSquaring the differences ensures the loss is always positive and penalises large errors disproportionately more than small ones.",
+      "constraints": [
+        "y_true and y_pred are numpy arrays of the same shape",
+        "Return a single scalar float",
+        "Do not use sklearn or other ML libraries"
+      ],
+      "examples": [
+        {
+          "input": "mse(np.array([1, 2, 3]), np.array([1.5, 2.5, 3.5]))",
+          "output": "0.25",
+          "explanation": "Each error is 0.5, squared = 0.25, mean = 0.25"
+        },
+        {
+          "input": "mse(np.array([0, 0]), np.array([0, 0]))",
+          "output": "0.0"
+        }
+      ],
+      "hints": [
+        "Use np.mean() to average",
+        "Square the difference: (y_pred - y_true) ** 2"
+      ],
+      "test_input": "import numpy as np\nprint(mse(np.array([1, 2]), np.array([1.5, 2.5])))",
+      "acceptance": "71.2%"
+    }
   },
   {
     "id": "numpy-dot-product",
     "slug": "numpy-dot-product",
+    "order": 5,
     "title": "Dot Product",
     "category": "Linear Algebra",
     "difficulty": "Easy",
@@ -362,11 +460,37 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef dot_product(a, b):\n    return float(np.dot(np.asarray(a, float), np.asarray(b, float)))\n"
+    "reference_solution": "import numpy as np\ndef dot_product(a, b):\n    return float(np.dot(np.asarray(a, float), np.asarray(b, float)))\n",
+    "display": {
+      "description": "Compute the dot product of two 1D numpy arrays.\n\nThe dot product is a fundamental linear algebra operation. For two vectors a and b:\n\n  a · b = Σ(aᵢ × bᵢ)\n\nIt multiplies corresponding elements and sums the results. The dot product appears everywhere in ML: computing weighted sums in neurons, measuring vector similarity in embeddings, and matrix multiplication in attention.",
+      "constraints": [
+        "Input arrays a and b have the same length",
+        "Return a scalar (single number)",
+        "Do not loop manually: use numpy operations"
+      ],
+      "examples": [
+        {
+          "input": "dot_product(np.array([1, 2]), np.array([3, 4]))",
+          "output": "11",
+          "explanation": "(1×3) + (2×4) = 3 + 8 = 11"
+        },
+        {
+          "input": "dot_product(np.array([0, 1, 0]), np.array([5, 6, 7]))",
+          "output": "6"
+        }
+      ],
+      "hints": [
+        "np.dot(a, b) computes the dot product",
+        "You can also use the @ operator: a @ b"
+      ],
+      "test_input": "import numpy as np\nprint(dot_product(np.array([1, 2]), np.array([3, 4])))",
+      "acceptance": "88.9%"
+    }
   },
   {
     "id": "ml-softmax",
     "slug": "ml-softmax",
+    "order": 6,
     "title": "Softmax Function",
     "category": "Activation Functions",
     "difficulty": "Medium",
@@ -389,7 +513,8 @@
         "motivation": "You're turning a model's raw output logits into a probability distribution over classes. It must be a valid distribution (non-negative, sums to 1) and must not blow up on large logits.",
         "task": "Implement softmax(x). It must work for a 1-D vector AND a 2-D batch (softmax over the last axis).",
         "math": "\\sigma(z)_i = e^{z_i} / \\sum_j e^{z_j}",
-        "paper_ref": "attention-is-all-you-need"
+        "paper_ref": "Attention Is All You Need",
+        "paper_slug": "attention-is-all-you-need"
       },
       "think_prompts": [
         "What happens if every logit is huge and equal?",
@@ -463,11 +588,38 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef softmax(x):\n    x = np.asarray(x, dtype=float)\n    x = x - x.max(axis=-1, keepdims=True)\n    e = np.exp(x)\n    return e / e.sum(axis=-1, keepdims=True)\n"
+    "reference_solution": "import numpy as np\ndef softmax(x):\n    x = np.asarray(x, dtype=float)\n    x = x - x.max(axis=-1, keepdims=True)\n    e = np.exp(x)\n    return e / e.sum(axis=-1, keepdims=True)\n",
+    "display": {
+      "description": "Implement the numerically stable softmax function.\n\nSoftmax converts a vector of raw scores (logits) into a probability distribution that sums to 1:\n\n  softmax(xᵢ) = exp(xᵢ) / Σ exp(xⱼ)\n\nFor numerical stability, subtract the maximum value before exponentiation:\n\n  softmax(x) = exp(x - max(x)) / Σ exp(x - max(x))\n\nSoftmax is used in the final layer of multi-class classifiers and inside every attention mechanism in transformers.",
+      "constraints": [
+        "Input x is a 1D numpy array of any length",
+        "Output must sum to exactly 1.0",
+        "Must be numerically stable (no overflow for large inputs like 1000)",
+        "All output values must be positive"
+      ],
+      "examples": [
+        {
+          "input": "softmax(np.array([1, 2, 3]))",
+          "output": "array([0.0900, 0.2447, 0.6652])"
+        },
+        {
+          "input": "softmax(np.array([0, 0, 0]))",
+          "output": "array([0.3333, 0.3333, 0.3333])",
+          "explanation": "Equal logits → equal probabilities"
+        }
+      ],
+      "hints": [
+        "Subtract max first: exp_x = np.exp(x - np.max(x))",
+        "Then normalise: return exp_x / np.sum(exp_x)"
+      ],
+      "test_input": "import numpy as np\nresult = softmax(np.array([1, 2, 3]))\nprint(np.round(result, 4))\nprint(round(float(result.sum()), 6))",
+      "acceptance": "66.8%"
+    }
   },
   {
     "id": "ml-normalize",
     "slug": "ml-normalize",
+    "order": 7,
     "title": "Min-Max Normalization",
     "category": "Preprocessing",
     "difficulty": "Medium",
@@ -552,11 +704,37 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef normalize(x):\n    x = np.asarray(x, dtype=float)\n    mn, mx = x.min(), x.max()\n    rng = mx - mn\n    if rng == 0:\n        return np.zeros_like(x)\n    return (x - mn) / rng\n"
+    "reference_solution": "import numpy as np\ndef normalize(x):\n    x = np.asarray(x, dtype=float)\n    mn, mx = x.min(), x.max()\n    rng = mx - mn\n    if rng == 0:\n        return np.zeros_like(x)\n    return (x - mn) / rng\n",
+    "display": {
+      "description": "Implement Min-Max normalization to scale an array to [0, 1].\n\nNormalization is a crucial preprocessing step, it ensures all features live on the same scale so no single feature dominates the model due to its magnitude:\n\n  x_norm = (x - x_min) / (x_max - x_min)\n\nAfter normalization, the minimum value becomes 0 and the maximum becomes 1.",
+      "constraints": [
+        "Input x is a numpy array",
+        "The minimum element must map to exactly 0.0",
+        "The maximum element must map to exactly 1.0",
+        "Handle edge case: if all values are equal, return zeros"
+      ],
+      "examples": [
+        {
+          "input": "normalize(np.array([0, 5, 10]))",
+          "output": "array([0., 0.5, 1.])"
+        },
+        {
+          "input": "normalize(np.array([2, 4, 6, 8]))",
+          "output": "array([0.   , 0.333, 0.667, 1.   ])"
+        }
+      ],
+      "hints": [
+        "Use x.min() and x.max()",
+        "Guard against division by zero: if max == min, return zeros"
+      ],
+      "test_input": "import numpy as np\nprint(normalize(np.array([0, 5, 10])))",
+      "acceptance": "68.1%"
+    }
   },
   {
     "id": "ml-cross-entropy",
     "slug": "ml-cross-entropy",
+    "order": 8,
     "title": "Binary Cross-Entropy Loss",
     "category": "Loss Functions",
     "difficulty": "Medium",
@@ -633,11 +811,40 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef bce(y_true, y_pred):\n    y_true = np.asarray(y_true, float)\n    p = np.clip(np.asarray(y_pred, float), 1e-7, 1 - 1e-7)\n    return -np.mean(y_true * np.log(p) + (1 - y_true) * np.log(1 - p))\n"
+    "reference_solution": "import numpy as np\ndef bce(y_true, y_pred):\n    y_true = np.asarray(y_true, float)\n    p = np.clip(np.asarray(y_pred, float), 1e-7, 1 - 1e-7)\n    return -np.mean(y_true * np.log(p) + (1 - y_true) * np.log(1 - p))\n",
+    "display": {
+      "description": "Implement binary cross-entropy loss.\n\nCross-entropy is the standard loss for classification. For binary classification:\n\n  BCE = -(1/n) * Σ[ y * log(p) + (1-y) * log(1-p) ]\n\nWhere y is the true label (0 or 1) and p is the predicted probability.\n\nThis loss penalises confident wrong predictions exponentially more than uncertain ones. Always clip predictions before taking log to avoid log(0) = −∞.",
+      "constraints": [
+        "y_true contains only 0s and 1s",
+        "y_pred contains probabilities in (0, 1)",
+        "Clip predictions: use np.clip(y_pred, 1e-7, 1 - 1e-7)",
+        "Return a single scalar"
+      ],
+      "examples": [
+        {
+          "input": "bce(np.array([1, 0]), np.array([0.9, 0.1]))",
+          "output": "0.1054",
+          "explanation": "Near-perfect predictions → low loss"
+        },
+        {
+          "input": "bce(np.array([1, 0]), np.array([0.1, 0.9]))",
+          "output": "2.3026",
+          "explanation": "Wrong confident predictions → very high loss"
+        }
+      ],
+      "hints": [
+        "Always clip before log: np.clip(y_pred, 1e-7, 1 - 1e-7)",
+        "Use np.log() for natural logarithm",
+        "Return -np.mean(...)"
+      ],
+      "test_input": "import numpy as np\nprint(round(float(bce(np.array([1, 0]), np.array([0.9, 0.1]))), 4))",
+      "acceptance": "62.3%"
+    }
   },
   {
     "id": "ml-gradient-descent",
     "slug": "ml-gradient-descent",
+    "order": 9,
     "title": "Gradient Descent Step",
     "category": "Optimization",
     "difficulty": "Medium",
@@ -656,7 +863,7 @@
       "tolerance": 1e-09,
       "depth": "L2",
       "statement": {
-        "motivation": "One optimizer step — subtract the scaled gradient.",
+        "motivation": "One optimizer step: subtract the scaled gradient.",
         "task": "Return params - lr * grads without mutating the input.",
         "math": "\\theta \\leftarrow \\theta-\\alpha\\nabla",
         "paper_ref": null
@@ -709,11 +916,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef gradient_step(params, grads, lr=0.01):\n    return np.asarray(params, float) - lr * np.asarray(grads, float)\n"
+    "reference_solution": "import numpy as np\ndef gradient_step(params, grads, lr=0.01):\n    return np.asarray(params, float) - lr * np.asarray(grads, float)\n",
+    "display": {
+      "description": "Implement a single gradient descent parameter update.\n\nGradient descent is the backbone of neural network training. Each step nudges the parameters in the direction that reduces the loss:\n\n  θ_new = θ - α * ∇L(θ)\n\nWhere θ are the parameters, α is the learning rate, and ∇L is the gradient of the loss with respect to θ.",
+      "constraints": [
+        "params and grads are numpy arrays of the same shape",
+        "learning_rate is a positive scalar",
+        "Return the new parameters: do not modify params in-place"
+      ],
+      "examples": [
+        {
+          "input": "gradient_step(np.array([1.0, 2.0]), np.array([0.5, -0.3]), lr=0.1)",
+          "output": "array([0.95, 2.03])",
+          "explanation": "[1.0 - 0.1*0.5, 2.0 - 0.1*(-0.3)] = [0.95, 2.03]"
+        }
+      ],
+      "hints": [
+        "Just return params - lr * grads"
+      ],
+      "test_input": "import numpy as np\nprint(gradient_step(np.array([1.0, 2.0]), np.array([0.5, -0.3]), lr=0.1))",
+      "acceptance": "81.6%"
+    }
   },
   {
     "id": "ml-attention",
     "slug": "ml-attention",
+    "order": 10,
     "title": "Scaled Dot-Product Attention",
     "category": "Transformers",
     "difficulty": "Hard",
@@ -724,7 +952,7 @@
       "Attention",
       "Linear Algebra"
     ],
-    "python_template": "import numpy as np\n\ndef softmax(x, axis=-1):\n    e = np.exp(x - np.max(x, axis=axis, keepdims=True))\n    return e / e.sum(axis=axis, keepdims=True)\n\ndef attention(Q, K, V):\n    d_k = Q.shape[-1]\n    # TODO: implement scaled dot-product attention\n    pass\n",
+    "python_template": "import numpy as np\n\ndef softmax(x, axis=-1):\n    e = np.exp(x - np.max(x, axis=axis, keepdims=True))\n    return e / e.sum(axis=axis, keepdims=True)\n\ndef attention(Q, K, V):\n    \"\"\"\n    Args:\n        Q: (seq_len, d_k)\n        K: (seq_len, d_k)\n        V: (seq_len, d_v)\n    Returns:\n        output: (seq_len, d_v)\n        weights: (seq_len, seq_len)\n    \"\"\"\n    d_k = Q.shape[-1]\n    # TODO: implement scaled dot-product attention\n    pass\n",
     "test_cases": {
       "version": 2,
       "entry_kind": "function",
@@ -736,7 +964,8 @@
         "motivation": "The core of the Transformer: a soft, content-based lookup.",
         "task": "Return scaled dot-product attention softmax(QK^T/sqrt(d_k)) V (the output matrix).",
         "math": "\\mathrm{Attn}=\\mathrm{softmax}\\!\\big(\\tfrac{QK^T}{\\sqrt{d_k}}\\big)V",
-        "paper_ref": "attention-is-all-you-need"
+        "paper_ref": "Attention Is All You Need",
+        "paper_slug": "attention-is-all-you-need"
       },
       "think_prompts": [
         "Why divide by sqrt(d_k)?",
@@ -831,11 +1060,41 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef softmax(x, axis=-1):\n    e = np.exp(x - np.max(x, axis=axis, keepdims=True)); return e / e.sum(axis=axis, keepdims=True)\ndef attention(Q, K, V):\n    Q = np.asarray(Q, float); K = np.asarray(K, float); V = np.asarray(V, float)\n    d_k = Q.shape[-1]\n    w = softmax((Q @ K.T) / np.sqrt(d_k), axis=-1)\n    return w @ V\n"
+    "reference_solution": "import numpy as np\ndef softmax(x, axis=-1):\n    e = np.exp(x - np.max(x, axis=axis, keepdims=True)); return e / e.sum(axis=axis, keepdims=True)\ndef attention(Q, K, V):\n    Q = np.asarray(Q, float); K = np.asarray(K, float); V = np.asarray(V, float)\n    d_k = Q.shape[-1]\n    w = softmax((Q @ K.T) / np.sqrt(d_k), axis=-1)\n    return w @ V\n",
+    "display": {
+      "description": "Implement scaled dot-product attention from \"Attention Is All You Need\".\n\nThe attention function maps queries and key-value pairs to outputs:\n\n  Attention(Q, K, V) = softmax(Q Kᵀ / √d_k) V\n\nSteps:\n1. Compute raw scores: Q @ Kᵀ\n2. Scale by √d_k to prevent softmax saturation\n3. Apply softmax to get attention weights (each row sums to 1)\n4. Multiply weights by V to get the output\n\nThis is the core operation inside every transformer model.",
+      "constraints": [
+        "Q shape: (seq_len, d_k)",
+        "K shape: (seq_len, d_k)",
+        "V shape: (seq_len, d_v)",
+        "Return both the output (seq_len, d_v) and attention weights (seq_len, seq_len)",
+        "Use numerically stable softmax"
+      ],
+      "examples": [
+        {
+          "input": "output, weights = attention(Q, K, V)  # Q,K,V shape (4, 8)",
+          "output": "output.shape == (4, 8), weights.shape == (4, 4)"
+        },
+        {
+          "input": "weights.sum(axis=-1)",
+          "output": "array([1., 1., 1., 1.])",
+          "explanation": "Each row of attention weights sums to 1"
+        }
+      ],
+      "hints": [
+        "Step 1: scores = Q @ K.T",
+        "Step 2: scaled = scores / np.sqrt(d_k)",
+        "Step 3: weights = softmax(scaled)",
+        "Step 4: output = weights @ V"
+      ],
+      "test_input": "import numpy as np\nnp.random.seed(42)\nQ = np.random.randn(4, 8)\nK = np.random.randn(4, 8)\nV = np.random.randn(4, 8)\noutput, weights = attention(Q, K, V)\nprint(\"output shape:\", output.shape)\nprint(\"weights shape:\", weights.shape)\nprint(\"weights sum:\", np.round(weights.sum(axis=-1), 4))",
+      "acceptance": "38.7%"
+    }
   },
   {
     "id": "stats-mean-var-std",
     "slug": "stats-mean-var-std",
+    "order": 11,
     "title": "Mean, Variance, and Std Dev",
     "category": "Statistics",
     "difficulty": "Easy",
@@ -903,11 +1162,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef stats_basics(x):\n    x = np.asarray(x, float); n = x.size\n    m = x.sum() / n\n    v = ((x - m) ** 2).sum() / n\n    return m, v, v ** 0.5\n"
+    "reference_solution": "import numpy as np\ndef stats_basics(x):\n    x = np.asarray(x, float); n = x.size\n    m = x.sum() / n\n    v = ((x - m) ** 2).sum() / n\n    return m, v, v ** 0.5\n",
+    "display": {
+      "description": "Implement functions to compute the mean, variance, and standard deviation from scratch.\n\nGiven an array of numbers $X$:\n1. Mean ($mu$) = $\frac{1}{N} sum x_i$\n2. Variance ($sigma^2$) = $\frac{1}{N} sum (x_i - mu)^2$\n3. Standard Deviation ($sigma$) = $sqrt{sigma^2}$\n\nUse population variance (divide by $N$, not $N-1$).",
+      "constraints": [
+        "Input x is a 1D numpy array",
+        "Return a tuple of (mean, variance, std)",
+        "Do not use np.mean, np.var, or np.std"
+      ],
+      "examples": [
+        {
+          "input": "stats_basics(np.array([2, 4, 4, 4, 5, 5, 7, 9]))",
+          "output": "(5.0, 4.0, 2.0)"
+        }
+      ],
+      "hints": [
+        "Use np.sum(x) / len(x) for the mean",
+        "For variance, sum the squared differences from the mean and divide by N"
+      ],
+      "test_input": "import numpy as np\nprint(tuple(np.round(stats_basics(np.array([2, 4, 4, 4, 5, 5, 7, 9])), 4)))",
+      "acceptance": "85.2%"
+    }
   },
   {
     "id": "stats-covariance-correlation",
     "slug": "stats-covariance-correlation",
+    "order": 12,
     "title": "Covariance & Correlation",
     "category": "Statistics",
     "difficulty": "Medium",
@@ -982,11 +1262,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef cov_corr(x, y):\n    x = np.asarray(x, float); y = np.asarray(y, float); n = x.size\n    mx, my = x.mean(), y.mean()\n    cov = ((x - mx) * (y - my)).sum() / n\n    sx = (((x - mx) ** 2).sum() / n) ** 0.5\n    sy = (((y - my) ** 2).sum() / n) ** 0.5\n    corr = cov / (sx * sy)\n    return cov, corr\n"
+    "reference_solution": "import numpy as np\ndef cov_corr(x, y):\n    x = np.asarray(x, float); y = np.asarray(y, float); n = x.size\n    mx, my = x.mean(), y.mean()\n    cov = ((x - mx) * (y - my)).sum() / n\n    sx = (((x - mx) ** 2).sum() / n) ** 0.5\n    sy = (((y - my) ** 2).sum() / n) ** 0.5\n    corr = cov / (sx * sy)\n    return cov, corr\n",
+    "display": {
+      "description": "Compute the covariance and Pearson correlation coefficient between two arrays $X$ and $Y$.\n\nCovariance measures the joint variability:\n$Cov(X, Y) = \frac{1}{N} sum (x_i - mu_X)(y_i - mu_Y)$\n\nCorrelation normalizes covariance to the range $[-1, 1]$:\n$\rho = \frac{Cov(X, Y)}{sigma_X sigma_Y}$\n\nUse population parameters ($1/N$).",
+      "constraints": [
+        "Inputs x and y are 1D arrays of the same length",
+        "Return a tuple of (covariance, correlation)",
+        "Do not use np.cov or np.corrcoef"
+      ],
+      "examples": [
+        {
+          "input": "cov_corr(np.array([1, 2, 3]), np.array([3, 1, 2]))",
+          "output": "(-0.1667, -0.25)"
+        }
+      ],
+      "hints": [
+        "First compute the means of x and y",
+        "Then compute the deviations (x - mean_x) and (y - mean_y)",
+        "Covariance is the mean of the product of deviations"
+      ],
+      "test_input": "import numpy as np\nprint(tuple(np.round(cov_corr(np.array([1, 2, 3]), np.array([3, 1, 2])), 4)))",
+      "acceptance": "78.5%"
+    }
   },
   {
     "id": "stats-z-score",
     "slug": "stats-z-score",
+    "order": 13,
     "title": "Z-Score Standardization",
     "category": "Statistics",
     "difficulty": "Easy",
@@ -1052,11 +1354,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef z_score(x):\n    x = np.asarray(x, float); s = x.std()\n    if s == 0:\n        return np.zeros_like(x)\n    return (x - x.mean()) / s\n"
+    "reference_solution": "import numpy as np\ndef z_score(x):\n    x = np.asarray(x, float); s = x.std()\n    if s == 0:\n        return np.zeros_like(x)\n    return (x - x.mean()) / s\n",
+    "display": {
+      "description": "Implement Z-score standardization (also known as standard scaling).\n\nStandardization transforms the data to have a mean of 0 and standard deviation of 1:\n$z = \frac{x - mu}{sigma}$\n\nThis is crucial for ML algorithms sensitive to scale, like PCA, k-NN, and gradient descent.",
+      "constraints": [
+        "Input x is a 1D numpy array",
+        "Return the standardized array",
+        "If std is 0 (all elements equal), return an array of zeros to avoid division by zero"
+      ],
+      "examples": [
+        {
+          "input": "z_score(np.array([1, 2, 3]))",
+          "output": "array([-1.2247,  0.,  1.2247])"
+        }
+      ],
+      "hints": [
+        "Use np.mean(x) and np.std(x)",
+        "Check if std == 0 before dividing"
+      ],
+      "test_input": "import numpy as np\nprint(np.round(z_score(np.array([1, 2, 3])), 4))",
+      "acceptance": "90.1%"
+    }
   },
   {
     "id": "stats-normal-pdf",
     "slug": "stats-normal-pdf",
+    "order": 14,
     "title": "Normal Distribution PDF",
     "category": "Statistics",
     "difficulty": "Easy",
@@ -1075,7 +1398,7 @@
       "tolerance": 0.0001,
       "depth": "L2",
       "statement": {
-        "motivation": "The Gaussian bell curve — the density behind most of statistics.",
+        "motivation": "The Gaussian bell curve: the density behind most of statistics.",
         "task": "Compute the Normal PDF f(x; mu, sigma).",
         "math": "\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac12((x-\\mu)/\\sigma)^2}",
         "paper_ref": null
@@ -1117,11 +1440,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef normal_pdf(x, mu=0.0, sigma=1.0):\n    x = np.asarray(x, float)\n    return np.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi))\n"
+    "reference_solution": "import numpy as np\ndef normal_pdf(x, mu=0.0, sigma=1.0):\n    x = np.asarray(x, float)\n    return np.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi))\n",
+    "display": {
+      "description": "Compute the Probability Density Function (PDF) of a Normal (Gaussian) distribution.\n\nThe PDF gives the relative likelihood of a continuous random variable taking on a specific value:\n$f(x) = \frac{1}{sigma sqrt{2pi}} e^{-\frac{1}{2}left(\frac{x - mu}{sigma}\right)^2}$",
+      "constraints": [
+        "Input x is a scalar or numpy array",
+        "mu is the mean, sigma is the standard deviation (sigma > 0)",
+        "Return the PDF values for x"
+      ],
+      "examples": [
+        {
+          "input": "normal_pdf(0, mu=0, sigma=1)",
+          "output": "0.3989",
+          "explanation": "Standard normal at mean"
+        }
+      ],
+      "hints": [
+        "Use np.pi for π and np.exp() for the exponential function"
+      ],
+      "test_input": "import numpy as np\nprint(np.round(normal_pdf(np.array([-1, 0, 1]), 0, 1), 4))",
+      "acceptance": "88.3%"
+    }
   },
   {
     "id": "stats-bayes-theorem",
     "slug": "stats-bayes-theorem",
+    "order": 15,
     "title": "Bayes' Theorem",
     "category": "Probability",
     "difficulty": "Medium",
@@ -1140,7 +1484,7 @@
       "tolerance": 0.0001,
       "depth": "L3",
       "statement": {
-        "motivation": "Update a prior belief with evidence — the base-rate lesson.",
+        "motivation": "Update a prior belief with evidence: the base-rate lesson.",
         "task": "Compute the posterior P(A|B) from the prior and the two likelihoods.",
         "math": "P(A|B)=\\frac{P(B|A)P(A)}{P(B)}",
         "paper_ref": null
@@ -1174,11 +1518,32 @@
         }
       ]
     },
-    "reference_solution": "def bayes(p_a, p_b_given_a, p_b_given_not_a):\n    p_b = p_b_given_a * p_a + p_b_given_not_a * (1 - p_a)\n    return p_b_given_a * p_a / p_b\n"
+    "reference_solution": "def bayes(p_a, p_b_given_a, p_b_given_not_a):\n    p_b = p_b_given_a * p_a + p_b_given_not_a * (1 - p_a)\n    return p_b_given_a * p_a / p_b\n",
+    "display": {
+      "description": "Implement Bayes' theorem for a discrete event.\n\nGiven:\n- $P(A)$ : Prior probability of event A\n- $P(B|A)$ : Probability of B given A (True Positive Rate)\n- $P(B|\neg A)$ : Probability of B given not A (False Positive Rate)\n\nCompute the posterior probability $P(A|B)$:\n$P(A|B) = \frac{P(B|A) P(A)}{P(B)}$\nwhere $P(B) = P(B|A)P(A) + P(B|\neg A)P(\neg A)$",
+      "constraints": [
+        "Inputs are scalars between 0 and 1",
+        "Return the posterior probability P(A|B)"
+      ],
+      "examples": [
+        {
+          "input": "bayes(p_a=0.01, p_b_given_a=0.9, p_b_given_not_a=0.05)",
+          "output": "0.1538",
+          "explanation": "Testing positive for a 1% disease with 90% sensitivity and 5% false positive rate yields only a 15% chance you have it."
+        }
+      ],
+      "hints": [
+        "First calculate P(not A) = 1 - p_a",
+        "Then calculate the total probability of B: P(B)"
+      ],
+      "test_input": "print(round(bayes(0.01, 0.9, 0.05), 4))",
+      "acceptance": "75.6%"
+    }
   },
   {
     "id": "stats-bootstrap-ci",
     "slug": "stats-bootstrap-ci",
+    "order": 16,
     "title": "Bootstrap Sample Mean CI",
     "category": "Statistics",
     "difficulty": "Hard",
@@ -1255,11 +1620,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef bootstrap_ci(x, n_bootstraps=1000):\n    x = np.asarray(x, dtype=float)\n    np.random.seed(42)\n    means = np.array([np.mean(np.random.choice(x, size=len(x), replace=True)) for _ in range(n_bootstraps)])\n    lo, hi = np.percentile(means, [2.5, 97.5])\n    return lo, hi\n"
+    "reference_solution": "import numpy as np\ndef bootstrap_ci(x, n_bootstraps=1000):\n    x = np.asarray(x, dtype=float)\n    np.random.seed(42)\n    means = np.array([np.mean(np.random.choice(x, size=len(x), replace=True)) for _ in range(n_bootstraps)])\n    lo, hi = np.percentile(means, [2.5, 97.5])\n    return lo, hi\n",
+    "display": {
+      "description": "Estimate the 95% confidence interval of the mean using bootstrap resampling.\n\nSteps:\n1. Draw `n_bootstraps` samples from the data *with replacement*, each of the same size as the original data.\n2. Compute the mean of each bootstrap sample.\n3. Find the 2.5th and 97.5th percentiles of these bootstrap means to form the 95% CI.",
+      "constraints": [
+        "Input x is a 1D numpy array",
+        "Use np.random.choice for resampling",
+        "Set random seed to 42 for reproducibility: np.random.seed(42)",
+        "Return (lower_bound, upper_bound)"
+      ],
+      "examples": [
+        {
+          "input": "bootstrap_ci(np.array([1, 2, 3, 4, 5]), n_bootstraps=1000)",
+          "output": "(1.8, 4.2)"
+        }
+      ],
+      "hints": [
+        "Use np.random.choice(x, size=len(x), replace=True) in a loop or vectorized",
+        "Use np.percentile(means, [2.5, 97.5]) to get the bounds"
+      ],
+      "test_input": "import numpy as np\nprint(tuple(np.round(bootstrap_ci(np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])), 4)))",
+      "acceptance": "55.2%"
+    }
   },
   {
     "id": "stats-t-test",
     "slug": "stats-t-test",
+    "order": 17,
     "title": "Two-Sample T-Test Statistic",
     "category": "Statistics",
     "difficulty": "Medium",
@@ -1326,16 +1713,37 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef t_statistic(x1, x2):\n    x1 = np.asarray(x1, float); x2 = np.asarray(x2, float)\n    n1, n2 = x1.size, x2.size\n    s1 = x1.var(ddof=1); s2 = x2.var(ddof=1)\n    sp = np.sqrt(((n1 - 1) * s1 + (n2 - 1) * s2) / (n1 + n2 - 2))\n    return (x1.mean() - x2.mean()) / (sp * np.sqrt(1 / n1 + 1 / n2))\n"
+    "reference_solution": "import numpy as np\ndef t_statistic(x1, x2):\n    x1 = np.asarray(x1, float); x2 = np.asarray(x2, float)\n    n1, n2 = x1.size, x2.size\n    s1 = x1.var(ddof=1); s2 = x2.var(ddof=1)\n    sp = np.sqrt(((n1 - 1) * s1 + (n2 - 1) * s2) / (n1 + n2 - 2))\n    return (x1.mean() - x2.mean()) / (sp * np.sqrt(1 / n1 + 1 / n2))\n",
+    "display": {
+      "description": "Compute the t-statistic for a two-sample t-test (independent, equal variances assumed).\n\nThe t-statistic measures the difference between two group means relative to the spread of the data:\n$t = \frac{\bar{X}_1 - \bar{X}_2}{s_p sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}$\n\nWhere $s_p$ is the pooled standard deviation:\n$s_p = sqrt{\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}}$\n\nNote: Use sample variance ($N-1$) for $s_1^2$ and $s_2^2$.",
+      "constraints": [
+        "Inputs x1 and x2 are 1D numpy arrays",
+        "Return the t-statistic",
+        "Use sample variance: np.var(x, ddof=1)"
+      ],
+      "examples": [
+        {
+          "input": "t_statistic(np.array([1, 2, 3]), np.array([4, 5, 6]))",
+          "output": "-3.6742"
+        }
+      ],
+      "hints": [
+        "Remember to use ddof=1 for sample variance: np.var(x, ddof=1)",
+        "Calculate the pooled variance first, then plug it into the t-statistic formula"
+      ],
+      "test_input": "import numpy as np\nprint(round(t_statistic(np.array([1, 2, 3]), np.array([4, 5, 6])), 4))",
+      "acceptance": "64.9%"
+    }
   },
   {
     "id": "stats-mle-gaussian",
     "slug": "stats-mle-gaussian",
+    "order": 18,
     "title": "Maximum Likelihood Estimate (MLE)",
     "category": "Statistics",
     "difficulty": "Easy",
     "estimated_time": 10,
-    "description": "Return the MLE (mu, sigma^2) for a Gaussian — sample mean and POPULATION variance.",
+    "description": "Return the MLE (mu, sigma^2) for a Gaussian: sample mean and POPULATION variance.",
     "tags": [
       "Statistics",
       "Machine Learning"
@@ -1350,7 +1758,7 @@
       "depth": "L2",
       "statement": {
         "motivation": "The maximum-likelihood fit of a Gaussian is just the sample moments.",
-        "task": "Return the MLE (mu, sigma^2) for a Gaussian — sample mean and POPULATION variance.",
+        "task": "Return the MLE (mu, sigma^2) for a Gaussian: sample mean and POPULATION variance.",
         "math": "\\hat\\mu=\\bar x,\\ \\hat\\sigma^2=\\frac1N\\sum(x_i-\\bar x)^2",
         "paper_ref": null
       },
@@ -1394,11 +1802,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef mle_gaussian(x):\n    x = np.asarray(x, float)\n    mu = x.mean()\n    var = ((x - mu) ** 2).mean()\n    return mu, var\n"
+    "reference_solution": "import numpy as np\ndef mle_gaussian(x):\n    x = np.asarray(x, float)\n    mu = x.mean()\n    var = ((x - mu) ** 2).mean()\n    return mu, var\n",
+    "display": {
+      "description": "Find the Maximum Likelihood Estimate (MLE) for the parameters of a Gaussian distribution given a dataset.\n\nFor a normal distribution, the MLE for the mean ($mu$) and variance ($sigma^2$) are simply the sample mean and the population variance (biased variance, dividing by $N$).\n\nGiven an array of observations $X$, return the MLE for $mu$ and $sigma^2$.",
+      "constraints": [
+        "Input X is a 1D numpy array",
+        "Return a tuple (mu_mle, var_mle)",
+        "var_mle must be the population variance (ddof=0)"
+      ],
+      "examples": [
+        {
+          "input": "mle_gaussian(np.array([2, 4, 6, 8]))",
+          "output": "(5.0, 5.0)"
+        }
+      ],
+      "hints": [
+        "The MLE for mean is just np.mean(x)",
+        "The MLE for variance is just np.var(x)"
+      ],
+      "test_input": "import numpy as np\nprint(tuple(np.round(mle_gaussian(np.array([2, 4, 6, 8])), 4)))",
+      "acceptance": "92.1%"
+    }
   },
   {
     "id": "stats-kl-divergence",
     "slug": "stats-kl-divergence",
+    "order": 19,
     "title": "Entropy & KL Divergence",
     "category": "Information Theory",
     "difficulty": "Medium",
@@ -1467,11 +1896,34 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef entropy_kl(P, Q):\n    P = np.asarray(P, float); Q = np.asarray(Q, float); eps = 1e-9\n    H = -np.sum(P * np.log2(P + eps))\n    KL = np.sum(P * np.log2((P + eps) / (Q + eps)))\n    return H, KL\n"
+    "reference_solution": "import numpy as np\ndef entropy_kl(P, Q):\n    P = np.asarray(P, float); Q = np.asarray(Q, float); eps = 1e-9\n    H = -np.sum(P * np.log2(P + eps))\n    KL = np.sum(P * np.log2((P + eps) / (Q + eps)))\n    return H, KL\n",
+    "display": {
+      "description": "Compute the discrete entropy of a distribution $P$ and the Kullback-Leibler (KL) divergence from $Q$ to $P$.\n\n1. Entropy (in bits): $H(P) = -sum P(i) log_2 P(i)$\n2. KL Divergence (in bits): $D_{KL}(P || Q) = sum P(i) log_2 \frac{P(i)}{Q(i)}$\n\nHandle 0 probabilities by adding a small epsilon ($1e-9$) before taking the log.",
+      "constraints": [
+        "P and Q are 1D numpy arrays representing probability distributions (sum to 1)",
+        "Return a tuple (entropy, kl_divergence)",
+        "Use log base 2 (np.log2)",
+        "Clip probabilities to [1e-9, 1.0] before logging"
+      ],
+      "examples": [
+        {
+          "input": "entropy_kl(np.array([0.5, 0.5]), np.array([0.1, 0.9]))",
+          "output": "(1.0, 0.7369)",
+          "explanation": "Entropy of uniform coin is 1 bit."
+        }
+      ],
+      "hints": [
+        "np.clip(P, 1e-9, 1) prevents log(0)",
+        "KL divergence is np.sum(P * np.log2(P / Q_clipped))"
+      ],
+      "test_input": "import numpy as np\nprint(tuple(np.round(entropy_kl(np.array([0.5, 0.5]), np.array([0.1, 0.9])), 4)))",
+      "acceptance": "61.4%"
+    }
   },
   {
     "id": "stats-log-sum-exp",
     "slug": "stats-log-sum-exp",
+    "order": 20,
     "title": "Log-Sum-Exp Trick",
     "category": "Numerical Methods",
     "difficulty": "Medium",
@@ -1527,11 +1979,37 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef log_sum_exp(x):\n    x = np.asarray(x, float); a = x.max()\n    return a + np.log(np.sum(np.exp(x - a)))\n"
+    "reference_solution": "import numpy as np\ndef log_sum_exp(x):\n    x = np.asarray(x, float); a = x.max()\n    return a + np.log(np.sum(np.exp(x - a)))\n",
+    "display": {
+      "description": "Implement the Log-Sum-Exp function in a numerically stable way.\n\nWhen computing $log(sum e^{x_i})$, large values of $x_i$ will cause $e^{x_i}$ to overflow to infinity.\nThe log-sum-exp trick avoids this:\n\n$log(sum e^{x_i}) = a + log(sum e^{x_i - a})$\n\nWhere $a = max(x)$. This ensures the largest exponent is $e^0 = 1$, preventing overflow.",
+      "constraints": [
+        "Input x is a 1D numpy array",
+        "Return a scalar",
+        "Must not overflow for large inputs (e.g., x=[1000, 1000])"
+      ],
+      "examples": [
+        {
+          "input": "log_sum_exp(np.array([1, 2, 3]))",
+          "output": "3.4076"
+        },
+        {
+          "input": "log_sum_exp(np.array([1000, 1000]))",
+          "output": "1000.6931"
+        }
+      ],
+      "hints": [
+        "Find the maximum: a = np.max(x)",
+        "Compute the sum of exp(x - a)",
+        "Return a + np.log(sum_exp)"
+      ],
+      "test_input": "import numpy as np\nprint(round(float(log_sum_exp(np.array([1000, 1001, 1002]))), 4))",
+      "acceptance": "73.2%"
+    }
   },
   {
     "id": "ml-train-test-split",
     "slug": "ml-train-test-split",
+    "order": 21,
     "title": "Train/Test Split",
     "category": "Preprocessing",
     "difficulty": "Easy",
@@ -1637,11 +2115,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef train_test_split(X, y, test_size=0.2, random_state=42):\n    np.random.seed(random_state)\n    n = len(X)\n    perm = np.random.permutation(n)\n    n_test = int(round(n * test_size))\n    return np.sort(perm[:n_test])\n"
+    "reference_solution": "import numpy as np\ndef train_test_split(X, y, test_size=0.2, random_state=42):\n    np.random.seed(random_state)\n    n = len(X)\n    perm = np.random.permutation(n)\n    n_test = int(round(n * test_size))\n    return np.sort(perm[:n_test])\n",
+    "display": {
+      "description": "Implement a function to split data into training and testing sets.\n\nGiven features $X$ and labels $y$, split them randomly so that the test set contains a specific proportion of the data. To ensure reproducibility, set the random seed before shuffling.\n\nSteps:\n1. Set the random seed to `random_state`.\n2. Generate a random permutation of indices from $0$ to $N-1$.\n3. Split the indices into train and test parts based on `test_size`.\n4. Return `(X_train, X_test, y_train, y_test)`.",
+      "constraints": [
+        "Inputs X and y are numpy arrays of the same length (dim 0)",
+        "test_size is a float between 0.0 and 1.0 (e.g., 0.2)",
+        "random_state is an integer for np.random.seed()"
+      ],
+      "examples": [
+        {
+          "input": "train_test_split(X, y, test_size=0.2, random_state=42)",
+          "output": "(X_train, X_test, y_train, y_test)"
+        }
+      ],
+      "hints": [
+        "Use np.random.seed(random_state) first",
+        "np.random.permutation(len(X)) gives shuffled indices",
+        "test_count = int(len(X) * test_size)"
+      ],
+      "test_input": "import numpy as np\nX = np.arange(10)\ny = np.arange(10) * 2\n_, X_test, _, y_test = train_test_split(X, y, 0.2, 42)\nprint(\"X_test:\", X_test)\nprint(\"y_test:\", y_test)",
+      "acceptance": "89.4%"
+    }
   },
   {
     "id": "ml-linear-regression-normal",
     "slug": "ml-linear-regression-normal",
+    "order": 22,
     "title": "Linear Regression (Normal Equation)",
     "category": "Supervised Learning",
     "difficulty": "Medium",
@@ -1661,7 +2161,7 @@
       "tolerance": 0.001,
       "depth": "L3",
       "statement": {
-        "motivation": "Closed-form least squares — the optimum in one matrix solve.",
+        "motivation": "Closed-form least squares: the optimum in one matrix solve.",
         "task": "Solve theta = (X^T X)^{-1} X^T y after prepending a 1s bias column.",
         "math": "\\theta=(X^TX)^{-1}X^Ty",
         "paper_ref": null
@@ -1727,11 +2227,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef lin_reg_normal(X, y):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    Xb = np.c_[np.ones(len(X)), X]\n    return np.linalg.inv(Xb.T @ Xb) @ Xb.T @ y\n"
+    "reference_solution": "import numpy as np\ndef lin_reg_normal(X, y):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    Xb = np.c_[np.ones(len(X)), X]\n    return np.linalg.inv(Xb.T @ Xb) @ Xb.T @ y\n",
+    "display": {
+      "description": "Implement exact Linear Regression using the Normal Equation.\n\nThe normal equation finds the optimal weights $\theta$ that minimize the Mean Squared Error in a single step:\n$\theta = (X^T X)^{-1} X^T y$\n\nImportant: You must prepend a column of 1s to $X$ to account for the bias (intercept) term before computing $\theta$.",
+      "constraints": [
+        "Input X is a 2D numpy array of shape (n_samples, n_features)",
+        "Input y is a 1D numpy array of shape (n_samples,)",
+        "Return the optimal weights (including bias) as a 1D array of shape (n_features + 1,)"
+      ],
+      "examples": [
+        {
+          "input": "lin_reg_normal(X, y)",
+          "output": "array([bias, w1, w2, ...])"
+        }
+      ],
+      "hints": [
+        "Add a column of ones to X using np.c_[np.ones(len(X)), X] or np.concatenate",
+        "Use np.linalg.inv() to invert the matrix"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1], [2], [3]])\ny = np.array([2, 4, 6])\nprint(np.round(lin_reg_normal(X, y), 4))",
+      "acceptance": "71.5%"
+    }
   },
   {
     "id": "ml-linear-regression-gd",
     "slug": "ml-linear-regression-gd",
+    "order": 23,
     "title": "Linear Regression (Gradient Descent)",
     "category": "Supervised Learning",
     "difficulty": "Medium",
@@ -1751,7 +2272,7 @@
       "tolerance": 0.001,
       "depth": "L3",
       "statement": {
-        "motivation": "Fit the same line iteratively — the training loop in miniature.",
+        "motivation": "Fit the same line iteratively: the training loop in miniature.",
         "task": "Fit linear regression by gradient descent: bias column, theta=0 init, MSE gradient.",
         "math": "\\theta\\leftarrow\\theta-\\alpha\\frac2N X^T(X\\theta-y)",
         "paper_ref": null
@@ -1829,11 +2350,34 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef lin_reg_gd(X, y, lr=0.01, epochs=1000):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    Xb = np.c_[np.ones(len(X)), X]; n = len(Xb)\n    theta = np.zeros(Xb.shape[1])\n    for _ in range(epochs):\n        g = (2 / n) * Xb.T @ (Xb @ theta - y)\n        theta = theta - lr * g\n    return theta\n"
+    "reference_solution": "import numpy as np\ndef lin_reg_gd(X, y, lr=0.01, epochs=1000):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    Xb = np.c_[np.ones(len(X)), X]; n = len(Xb)\n    theta = np.zeros(Xb.shape[1])\n    for _ in range(epochs):\n        g = (2 / n) * Xb.T @ (Xb @ theta - y)\n        theta = theta - lr * g\n    return theta\n",
+    "display": {
+      "description": "Implement Linear Regression using Gradient Descent.\n\nUnlike the normal equation, gradient descent iteratively updates weights to minimize MSE.\nFor $N$ samples, the gradient of the MSE with respect to weights $\theta$ is:\n$\nabla J(\theta) = \frac{2}{N} X^T (X\theta - y)$\n\nSteps for each iteration:\n1. Compute predictions: $hat{y} = X\theta$\n2. Compute gradient: $g = \frac{2}{N} X^T (hat{y} - y)$\n3. Update weights: $\theta = \theta - alpha g$\n\nPrepend a column of 1s to $X$ for the bias. Initialize $\theta$ to zeros.",
+      "constraints": [
+        "Input X is a 2D array, y is a 1D array",
+        "lr is learning rate alpha, epochs is the number of iterations",
+        "Initialize weights to zeros",
+        "Return the final weights array"
+      ],
+      "examples": [
+        {
+          "input": "lin_reg_gd(X, y, lr=0.01, epochs=1000)",
+          "output": "array([bias, w1, w2, ...])"
+        }
+      ],
+      "hints": [
+        "Add a column of ones to X first",
+        "Initialize theta = np.zeros(X.shape[1])",
+        "Loop for epochs, updating theta each time"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1], [2], [3]])\ny = np.array([2, 4, 6])\nprint(np.round(lin_reg_gd(X, y, 0.01, 1000), 2))",
+      "acceptance": "64.8%"
+    }
   },
   {
     "id": "ml-logistic-regression-gd",
     "slug": "ml-logistic-regression-gd",
+    "order": 24,
     "title": "Logistic Regression (Gradient Descent)",
     "category": "Supervised Learning",
     "difficulty": "Medium",
@@ -1853,7 +2397,7 @@
       "tolerance": 0.0001,
       "depth": "L3",
       "statement": {
-        "motivation": "Classification by gradient descent — the BCE gradient is remarkably clean.",
+        "motivation": "Classification by gradient descent: the BCE gradient is remarkably clean.",
         "task": "Fit logistic regression by GD: bias column, theta=0, sigmoid, gradient X^T(p-y)/N.",
         "math": "\\nabla J=\\frac1N X^T(\\hat y-y)",
         "paper_ref": null
@@ -1935,11 +2479,31 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef log_reg_gd(X, y, lr=0.1, epochs=1000):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    Xb = np.c_[np.ones(len(X)), X]; n = len(Xb)\n    theta = np.zeros(Xb.shape[1])\n    for _ in range(epochs):\n        p = 1 / (1 + np.exp(-(Xb @ theta)))\n        g = (1 / n) * Xb.T @ (p - y)\n        theta = theta - lr * g\n    return theta\n"
+    "reference_solution": "import numpy as np\ndef log_reg_gd(X, y, lr=0.1, epochs=1000):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    Xb = np.c_[np.ones(len(X)), X]; n = len(Xb)\n    theta = np.zeros(Xb.shape[1])\n    for _ in range(epochs):\n        p = 1 / (1 + np.exp(-(Xb @ theta)))\n        g = (1 / n) * Xb.T @ (p - y)\n        theta = theta - lr * g\n    return theta\n",
+    "display": {
+      "description": "Implement Logistic Regression using Gradient Descent.\n\nLogistic regression uses the sigmoid function to predict probabilities:\n$hat{y} = sigma(X\theta) = \frac{1}{1 + e^{-X\theta}}$\n\nThe gradient of the Binary Cross-Entropy loss with respect to $\theta$ is beautifully similar to linear regression:\n$\nabla J(\theta) = \frac{1}{N} X^T (hat{y} - y)$\n\nSteps:\n1. Add bias column to $X$, init $\theta$ to zeros.\n2. For each epoch, compute $hat{y} = sigma(X\theta)$.\n3. Compute gradient and update $\theta$.",
+      "constraints": [
+        "y contains binary labels (0 or 1)",
+        "Return the final weights array",
+        "Use the standard sigmoid function"
+      ],
+      "examples": [
+        {
+          "input": "log_reg_gd(X, y, lr=0.1, epochs=1000)",
+          "output": "array([bias, w1, w2, ...])"
+        }
+      ],
+      "hints": [
+        "The gradient does not have a factor of 2 like MSE does, it is just (1/N) * X.T @ (y_hat - y)"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[0.1], [0.5], [2.0], [3.0]])\ny = np.array([0, 0, 1, 1])\nprint(np.round(log_reg_gd(X, y, 0.5, 1000), 2))",
+      "acceptance": "61.2%"
+    }
   },
   {
     "id": "ml-classification-metrics",
     "slug": "ml-classification-metrics",
+    "order": 25,
     "title": "Classification Metrics",
     "category": "Evaluation",
     "difficulty": "Easy",
@@ -2020,11 +2584,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef calc_metrics(y_true, y_pred):\n    y_true = np.asarray(y_true); y_pred = np.asarray(y_pred)\n    tp = np.sum((y_pred == 1) & (y_true == 1))\n    fp = np.sum((y_pred == 1) & (y_true == 0))\n    fn = np.sum((y_pred == 0) & (y_true == 1))\n    tn = np.sum((y_pred == 0) & (y_true == 0))\n    acc = (tp + tn) / len(y_true)\n    prec = tp / (tp + fp) if (tp + fp) else 0.0\n    rec = tp / (tp + fn) if (tp + fn) else 0.0\n    f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0\n    return float(acc), float(prec), float(rec), float(f1)\n"
+    "reference_solution": "import numpy as np\ndef calc_metrics(y_true, y_pred):\n    y_true = np.asarray(y_true); y_pred = np.asarray(y_pred)\n    tp = np.sum((y_pred == 1) & (y_true == 1))\n    fp = np.sum((y_pred == 1) & (y_true == 0))\n    fn = np.sum((y_pred == 0) & (y_true == 1))\n    tn = np.sum((y_pred == 0) & (y_true == 0))\n    acc = (tp + tn) / len(y_true)\n    prec = tp / (tp + fp) if (tp + fp) else 0.0\n    rec = tp / (tp + fn) if (tp + fn) else 0.0\n    f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0\n    return float(acc), float(prec), float(rec), float(f1)\n",
+    "display": {
+      "description": "Implement Accuracy, Precision, Recall, and F1 Score for binary classification.\n\nGiven true labels $y$ and binary predictions $hat{y}$:\n- **Accuracy**: (TP + TN) / Total\n- **Precision**: TP / (TP + FP)  (Of all positive predictions, how many were right?)\n- **Recall**: TP / (TP + FN)  (Of all actual positives, how many did we find?)\n- **F1 Score**: $2 \times \frac{Precision \times Recall}{Precision + Recall}$ (Harmonic mean)",
+      "constraints": [
+        "Inputs are 1D arrays of 0s and 1s",
+        "Return a tuple: (accuracy, precision, recall, f1)",
+        "Handle division by zero (return 0.0 for metrics if denominator is 0)"
+      ],
+      "examples": [
+        {
+          "input": "metrics(np.array([1,0,1,1]), np.array([1,0,0,1]))",
+          "output": "(0.75, 1.0, 0.6667, 0.8)"
+        }
+      ],
+      "hints": [
+        "Count True Positives (TP) where true==1 and pred==1",
+        "Use np.sum((y_true == 1) & (y_pred == 1))"
+      ],
+      "test_input": "import numpy as np\ny_true = np.array([1, 0, 1, 1, 0, 1])\ny_pred = np.array([1, 0, 0, 1, 1, 1])\nprint(tuple(np.round(calc_metrics(y_true, y_pred), 4)))",
+      "acceptance": "82.7%"
+    }
   },
   {
     "id": "ml-roc-auc",
     "slug": "ml-roc-auc",
+    "order": 26,
     "title": "ROC Curve & AUC",
     "category": "Evaluation",
     "difficulty": "Hard",
@@ -2043,7 +2628,7 @@
       "tolerance": 1e-06,
       "depth": "L4",
       "statement": {
-        "motivation": "Threshold-free ranking quality — probability a positive outranks a negative.",
+        "motivation": "Threshold-free ranking quality: probability a positive outranks a negative.",
         "task": "Compute ROC AUC by sorting by score and integrating TPR vs FPR (trapezoid).",
         "math": "\\mathrm{AUC}=\\int_0^1 \\mathrm{TPR}\\,d\\,\\mathrm{FPR}",
         "paper_ref": null
@@ -2091,11 +2676,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef roc_auc(y_true, y_prob):\n    y_true = np.asarray(y_true); y_prob = np.asarray(y_prob, float)\n    P = np.sum(y_true == 1); N = np.sum(y_true == 0)\n    if P == 0 or N == 0:\n        return 0.0\n    order = np.argsort(-y_prob)\n    yt = y_true[order]\n    tpr = np.concatenate([[0], np.cumsum(yt == 1) / P])\n    fpr = np.concatenate([[0], np.cumsum(yt == 0) / N])\n    return float(np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2))\n"
+    "reference_solution": "import numpy as np\ndef roc_auc(y_true, y_prob):\n    y_true = np.asarray(y_true); y_prob = np.asarray(y_prob, float)\n    P = np.sum(y_true == 1); N = np.sum(y_true == 0)\n    if P == 0 or N == 0:\n        return 0.0\n    order = np.argsort(-y_prob)\n    yt = y_true[order]\n    tpr = np.concatenate([[0], np.cumsum(yt == 1) / P])\n    fpr = np.concatenate([[0], np.cumsum(yt == 0) / N])\n    return float(np.sum(np.diff(fpr) * (tpr[1:] + tpr[:-1]) / 2))\n",
+    "display": {
+      "description": "Compute the Receiver Operating Characteristic (ROC) curve and Area Under Curve (AUC).\n\nThe ROC curve plots True Positive Rate (TPR) vs False Positive Rate (FPR) at various threshold settings.\n1. Sort the true labels in descending order by the predicted probabilities.\n2. Iterate through the sorted labels. Each step changes the threshold.\n3. Compute TPR and FPR at each step.\n4. Calculate AUC using the trapezoidal rule.",
+      "constraints": [
+        "y_true contains 0s and 1s",
+        "y_prob contains probabilities between 0 and 1",
+        "Return the AUC (a single scalar float)"
+      ],
+      "examples": [
+        {
+          "input": "roc_auc(np.array([1, 0, 1, 0]), np.array([0.9, 0.1, 0.8, 0.4]))",
+          "output": "1.0"
+        }
+      ],
+      "hints": [
+        "Sort indices: order = np.argsort(y_prob)[::-1]",
+        "Iterate through the sorted y_true. If 1, increase TP. If 0, increase FP.",
+        "AUC is the sum of (FP_diff / Total_Neg) * (TP / Total_Pos)"
+      ],
+      "test_input": "import numpy as np\ny_true = np.array([0, 1, 0, 1])\ny_prob = np.array([0.1, 0.4, 0.35, 0.8])\nprint(round(roc_auc(y_true, y_prob), 4))",
+      "acceptance": "41.3%"
+    }
   },
   {
     "id": "ml-k-fold-cv",
     "slug": "ml-k-fold-cv",
+    "order": 27,
     "title": "K-Fold Cross-Validation",
     "category": "Evaluation",
     "difficulty": "Medium",
@@ -2163,11 +2770,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef k_fold(N, k):\n    sizes = np.full(k, N // k, dtype=int)\n    sizes[: N % k] += 1\n    ids = np.zeros(N, dtype=int)\n    start = 0\n    for f, sz in enumerate(sizes):\n        ids[start:start + sz] = f\n        start += sz\n    return ids\n"
+    "reference_solution": "import numpy as np\ndef k_fold(N, k):\n    sizes = np.full(k, N // k, dtype=int)\n    sizes[: N % k] += 1\n    ids = np.zeros(N, dtype=int)\n    start = 0\n    for f, sz in enumerate(sizes):\n        ids[start:start + sz] = f\n        start += sz\n    return ids\n",
+    "display": {
+      "description": "Generate indices for K-Fold Cross-Validation.\n\nK-Fold splits the dataset into $K$ non-overlapping folds. In each iteration, one fold is used for testing and the remaining $K-1$ folds are used for training.\n\nReturn a list of $K$ tuples: `[(train_indices_1, test_indices_1), ...]`.",
+      "constraints": [
+        "N is the total number of samples",
+        "k is the number of folds",
+        "Folds should be as equal in size as possible (use integer division and remainder)",
+        "Do not shuffle the indices; split them sequentially"
+      ],
+      "examples": [
+        {
+          "input": "k_fold(N=5, k=2)",
+          "output": "[( [2,3,4], [0,1] ), ( [0,1], [2,3,4] )]"
+        }
+      ],
+      "hints": [
+        "Base fold size is N // k, with N % k folds having size + 1",
+        "Keep track of the start and end index for each fold"
+      ],
+      "test_input": "for tr, te in k_fold(5, 2):\n    print(list(tr), list(te))",
+      "acceptance": "67.9%"
+    }
   },
   {
     "id": "ml-knn-classifier",
     "slug": "ml-knn-classifier",
+    "order": 28,
     "title": "K-Nearest Neighbours (k-NN)",
     "category": "Supervised Learning",
     "difficulty": "Easy",
@@ -2276,11 +2905,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef knn(X, y, x_test, k=3):\n    X = np.asarray(X, float); y = np.asarray(y); x_test = np.asarray(x_test, float)\n    d = np.sqrt(((X - x_test) ** 2).sum(axis=1))\n    nn = np.argsort(d)[:k]\n    vals, counts = np.unique(y[nn], return_counts=True)\n    return int(vals[np.argmax(counts)])\n"
+    "reference_solution": "import numpy as np\ndef knn(X, y, x_test, k=3):\n    X = np.asarray(X, float); y = np.asarray(y); x_test = np.asarray(x_test, float)\n    d = np.sqrt(((X - x_test) ** 2).sum(axis=1))\n    nn = np.argsort(d)[:k]\n    vals, counts = np.unique(y[nn], return_counts=True)\n    return int(vals[np.argmax(counts)])\n",
+    "display": {
+      "description": "Implement the K-Nearest Neighbours classifier for a single test point.\n\nTo predict the class of a new point $x_{test}$:\n1. Compute the Euclidean distance between $x_{test}$ and all training points in $X$.\n2. Find the $k$ nearest training points.\n3. Return the most common label among those $k$ points (majority vote).",
+      "constraints": [
+        "X is a 2D array, y is a 1D array of integer labels",
+        "x_test is a 1D array representing a single test point",
+        "In case of a tie in voting, returning any of the tied classes is acceptable"
+      ],
+      "examples": [
+        {
+          "input": "knn(X, y, x_test=[0,0], k=3)",
+          "output": "label_with_majority_vote"
+        }
+      ],
+      "hints": [
+        "Use np.linalg.norm(X - x_test, axis=1) for distances",
+        "Use np.argsort(distances)[:k] to get the k nearest indices",
+        "Use np.bincount() and np.argmax() to find the most common label"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1,1], [1.2,1.2], [5,5], [5.1,5.2]])\ny = np.array([0, 0, 1, 1])\nprint(knn(X, y, np.array([2,2]), k=3))",
+      "acceptance": "85.4%"
+    }
   },
   {
     "id": "ml-k-means",
     "slug": "ml-k-means",
+    "order": 29,
     "title": "K-Means Clustering",
     "category": "Unsupervised Learning",
     "difficulty": "Hard",
@@ -2365,11 +3016,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef kmeans(X, k, max_iters=100, random_state=42):\n    X = np.asarray(X, float)\n    np.random.seed(random_state)\n    C = X[np.random.choice(len(X), k, replace=False)].copy()\n    for _ in range(max_iters):\n        d = np.linalg.norm(X[:, None, :] - C[None, :, :], axis=2)\n        labels = d.argmin(axis=1)\n        newC = np.array([X[labels == j].mean(axis=0) if np.any(labels == j) else C[j] for j in range(k)])\n        if np.allclose(newC, C):\n            break\n        C = newC\n    d = np.linalg.norm(X[:, None, :] - C[None, :, :], axis=2)\n    return float((d.min(axis=1) ** 2).sum())\n"
+    "reference_solution": "import numpy as np\ndef kmeans(X, k, max_iters=100, random_state=42):\n    X = np.asarray(X, float)\n    np.random.seed(random_state)\n    C = X[np.random.choice(len(X), k, replace=False)].copy()\n    for _ in range(max_iters):\n        d = np.linalg.norm(X[:, None, :] - C[None, :, :], axis=2)\n        labels = d.argmin(axis=1)\n        newC = np.array([X[labels == j].mean(axis=0) if np.any(labels == j) else C[j] for j in range(k)])\n        if np.allclose(newC, C):\n            break\n        C = newC\n    d = np.linalg.norm(X[:, None, :] - C[None, :, :], axis=2)\n    return float((d.min(axis=1) ** 2).sum())\n",
+    "display": {
+      "description": "Implement K-Means Clustering (Lloyd's Algorithm).\n\nPartition the dataset into $K$ distinct clusters:\n1. Initialize $K$ centroids randomly (for simplicity, pick $K$ random points from $X$).\n2. Assign each point to the nearest centroid.\n3. Update each centroid to be the mean of the points assigned to it.\n4. Repeat until centroids do not change (or max_iters is reached).",
+      "constraints": [
+        "X is a 2D numpy array",
+        "Return the final centroids and the array of cluster labels for each point",
+        "Set np.random.seed(random_state) before initializing"
+      ],
+      "examples": [
+        {
+          "input": "kmeans(X, k=2)",
+          "output": "(centroids, labels)"
+        }
+      ],
+      "hints": [
+        "Initial centroids: X[np.random.choice(X.shape[0], k, replace=False)]",
+        "Compute distances between all points and all centroids using broadcasting"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1,1], [1.2,1.2], [5,5], [5.2,5.1]])\ncentroids, labels = kmeans(X, k=2)\nprint(\"labels:\", labels)\nprint(\"centroids:\", np.round(centroids, 2))",
+      "acceptance": "53.1%"
+    }
   },
   {
     "id": "ml-pca",
     "slug": "ml-pca",
+    "order": 30,
     "title": "Principal Component Analysis (PCA)",
     "category": "Unsupervised Learning",
     "difficulty": "Medium",
@@ -2456,11 +3128,31 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef pca(X, k):\n    X = np.asarray(X, float)\n    Xc = X - X.mean(axis=0)\n    cov = np.atleast_2d(np.cov(Xc, rowvar=False))\n    vals = np.linalg.eigvalsh(cov)\n    return np.sort(vals)[::-1][:k]\n"
+    "reference_solution": "import numpy as np\ndef pca(X, k):\n    X = np.asarray(X, float)\n    Xc = X - X.mean(axis=0)\n    cov = np.atleast_2d(np.cov(Xc, rowvar=False))\n    vals = np.linalg.eigvalsh(cov)\n    return np.sort(vals)[::-1][:k]\n",
+    "display": {
+      "description": "Implement PCA via eigendecomposition.\n\nPCA projects data into a lower-dimensional subspace while preserving maximum variance.\n1. Center the data by subtracting the mean of each feature.\n2. Compute the covariance matrix of the centered data.\n3. Compute the eigenvalues and eigenvectors of the covariance matrix.\n4. Sort eigenvectors by eigenvalues in descending order.\n5. Project the data onto the top $k$ eigenvectors.",
+      "constraints": [
+        "Return the projected 2D array of shape (N, k)",
+        "Use np.linalg.eigh or np.linalg.eig"
+      ],
+      "examples": [
+        {
+          "input": "pca(X, k=2)",
+          "output": "projected_X"
+        }
+      ],
+      "hints": [
+        "Covariance matrix = np.cov(X_centered, rowvar=False)",
+        "np.linalg.eigh(cov_matrix) returns sorted values/vectors, but in ascending order (reverse them)"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1, 2], [3, 4], [5, 6]])\nprint(np.round(np.abs(pca(X, k=1)), 4))",
+      "acceptance": "62.0%"
+    }
   },
   {
     "id": "ml-decision-tree-gini",
     "slug": "ml-decision-tree-gini",
+    "order": 31,
     "title": "Decision Tree Best Split (Gini)",
     "category": "Trees",
     "difficulty": "Hard",
@@ -2551,11 +3243,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef _gini(y):\n    if len(y) == 0:\n        return 0.0\n    p = np.mean(y)\n    return 1.0 - (p ** 2 + (1 - p) ** 2)\ndef best_split(X, y):\n    X = np.asarray(X, float); y = np.asarray(y); N = len(y)\n    best = float('inf')\n    for f in range(X.shape[1]):\n        for t in np.unique(X[:, f]):\n            left = y[X[:, f] <= t]; right = y[X[:, f] > t]\n            cost = len(left) / N * _gini(left) + len(right) / N * _gini(right)\n            best = min(best, cost)\n    return float(best)\n"
+    "reference_solution": "import numpy as np\ndef _gini(y):\n    if len(y) == 0:\n        return 0.0\n    p = np.mean(y)\n    return 1.0 - (p ** 2 + (1 - p) ** 2)\ndef best_split(X, y):\n    X = np.asarray(X, float); y = np.asarray(y); N = len(y)\n    best = float('inf')\n    for f in range(X.shape[1]):\n        for t in np.unique(X[:, f]):\n            left = y[X[:, f] <= t]; right = y[X[:, f] > t]\n            cost = len(left) / N * _gini(left) + len(right) / N * _gini(right)\n            best = min(best, cost)\n    return float(best)\n",
+    "display": {
+      "description": "Find the best feature and threshold to split a dataset based on Gini Impurity.\n\nThe Gini Impurity of a node is $1 - sum p_i^2$, where $p_i$ is the probability of class $i$.\nTo evaluate a split, compute the weighted average Gini of the left and right child nodes:\n$Cost = \frac{N_{left}}{N} Gini(left) + \frac{N_{right}}{N} Gini(right)$\n\nIterate over all features and all unique values of those features to find the split that minimizes this cost.",
+      "constraints": [
+        "X is a 2D array of features, y is a 1D array of binary labels (0/1)",
+        "Return a tuple: (best_feature_index, best_threshold)",
+        "If no split improves impurity, return (None, None)"
+      ],
+      "examples": [
+        {
+          "input": "best_split(X, y)",
+          "output": "(0, 2.5)"
+        }
+      ],
+      "hints": [
+        "For each feature (column), unique values serve as candidate thresholds",
+        "Split condition: left_mask = X[:, feature] <= threshold",
+        "Calculate weighted gini for the split. Keep track of the minimum."
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1, 2], [2, 1], [4, 5], [5, 4]])\ny = np.array([0, 0, 1, 1])\nprint(best_split(X, y))",
+      "acceptance": "32.5%"
+    }
   },
   {
     "id": "ml-gaussian-naive-bayes",
     "slug": "ml-gaussian-naive-bayes",
+    "order": 32,
     "title": "Gaussian Naive Bayes",
     "category": "Supervised Learning",
     "difficulty": "Medium",
@@ -2574,7 +3288,7 @@
       "tolerance": 0.0,
       "depth": "L3",
       "statement": {
-        "motivation": "Naive Bayes with Gaussian features — pick the most probable class in log-space.",
+        "motivation": "Naive Bayes with Gaussian features: pick the most probable class in log-space.",
         "task": "Return argmax_c [log P(c) + sum_i log N(x_i; mu_ci, var_ci)]. priors/means/vars are indexed by class.",
         "math": "\\hat y=\\arg\\max_c\\big[\\log P(c)+\\sum_i\\log \\mathcal N(x_i)\\big]",
         "paper_ref": null
@@ -2658,11 +3372,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef gnb_predict(x_test, priors, means, variances):\n    x = np.asarray(x_test, float)\n    priors = np.asarray(priors, float); means = np.asarray(means, float); variances = np.asarray(variances, float)\n    best_c, best = 0, -np.inf\n    for c in range(len(priors)):\n        ll = np.log(priors[c]) + np.sum(-0.5 * np.log(2 * np.pi * variances[c]) - (x - means[c]) ** 2 / (2 * variances[c]))\n        if ll > best:\n            best, best_c = ll, c\n    return int(best_c)\n"
+    "reference_solution": "import numpy as np\ndef gnb_predict(x_test, priors, means, variances):\n    x = np.asarray(x_test, float)\n    priors = np.asarray(priors, float); means = np.asarray(means, float); variances = np.asarray(variances, float)\n    best_c, best = 0, -np.inf\n    for c in range(len(priors)):\n        ll = np.log(priors[c]) + np.sum(-0.5 * np.log(2 * np.pi * variances[c]) - (x - means[c]) ** 2 / (2 * variances[c]))\n        if ll > best:\n            best, best_c = ll, c\n    return int(best_c)\n",
+    "display": {
+      "description": "Implement prediction for Gaussian Naive Bayes.\n\nNaive Bayes assumes features are conditionally independent given the class.\nFor a continuous feature, we model it with a Gaussian distribution:\n$P(x_i | y=c) = \frac{1}{sqrt{2pisigma_{c,i}^2}} e^{ - \frac{(x_i - mu_{c,i})^2}{2sigma_{c,i}^2} }$\n\nPrediction rule (using log probabilities to prevent underflow):\n$hat{y} = argmax_c left[ log P(y=c) + sum_i log P(x_i | y=c) \right]$",
+      "constraints": [
+        "We provide you the fitted parameters: priors (dict of class: prob), means (dict of class: array of feature means), vars (dict of class: array of feature vars)",
+        "x_test is a single 1D array",
+        "Return the predicted class label (int)"
+      ],
+      "examples": [
+        {
+          "input": "gnb_predict(x_test, priors, means, vars)",
+          "output": "1"
+        }
+      ],
+      "hints": [
+        "Compute the log of the Gaussian PDF for each feature, and sum them up",
+        "Add the log of the prior",
+        "Return the class that yields the maximum value"
+      ],
+      "test_input": "import numpy as np\npriors = {0: 0.5, 1: 0.5}\nmeans = {0: np.array([0, 0]), 1: np.array([5, 5])}\nvars = {0: np.array([1, 1]), 1: np.array([1, 1])}\nprint(gnb_predict(np.array([4, 4]), priors, means, vars))",
+      "acceptance": "58.8%"
+    }
   },
   {
     "id": "dl-backprop-single-neuron",
     "slug": "dl-backprop-single-neuron",
+    "order": 33,
     "title": "Backprop: Single Neuron",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -2723,11 +3459,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef sigmoid(z):\n    return 1 / (1 + np.exp(-z))\ndef backprop_neuron(w, b, x, y):\n    z = w * x + b; a = sigmoid(z)\n    dL_da = 2 * (a - y); da_dz = a * (1 - a)\n    dz = dL_da * da_dz\n    return dz * x, dz\n"
+    "reference_solution": "import numpy as np\ndef sigmoid(z):\n    return 1 / (1 + np.exp(-z))\ndef backprop_neuron(w, b, x, y):\n    z = w * x + b; a = sigmoid(z)\n    dL_da = 2 * (a - y); da_dz = a * (1 - a)\n    dz = dL_da * da_dz\n    return dz * x, dz\n",
+    "display": {
+      "description": "Implement the backward pass for a single neuron with sigmoid activation and MSE loss.\n\nForward pass:\n$z = w cdot x + b$\n$a = sigma(z)$\n$L = (a - y)^2$\n\nUsing the chain rule, compute the gradients $\frac{partial L}{partial w}$ and $\frac{partial L}{partial b}$:\n$\frac{partial L}{partial w} = \frac{partial L}{partial a} \frac{partial a}{partial z} \frac{partial z}{partial w}$\n\nWhere:\n- $\frac{partial L}{partial a} = 2(a - y)$\n- $\frac{partial a}{partial z} = a(1 - a)$ (derivative of sigmoid)\n- $\frac{partial z}{partial w} = x$\n- $\frac{partial z}{partial b} = 1$",
+      "constraints": [
+        "Inputs w, b, x, y are scalars",
+        "Return a tuple: (grad_w, grad_b)"
+      ],
+      "examples": [
+        {
+          "input": "backprop_neuron(w=0.5, b=0.1, x=2.0, y=1.0)",
+          "output": "(grad_w, grad_b)"
+        }
+      ],
+      "hints": [
+        "First compute the forward pass to get a",
+        "Compute the derivative of the loss w.r.t a",
+        "Multiply by the derivative of sigmoid w.r.t z",
+        "Multiply by x for grad_w, and by 1 for grad_b"
+      ],
+      "test_input": "import numpy as np\nprint(tuple(np.round(backprop_neuron(0.5, 0.1, 2.0, 1.0), 4)))",
+      "acceptance": "64.2%"
+    }
   },
   {
     "id": "dl-2-layer-mlp",
     "slug": "dl-2-layer-mlp",
+    "order": 34,
     "title": "2-Layer MLP (Forward + Backward)",
     "category": "Deep Learning",
     "difficulty": "Hard",
@@ -2915,11 +3673,35 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef mlp_pass(X, y, W1, b1, W2, b2):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    W1 = np.asarray(W1, float); b1 = np.asarray(b1, float)\n    W2 = np.asarray(W2, float); b2 = np.asarray(b2, float)\n    N = X.shape[0]\n    Z1 = X @ W1 + b1; A1 = np.maximum(0, Z1)\n    Z2 = A1 @ W2 + b2; yhat = 1 / (1 + np.exp(-Z2))\n    dZ2 = (yhat - y) / N\n    dW2 = A1.T @ dZ2; db2 = dZ2.sum(axis=0)\n    dA1 = dZ2 @ W2.T; dZ1 = dA1 * (Z1 > 0)\n    dW1 = X.T @ dZ1; db1 = dZ1.sum(axis=0)\n    return np.concatenate([dW1.ravel(), np.ravel(db1), dW2.ravel(), np.ravel(db2)])\n"
+    "reference_solution": "import numpy as np\ndef mlp_pass(X, y, W1, b1, W2, b2):\n    X = np.asarray(X, float); y = np.asarray(y, float)\n    W1 = np.asarray(W1, float); b1 = np.asarray(b1, float)\n    W2 = np.asarray(W2, float); b2 = np.asarray(b2, float)\n    N = X.shape[0]\n    Z1 = X @ W1 + b1; A1 = np.maximum(0, Z1)\n    Z2 = A1 @ W2 + b2; yhat = 1 / (1 + np.exp(-Z2))\n    dZ2 = (yhat - y) / N\n    dW2 = A1.T @ dZ2; db2 = dZ2.sum(axis=0)\n    dA1 = dZ2 @ W2.T; dZ1 = dA1 * (Z1 > 0)\n    dW1 = X.T @ dZ1; db1 = dZ1.sum(axis=0)\n    return np.concatenate([dW1.ravel(), np.ravel(db1), dW2.ravel(), np.ravel(db2)])\n",
+    "display": {
+      "description": "Implement a full forward and backward pass for a 2-layer Multi-Layer Perceptron (MLP) for binary classification.\n\nArchitecture:\n- Input $X in mathbb{R}^{N \times D_{in}}$\n- Hidden Layer: $Z_1 = X W_1 + b_1$, $A_1 = \text{ReLU}(Z_1)$\n- Output Layer: $Z_2 = A_1 W_2 + b_2$, $hat{y} = sigma(Z_2)$\n- Loss: Binary Cross-Entropy\n\nReturn the gradients of all parameters: $dW_1, db_1, dW_2, db_2$.\nAssume $dW$ includes the $1/N$ averaging factor (mean over the batch).",
+      "constraints": [
+        "Inputs: X, y, W1, b1, W2, b2",
+        "Use ReLU for the hidden layer and Sigmoid for the output layer",
+        "Return a dictionary: {\"dW1\": ..., \"db1\": ..., \"dW2\": ..., \"db2\": ...}"
+      ],
+      "examples": [
+        {
+          "input": "mlp_pass(X, y, W1, b1, W2, b2)",
+          "output": "dict of gradients"
+        }
+      ],
+      "hints": [
+        "Derivative of BCE with sigmoid simplifies beautifully to: dZ2 = (y_hat - y) / N",
+        "dW2 = A1.T @ dZ2, db2 = np.sum(dZ2, axis=0)",
+        "dA1 = dZ2 @ W2.T",
+        "dZ1 = dA1 * (Z1 > 0)",
+        "dW1 = X.T @ dZ1, db1 = np.sum(dZ1, axis=0)"
+      ],
+      "test_input": "import numpy as np\nnp.random.seed(42)\nX = np.random.randn(2, 3)\ny = np.array([[1], [0]])\nW1 = np.random.randn(3, 4)\nb1 = np.zeros(4)\nW2 = np.random.randn(4, 1)\nb2 = np.zeros(1)\ngrads = mlp_pass(X, y, W1, b1, W2, b2)\nprint(np.round(grads['dW2'].flatten(), 4))",
+      "acceptance": "28.5%"
+    }
   },
   {
     "id": "dl-batch-norm",
     "slug": "dl-batch-norm",
+    "order": 35,
     "title": "Batch Normalization (Forward)",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -3028,11 +3810,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef batch_norm(X, gamma, beta, eps=1e-5):\n    X = np.asarray(X, float)\n    mu = X.mean(axis=0); var = X.var(axis=0)\n    return gamma * (X - mu) / np.sqrt(var + eps) + beta\n"
+    "reference_solution": "import numpy as np\ndef batch_norm(X, gamma, beta, eps=1e-5):\n    X = np.asarray(X, float)\n    mu = X.mean(axis=0); var = X.var(axis=0)\n    return gamma * (X - mu) / np.sqrt(var + eps) + beta\n",
+    "display": {
+      "description": "Implement the forward pass of Batch Normalization.\n\nBatch norm stabilizes training by normalizing the inputs of a layer to have zero mean and unit variance across the batch dimension, then scaling and shifting them.\n\nFor a batch $X$:\n1. $mu_B = \frac{1}{N} sum X_i$\n2. $sigma^2_B = \frac{1}{N} sum (X_i - mu_B)^2$\n3. $hat{X_i} = \frac{X_i - mu_B}{sqrt{sigma^2_B + epsilon}}$\n4. $Y_i = gamma hat{X_i} + \beta$",
+      "constraints": [
+        "Input X is a 2D array of shape (batch_size, num_features)",
+        "gamma and beta are 1D arrays of shape (num_features,)",
+        "epsilon is a small scalar to prevent division by zero (default 1e-5)",
+        "Return the normalized and scaled array Y"
+      ],
+      "examples": [
+        {
+          "input": "batch_norm(X, gamma, beta)",
+          "output": "normalized_scaled_X"
+        }
+      ],
+      "hints": [
+        "Compute mean and variance along axis 0 (the batch dimension)",
+        "Use keepdims=True to ensure proper broadcasting"
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1.0, 2.0], [3.0, 4.0]])\ngamma = np.array([1.0, 1.0])\nbeta = np.array([0.0, 0.0])\nprint(np.round(batch_norm(X, gamma, beta), 4))",
+      "acceptance": "76.4%"
+    }
   },
   {
     "id": "dl-layer-norm",
     "slug": "dl-layer-norm",
+    "order": 36,
     "title": "Layer Normalization",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -3052,7 +3856,7 @@
       "tolerance": 1e-06,
       "depth": "L3",
       "statement": {
-        "motivation": "The Transformer's normalization — per-sample, over features.",
+        "motivation": "The Transformer's normalization: per-sample, over features.",
         "task": "Implement LayerNorm: normalize over the last (feature) axis, then scale+shift.",
         "math": "\\hat x=\\frac{x-\\mu}{\\sqrt{\\sigma^2+\\epsilon}}",
         "paper_ref": null
@@ -3136,11 +3940,33 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef layer_norm(X, gamma, beta, eps=1e-5):\n    X = np.asarray(X, float)\n    mu = X.mean(axis=-1, keepdims=True); var = X.var(axis=-1, keepdims=True)\n    return gamma * (X - mu) / np.sqrt(var + eps) + beta\n"
+    "reference_solution": "import numpy as np\ndef layer_norm(X, gamma, beta, eps=1e-5):\n    X = np.asarray(X, float)\n    mu = X.mean(axis=-1, keepdims=True); var = X.var(axis=-1, keepdims=True)\n    return gamma * (X - mu) / np.sqrt(var + eps) + beta\n",
+    "display": {
+      "description": "Implement Layer Normalization.\n\nUnlike Batch Norm, Layer Norm normalizes across the *feature* dimension for each individual sample, making it independent of batch size. It is the standard normalization used in Transformers.\n\nFor a single sample vector $x$:\n1. $mu = \frac{1}{D} sum x_j$\n2. $sigma^2 = \frac{1}{D} sum (x_j - mu)^2$\n3. $hat{x} = \frac{x - mu}{sqrt{sigma^2 + epsilon}}$\n4. $y = gamma hat{x} + \beta$",
+      "constraints": [
+        "Input X is a 2D array of shape (batch_size, num_features)",
+        "Compute mean and variance over the feature dimension (axis -1)",
+        "gamma and beta are 1D arrays of shape (num_features,)",
+        "Return the normalized array"
+      ],
+      "examples": [
+        {
+          "input": "layer_norm(X, gamma, beta)",
+          "output": "normalized_scaled_X"
+        }
+      ],
+      "hints": [
+        "The only difference from BatchNorm is the axis. Compute mean and variance along axis -1 (the feature dimension).",
+        "Use keepdims=True."
+      ],
+      "test_input": "import numpy as np\nX = np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])\ngamma = np.ones(3)\nbeta = np.zeros(3)\nprint(np.round(layer_norm(X, gamma, beta), 4))",
+      "acceptance": "71.1%"
+    }
   },
   {
     "id": "dl-dropout",
     "slug": "dl-dropout",
+    "order": 37,
     "title": "Dropout",
     "category": "Deep Learning",
     "difficulty": "Easy",
@@ -3227,11 +4053,35 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef dropout(X, p, is_training=True):\n    X = np.asarray(X, dtype=float)\n    if not is_training:\n        return X\n    np.random.seed(42)\n    mask = (np.random.rand(*X.shape) >= p).astype(float)\n    return X * mask / (1 - p)\n"
+    "reference_solution": "import numpy as np\ndef dropout(X, p, is_training=True):\n    X = np.asarray(X, dtype=float)\n    if not is_training:\n        return X\n    np.random.seed(42)\n    mask = (np.random.rand(*X.shape) >= p).astype(float)\n    return X * mask / (1 - p)\n",
+    "display": {
+      "description": "Implement Dropout, a regularization technique.\n\nDuring training, dropout randomly zeroes out some of the elements of the input tensor with probability $p$.\nTo maintain the expected value of the activations, the remaining elements are scaled by $\frac{1}{1-p}$ (Inverted Dropout).\n\nDuring evaluation (inference), dropout does nothing; the input is returned unchanged.",
+      "constraints": [
+        "Input X is a numpy array",
+        "p is the dropout probability (0.0 to 1.0)",
+        "is_training is a boolean flag",
+        "Set np.random.seed(42) inside the function before generating the mask",
+        "Return the modified array"
+      ],
+      "examples": [
+        {
+          "input": "dropout(X, p=0.5, is_training=True)",
+          "output": "array_with_half_zeros_scaled"
+        }
+      ],
+      "hints": [
+        "If not is_training, just return X",
+        "Generate a mask of booleans: mask = np.random.rand(*X.shape) > p",
+        "Return (X * mask) / (1.0 - p)"
+      ],
+      "test_input": "import numpy as np\nX = np.ones(10)\nprint(np.round(dropout(X, p=0.5, is_training=True), 2))",
+      "acceptance": "84.9%"
+    }
   },
   {
     "id": "dl-conv2d",
     "slug": "dl-conv2d",
+    "order": 38,
     "title": "Conv2D (Naive implementation)",
     "category": "Deep Learning",
     "difficulty": "Hard",
@@ -3253,7 +4103,8 @@
         "motivation": "The core operation of every CNN: slide a small kernel over an image and take weighted sums. Note DL 'convolution' is really cross-correlation (no kernel flip).",
         "task": "Implement conv2d(image, kernel): a 2-D 'valid' cross-correlation (no padding, stride 1). Return the output feature map.",
         "math": "(I * K)_{ij} = \\sum_{m,n} I_{i+m,\\,j+n} K_{m,n}",
-        "paper_ref": "resnet"
+        "paper_ref": "Deep Residual Learning for Image Recognition",
+        "paper_slug": "deep-residual-learning-for-image-recognition"
       },
       "think_prompts": [
         "What are the output dimensions for an HxW image and a khxkw kernel?",
@@ -3379,11 +4230,35 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef conv2d(image, kernel):\n    image = np.asarray(image, dtype=float)\n    kernel = np.asarray(kernel, dtype=float)\n    kh, kw = kernel.shape\n    H, W = image.shape\n    oh, ow = H - kh + 1, W - kw + 1\n    out = np.zeros((oh, ow))\n    for i in range(oh):\n        for j in range(ow):\n            out[i, j] = (image[i:i+kh, j:j+kw] * kernel).sum()\n    return out\n"
+    "reference_solution": "import numpy as np\ndef conv2d(image, kernel):\n    image = np.asarray(image, dtype=float)\n    kernel = np.asarray(kernel, dtype=float)\n    kh, kw = kernel.shape\n    H, W = image.shape\n    oh, ow = H - kh + 1, W - kw + 1\n    out = np.zeros((oh, ow))\n    for i in range(oh):\n        for j in range(ow):\n            out[i, j] = (image[i:i+kh, j:j+kw] * kernel).sum()\n    return out\n",
+    "display": {
+      "description": "Implement a naive 2D Convolution operation.\n\nGiven an input image and a 2D filter (kernel), slide the filter over the image and compute the element-wise multiplication and sum.\n\nAssume:\n- Stride is 1\n- No padding (valid convolution)\n- Single channel input and single channel filter\n\nOutput dimension: $(H - F + 1) \times (W - F + 1)$, where $F$ is the filter size.",
+      "constraints": [
+        "Input image is a 2D array of shape (H, W)",
+        "Filter is a 2D array of shape (F, F)",
+        "Use nested loops (no advanced NumPy vectorization required)",
+        "Return the 2D output feature map"
+      ],
+      "examples": [
+        {
+          "input": "conv2d(image, kernel)",
+          "output": "feature_map"
+        }
+      ],
+      "hints": [
+        "Initialize an output array of zeros with shape (H-F+1, W-F+1)",
+        "Iterate row i from 0 to H-F, and col j from 0 to W-F",
+        "Extract the image patch: image[i:i+F, j:j+F]",
+        "Compute np.sum(patch * kernel) and assign to output[i, j]"
+      ],
+      "test_input": "import numpy as np\nimg = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nkernel = np.array([[1, 0], [0, -1]])\nprint(conv2d(img, kernel))",
+      "acceptance": "49.8%"
+    }
   },
   {
     "id": "dl-max-pooling",
     "slug": "dl-max-pooling",
+    "order": 39,
     "title": "Max Pooling 2D",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -3481,11 +4356,34 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef max_pool2d(image, pool_size):\n    image = np.asarray(image, float); H, W = image.shape\n    oh, ow = H // pool_size, W // pool_size\n    out = np.zeros((oh, ow))\n    for i in range(oh):\n        for j in range(ow):\n            out[i, j] = image[i*pool_size:(i+1)*pool_size, j*pool_size:(j+1)*pool_size].max()\n    return out\n"
+    "reference_solution": "import numpy as np\ndef max_pool2d(image, pool_size):\n    image = np.asarray(image, float); H, W = image.shape\n    oh, ow = H // pool_size, W // pool_size\n    out = np.zeros((oh, ow))\n    for i in range(oh):\n        for j in range(ow):\n            out[i, j] = image[i*pool_size:(i+1)*pool_size, j*pool_size:(j+1)*pool_size].max()\n    return out\n",
+    "display": {
+      "description": "Implement a 2D Max Pooling operation.\n\nMax pooling reduces the spatial dimensions of an image by sliding a window over the image and taking the maximum value in that window.\n\nAssume:\n- Window size is (pool_size, pool_size)\n- Stride is equal to pool_size (non-overlapping windows)\n- Single channel input\n\nOutput dimension: $(H // pool_size) \times (W // pool_size)$.",
+      "constraints": [
+        "Input image is a 2D array of shape (H, W)",
+        "Return the downsampled 2D array",
+        "H and W are guaranteed to be divisible by pool_size"
+      ],
+      "examples": [
+        {
+          "input": "max_pool2d(image, pool_size=2)",
+          "output": "downsampled_image"
+        }
+      ],
+      "hints": [
+        "Output shape is (H // pool_size, W // pool_size)",
+        "Nested loops: i from 0 to out_H, j from 0 to out_W",
+        "Extract patch: image[i*pool_size : (i+1)*pool_size, j*pool_size : (j+1)*pool_size]",
+        "Take np.max(patch)"
+      ],
+      "test_input": "import numpy as np\nimg = np.array([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]])\nprint(max_pool2d(img, 2))",
+      "acceptance": "72.3%"
+    }
   },
   {
     "id": "dl-sgd-momentum",
     "slug": "dl-sgd-momentum",
+    "order": 40,
     "title": "SGD with Momentum",
     "category": "Optimization",
     "difficulty": "Medium",
@@ -3577,11 +4475,31 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef sgd_momentum(params, grads, velocity, lr=0.1, beta=0.9):\n    v = beta * np.asarray(velocity, float) + (1 - beta) * np.asarray(grads, float)\n    return np.asarray(params, float) - lr * v, v\n"
+    "reference_solution": "import numpy as np\ndef sgd_momentum(params, grads, velocity, lr=0.1, beta=0.9):\n    v = beta * np.asarray(velocity, float) + (1 - beta) * np.asarray(grads, float)\n    return np.asarray(params, float) - lr * v, v\n",
+    "display": {
+      "description": "Implement a single step of Stochastic Gradient Descent with Momentum.\n\nMomentum helps accelerate SGD in the relevant direction and dampens oscillations by keeping a running velocity.\n\nUpdate rules:\n1. $v_{new} = \beta v_{old} + (1 - \beta) \nabla L$ (Note: PyTorch usually implements this without the $(1-\beta)$ factor, but we will use the Exponential Moving Average version).\n2. $\theta_{new} = \theta_{old} - alpha v_{new}$\n\nWhere $alpha$ is learning rate, $\beta$ is momentum coefficient, and $v$ is velocity.",
+      "constraints": [
+        "params, grads, and velocity are numpy arrays of the same shape",
+        "Return a tuple: (new_params, new_velocity)"
+      ],
+      "examples": [
+        {
+          "input": "sgd_momentum(w, dw, v, lr=0.1, beta=0.9)",
+          "output": "(w_new, v_new)"
+        }
+      ],
+      "hints": [
+        "new_velocity = beta * velocity + (1 - beta) * grads",
+        "new_params = params - lr * new_velocity"
+      ],
+      "test_input": "import numpy as np\nw = np.array([1.0, 2.0])\ndw = np.array([0.5, -0.2])\nv = np.array([0.1, -0.1])\nw_new, v_new = sgd_momentum(w, dw, v, 0.1, 0.9)\nprint(np.round(w_new, 4))",
+      "acceptance": "66.1%"
+    }
   },
   {
     "id": "dl-adam-optimizer",
     "slug": "dl-adam-optimizer",
+    "order": 41,
     "title": "Adam Optimizer (One Step)",
     "category": "Optimization",
     "difficulty": "Medium",
@@ -3688,11 +4606,32 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef adam_step(params, grads, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):\n    g = np.asarray(grads, float)\n    m = b1 * np.asarray(m, float) + (1 - b1) * g\n    v = b2 * np.asarray(v, float) + (1 - b2) * g ** 2\n    mh = m / (1 - b1 ** t); vh = v / (1 - b2 ** t)\n    return np.asarray(params, float) - lr * mh / (np.sqrt(vh) + eps), m, v\n"
+    "reference_solution": "import numpy as np\ndef adam_step(params, grads, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):\n    g = np.asarray(grads, float)\n    m = b1 * np.asarray(m, float) + (1 - b1) * g\n    v = b2 * np.asarray(v, float) + (1 - b2) * g ** 2\n    mh = m / (1 - b1 ** t); vh = v / (1 - b2 ** t)\n    return np.asarray(params, float) - lr * mh / (np.sqrt(vh) + eps), m, v\n",
+    "display": {
+      "description": "Implement a single step of the Adam optimizer.\n\nAdam maintains both first-order (momentum) and second-order (RMSprop) moments.\n\nUpdate rules for timestep $t$:\n1. Update biased first moment: $m = \beta_1 m + (1 - \beta_1) g$\n2. Update biased second raw moment: $v = \beta_2 v + (1 - \beta_2) g^2$\n3. Compute bias-corrected first moment: $hat{m} = \frac{m}{1 - \beta_1^t}$\n4. Compute bias-corrected second raw moment: $hat{v} = \frac{v}{1 - \beta_2^t}$\n5. Update parameters: $\theta = \theta - \frac{alpha}{sqrt{hat{v}} + epsilon} hat{m}$",
+      "constraints": [
+        "params, grads, m, v are arrays of the same shape",
+        "t is the current timestep (integer > 0)",
+        "Return a tuple: (new_params, new_m, new_v)"
+      ],
+      "examples": [
+        {
+          "input": "adam_step(w, dw, m, v, t, lr, b1, b2, eps)",
+          "output": "(w_new, m_new, v_new)"
+        }
+      ],
+      "hints": [
+        "Ensure you use b1**t and b2**t for the bias correction",
+        "Do not forget the epsilon in the denominator to prevent division by zero"
+      ],
+      "test_input": "import numpy as np\nw = np.array([1.0, 2.0])\ndw = np.array([0.5, -0.2])\nm = np.zeros(2)\nv = np.zeros(2)\nw_new, _, _ = adam_step(w, dw, m, v, t=1)\nprint(np.round(w_new, 4))",
+      "acceptance": "51.9%"
+    }
   },
   {
     "id": "dl-embedding-lookup",
     "slug": "dl-embedding-lookup",
+    "order": 42,
     "title": "Embedding Lookup + Gradient",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -3702,7 +4641,7 @@
       "Deep Learning",
       "NLP"
     ],
-    "python_template": "import numpy as np\n\ndef embedding_layer(indices, embeddings, dOut):\n    # TODO: Forward pass (lookup)\n    \n    # TODO: Backward pass (compute gradient w.r.t embeddings)\n    pass\n",
+    "python_template": "import numpy as np\n\ndef embedding_grad(indices, embeddings, dOut):\n    # TODO: return dE, the gradient with respect to the embedding matrix\n    # (same shape as `embeddings`): add each dOut row into the row picked by its index\n    pass\n",
     "test_cases": {
       "version": 2,
       "entry_kind": "function",
@@ -3711,7 +4650,7 @@
       "tolerance": 1e-06,
       "depth": "L3",
       "statement": {
-        "motivation": "The backward pass of an embedding layer — scatter-add the output grads.",
+        "motivation": "The backward pass of an embedding layer: scatter-add the output grads.",
         "task": "Return dE (same shape as the embedding matrix): accumulate dOut rows into the looked-up indices.",
         "math": "dE[i]=\\sum_{r:\\,idx_r=i} dOut[r]",
         "paper_ref": null
@@ -3826,11 +4765,27 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef embedding_grad(indices, embeddings, dOut):\n    embeddings = np.asarray(embeddings, float); dOut = np.asarray(dOut, float)\n    dE = np.zeros_like(embeddings)\n    for row, idx in enumerate(np.asarray(indices)):\n        dE[idx] += dOut[row]\n    return dE\n"
+    "reference_solution": "import numpy as np\ndef embedding_grad(indices, embeddings, dOut):\n    embeddings = np.asarray(embeddings, float); dOut = np.asarray(dOut, float)\n    dE = np.zeros_like(embeddings)\n    for row, idx in enumerate(np.asarray(indices)):\n        dE[idx] += dOut[row]\n    return dE\n",
+    "display": {
+      "description": "Implement the backward pass of an embedding layer. In NLP, categorical tokens (like words) are mapped to dense vectors via an embedding matrix, so the forward pass is just embeddings[indices]. Given the gradient of the loss with respect to those output vectors (dOut), compute the gradient with respect to the embedding matrix (dE). When the same index appears more than once, its gradients must accumulate.",
+      "constraints": [
+        "indices is a 1D array of integers of length N",
+        "embeddings is a 2D array of shape (vocab_size, hidden_dim)",
+        "dOut is a 2D array of shape (N, hidden_dim)",
+        "Return dE with the same shape as embeddings"
+      ],
+      "hints": [
+        "Backward requires accumulating gradients. Initialize dE = np.zeros_like(embeddings)",
+        "Use np.add.at(dE, indices, dOut) to handle repeated indices correctly"
+      ],
+      "test_input": "import numpy as np\nemb = np.array([[0,0], [1,1], [2,2], [3,3]])\nidx = np.array([1, 3, 1])\ndOut = np.array([[0.1, 0.1], [0.3, 0.3], [0.5, 0.5]])\ndE = embedding_grad(idx, emb, dOut)\nprint(\"dE:\\n\", np.round(dE, 2))",
+      "acceptance": "44.3%"
+    }
   },
   {
     "id": "dl-multi-head-attention",
     "slug": "dl-multi-head-attention",
+    "order": 43,
     "title": "Multi-Head Attention (MHA)",
     "category": "Deep Learning",
     "difficulty": "Hard",
@@ -3850,10 +4805,11 @@
       "tolerance": 1e-06,
       "depth": "L6",
       "statement": {
-        "motivation": "Multi-Head Attention from 'Attention Is All You Need' — several attention heads in parallel.",
+        "motivation": "Multi-Head Attention from 'Attention Is All You Need': several attention heads in parallel.",
         "task": "Project X to Q,K,V; split into h heads of size d_model/h; attend per head; concat; project by W_o.",
         "math": "\\mathrm{MHA}=\\mathrm{Concat}(\\text{head}_i)W_o",
-        "paper_ref": "attention-is-all-you-need"
+        "paper_ref": "Attention Is All You Need",
+        "paper_slug": "attention-is-all-you-need"
       },
       "think_prompts": [
         "What is d_head in terms of d_model and h?",
@@ -4154,11 +5110,36 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef _sm(x):\n    e = np.exp(x - x.max(axis=-1, keepdims=True)); return e / e.sum(axis=-1, keepdims=True)\ndef mha(X, W_q, W_k, W_v, W_o, h):\n    X = np.asarray(X, float)\n    Wq = np.asarray(W_q, float); Wk = np.asarray(W_k, float); Wv = np.asarray(W_v, float); Wo = np.asarray(W_o, float)\n    N, dm = X.shape; dh = dm // h\n    Q = X @ Wq; K = X @ Wk; V = X @ Wv\n    heads = []\n    for i in range(h):\n        sl = slice(i*dh, (i+1)*dh)\n        qi, ki, vi = Q[:, sl], K[:, sl], V[:, sl]\n        w = _sm((qi @ ki.T) / np.sqrt(dh))\n        heads.append(w @ vi)\n    return np.concatenate(heads, axis=-1) @ Wo\n"
+    "reference_solution": "import numpy as np\ndef _sm(x):\n    e = np.exp(x - x.max(axis=-1, keepdims=True)); return e / e.sum(axis=-1, keepdims=True)\ndef mha(X, W_q, W_k, W_v, W_o, h):\n    X = np.asarray(X, float)\n    Wq = np.asarray(W_q, float); Wk = np.asarray(W_k, float); Wv = np.asarray(W_v, float); Wo = np.asarray(W_o, float)\n    N, dm = X.shape; dh = dm // h\n    Q = X @ Wq; K = X @ Wk; V = X @ Wv\n    heads = []\n    for i in range(h):\n        sl = slice(i*dh, (i+1)*dh)\n        qi, ki, vi = Q[:, sl], K[:, sl], V[:, sl]\n        w = _sm((qi @ ki.T) / np.sqrt(dh))\n        heads.append(w @ vi)\n    return np.concatenate(heads, axis=-1) @ Wo\n",
+    "display": {
+      "description": "Implement Multi-Head Attention from \"Attention Is All You Need\".\n\nGiven inputs $X$ (shape $N \times d_{model}$), project them into Query, Key, and Value matrices.\nThen, split them into $h$ heads, compute scaled dot-product attention for each head, concatenate the results, and project back to $d_{model}$.\n\nAssume:\n- $W_q, W_k, W_v in mathbb{R}^{d_{model} \times d_{model}}$\n- $W_o in mathbb{R}^{d_{model} \times d_{model}}$\n- $d_{head} = d_{model} / h$\n- No masking\n\nReturn the final output matrix.",
+      "constraints": [
+        "Input X has shape (N, d_model)",
+        "W_q, W_k, W_v, W_o have shape (d_model, d_model)",
+        "h is the number of heads (integer)",
+        "Return a 2D array of shape (N, d_model)"
+      ],
+      "examples": [
+        {
+          "input": "mha(X, Wq, Wk, Wv, Wo, h=2)",
+          "output": "attended_X"
+        }
+      ],
+      "hints": [
+        "Project X to Q, K, V",
+        "Reshape to (N, h, d_head) and transpose to (h, N, d_head)",
+        "Compute attention scores: Q @ K.transpose(0, 2, 1) / sqrt(d_head)",
+        "Apply softmax along the last axis (-1)",
+        "Multiply by V, transpose back, reshape to (N, d_model), and project with W_o"
+      ],
+      "test_input": "import numpy as np\nnp.random.seed(42)\nX = np.random.randn(3, 4)\nWq, Wk, Wv, Wo = np.random.randn(4,4), np.random.randn(4,4), np.random.randn(4,4), np.random.randn(4,4)\nprint(np.round(mha(X, Wq, Wk, Wv, Wo, 2), 4))",
+      "acceptance": "22.1%"
+    }
   },
   {
     "id": "dl-transformer-encoder-block",
     "slug": "dl-transformer-encoder-block",
+    "order": 44,
     "title": "Transformer Encoder Block",
     "category": "Deep Learning",
     "difficulty": "Hard",
@@ -4175,11 +5156,36 @@
         "type": "harness",
         "code": "import numpy as np\nnp.random.seed(42)\nX = np.random.randn(2, 4)\nW1, b1 = np.random.randn(4, 8), np.random.randn(8)\nW2, b2 = np.random.randn(8, 4), np.random.randn(4)\nmha_fn = lambda x: x * 0.1\nln_fn = lambda x: (x - np.mean(x, axis=-1, keepdims=True)) / (np.std(x, axis=-1, keepdims=True) + 1e-5)\nout = transformer_block(X, W1, b1, W2, b2, mha_fn, ln_fn)\nassert out.shape == (2, 4), f'wrong output shape: {out.shape}'\nassert np.all(np.isfinite(out)), 'output must not contain nan/inf'\nassert np.allclose(np.mean(out, axis=-1), [0, 0], atol=1e-3), 'post-LN output rows must be ~zero-mean'\nprint('ALL TESTS PASSED')"
       }
-    ]
+    ],
+    "display": {
+      "description": "Implement a single Transformer Encoder Block.\n\nThe block consists of two sub-layers:\n1. Multi-Head Attention (assume you have a function `mha(X)` available).\n2. Feed-Forward Network (two linear transformations with a ReLU activation in between).\n\nEach sub-layer is surrounded by a residual connection and followed by Layer Normalization (assume `layer_norm(X)` is available).\n\nForward pass:\n$X_1 = \text{LayerNorm}(X + \text{MHA}(X))$\n$X_2 = \text{LayerNorm}(X_1 + \text{FFN}(X_1))$\n\nWait, the original paper puts LayerNorm *after* the residual addition (Post-LN). Implement the Post-LN version.",
+      "constraints": [
+        "Input X has shape (N, d_model)",
+        "W1 (d_model, d_ff), b1 (d_ff)",
+        "W2 (d_ff, d_model), b2 (d_model)",
+        "Use the provided mha and layer_norm helper functions",
+        "Return the output matrix of shape (N, d_model)"
+      ],
+      "examples": [
+        {
+          "input": "transformer_block(X, W1, b1, W2, b2, mha_fn, ln_fn)",
+          "output": "encoder_output"
+        }
+      ],
+      "hints": [
+        "MHA output: out1 = mha_fn(X)",
+        "Residual + LN 1: X1 = ln_fn(X + out1)",
+        "FFN: ffn_out = np.maximum(0, X1 @ W1 + b1) @ W2 + b2",
+        "Residual + LN 2: out2 = ln_fn(X1 + ffn_out)"
+      ],
+      "test_input": "import numpy as np\nnp.random.seed(42)\nX = np.random.randn(2, 4)\nW1, b1 = np.random.randn(4, 8), np.random.randn(8)\nW2, b2 = np.random.randn(8, 4), np.random.randn(4)\n# Mock functions\nmha_fn = lambda x: x * 0.1\nln_fn = lambda x: (x - np.mean(x, axis=-1, keepdims=True)) / (np.std(x, axis=-1, keepdims=True) + 1e-5)\nprint(np.round(transformer_block(X, W1, b1, W2, b2, mha_fn, ln_fn), 4))",
+      "acceptance": "35.4%"
+    }
   },
   {
     "id": "dl-resnet-block",
     "slug": "dl-resnet-block",
+    "order": 45,
     "title": "ResNet Residual Block",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -4196,11 +5202,35 @@
         "type": "harness",
         "code": "import numpy as np\nnp.random.seed(42)\nX = np.random.randn(3, 3)\nW1, W2 = np.random.randn(2, 2), np.random.randn(2, 2)\nconv2d_fn = lambda x, w: x * np.sum(w)\nbn_fn = lambda x: x * 0.5\nout = resnet_block(X, W1, W2, conv2d_fn, bn_fn)\nassert out.shape == (3, 3), f'wrong output shape: {out.shape}'\nassert np.all(out >= 0), 'final ReLU must make all outputs non-negative'\nprint('ALL TESTS PASSED')"
       }
-    ]
+    ],
+    "display": {
+      "description": "Implement a basic ResNet Residual Block.\n\nThe block applies:\n1. Conv2D -> BatchNorm -> ReLU\n2. Conv2D -> BatchNorm\n3. Add the skip connection (original input $X$)\n4. ReLU\n\nAssume:\n- The input $X$ and the output of the second BatchNorm have the exact same shape (no projection shortcut needed).\n- Helper functions `conv2d_fn` and `batch_norm_fn` are provided.",
+      "constraints": [
+        "Input X is a feature map",
+        "W1, W2 are conv weights",
+        "Use conv2d_fn(input, weight) and batch_norm_fn(input)",
+        "Return the output feature map"
+      ],
+      "examples": [
+        {
+          "input": "resnet_block(X, W1, W2, conv2d_fn, bn_fn)",
+          "output": "output_feature_map"
+        }
+      ],
+      "hints": [
+        "Compute out1 = bn_fn(conv2d_fn(X, W1))",
+        "Apply ReLU: out1 = np.maximum(0, out1)",
+        "Compute out2 = bn_fn(conv2d_fn(out1, W2))",
+        "Add skip connection and apply ReLU: return np.maximum(0, out2 + X)"
+      ],
+      "test_input": "import numpy as np\nnp.random.seed(42)\nX = np.random.randn(3, 3)\nW1, W2 = np.random.randn(2, 2), np.random.randn(2, 2)\n# Mock functions to simulate same-shape convolutions\nconv2d_fn = lambda x, w: x * np.sum(w)\nbn_fn = lambda x: x * 0.5\nprint(np.round(resnet_block(X, W1, W2, conv2d_fn, bn_fn), 4))",
+      "acceptance": "58.2%"
+    }
   },
   {
     "id": "dl-bert-mlm-loss",
     "slug": "dl-bert-mlm-loss",
+    "order": 46,
     "title": "BERT MLM Loss",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -4220,7 +5250,7 @@
       "tolerance": 0.001,
       "depth": "L4",
       "statement": {
-        "motivation": "BERT's pretraining objective — predict only the masked-out tokens.",
+        "motivation": "BERT's pretraining objective: predict only the masked-out tokens.",
         "task": "Compute masked cross-entropy: softmax over vocab, average NLL over masked positions only.",
         "math": "-\\frac{1}{|M|}\\sum_{i\\in M}\\log p_{i,\\,t_i}",
         "paper_ref": null
@@ -4315,11 +5345,36 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef bert_mlm_loss(logits, targets, mask_indices):\n    logits = np.asarray(logits, float); targets = np.asarray(targets); mask = np.asarray(mask_indices)\n    idx = np.where(mask == 1)[0]\n    if idx.size == 0:\n        return 0.0\n    z = logits[idx]; z = z - z.max(axis=1, keepdims=True)\n    logp = z - np.log(np.exp(z).sum(axis=1, keepdims=True))\n    return float(-logp[np.arange(idx.size), targets[idx]].mean())\n"
+    "reference_solution": "import numpy as np\ndef bert_mlm_loss(logits, targets, mask_indices):\n    logits = np.asarray(logits, float); targets = np.asarray(targets); mask = np.asarray(mask_indices)\n    idx = np.where(mask == 1)[0]\n    if idx.size == 0:\n        return 0.0\n    z = logits[idx]; z = z - z.max(axis=1, keepdims=True)\n    logp = z - np.log(np.exp(z).sum(axis=1, keepdims=True))\n    return float(-logp[np.arange(idx.size), targets[idx]].mean())\n",
+    "display": {
+      "description": "Implement the Masked Language Model (MLM) Loss used in BERT.\n\nGiven the model's unnormalized logit predictions for a sequence of tokens, and the true token IDs, compute the Cross-Entropy loss.\nCrucially, in BERT, the loss is *only* computed over the masked tokens.\n\nYou are given a `mask_indices` array indicating which sequence positions were masked (1 for masked, 0 for unmasked).",
+      "constraints": [
+        "logits is a 2D array of shape (seq_len, vocab_size)",
+        "targets is a 1D array of integers of shape (seq_len,)",
+        "mask_indices is a 1D array of 0s and 1s of shape (seq_len,)",
+        "Return the scalar average cross-entropy loss over ONLY the masked tokens",
+        "If no tokens are masked, return 0.0"
+      ],
+      "examples": [
+        {
+          "input": "bert_mlm_loss(logits, targets, mask)",
+          "output": "scalar_loss"
+        }
+      ],
+      "hints": [
+        "Filter logits and targets using mask_indices (e.g., logits[mask_indices == 1])",
+        "Compute softmax on the filtered logits",
+        "Extract the probability of the target classes",
+        "Compute -np.mean(np.log(probs))"
+      ],
+      "test_input": "import numpy as np\nlogits = np.array([[2.0, 0.5, -1.0], [0.1, 3.0, 0.1], [-0.5, 0.0, 2.5]])\ntargets = np.array([0, 2, 2])\nmask = np.array([1, 0, 1])\nprint(np.round(bert_mlm_loss(logits, targets, mask), 4))",
+      "acceptance": "48.9%"
+    }
   },
   {
     "id": "dl-vit-patch-embed",
     "slug": "dl-vit-patch-embed",
+    "order": 47,
     "title": "ViT Patch Embeddings",
     "category": "Deep Learning",
     "difficulty": "Medium",
@@ -4498,11 +5553,36 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef vit_patch_embed(image, patch_size, W):\n    image = np.asarray(image, float); W = np.asarray(W, float)\n    H, Wd, C = image.shape; p = patch_size\n    patches = []\n    for i in range(0, H, p):\n        for j in range(0, Wd, p):\n            patches.append(image[i:i+p, j:j+p, :].reshape(-1))\n    return np.stack(patches) @ W\n"
+    "reference_solution": "import numpy as np\ndef vit_patch_embed(image, patch_size, W):\n    image = np.asarray(image, float); W = np.asarray(W, float)\n    H, Wd, C = image.shape; p = patch_size\n    patches = []\n    for i in range(0, H, p):\n        for j in range(0, Wd, p):\n            patches.append(image[i:i+p, j:j+p, :].reshape(-1))\n    return np.stack(patches) @ W\n",
+    "display": {
+      "description": "Implement the patch extraction and embedding step of the Vision Transformer (ViT).\n\nAn image $X in mathbb{R}^{H \times W \times C}$ is reshaped into a sequence of flattened 2D patches $X_p in mathbb{R}^{N \times (P^2 cdot C)}$, where $(P, P)$ is the patch size, and $N = H W / P^2$ is the number of patches.\nThen, the flattened patches are linearly projected to a hidden dimension $D$ using a weight matrix $W$.",
+      "constraints": [
+        "image is a 3D array of shape (H, W, C)",
+        "patch_size is an integer P",
+        "W is a 2D array of shape (P*P*C, D)",
+        "Return the projected sequence of shape (N, D)",
+        "Assume H and W are divisible by P"
+      ],
+      "examples": [
+        {
+          "input": "vit_patch_embed(image, patch_size=2, W)",
+          "output": "sequence_of_vectors"
+        }
+      ],
+      "hints": [
+        "Find the number of patches along height and width: H // P, W // P",
+        "You can use nested loops or reshape/transpose to extract patches",
+        "With reshape: image.reshape(H//P, P, W//P, P, C).transpose(0, 2, 1, 3, 4).reshape(-1, P*P*C)",
+        "Multiply the resulting (N, P*P*C) matrix by W"
+      ],
+      "test_input": "import numpy as np\nimg = np.arange(16).reshape(4, 4, 1)\nW = np.ones((4, 2))\nprint(vit_patch_embed(img, 2, W))",
+      "acceptance": "53.6%"
+    }
   },
   {
     "id": "dl-lora-forward",
     "slug": "dl-lora-forward",
+    "order": 48,
     "title": "LoRA Forward Pass",
     "category": "Deep Learning",
     "difficulty": "Easy",
@@ -4662,11 +5742,37 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef lora_forward(X, W0, A, B, alpha, r):\n    X = np.asarray(X, float); W0 = np.asarray(W0, float); A = np.asarray(A, float); B = np.asarray(B, float)\n    return X @ W0.T + (alpha / r) * X @ A.T @ B.T\n"
+    "reference_solution": "import numpy as np\ndef lora_forward(X, W0, A, B, alpha, r):\n    X = np.asarray(X, float); W0 = np.asarray(W0, float); A = np.asarray(A, float); B = np.asarray(B, float)\n    return X @ W0.T + (alpha / r) * X @ A.T @ B.T\n",
+    "display": {
+      "description": "Implement the forward pass of Low-Rank Adaptation (LoRA).\n\nInstead of fine-tuning a large pre-trained weight matrix $W_0 in mathbb{R}^{d \times k}$, LoRA freezes $W_0$ and injects trainable rank decomposition matrices $A in mathbb{R}^{r \times k}$ and $B in mathbb{R}^{d \times r}$.\n\nThe forward pass becomes:\n$h = X W_0^T + \frac{alpha}{r} X A^T B^T$\n\nWhere $X$ is the input, and $alpha$ is a scaling scalar. (Note: in standard PyTorch linear layers, $y = x W^T$).",
+      "constraints": [
+        "X has shape (N, k)",
+        "W0 has shape (d, k)",
+        "A has shape (r, k)",
+        "B has shape (d, r)",
+        "alpha and r are scalars",
+        "Return the output matrix of shape (N, d)"
+      ],
+      "examples": [
+        {
+          "input": "lora_forward(X, W0, A, B, alpha=16, r=4)",
+          "output": "adapted_output"
+        }
+      ],
+      "hints": [
+        "Compute base output: out_base = X @ W0.T",
+        "Compute lora output: lora_out = (X @ A.T) @ B.T",
+        "Scale lora output by alpha / r",
+        "Return out_base + scaled_lora_out"
+      ],
+      "test_input": "import numpy as np\nX = np.ones((2, 4))\nW0 = np.ones((3, 4)) * 2\nA = np.ones((2, 4)) * 0.5\nB = np.ones((3, 2)) * 0.5\nprint(lora_forward(X, W0, A, B, 4, 2))",
+      "acceptance": "89.2%"
+    }
   },
   {
     "id": "dl-flash-attention-conceptual",
     "slug": "dl-flash-attention-conceptual",
+    "order": 49,
     "title": "FlashAttention (Tiled Forward)",
     "category": "Deep Learning",
     "difficulty": "Hard",
@@ -4802,12 +5908,36 @@
         }
       ]
     },
-    "reference_solution": "import numpy as np\ndef flash_attn_single_query(q, K, V, block_size):\n    q = np.asarray(q, float); K = np.asarray(K, float); V = np.asarray(V, float)\n    N, d = K.shape\n    m = -np.inf; l = 0.0; O = np.zeros((1, d))\n    for s in range(0, N, block_size):\n        Kj = K[s:s+block_size]; Vj = V[s:s+block_size]\n        sj = q @ Kj.T\n        m_new = max(m, sj.max())\n        p = np.exp(sj - m_new)\n        l_new = l * np.exp(m - m_new) + p.sum()\n        O = (O * l * np.exp(m - m_new) + p @ Vj) / l_new\n        m, l = m_new, l_new\n    return O\n"
+    "reference_solution": "import numpy as np\ndef flash_attn_single_query(q, K, V, block_size):\n    q = np.asarray(q, float); K = np.asarray(K, float); V = np.asarray(V, float)\n    N, d = K.shape\n    m = -np.inf; l = 0.0; O = np.zeros((1, d))\n    for s in range(0, N, block_size):\n        Kj = K[s:s+block_size]; Vj = V[s:s+block_size]\n        sj = q @ Kj.T\n        m_new = max(m, sj.max())\n        p = np.exp(sj - m_new)\n        l_new = l * np.exp(m - m_new) + p.sum()\n        O = (O * l * np.exp(m - m_new) + p @ Vj) / l_new\n        m, l = m_new, l_new\n    return O\n",
+    "display": {
+      "description": "Implement a simplified, conceptual version of FlashAttention's tiled forward pass.\n\nStandard attention computes $S = Q K^T$ (size $N \times N$), which uses too much memory.\nFlashAttention computes the softmax block-by-block to avoid materializing $S$.\n\nAlgorithm (Simplified, Online Softmax):\nFor a given query vector $q$ and blocks of keys $K_j$ and values $V_j$:\nKeep track of a running maximum $m$ and a running denominator $l$.\nFor each block $j$:\n1. $s_j = q K_j^T$\n2. $m_{new} = max(m, max(s_j))$\n3. $p_j = exp(s_j - m_{new})$\n4. $l_{new} = l cdot exp(m - m_{new}) + sum p_j$\n5. $O_{new} = \frac{1}{l_{new}} left( O cdot l cdot exp(m - m_{new}) + p_j V_j \right)$\n6. $m = m_{new}, l = l_{new}, O = O_{new}$\n\nImplement this for a *single query vector* $q$ processing $K$ and $V$ in chunks.",
+      "constraints": [
+        "q has shape (1, d)",
+        "K and V have shape (N, d)",
+        "block_size is an integer (e.g., process K and V in chunks of this size)",
+        "Return the output vector of shape (1, d)"
+      ],
+      "examples": [
+        {
+          "input": "flash_attn_single_query(q, K, V, block_size=2)",
+          "output": "attended_vector"
+        }
+      ],
+      "hints": [
+        "Iterate j from 0 to N with step block_size",
+        "K_j = K[j : j + block_size], V_j = V[j : j + block_size]",
+        "s_j = q @ K_j.T",
+        "Update m, l, and O according to the formulas in the description. Be very careful with the exponential scaling factors!"
+      ],
+      "test_input": "import numpy as np\nq = np.array([[1.0, 0.0]])\nK = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [0.0, 0.0]])\nV = np.array([[1.0, 1.0], [2.0, 2.0], [3.0, 3.0], [4.0, 4.0]])\nprint(np.round(flash_attn_single_query(q, K, V, 2), 4))",
+      "acceptance": "18.7%"
+    }
   },
   {
     "id": "transformer-scaled-dot-product-attention",
     "slug": "transformer-scaled-dot-product-attention",
-    "title": "Scaled Dot-Product Attention",
+    "order": 50,
+    "title": "Scaled Dot-Product Attention with Masking",
     "category": "Transformers",
     "difficulty": "Medium",
     "estimated_time": 30,
@@ -4830,7 +5960,8 @@
         "motivation": "Attention lets each position pull information from every other position, weighted by learned relevance.",
         "task": "Return softmax(QK^T/sqrt(d_k)) @ V; apply the mask (0=blocked) before softmax.",
         "math": "Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V",
-        "paper_ref": "Attention Is All You Need, Sec 3.2.1"
+        "paper_ref": "Attention Is All You Need, Sec 3.2.1",
+        "paper_slug": "attention-is-all-you-need"
       },
       "think_prompts": [
         "What shape are the scores QK^T?",
@@ -4988,6 +6119,7 @@
   {
     "id": "transformer-multi-head-attention",
     "slug": "transformer-multi-head-attention",
+    "order": 51,
     "title": "Multi-Head Attention",
     "category": "Transformers",
     "difficulty": "Hard",
@@ -5011,7 +6143,8 @@
         "motivation": "Multiple heads let the model attend to different relationships in parallel subspaces.",
         "task": "Project, split into heads, run scaled dot-product attention per head, concat, apply Wo.",
         "math": "MultiHead(X)=Concat(head_1..head_h)W^O",
-        "paper_ref": "Attention Is All You Need, Sec 3.2.2"
+        "paper_ref": "Attention Is All You Need, Sec 3.2.2",
+        "paper_slug": "attention-is-all-you-need"
       },
       "think_prompts": [
         "What is d_k when d_model=4 and num_heads=2?",
@@ -5330,6 +6463,7 @@
   {
     "id": "alexnet-conv2d-forward",
     "slug": "alexnet-conv2d-forward",
+    "order": 52,
     "title": "AlexNet Convolution Forward Pass",
     "category": "Computer Vision",
     "difficulty": "Hard",
@@ -5352,7 +6486,8 @@
         "motivation": "Convolution is the feature extractor at the heart of AlexNet.",
         "task": "Slide every filter over the input with the requested stride and add one bias per output channel.",
         "math": "y[f,i,j]=sum(x[:,i*s:i*s+kh,j*s:j*s+kw]*w[f])+b[f]",
-        "paper_ref": "ImageNet Classification with Deep Convolutional Neural Networks"
+        "paper_ref": "ImageNet Classification with Deep Convolutional Neural Networks",
+        "paper_slug": "imagenet-classification-with-deep-convolutional-neural-networks-alexnet"
       },
       "think_prompts": [
         "Derive output height and width first.",
@@ -5557,6 +6692,7 @@
   {
     "id": "alexnet-max-pool2d",
     "slug": "alexnet-max-pool2d",
+    "order": 53,
     "title": "AlexNet Max Pooling",
     "category": "Computer Vision",
     "difficulty": "Medium",
@@ -5579,7 +6715,8 @@
         "motivation": "Pooling reduces spatial resolution while retaining strong local responses.",
         "task": "Return the maximum in every size-by-size window for each channel.",
         "math": "y[c,i,j]=max x[c,i*s:i*s+k,j*s:j*s+k]",
-        "paper_ref": "AlexNet, overlapping max pooling"
+        "paper_ref": "AlexNet, overlapping max pooling",
+        "paper_slug": "imagenet-classification-with-deep-convolutional-neural-networks-alexnet"
       },
       "think_prompts": [
         "Pooling never mixes channels.",
@@ -5710,6 +6847,7 @@
   {
     "id": "resnet-relu",
     "slug": "resnet-relu",
+    "order": 54,
     "title": "ResNet ReLU",
     "category": "Computer Vision",
     "difficulty": "Medium",
@@ -5732,7 +6870,8 @@
         "motivation": "ReLU supplies the nonlinearity around residual transforms.",
         "task": "Return max(x,0) elementwise.",
         "math": "ReLU(x)=max(0,x)",
-        "paper_ref": "Deep Residual Learning for Image Recognition"
+        "paper_ref": "Deep Residual Learning for Image Recognition",
+        "paper_slug": "deep-residual-learning-for-image-recognition"
       },
       "think_prompts": [
         "Preserve the input shape.",
@@ -5794,6 +6933,7 @@
   {
     "id": "resnet-residual-block",
     "slug": "resnet-residual-block",
+    "order": 55,
     "title": "Linear Residual Block",
     "category": "Computer Vision",
     "difficulty": "Hard",
@@ -5816,7 +6956,8 @@
         "motivation": "Identity shortcuts turn deep optimization into residual correction.",
         "task": "Return ReLU(ReLU(x@W1)@W2 + x).",
         "math": "y=ReLU(W2 ReLU(W1 x)+x)",
-        "paper_ref": "Deep Residual Learning, residual block"
+        "paper_ref": "Deep Residual Learning, residual block",
+        "paper_slug": "deep-residual-learning-for-image-recognition"
       },
       "think_prompts": [
         "The shortcut bypasses both learned transforms.",
@@ -5925,6 +7066,7 @@
   {
     "id": "batchnorm-normalized-stats",
     "slug": "batchnorm-normalized-stats",
+    "order": 56,
     "title": "Batch Statistics (mean & variance)",
     "category": "Deep Learning",
     "difficulty": "Easy",
@@ -5948,7 +7090,8 @@
         "motivation": "BatchNorm standardizes each feature using the batch's own mean and variance.",
         "task": "Return (mean, var), each a per-feature vector computed over the batch (axis 0).",
         "math": "mu_j = mean_i x_ij ,  var_j = mean_i (x_ij - mu_j)^2",
-        "paper_ref": "Batch Normalization, Ioffe & Szegedy 2015, Sec 3"
+        "paper_ref": "Batch Normalization, Ioffe & Szegedy 2015, Sec 3",
+        "paper_slug": "batch-normalization-accelerating-deep-network-training"
       },
       "think_prompts": [
         "Which axis is the batch dimension?",
@@ -6028,6 +7171,7 @@
   {
     "id": "batchnorm-forward",
     "slug": "batchnorm-forward",
+    "order": 57,
     "title": "BatchNorm Forward Pass",
     "category": "Optimization",
     "difficulty": "Medium",
@@ -6050,7 +7194,8 @@
         "motivation": "Learned affine parameters preserve BatchNorm representation power.",
         "task": "Compute per-feature normalization, then gamma*x_hat+beta.",
         "math": "y=gamma*(x-mean)/sqrt(var+eps)+beta",
-        "paper_ref": "Batch Normalization, Algorithm 1"
+        "paper_ref": "Batch Normalization, Algorithm 1",
+        "paper_slug": "batch-normalization-accelerating-deep-network-training"
       },
       "think_prompts": [
         "Reduce over examples, not features.",
@@ -6161,6 +7306,7 @@
   {
     "id": "adam-moments",
     "slug": "adam-moments",
+    "order": 58,
     "title": "Adam Moment Updates",
     "category": "Optimization",
     "difficulty": "Medium",
@@ -6183,7 +7329,8 @@
         "motivation": "Adam combines momentum with coordinate-wise gradient scaling.",
         "task": "Return updated m and v from gradient g.",
         "math": "m=b1*m+(1-b1)g; v=b2*v+(1-b2)g^2",
-        "paper_ref": "Adam, Algorithm 1"
+        "paper_ref": "Adam, Algorithm 1",
+        "paper_slug": "adam-a-method-for-stochastic-optimization"
       },
       "think_prompts": [
         "Square g elementwise for v.",
@@ -6264,6 +7411,7 @@
   {
     "id": "adam-step",
     "slug": "adam-step",
+    "order": 59,
     "title": "One Adam Optimization Step",
     "category": "Optimization",
     "difficulty": "Hard",
@@ -6286,7 +7434,8 @@
         "motivation": "Bias-corrected adaptive moments create Adam parameter steps.",
         "task": "Return (p_new,m_new,v_new) after one update.",
         "math": "p=p-lr*m_hat/(sqrt(v_hat)+eps)",
-        "paper_ref": "Adam, Algorithm 1"
+        "paper_ref": "Adam, Algorithm 1",
+        "paper_slug": "adam-a-method-for-stochastic-optimization"
       },
       "think_prompts": [
         "Update moments before correcting them.",
@@ -6392,6 +7541,7 @@
   {
     "id": "lstm-sigmoid",
     "slug": "lstm-sigmoid",
+    "order": 60,
     "title": "Stable LSTM Sigmoid",
     "category": "Sequence Models",
     "difficulty": "Medium",
@@ -6414,7 +7564,8 @@
         "motivation": "LSTM gates use sigmoid values as soft switches.",
         "task": "Return sigmoid(x) elementwise without overflow for large magnitudes.",
         "math": "sigmoid(x)=1/(1+exp(-x))",
-        "paper_ref": "Long Short-Term Memory"
+        "paper_ref": "Long Short-Term Memory",
+        "paper_slug": "long-short-term-memory"
       },
       "think_prompts": [
         "Use separate formulas for positive and negative inputs.",
@@ -6464,6 +7615,7 @@
   {
     "id": "lstm-cell",
     "slug": "lstm-cell",
+    "order": 61,
     "title": "LSTM Cell Forward Pass",
     "category": "Sequence Models",
     "difficulty": "Hard",
@@ -6486,7 +7638,8 @@
         "motivation": "The LSTM cell separates memory retention, writing, and exposure.",
         "task": "Use z=x@Wx+h_prev@Wh+b split as i,f,o,g; return (h,c).",
         "math": "c=f*c_prev+i*tanh(g); h=o*tanh(c)",
-        "paper_ref": "Long Short-Term Memory"
+        "paper_ref": "Long Short-Term Memory",
+        "paper_slug": "long-short-term-memory"
       },
       "think_prompts": [
         "Split the last dimension into four equal parts.",
@@ -6657,6 +7810,7 @@
   {
     "id": "word2vec-softmax",
     "slug": "word2vec-softmax",
+    "order": 62,
     "title": "Word2Vec Stable Softmax",
     "category": "NLP",
     "difficulty": "Medium",
@@ -6727,6 +7881,7 @@
   {
     "id": "word2vec-skipgram-loss",
     "slug": "word2vec-skipgram-loss",
+    "order": 63,
     "title": "Skip-gram Full-Softmax Loss",
     "category": "NLP",
     "difficulty": "Hard",
@@ -6749,7 +7904,8 @@
         "motivation": "Skip-gram learns a center embedding by predicting surrounding words.",
         "task": "Score center against every output embedding and return target negative log probability.",
         "math": "L=-log softmax(W_out W_in[center])[context]",
-        "paper_ref": "Word2Vec Skip-gram objective"
+        "paper_ref": "Word2Vec Skip-gram objective",
+        "paper_slug": "distributed-representations-of-words-word2vec"
       },
       "think_prompts": [
         "Center and context are integer indices.",
@@ -6844,6 +8000,7 @@
   {
     "id": "bert-layer-norm",
     "slug": "bert-layer-norm",
+    "order": 64,
     "title": "BERT Layer Normalization",
     "category": "Transformers",
     "difficulty": "Medium",
@@ -6866,7 +8023,8 @@
         "motivation": "LayerNorm stabilizes each token representation independently.",
         "task": "Normalize the last axis and apply gamma and beta.",
         "math": "y=gamma*(x-mean_last)/sqrt(var_last+eps)+beta",
-        "paper_ref": "BERT encoder blocks"
+        "paper_ref": "BERT encoder blocks",
+        "paper_slug": "bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding"
       },
       "think_prompts": [
         "Keep dimensions for broadcasting.",
@@ -6971,6 +8129,7 @@
   {
     "id": "bert-gelu",
     "slug": "bert-gelu",
+    "order": 65,
     "title": "BERT GELU Activation",
     "category": "Transformers",
     "difficulty": "Medium",
@@ -6993,7 +8152,8 @@
         "motivation": "GELU smoothly gates BERT feed-forward activations by magnitude.",
         "task": "Apply the standard tanh GELU approximation elementwise.",
         "math": "0.5*x*(1+tanh(sqrt(2/pi)*(x+0.044715*x^3)))",
-        "paper_ref": "BERT implementation"
+        "paper_ref": "BERT implementation",
+        "paper_slug": "bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding"
       },
       "think_prompts": [
         "Use the elementwise cube.",
@@ -7055,6 +8215,7 @@
   {
     "id": "gpt3-causal-self-attention",
     "slug": "gpt3-causal-self-attention",
+    "order": 66,
     "title": "GPT Causal Self-Attention",
     "category": "Transformers",
     "difficulty": "Hard",
@@ -7077,7 +8238,8 @@
         "motivation": "GPT predicts each token using only its prefix.",
         "task": "Project X, compute scaled scores, mask future positions, softmax, and multiply V.",
         "math": "softmax(mask(XWq (XWk)^T/sqrt(d_k))) XWv",
-        "paper_ref": "Language Models are Few-Shot Learners"
+        "paper_ref": "Language Models are Few-Shot Learners",
+        "paper_slug": "language-models-are-few-shot-learners-gpt-3"
       },
       "think_prompts": [
         "The causal mask is lower triangular.",
@@ -7222,6 +8384,7 @@
   {
     "id": "gpt3-softmax-cross-entropy",
     "slug": "gpt3-softmax-cross-entropy",
+    "order": 67,
     "title": "GPT Token Cross-Entropy",
     "category": "Transformers",
     "difficulty": "Medium",
@@ -7244,7 +8407,8 @@
         "motivation": "Next-token prediction trains GPT with vocabulary cross-entropy.",
         "task": "Return -log softmax(logits)[target] stably.",
         "math": "L=logsumexp(logits)-logits[target]",
-        "paper_ref": "GPT-3 autoregressive objective"
+        "paper_ref": "GPT-3 autoregressive objective",
+        "paper_slug": "language-models-are-few-shot-learners-gpt-3"
       },
       "think_prompts": [
         "Subtracting max preserves softmax.",
@@ -7288,6 +8452,7 @@
   {
     "id": "instructgpt-reward-pairwise-loss",
     "slug": "instructgpt-reward-pairwise-loss",
+    "order": 68,
     "title": "InstructGPT Pairwise Reward Loss",
     "category": "Alignment",
     "difficulty": "Medium",
@@ -7310,7 +8475,8 @@
         "motivation": "Human rankings train a scalar reward model without absolute labels.",
         "task": "Return mean softplus(-(r_chosen-r_rejected)).",
         "math": "L=-mean(log sigmoid(r_chosen-r_rejected))",
-        "paper_ref": "Training language models to follow instructions with human feedback"
+        "paper_ref": "Training language models to follow instructions with human feedback",
+        "paper_slug": "training-language-models-to-follow-instructions-with-human-feedback-instructgpt"
       },
       "think_prompts": [
         "Only the score difference matters.",
@@ -7358,6 +8524,7 @@
   {
     "id": "instructgpt-ppo-clip-objective",
     "slug": "instructgpt-ppo-clip-objective",
+    "order": 69,
     "title": "InstructGPT PPO Clipped Objective",
     "category": "Alignment",
     "difficulty": "Hard",
@@ -7380,7 +8547,8 @@
         "motivation": "PPO limits destructive policy-ratio changes during reward optimization.",
         "task": "Return mean(min(ratio*adv,clip(ratio,1-eps,1+eps)*adv)).",
         "math": "mean min(r*A, clip(r,1-eps,1+eps)*A)",
-        "paper_ref": "InstructGPT PPO objective"
+        "paper_ref": "InstructGPT PPO objective",
+        "paper_slug": "training-language-models-to-follow-instructions-with-human-feedback-instructgpt"
       },
       "think_prompts": [
         "Clipping behaves differently for positive and negative advantages through min.",
@@ -7435,6 +8603,7 @@
   {
     "id": "cot-self-consistency-vote",
     "slug": "cot-self-consistency-vote",
+    "order": 70,
     "title": "Chain-of-Thought Self-Consistency Vote",
     "category": "Reasoning",
     "difficulty": "Medium",
@@ -7457,7 +8626,8 @@
         "motivation": "Self-consistency marginalizes over diverse reasoning paths.",
         "task": "Return the most frequent numeric answer, breaking ties by the smallest value.",
         "math": "argmax_a count(answer_i=a)",
-        "paper_ref": "Self-Consistency Improves Chain of Thought Reasoning"
+        "paper_ref": "Self-Consistency Improves Chain of Thought Reasoning",
+        "paper_slug": "self-consistency-improves-chain-of-thought-reasoning-in-language-models"
       },
       "think_prompts": [
         "Count final answers only.",
@@ -7500,6 +8670,7 @@
   {
     "id": "cot-weighted-majority",
     "slug": "cot-weighted-majority",
+    "order": 71,
     "title": "Weighted Reasoning-Path Vote",
     "category": "Reasoning",
     "difficulty": "Medium",
@@ -7522,7 +8693,8 @@
         "motivation": "Reasoning paths can contribute unequally when confidence estimates are available.",
         "task": "Sum weights per answer and return the largest total, breaking ties by smallest answer.",
         "math": "argmax_a sum_i weight_i * 1[answer_i=a]",
-        "paper_ref": "Chain-of-thought self-consistency extension"
+        "paper_ref": "Chain-of-thought self-consistency extension",
+        "paper_slug": "self-consistency-improves-chain-of-thought-reasoning-in-language-models"
       },
       "think_prompts": [
         "Group weights by answer.",
@@ -7577,6 +8749,7 @@
   {
     "id": "gan-discriminator-loss",
     "slug": "gan-discriminator-loss",
+    "order": 72,
     "title": "GAN Discriminator Loss",
     "category": "Generative Models",
     "difficulty": "Medium",
@@ -7599,7 +8772,8 @@
         "motivation": "The discriminator learns to distinguish data from generator samples.",
         "task": "Return -mean(log(d_real)+log(1-d_fake)) with probability clipping.",
         "math": "L_D=-E log D(x)-E log(1-D(G(z)))",
-        "paper_ref": "Generative Adversarial Nets"
+        "paper_ref": "Generative Adversarial Nets",
+        "paper_slug": "generative-adversarial-nets"
       },
       "think_prompts": [
         "Real targets are one.",
@@ -7646,6 +8820,7 @@
   {
     "id": "gan-generator-loss",
     "slug": "gan-generator-loss",
+    "order": 73,
     "title": "GAN Non-Saturating Generator Loss",
     "category": "Generative Models",
     "difficulty": "Medium",
@@ -7668,7 +8843,8 @@
         "motivation": "The non-saturating objective gives stronger gradients when fakes are easily rejected.",
         "task": "Return -mean(log(d_fake)) with safe clipping.",
         "math": "L_G=-E log D(G(z))",
-        "paper_ref": "Generative Adversarial Nets practical heuristic"
+        "paper_ref": "Generative Adversarial Nets practical heuristic",
+        "paper_slug": "generative-adversarial-nets"
       },
       "think_prompts": [
         "The generator wants fake samples labeled real.",
@@ -7708,6 +8884,7 @@
   {
     "id": "vae-reparameterize",
     "slug": "vae-reparameterize",
+    "order": 74,
     "title": "VAE Reparameterization Trick",
     "category": "Generative Models",
     "difficulty": "Medium",
@@ -7730,7 +8907,8 @@
         "motivation": "Reparameterization lets gradients pass through stochastic latent sampling.",
         "task": "Return mu + exp(0.5*logvar)*eps.",
         "math": "z=mu+sigma*eps; sigma=exp(logvar/2)",
-        "paper_ref": "Auto-Encoding Variational Bayes"
+        "paper_ref": "Auto-Encoding Variational Bayes",
+        "paper_slug": "auto-encoding-variational-bayes-vae"
       },
       "think_prompts": [
         "logvar stores log variance, not log standard deviation.",
@@ -7790,6 +8968,7 @@
   {
     "id": "vae-loss",
     "slug": "vae-loss",
+    "order": 75,
     "title": "VAE Reconstruction and KL Loss",
     "category": "Generative Models",
     "difficulty": "Hard",
@@ -7812,7 +8991,8 @@
         "motivation": "The ELBO balances data fidelity with a sampleable latent space.",
         "task": "Return mean squared error plus mean KL across the batch, summing KL latent dimensions.",
         "math": "MSE + mean[-0.5 sum(1+logvar-mu^2-exp(logvar))]",
-        "paper_ref": "Auto-Encoding Variational Bayes"
+        "paper_ref": "Auto-Encoding Variational Bayes",
+        "paper_slug": "auto-encoding-variational-bayes-vae"
       },
       "think_prompts": [
         "Sum KL across latent dimensions.",
@@ -7909,6 +9089,7 @@
   {
     "id": "ddpm-q-sample",
     "slug": "ddpm-q-sample",
+    "order": 76,
     "title": "DDPM Forward Noising",
     "category": "Generative Models",
     "difficulty": "Medium",
@@ -7931,7 +9112,8 @@
         "motivation": "The closed-form forward process trains on arbitrary timesteps efficiently.",
         "task": "Return sqrt(alpha_bar_t)*x0 + sqrt(1-alpha_bar_t)*noise.",
         "math": "x_t=sqrt(alpha_bar_t)x_0+sqrt(1-alpha_bar_t)epsilon",
-        "paper_ref": "Denoising Diffusion Probabilistic Models"
+        "paper_ref": "Denoising Diffusion Probabilistic Models",
+        "paper_slug": "denoising-diffusion-probabilistic-models-ddpm"
       },
       "think_prompts": [
         "alpha_bar_t is scalar in these cases.",
@@ -8006,6 +9188,7 @@
   {
     "id": "ddpm-loss",
     "slug": "ddpm-loss",
+    "order": 77,
     "title": "DDPM Noise Prediction Loss",
     "category": "Generative Models",
     "difficulty": "Medium",
@@ -8028,7 +9211,8 @@
         "motivation": "Predicting injected noise yields a simple diffusion training target.",
         "task": "Return mean squared error between true and predicted noise.",
         "math": "L=mean ||epsilon-epsilon_theta(x_t,t)||^2",
-        "paper_ref": "DDPM, simplified objective"
+        "paper_ref": "DDPM, simplified objective",
+        "paper_slug": "denoising-diffusion-probabilistic-models-ddpm"
       },
       "think_prompts": [
         "Subtract arrays elementwise.",
@@ -8092,6 +9276,7 @@
   {
     "id": "clip-l2-normalize",
     "slug": "clip-l2-normalize",
+    "order": 78,
     "title": "CLIP L2 Normalization",
     "category": "Multimodal",
     "difficulty": "Medium",
@@ -8114,7 +9299,8 @@
         "motivation": "CLIP compares embedding direction using cosine similarity.",
         "task": "Normalize along the final axis with an epsilon floor.",
         "math": "x_hat=x/max(||x||_2,eps)",
-        "paper_ref": "Learning Transferable Visual Models From Natural Language Supervision"
+        "paper_ref": "Learning Transferable Visual Models From Natural Language Supervision",
+        "paper_slug": "learning-transferable-visual-models-from-natural-language-supervision-clip"
       },
       "think_prompts": [
         "Compute one norm per row.",
@@ -8187,6 +9373,7 @@
   {
     "id": "clip-contrastive-loss",
     "slug": "clip-contrastive-loss",
+    "order": 79,
     "title": "CLIP Symmetric Contrastive Loss",
     "category": "Multimodal",
     "difficulty": "Hard",
@@ -8209,7 +9396,8 @@
         "motivation": "CLIP aligns matched image and text embeddings within each batch.",
         "task": "Normalize rows, compute similarities divided by temperature, and average row and column diagonal cross-entropies.",
         "math": "0.5*(CE(S,I)+CE(S^T,I)); S=normalize(I)normalize(T)^T/tau",
-        "paper_ref": "CLIP contrastive pretraining objective"
+        "paper_ref": "CLIP contrastive pretraining objective",
+        "paper_slug": "learning-transferable-visual-models-from-natural-language-supervision-clip"
       },
       "think_prompts": [
         "Matched pairs are on the diagonal.",

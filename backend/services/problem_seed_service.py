@@ -4,8 +4,11 @@ backend/services/problem_seed_service.py
 Idempotent startup seeding of the dojo Problem table from
 backend/scripts/json_dump/dojo_problems_seed.json.
 
-The frontend (src/data/problems.ts) identifies problems by slug — these rows
-use id == slug so POST /api/dojo/code-submissions {problem_id: <slug>} resolves.
+This file is the single source of truth for Dojo problems. The frontend list
+(src/generated/dojo-problems.json, built by scripts/generate-dojo-problems.mjs) is
+projected from it, minus reference solutions and hidden cases. The optional `order`
+and `display` fields are presentation-only and ignored here. Rows use id == slug so
+POST /api/dojo/code-submissions {problem_id: <slug>} resolves.
 Each row carries a judge harness in test_cases (type == "harness") that the
 execution worker appends to submitted code; passing means the harness's
 asserts all hold (exit code 0).

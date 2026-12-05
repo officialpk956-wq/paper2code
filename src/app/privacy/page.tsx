@@ -3,7 +3,7 @@ import { LegalPageLayout, LegalSection } from '@/components/LegalPageLayout';
 import { LEGAL, SUBPROCESSORS } from '@/lib/legal';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — paper2code',
+  title: 'Privacy Policy | paper2code',
   description: 'How paper2code collects, uses, and protects your information.',
 };
 
@@ -16,10 +16,10 @@ export default function PrivacyPage() {
       <LegalSection heading="1. Information we collect">
         <p>We collect only what we need to run the service:</p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li><span className="text-white">Account information</span> — your name, email address, and a securely hashed version of your password. We never store your password in plain text.</li>
-          <li><span className="text-white">Content you create or upload</span> — PDF papers you upload, code you write and submit in the Dojo, notes, and questions you ask the AI Tutor.</li>
-          <li><span className="text-white">Usage and progress data</span> — problems solved, submissions, XP, streaks, and learning progress.</li>
-          <li><span className="text-white">Technical data</span> — IP address, browser type, and request metadata, used for security, rate limiting, and debugging.</li>
+          <li><span className="text-white">Account information</span>: your name, email address, and a securely hashed version of your password. We never store your password in plain text.</li>
+          <li><span className="text-white">Content you create or upload</span>: PDF papers you upload, code you write and submit in the Dojo, notes, and questions you ask the AI Tutor.</li>
+          <li><span className="text-white">Usage and progress data</span>: problems solved, submissions, XP, streaks, and learning progress.</li>
+          <li><span className="text-white">Technical data</span>: IP address, browser type, and request metadata, used for security, rate limiting, and debugging.</li>
         </ul>
       </LegalSection>
 
@@ -41,13 +41,13 @@ export default function PrivacyPage() {
         <p>We rely on trusted providers to operate. Each processes data only as needed to deliver their function:</p>
         <ul className="list-disc space-y-1.5 pl-5">
           {SUBPROCESSORS.map(s => (
-            <li key={s.name}><span className="text-white">{s.name}</span> — {s.purpose}.</li>
+            <li key={s.name}><span className="text-white">{s.name}</span>: {s.purpose}.</li>
           ))}
         </ul>
       </LegalSection>
 
       <LegalSection heading="5. Cookies and local storage">
-        <p>We use your browser&apos;s local storage to keep you signed in (authentication tokens) and to remember interface preferences. We do not use third-party advertising cookies. See our <a href="/cookies" className="text-[#A78BFA] hover:underline">Cookie Policy</a> for details.</p>
+        <p>We use your browser&apos;s local storage to keep you signed in (authentication tokens) and to remember interface preferences. We do not use third-party advertising cookies. See our <a href="/cookies" className="text-[#D4825E] hover:underline">Cookie Policy</a> for details.</p>
       </LegalSection>
 
       <LegalSection heading="6. Data retention">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection heading="8. Security">
-        <p>We take reasonable technical and organizational measures to protect your data, including encryption in transit, hashed passwords, and sandboxed code execution. No system is perfectly secure; see our <a href="/security" className="text-[#A78BFA] hover:underline">Security page</a> for what we do and how to report a vulnerability.</p>
+        <p>We take reasonable technical and organizational measures to protect your data, including encryption in transit, hashed passwords, and sandboxed code execution. No system is perfectly secure; see our <a href="/security" className="text-[#D4825E] hover:underline">Security page</a> for what we do and how to report a vulnerability.</p>
       </LegalSection>
 
       <LegalSection heading="9. Children">

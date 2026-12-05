@@ -1,6 +1,6 @@
 # WideResNet
 ## 1. Overview
-WideResNet (Wide Residual Networks), proposed by Sergey Zagoruyko and Nikos Komodakis in 2016, challenges a prevailing assumption in deep learning architecture design at the time: that increasing depth is the primary way to improve model accuracy. Following the massive success of ResNet (which scaled networks up to 1000 layers), the community focused heavily on building deeper and deeper "thin" networks. However, Zagoruyko and Komodakis observed that in very deep residual networks, the diminishing feature reuse problem occurs—many layers contribute very little to the final representation, essentially acting as dead weight. Furthermore, extremely deep networks are painfully slow to train sequentially on GPUs because the computations cannot be easily parallelized across layers.
+WideResNet (Wide Residual Networks), proposed by Sergey Zagoruyko and Nikos Komodakis in 2016, challenges a prevailing assumption in deep learning architecture design at the time: that increasing depth is the primary way to improve model accuracy. Following the massive success of ResNet (which scaled networks up to 1000 layers), the community focused heavily on building deeper and deeper "thin" networks. However, Zagoruyko and Komodakis observed that in very deep residual networks, the diminishing feature reuse problem occurs, many layers contribute very little to the final representation, essentially acting as dead weight. Furthermore, extremely deep networks are painfully slow to train sequentially on GPUs because the computations cannot be easily parallelized across layers.
 
 WideResNet proposes a simple alternative: instead of blindly increasing depth (the number of layers), increase the *width* (the number of channels/filters per layer). By scaling up the width of residual blocks and decreasing the overall depth, WideResNet achieves performance on par with or better than much deeper standard ResNets. Crucially, because GPUs are highly optimized for parallel matrix multiplications on large tensors (wide layers) rather than sequential processing of many small tensors (deep layers), WideResNets train significantly faster than their deep, thin counterparts.
 
@@ -222,10 +222,10 @@ It directly influenced the design of subsequent architectures that sought to bal
 **A5:** A basic block consists of two $3 \times 3$ convolutions. A bottleneck block (used in deep ResNets like ResNet-50) uses a $1 \times 1$ conv to reduce dimensions, a $3 \times 3$ conv, and a $1 \times 1$ conv to restore dimensions, specifically to save computation. WideResNet discards the bottleneck block entirely, arguing it restricts representational power. It exclusively uses widened basic blocks ($3 \times 3 \rightarrow 3 \times 3$).
 
 ## 14. Related Papers
-*   **Deep Residual Learning for Image Recognition** (He et al., 2015) — The foundational ResNet paper that introduced the depth trend.
-*   **Identity Mappings in Deep Residual Networks** (He et al., 2016) — Known as ResNetv2, introduced the pre-activation structure (BN->ReLU->Conv) used by WideResNet.
-*   **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks** (Tan & Le, 2019) — Formalized the mathematics of scaling width, depth, and resolution simultaneously.
+*   **Deep Residual Learning for Image Recognition** (He et al., 2015): The foundational ResNet paper that introduced the depth trend.
+*   **Identity Mappings in Deep Residual Networks** (He et al., 2016): Known as ResNetv2, introduced the pre-activation structure (BN->ReLU->Conv) used by WideResNet.
+*   **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks** (Tan & Le, 2019), Formalized the mathematics of scaling width, depth, and resolution simultaneously.
 
 ## 15. Further Reading
-*   [Zagoruyko's PyTorch Implementation](https://github.com/szagoruyko/wide-residual-networks) — The original author's repository, excellent for reviewing training scripts.
-*   [Understanding the Effective Receptive Field in Deep Convolutional Neural Networks](https://arxiv.org/abs/1701.04128) — Contextualizes why wider layers capture information differently than deeper layers.
+*   [Zagoruyko's PyTorch Implementation](https://github.com/szagoruyko/wide-residual-networks): The original author's repository, excellent for reviewing training scripts.
+*   [Understanding the Effective Receptive Field in Deep Convolutional Neural Networks](https://arxiv.org/abs/1701.04128), Contextualizes why wider layers capture information differently than deeper layers.

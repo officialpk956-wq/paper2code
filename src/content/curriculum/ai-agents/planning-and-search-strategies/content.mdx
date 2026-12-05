@@ -2,15 +2,15 @@
 
 ## 1. Overview
 
-An agent that blindly tries random actions (random search) will eventually solve some problems but incredibly inefficiently. **Planning** is the act of thinking through a sequence of actions before executing them, pruning obviously bad paths. **Search strategies** formalize this: breadth-first search explores all possibilities at each depth before deeper paths; depth-first search commits to one path and backtracks on dead ends; best-first search (using a heuristic to rank promise) explores the most promising paths first. For agents, the space being searched is the space of possible action sequences — from the current state, which actions can the agent take? Which are likely to advance toward the goal? This topic covers how agents plan and search efficiently through enormous action spaces.
+An agent that blindly tries random actions (random search) will eventually solve some problems but incredibly inefficiently. **Planning** is the act of thinking through a sequence of actions before executing them, pruning obviously bad paths. **Search strategies** formalize this: breadth-first search explores all possibilities at each depth before deeper paths; depth-first search commits to one path and backtracks on dead ends; best-first search (using a heuristic to rank promise) explores the most promising paths first. For agents, the space being searched is the space of possible action sequences, from the current state, which actions can the agent take? Which are likely to advance toward the goal? This topic covers how agents plan and search efficiently through enormous action spaces.
 
 ## 2. Prerequisites in Context
 
-**Agent Architecture and Reasoning Loops** is essential — agents need a framework to execute plans and refine them. **Tool Calling and Function Use** matters because the agent's "actions" are tool calls, and the space of actions is the space of possible tool calls. **Graph Search and Algorithms** (BFS, DFS, A*) provide the algorithmic foundations, though full depth in algorithms is not required — the key is understanding the tradeoffs between different search strategies.
+**Agent Architecture and Reasoning Loops** is essential: agents need a framework to execute plans and refine them. **Tool Calling and Function Use** matters because the agent's "actions" are tool calls, and the space of actions is the space of possible tool calls. **Graph Search and Algorithms** (BFS, DFS, A*) provide the algorithmic foundations, though full depth in algorithms is not required, the key is understanding the tradeoffs between different search strategies.
 
 ## 3. Core Concept
 
-Given a problem (query, task), an agent needs to plan an action sequence. If the agent naively tries every possible tool call, it faces **combinatorial explosion**: with $k$ tools and depth $d$, the search tree has $k^d$ nodes (10 tools, depth 5 = 100,000 nodes). **Pruning** (eliminating obviously bad branches) and **heuristics** (ranking promising branches higher) are essential. Common strategies: (1) **Greedy/Reactive** — at each step, pick the action that seems most helpful now (no lookahead), very fast but gets stuck in local optima; (2) **BFS** — explore all possible 1-step action sequences, then all possible 2-step sequences, guaranteed to find a solution but exponentially slow; (3) **A* / Best-First Search** — use a heuristic (e.g., how close does this action get me to the goal?) to prioritize promising paths, balancing speed and optimality; (4) **Monte-Carlo Tree Search (MCTS)** — stochastically sample action sequences, evaluate outcomes, and use those results to guide future sampling, effective for very large search spaces. **LLM-based planning** differs from classical planning: instead of explicitly constructing the search tree, the LLM reasons about the problem and generates an action sequence as text (e.g., step 1, step 2, ... via chain-of-thought), which is faster but less guaranteed to be optimal.
+Given a problem (query, task), an agent needs to plan an action sequence. If the agent naively tries every possible tool call, it faces **combinatorial explosion**: with $k$ tools and depth $d$, the search tree has $k^d$ nodes (10 tools, depth 5 = 100,000 nodes). **Pruning** (eliminating obviously bad branches) and **heuristics** (ranking promising branches higher) are essential. Common strategies: (1) **Greedy/Reactive**, at each step, pick the action that seems most helpful now (no lookahead), very fast but gets stuck in local optima; (2) **BFS**, explore all possible 1-step action sequences, then all possible 2-step sequences, guaranteed to find a solution but exponentially slow; (3) **A* / Best-First Search**, use a heuristic (e.g., how close does this action get me to the goal?) to prioritize promising paths, balancing speed and optimality; (4) **Monte-Carlo Tree Search (MCTS)**, stochastically sample action sequences, evaluate outcomes, and use those results to guide future sampling, effective for very large search spaces. **LLM-based planning** differs from classical planning: instead of explicitly constructing the search tree, the LLM reasons about the problem and generates an action sequence as text (e.g., step 1, step 2, ... via chain-of-thought), which is faster but less guaranteed to be optimal.
 
 ## 4. Theoretical Foundations
 
@@ -162,7 +162,7 @@ Game-playing AI (Chess, Go) uses alpha-beta pruning (a variant of A*) to search 
 
 ## 8. Common Pitfalls & Misconceptions
 
-A common misconception is that more sophisticated search (A*, MCTS) is always better — for simple, well-understood problems, greedy or BFS is often sufficient and faster. Another pitfall is poor heuristic design — a bad heuristic can misdirect A* search into worse performance than BFS. A third pitfall is ignoring **anytime algorithms** — sometimes it's better to find a good solution quickly (and re-plan if needed) than to spend lots of compute on an optimal solution upfront. A fourth pitfall is assuming LLM planning is always fast — while LLM chain-of-thought is often faster than explicit search, if the LLM hallucinates or plans incorrectly, recovery requires re-planning, potentially slower than a guaranteed-correct search method.
+A common misconception is that more sophisticated search (A*, MCTS) is always better, for simple, well-understood problems, greedy or BFS is often sufficient and faster. Another pitfall is poor heuristic design: a bad heuristic can misdirect A* search into worse performance than BFS. A third pitfall is ignoring **anytime algorithms**: sometimes it's better to find a good solution quickly (and re-plan if needed) than to spend lots of compute on an optimal solution upfront. A fourth pitfall is assuming LLM planning is always fast, while LLM chain-of-thought is often faster than explicit search, if the LLM hallucinates or plans incorrectly, recovery requires re-planning, potentially slower than a guaranteed-correct search method.
 
 ## 9. How This Connects
 
@@ -183,13 +183,13 @@ With branching factor $b$ and depth $d$, the tree has $O(b^d)$ nodes. Heuristics
 LLM planning is fast (one or a few LLM calls) but not guaranteed correct (hallucination, poor reasoning). Explicit search is slower but guaranteed to find a solution if one exists. Hybrid approaches (LLM generates candidate plans, search refines) can combine benefits.
 
 **Q5: What is an anytime algorithm, and why is it useful for planning?**
-An anytime algorithm can be interrupted at any time and return the best solution found so far. For agents, this means finding a reasonable solution quickly, executing it, re-planning if needed — better than spending lots of compute on a perfect plan that arrives too late.
+An anytime algorithm can be interrupted at any time and return the best solution found so far. For agents, this means finding a reasonable solution quickly, executing it, re-planning if needed, better than spending lots of compute on a perfect plan that arrives too late.
 
 ## 11. Further Reading
 
-- Russell & Norvig, "Artificial Intelligence: A Modern Approach" (2021) — classical planning and search
+- Russell & Norvig, "Artificial Intelligence: A Modern Approach" (2021): classical planning and search
 - Hart, Nilsson & Raphael, "A Formal Basis for the Heuristic Determination of Minimum Cost Paths" (A*, 1968)
-- Schaal, "Learning Movement Primitives" (2006) — hierarchical planning for robotics
+- Schaal, "Learning Movement Primitives" (2006): hierarchical planning for robotics
 - Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models" (2023)
 - See also: `agent-architecture-and-reasoning-loops` and `tool-calling-and-function-use` in this domain
 

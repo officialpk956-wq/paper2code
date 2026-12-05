@@ -19,7 +19,7 @@ describe('src/lib/api.ts — Request Timeouts & Silent Token Refresh', () => {
     global.fetch = vi.fn().mockRejectedValue(abortError);
 
     await expect(apiGet('/api/slow-endpoint')).rejects.toThrow(
-      'Request timed out — check your connection and try again'
+      'Request timed out. Check your connection and try again'
     );
   });
 

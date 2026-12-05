@@ -5,19 +5,20 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useAuthModal } from './AuthModalContext';
 import { useAuthActions } from './useAuthActions';
 import { MfaChallenge } from './MfaChallenge';
-import { Loader2 } from 'lucide-react';
+import { Spinner } from '@/components/ui/Spinner';
 
+// Only the interactive tools stay behind sign-in; catalog, lesson and problem
+// pages are public (their Run/Submit/upload actions check login themselves).
+// '/papers/' covers the per-user workspace and /implement, not the /papers list
+// or MDX paper pages, which render without a guard.
 const isGatedRoute = (p: string) => {
-  return p.startsWith('/dojo') || 
-         p.startsWith('/architectures') || 
-         p.startsWith('/extract-code') || 
-         p.startsWith('/labs') || 
-         p.startsWith('/learn') || 
-         p.startsWith('/papers') || 
-         p.startsWith('/system-design');
+  return p.startsWith('/architectures/compare') ||
+         p.startsWith('/extract-code') ||
+         p.startsWith('/labs') ||
+         p.startsWith('/papers/');
 };
 
-const inp ='w-full bg-[#111111] border border-[#262626] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#525252] outline-none focus:border-[#A78BFA] transition-colors';
+const inp ='w-full bg-[#262421] border border-[#383530] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E] transition-colors';
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
   const { user, hydrated, signIn } = useAuthModal();
@@ -86,24 +87,24 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   if (!hydrated) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-[#A78BFA]" />
+        <Spinner className="h-6 w-6 text-[#D4825E]" />
       </div>
     );
   }
 
   if (gated && !loggedIn) {
     return (
-      <div className="mx-auto mt-24 w-full max-w-[420px] rounded-2xl border border-[#262626] bg-[#111111] p-8 relative">
+      <div className="mx-auto mt-24 w-full max-w-[420px] rounded-2xl border border-[#383530] bg-[#262421] p-8 relative">
         <div className="text-center mb-6">
           <h2 className="text-xl font-bold text-white mb-2">Sign in to continue</h2>
-          <p className="text-sm text-[#A3A3A3]">You need an account to access this section.</p>
+          <p className="text-sm text-[#B3AEA8]">You need an account to access this section.</p>
         </div>
         {mfaChallenge ? <MfaChallenge verify={async code => { signIn(await verifyMfa(code)); redirectAfterAuth(); }} cancel={cancelMfa} /> : <>
         <div className="mb-6 flex items-center gap-2">
           {(['signin', 'signup'] as const).map(t => (
             <button key={t} type="button" onClick={() => setTab(t)}
-              className={'rounded-full px-4 py-1.5 text-sm transition-colors ' +
-                (tab === t ? 'bg-[#A78BFA] font-semibold text-black' : 'text-[#A3A3A3] hover:text-white')}>
+              className={'rounded px-4 py-1.5 text-sm transition-colors ' +
+                (tab === t ? 'bg-[#D4825E] font-semibold text-black' : 'text-[#B3AEA8] hover:text-white')}>
               {t === 'signin' ? 'Sign In' : 'Sign Up'}
             </button>
           ))}
@@ -120,31 +121,31 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
             minLength={tab === 'signup' ? 10 : undefined}
             autoComplete={tab === 'signup' ? 'new-password' : 'current-password'} />
           {tab === 'signup' && (
-            <div className="text-[11px] text-[#525252] -mt-1.5">At least 10 characters</div>
+            <div className="text-[11px] text-[#787269] -mt-1.5">At least 10 characters</div>
           )}
           {tab === 'signin' && (
             <div className="flex justify-end">
-              <a href="/auth/forgot-password" className="text-xs text-[#A3A3A3] transition-colors hover:text-[#A78BFA]">
+              <a href="/auth/forgot-password" className="text-xs text-[#B3AEA8] transition-colors hover:text-[#D4825E]">
                 Forgot password?
               </a>
             </div>
           )}
-          {error && <div className="text-xs text-red-500 bg-red-500/10 border border-red-500/20 p-2 rounded">{error}</div>}
+          {error && <div className="text-xs text-[#CF6F66] bg-[#CF6F66]/10 border border-[#CF6F66]/20 p-2 rounded">{error}</div>}
           <button type="submit" disabled={loading}
-            className="mt-4 w-full rounded-lg bg-[#A78BFA] py-2.5 font-semibold text-black transition-colors hover:bg-[#C4B5FD] disabled:opacity-50">
+            className="mt-4 w-full rounded-lg bg-[#D4825E] py-2.5 font-semibold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50">
             {loading ? 'Processing...' : (tab === 'signin' ? 'Sign In' : 'Create Account')}
           </button>
         </form>
         <div className="mt-6 mb-6 flex items-center gap-4">
-          <div className="h-px flex-1 bg-[#262626]"></div>
-          <span className="text-xs text-[#525252]">OR</span>
-          <div className="h-px flex-1 bg-[#262626]"></div>
+          <div className="h-px flex-1 bg-[#383530]"></div>
+          <span className="text-xs text-[#787269]">OR</span>
+          <div className="h-px flex-1 bg-[#383530]"></div>
         </div>
         <div className="flex flex-col gap-3">
           <button
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#262626] bg-[#111111] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1A1A1A] hover:border-[#404040] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#383530] bg-[#262421] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2D2B28] hover:border-[#524E48] disabled:opacity-50"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

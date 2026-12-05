@@ -54,7 +54,7 @@ export type GraphMeta = {
   graph_outputs: Record<string, number[]>;
   ir_version: number;
   opset_version: number;
-  method?: string;   // "symbolic_trace" | "named_modules" | "torchscript_onnx" — pytorch only
+  method?: string;   // "symbolic_trace" | "named_modules" | "torchscript_onnx" - pytorch only
 };
 
 export type ParsedGraph = {
@@ -76,75 +76,75 @@ export type SavedGraph = {
 
 const OP_COLOR_MAP: Record<string, string> = {
   // Convolutions
-  Conv: '#6366f1',
-  Conv2d: '#6366f1',
-  ConvTranspose: '#6366f1',
-  ConvTranspose2d: '#6366f1',
+  Conv: '#D6977E',
+  Conv2d: '#D6977E',
+  ConvTranspose: '#D6977E',
+  ConvTranspose2d: '#D6977E',
   // Pooling
-  MaxPool: '#8b5cf6',
-  MaxPool2d: '#8b5cf6',
-  AveragePool: '#8b5cf6',
-  AvgPool2d: '#8b5cf6',
-  GlobalAveragePool: '#8b5cf6',
-  GlobalMaxPool: '#8b5cf6',
-  AdaptiveAvgPool2d: '#8b5cf6',
+  MaxPool: '#D4825E',
+  MaxPool2d: '#D4825E',
+  AveragePool: '#D4825E',
+  AvgPool2d: '#D4825E',
+  GlobalAveragePool: '#D4825E',
+  GlobalMaxPool: '#D4825E',
+  AdaptiveAvgPool2d: '#D4825E',
   // Normalization
-  BatchNormalization: '#ec4899',
-  BatchNorm2d: '#ec4899',
-  LayerNormalization: '#ec4899',
-  LayerNorm: '#ec4899',
-  InstanceNormalization: '#ec4899',
-  InstanceNorm2d: '#ec4899',
-  GroupNormalization: '#ec4899',
-  GroupNorm: '#ec4899',
+  BatchNormalization: '#D4825E',
+  BatchNorm2d: '#D4825E',
+  LayerNormalization: '#D4825E',
+  LayerNorm: '#D4825E',
+  InstanceNormalization: '#D4825E',
+  InstanceNorm2d: '#D4825E',
+  GroupNormalization: '#D4825E',
+  GroupNorm: '#D4825E',
   // Activations
-  Relu: '#22c55e',
-  ReLU: '#22c55e',
-  LeakyRelu: '#22c55e',
-  LeakyReLU: '#22c55e',
-  Sigmoid: '#22c55e',
-  Tanh: '#22c55e',
-  Gelu: '#22c55e',
-  GELU: '#22c55e',
-  Selu: '#22c55e',
-  Elu: '#22c55e',
-  ELU: '#22c55e',
-  HardSwish: '#22c55e',
-  Hardswish: '#22c55e',
-  Mish: '#22c55e',
-  Softmax: '#22c55e',
-  LogSoftmax: '#22c55e',
-  SiLU: '#22c55e',
+  Relu: '#7DB37D',
+  ReLU: '#7DB37D',
+  LeakyRelu: '#7DB37D',
+  LeakyReLU: '#7DB37D',
+  Sigmoid: '#7DB37D',
+  Tanh: '#7DB37D',
+  Gelu: '#7DB37D',
+  GELU: '#7DB37D',
+  Selu: '#7DB37D',
+  Elu: '#7DB37D',
+  ELU: '#7DB37D',
+  HardSwish: '#7DB37D',
+  Hardswish: '#7DB37D',
+  Mish: '#7DB37D',
+  Softmax: '#7DB37D',
+  LogSoftmax: '#7DB37D',
+  SiLU: '#7DB37D',
   // Linear / fully-connected
-  Gemm: '#f59e0b',
-  MatMul: '#f59e0b',
-  Linear: '#f59e0b',
+  Gemm: '#D2A64A',
+  MatMul: '#D2A64A',
+  Linear: '#D2A64A',
   // Attention
-  Attention: '#f97316',
-  MultiHeadAttention: '#f97316',
-  MultiheadAttention: '#f97316',
+  Attention: '#C1844E',
+  MultiHeadAttention: '#C1844E',
+  MultiheadAttention: '#C1844E',
   // Dropout / regularisation
-  Dropout: '#64748b',
-  Dropout2d: '#64748b',
+  Dropout: '#918A80',
+  Dropout2d: '#918A80',
   // Reshape ops
-  Flatten: '#94a3b8',
-  Reshape: '#94a3b8',
-  Transpose: '#94a3b8',
-  Squeeze: '#94a3b8',
-  Unsqueeze: '#94a3b8',
+  Flatten: '#B6B1AB',
+  Reshape: '#B6B1AB',
+  Transpose: '#B6B1AB',
+  Squeeze: '#B6B1AB',
+  Unsqueeze: '#B6B1AB',
 };
 
 export function getOpColor(opType: string): string {
-  return OP_COLOR_MAP[opType] ?? '#64748b';
+  return OP_COLOR_MAP[opType] ?? '#918A80';
 }
 
 // ── Compute-cost helpers (FLOPs / memory / severity) ────────────────────────
 
 const SEVERITY_COLOR: Record<Severity, string> = {
-  low: '#525252',
-  medium: '#eab308',
-  high: '#f97316',
-  critical: '#ef4444',
+  low: '#787269',
+  medium: '#D2A64A',
+  high: '#C1844E',
+  critical: '#CF6F66',
 };
 
 export function severityColor(s?: Severity): string {
@@ -171,7 +171,7 @@ export type DisplayEdge = { id: string; source: string; target: string };
 
 /**
  * Collapse each repeated-block group (unless expanded) into a single super-node,
- * remapping edges through it. Pure — the same inputs always give the same graph,
+ * remapping edges through it. Pure - the same inputs always give the same graph,
  * so it is unit-testable and safe to memoize. Preserves node order (a group is
  * emitted at the position of its first member).
  */
@@ -301,7 +301,7 @@ export async function saveGraph(
   return apiPost<{ id: number }>('/api/model/save', { name, format, graph_data: graph });
 }
 
-/** Fetch a previously saved graph by ID (public — no auth needed). */
+/** Fetch a previously saved graph by ID (public - no auth needed). */
 export async function fetchGraph(id: number): Promise<SavedGraph> {
   return apiGet<SavedGraph>(`/api/model/${id}`);
 }

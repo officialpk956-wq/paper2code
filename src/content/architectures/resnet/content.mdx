@@ -2,29 +2,29 @@
 
 ## Overview
 
-ResNet (Residual Network) is a convolutional architecture built from blocks that learn *residuals* — corrections to their input — rather than full transformations. The skip connection it introduced made networks of 100+ layers trainable for the first time and is now a universal ingredient of deep learning, including every Transformer.
+ResNet (Residual Network) is a convolutional architecture built from blocks that learn *residuals*, corrections to their input, rather than full transformations. The skip connection it introduced made networks of 100+ layers trainable for the first time and is now a universal ingredient of deep learning, including every Transformer.
 
 ## Why It Was Created
 
-In 2015, deeper CNNs paradoxically performed worse: a 56-layer plain network had *higher training error* than a 20-layer one. This wasn't overfitting — it was an optimization failure. In principle the deep network could imitate the shallow one by making extra layers identity functions, but SGD could not find that solution through stacks of nonlinear layers. ResNet restructured the problem so identity is the easy default.
+In 2015, deeper CNNs paradoxically performed worse: a 56-layer plain network had *higher training error* than a 20-layer one. This wasn't overfitting: it was an optimization failure. In principle the deep network could imitate the shallow one by making extra layers identity functions, but SGD could not find that solution through stacks of nonlinear layers. ResNet restructured the problem so identity is the easy default.
 
 ## Historical Timeline
 
 | Year | Event |
 | --- | --- |
 | 2012 | AlexNet (8 layers) wins ImageNet |
-| 2014 | VGG (19 layers) — deeper helps, but returns diminish |
+| 2014 | VGG (19 layers): deeper helps, but returns diminish |
 | 2015 | **ResNet (152 layers)** wins ImageNet with 3.57% top-5 error |
 | 2016 | Identity-mappings follow-up trains 1000+ layers |
 | 2017+ | Skip connections adopted by Transformers as Add & Norm |
 
 ## Layer Breakdown
 
-- **Stem** — 7×7 stride-2 conv + 3×3 stride-2 max-pool: 224×224 → 56×56
-- **Four residual stages** — channel widths 64 → 128 → 256 → 512; each stage halves spatial size and doubles channels
-- **Basic block** (ResNet-18/34) — two 3×3 convs with BatchNorm
-- **Bottleneck block** (ResNet-50+) — 1×1 reduce → 3×3 → 1×1 expand, cutting FLOPs while increasing depth
-- **Head** — global average pooling + single FC layer (no giant VGG-style FC stacks)
+- **Stem**: 7×7 stride-2 conv + 3×3 stride-2 max-pool: 224×224 → 56×56
+- **Four residual stages**: channel widths 64 → 128 → 256 → 512; each stage halves spatial size and doubles channels
+- **Basic block** (ResNet-18/34): two 3×3 convs with BatchNorm
+- **Bottleneck block** (ResNet-50+): 1×1 reduce → 3×3 → 1×1 expand, cutting FLOPs while increasing depth
+- **Head**: global average pooling + single FC layer (no giant VGG-style FC stacks)
 
 ## Tensor Flow
 
@@ -51,7 +51,7 @@ $$
 y = F(x, \{W_i\}) + x
 $$
 
-Why this fixes optimization — the gradient through a chain of blocks:
+Why this fixes optimization: the gradient through a chain of blocks:
 
 $$
 \frac{\partial L}{\partial x_l} = \frac{\partial L}{\partial x_L}\left(1 + \frac{\partial}{\partial x_l}\sum F\right)
@@ -107,24 +107,24 @@ class BasicBlock(nn.Module):
 | ResNet-50 | 50 | 25.6M | 4.1 |
 | ResNet-152 | 152 | 60.2M | 11.6 |
 
-ResNet-152 is 8× deeper than VGG-19 with **lower** compute — bottleneck blocks and global average pooling do the saving.
+ResNet-152 is 8× deeper than VGG-19 with **lower** compute: bottleneck blocks and global average pooling do the saving.
 
 ## Advantages
 
 - Makes arbitrary depth trainable; degradation problem solved
 - Excellent gradient flow via the additive skip path
-- Strong, transferable features — still a default backbone for detection and segmentation
+- Strong, transferable features: still a default backbone for detection and segmentation
 - Simple, regular design that scales by recipe
 
 ## Limitations
 
-- Receptive field grows slowly with depth — global context needs many layers (ViT fixed this with attention)
+- Receptive field grows slowly with depth: global context needs many layers (ViT fixed this with attention)
 - BatchNorm couples behavior to batch size and complicates small-batch / transfer settings
 - Plain ResNets lag modern training recipes without augmentation upgrades
 
 ## Interview Questions
 
-1. The degradation problem is not overfitting — what's the evidence, and why does it happen?
+1. The degradation problem is not overfitting: what's the evidence, and why does it happen?
 2. Derive why gradients can't vanish through residual connections.
 3. Why does ResNet-50 use bottleneck (1×1–3×3–1×1) blocks instead of two 3×3 convs?
 4. How does a skip connection work when the block changes spatial resolution or channel count?

@@ -6,11 +6,11 @@
 
 ## 1. Overview
 
-Latent Diffusion Models (LDMs) solved the most critical bottleneck of diffusion models: compute cost. The original DDPM (Ho et al., 2020) operated directly on pixels — denoising a 512×512×3 image required running a massive U-Net on a 786,432-dimensional tensor, hundreds of times. This made training and inference prohibitively expensive.
+Latent Diffusion Models (LDMs) solved the most critical bottleneck of diffusion models: compute cost. The original DDPM (Ho et al., 2020) operated directly on pixels, denoising a 512×512×3 image required running a massive U-Net on a 786,432-dimensional tensor, hundreds of times. This made training and inference prohibitively expensive.
 
-Rombach et al. at LMU Munich and Runway introduced a two-stage approach: first, compress images into a tiny latent space using a pre-trained **Variational AutoEncoder (VAE)**; then, apply the diffusion process entirely in that latent space. For a 512×512 image, the VAE produces a 64×64×4 latent — 48× smaller. The U-Net denoises this compact representation, and only at the very end does the VAE decoder expand it back to pixels.
+Rombach et al. at LMU Munich and Runway introduced a two-stage approach: first, compress images into a tiny latent space using a pre-trained **Variational AutoEncoder (VAE)**; then, apply the diffusion process entirely in that latent space. For a 512×512 image, the VAE produces a 64×64×4 latent, 48× smaller. The U-Net denoises this compact representation, and only at the very end does the VAE decoder expand it back to pixels.
 
-This paper is the direct technical parent of **Stable Diffusion** — the model that democratized AI image generation.
+This paper is the direct technical parent of **Stable Diffusion**, the model that democratized AI image generation.
 
 ---
 
@@ -28,7 +28,7 @@ The Munich group identified: almost all compute is wasted on imperceptible high-
 
 ## 3. Research Problem
 
-Can we decouple the **perceptual compression** (removing imperceptible redundancy) from the **semantic compression** (learning the structure of the data distribution) — and perform diffusion only in the semantically compact space?
+Can we decouple the **perceptual compression** (removing imperceptible redundancy) from the **semantic compression** (learning the structure of the data distribution), and perform diffusion only in the semantically compact space?
 
 The hypothesis: a powerful encoder (VAE) can compress images to their informational essence with minimal perceptual loss. Diffusion in this compact space is dramatically more efficient while maintaining full quality.
 
@@ -49,7 +49,7 @@ The hypothesis: a powerful encoder (VAE) can compress images to their informatio
 
 **Pixel-space diffusion:** Denoising a 512×512×3 image = 786,432-dim denoising. A U-Net processing this 1000 times per generation is computationally prohibitive (hours per image without specialized hardware).
 
-**VQGAN + Transformer (Esser et al., 2021 — same group's prior work):** Discrete latent codes + autoregressive Transformer generation was slow (sequential) and limited by the expressivity of discrete codebooks.
+**VQGAN + Transformer (Esser et al., 2021: same group's prior work):** Discrete latent codes + autoregressive Transformer generation was slow (sequential) and limited by the expressivity of discrete codebooks.
 
 ---
 
@@ -69,13 +69,13 @@ Where $Q = W_Q z_t$ (from latent), $K = W_K \tau_\theta(y)$, $V = W_V \tau_\thet
 
 ## 7. Architecture Breakdown
 
-**Stage 1 — VAE:**
+**Stage 1: VAE:**
 - Encoder: ResNet + Attention → latent $z \in \mathbb{R}^{H/f \times W/f \times C}$
 - Decoder: ResNet + Attention → reconstructed image
 - Trained with: L1 + perceptual loss (VGG features) + patch-discriminator adversarial loss + KL regularization
 - For $f=8$: 512×512×3 → 64×64×4
 
-**Stage 2 — Latent Diffusion U-Net:**
+**Stage 2: Latent Diffusion U-Net:**
 - Standard U-Net with residual blocks + spatial attention
 - Modified: cross-attention layers injected at every resolution
 - Time conditioning: sinusoidal embeddings added to ResBlock features
@@ -126,15 +126,15 @@ f=4 hits the sweet spot: better quality than pixel-space DDPM at 4× lower compu
 | Model | FID ↓ | IS ↑ |
 |:---|:---|:---|
 | BigGAN | 6.95 | 224.5 |
-| ADM (pixel diffusion) | 3.60 | — |
+| ADM (pixel diffusion) | 3.60 | n/a |
 | **LDM-8 (class-cond.)** | **3.60** | **247.7** |
 
 **Text-to-image (COCO):**
 
 | Model | FID ↓ | CLIP Score |
 |:---|:---|:---|
-| XMC-GAN | 9.33 | — |
-| DALL-E | 27.5 | — |
+| XMC-GAN | 9.33 | n/a |
+| DALL-E | 27.5 | n/a |
 | **LDM-KL-8-G (text-cond.)** | **12.63** | High |
 
 ---
@@ -164,9 +164,9 @@ Too much compression ($f=16$) loses quality; $f=4$–$f=8$ is the practical swee
 
 ## 13. Engineering Insights
 
-- **Perceptual loss + adversarial loss for VAE** is crucial. Pure KL-regularized VAEs produce blurry reconstructions. Adding VGG perceptual loss and a patch discriminator forces the VAE decoder to produce sharp, photorealistic outputs — the latent space retains all perceptually important information.
+- **Perceptual loss + adversarial loss for VAE** is crucial. Pure KL-regularized VAEs produce blurry reconstructions. Adding VGG perceptual loss and a patch discriminator forces the VAE decoder to produce sharp, photorealistic outputs, the latent space retains all perceptually important information.
 - **The bottleneck is VRAM during U-Net denoising, not VAE.** The VAE encoder/decoder run once each. The U-Net runs 20–50 times. Optimizing the U-Net for memory (attention slicing, xformers) gave the 4× VRAM reduction that enabled consumer GPU usage.
-- **Cross-attention = learnable slot-based routing.** Each spatial position in the U-Net's feature map learns to attend to specific text tokens. This is why Stable Diffusion can independently control object properties: "a red ball to the left of a blue cube" — different spatial regions attend to different text tokens.
+- **Cross-attention = learnable slot-based routing.** Each spatial position in the U-Net's feature map learns to attend to specific text tokens. This is why Stable Diffusion can independently control object properties: "a red ball to the left of a blue cube", different spatial regions attend to different text tokens.
 
 ---
 
@@ -194,9 +194,9 @@ Too much compression ($f=16$) loses quality; $f=4$–$f=8$ is the practical swee
 
 ## 16. Related Architectures
 
-- [Stable Diffusion](/architectures/stable-diffusion) — the full text-to-image pipeline
-- [Variational Inference & VAE Theory](/learn/mathematics/variational-inference-and-free-energy) — the perceptual compression foundation
-- [DDPM](/architectures/ddpm) — the pixel-space diffusion predecessor
+- [Stable Diffusion](/architectures/stable-diffusion): the full text-to-image pipeline
+- [Variational Inference & VAE Theory](/learn/mathematics/variational-inference-and-free-energy): the perceptual compression foundation
+- [DDPM](/architectures/ddpm): the pixel-space diffusion predecessor
 
 ---
 
@@ -204,4 +204,4 @@ Too much compression ($f=16$) loses quality; $f=4$–$f=8$ is the practical swee
 
 - Implementing VAE with perceptual + adversarial loss
 - Computing compression ratios for different $f$ values
-- [Attention Calculation](/dojo/ml-attention) — for cross-attention conditioning
+- [Attention Calculation](/dojo/ml-attention): for cross-attention conditioning

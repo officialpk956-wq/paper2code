@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Upload, ChevronDown, ChevronRight, Hammer } from 'lucide-react';
 import { apiGet, apiPostForm, isLoggedIn } from '@/lib/api';
 import { PAPERS, PaperEntry } from '@/data/content/papers';
 import { findArchLoose, dojoSlugFor, LIBRARY_TO_WORKSPACE_ID } from '@/lib/crosslinks';
 import { METHODOLOGY_TRACK_SLUGS } from '@/data/content/methodologyTracks';
+import { SlidingPill } from '@/components/anim/SlidingPill';
 
 type Paper = {
   id: string | number;
@@ -48,46 +48,40 @@ const POLL_TIMEOUT_MS = 10 * 60 * 1000;
 
 const getDifficultyColor = (diff: string) => {
   switch(diff) {
-    case 'Beginner': return '#4ADE80';
-    case 'Intermediate': return '#FACC15';
-    case 'Advanced': return '#F87171';
-    case 'Expert': return '#A78BFA';
-    default: return '#525252';
+    case 'Beginner': return '#7DB37D';
+    case 'Intermediate': return '#D2A64A';
+    case 'Advanced': return '#CF6F66';
+    case 'Expert': return '#D4825E';
+    default: return '#787269';
   }
 };
 
 import { motion } from 'framer-motion';
+import { Icon } from '@/components/ui/Icon';
 
 function PaperRow({ paper }: { paper: PaperEntry }) {
   const [expanded, setExpanded] = useState(false);
   const workspaceId = LIBRARY_TO_WORKSPACE_ID[paper.slug];
-  const hasWorkspace = !!workspaceId;
-  const hasMdx = [
-    'alexnet', 'attention-is-all-you-need', 'bahdanau-attention', 'batch-normalization', 'bert', 'chinchilla',
-    'clip', 'deep-residual-learning', 'dpo', 'flash-attention', 'gan', 'gpt-2', 'gpt-3', 'gpt', 'instructgpt',
-    'latent-diffusion-models', 'llama', 'lora', 'palm', 'segment-anything', 'stable-diffusion', 'switch-transformer',
-    'vgg', 'vision-transformer'
-  ].includes(paper.slug);
 
-  const href = hasMdx ? `/papers/${paper.slug}` : (hasWorkspace ? `/papers/${workspaceId}` : null);
+  // Flagship papers open their interactive workspace; every other library paper
+  // has a public reading page at its own slug (all 195 have MDX content).
+  const href = workspaceId ? `/papers/${workspaceId}` : `/papers/${paper.slug}`;
   const hasTrack = METHODOLOGY_TRACK_SLUGS.has(paper.slug);
 
   return (
     <motion.div 
-      className="border border-[#262626] rounded-xl bg-[#111111] mb-3 overflow-hidden"
-      whileHover={{ scale: 1.015, y: -3 }}
-      whileTap={{ scale: 0.98 }}
+      className="border border-[#383530] rounded-xl bg-[#262421] mb-3 overflow-hidden"
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
     >
       <div 
-        className="p-4 flex gap-4 cursor-pointer hover:bg-[#111111] transition-colors"
+        className="p-4 flex gap-4 cursor-pointer hover:bg-[#262421] transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
-        <div className="w-8 text-[#A3A3A3] font-mono text-[12px] font-medium pt-0.5">#{paper.rank}</div>
+        <div className="w-8 text-[#B3AEA8] font-mono text-[12px] font-medium pt-0.5">#{paper.rank}</div>
         <div className="flex-1">
           <div className="flex items-start justify-between">
             {href ? (
-              <Link href={href} className="text-[15px] font-bold text-white hover:text-[#A78BFA] transition-colors" onClick={(e) => e.stopPropagation()}>
+              <Link href={href} className="text-[15px] font-bold text-white hover:text-[#D4825E] transition-colors" onClick={(e) => e.stopPropagation()}>
                 {paper.title}
               </Link>
             ) : (
@@ -98,25 +92,25 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
                 <Link
                   href={`/papers/${paper.slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  title="Rebuild this paper step by step — 3 concept checks + 2 graded code capstones"
-                  className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md font-medium bg-[#A78BFA]/15 text-[#A78BFA] hover:bg-[#A78BFA]/25 transition-colors"
+                  title="Rebuild this paper step by step: 3 concept checks + 2 graded code capstones"
+                  className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md font-medium bg-[#D4825E]/15 text-[#D4825E] hover:bg-[#D4825E]/25 transition-colors"
                 >
-                  <Hammer size={11} />
+                  
                   Reconstruct
                 </Link>
               )}
-              {paper.year && <span className="text-[11px] text-[#525252]">{paper.year}</span>}
+              {paper.year && <span className="text-[11px] text-[#787269]">{paper.year}</span>}
               {paper.difficulty && (
                 <span className="text-[10px] px-2 py-0.5 rounded-md font-medium" style={{ backgroundColor: `${getDifficultyColor(paper.difficulty)}20`, color: getDifficultyColor(paper.difficulty) }}>
                   {paper.difficulty}
                 </span>
               )}
-              {expanded ? <ChevronDown size={14} className="text-[#A3A3A3]" /> : <ChevronRight size={14} className="text-[#A3A3A3]" />}
+              {expanded ? <Icon name="chevron-down" size={14} className="text-[#B3AEA8]" /> : <Icon name="chevron-right" size={14} className="text-[#B3AEA8]" />}
             </div>
           </div>
-          {paper.authors && <div className="text-[12px] text-[#A3A3A3] mt-1">{paper.authors}</div>}
+          {paper.authors && <div className="text-[12px] text-[#B3AEA8] mt-1">{paper.authors}</div>}
           {paper.whyImportant && (
-            <div className="text-[12px] text-[#A3A3A3] mt-2 line-clamp-2 leading-relaxed">
+            <div className="text-[12px] text-[#B3AEA8] mt-2 line-clamp-2 leading-relaxed">
               {paper.whyImportant}
             </div>
           )}
@@ -124,25 +118,25 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
       </div>
       
       {expanded && (
-        <div className="border-t border-[#262626] bg-transparent p-4 text-[12px] space-y-3">
+        <div className="border-t border-[#383530] bg-transparent p-4 text-[12px] space-y-3">
           {paper.conceptsIntroduced && (
             <div>
-              <span className="text-[#A78BFA] font-medium">Concepts:</span> <span className="text-[#A3A3A3]">{paper.conceptsIntroduced}</span>
+              <span className="text-[#D4825E] font-medium">Concepts:</span> <span className="text-[#B3AEA8]">{paper.conceptsIntroduced}</span>
             </div>
           )}
           {paper.architecturesIntroduced && (
             <div>
-              <span className="text-[#A78BFA] font-medium">Architectures:</span> <span className="text-[#A3A3A3]">{paper.architecturesIntroduced}</span>
+              <span className="text-[#D4825E] font-medium">Architectures:</span> <span className="text-[#B3AEA8]">{paper.architecturesIntroduced}</span>
             </div>
           )}
           {paper.industryImpact && (
             <div>
-              <span className="text-[#A78BFA] font-medium">Industry Impact:</span> <span className="text-[#A3A3A3]">{paper.industryImpact}</span>
+              <span className="text-[#D4825E] font-medium">Industry Impact:</span> <span className="text-[#B3AEA8]">{paper.industryImpact}</span>
             </div>
           )}
           {paper.builtUponBy && (
             <div>
-              <span className="text-[#A78BFA] font-medium">Built Upon By:</span> <span className="text-[#A3A3A3]">{paper.builtUponBy}</span>
+              <span className="text-[#D4825E] font-medium">Built Upon By:</span> <span className="text-[#B3AEA8]">{paper.builtUponBy}</span>
             </div>
           )}
           {(() => {
@@ -157,7 +151,7 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
                  if (a && !seen.has(a.slug)) {
                    seen.add(a.slug);
                    chips.push(
-                     <Link key={a.slug} href={`/architectures/${a.slug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#1A1A1A] border border-[#2E4436] rounded-md text-[11px] text-[#A78BFA] font-medium hover:bg-[#262626]">
+                     <Link key={a.slug} href={`/architectures/${a.slug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2D2B28] border border-[#38523E] rounded-md text-[11px] text-[#D4825E] font-medium hover:bg-[#383530]">
                        Architecture: {a.name} →
                      </Link>
                    );
@@ -168,13 +162,13 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
             const dojoSlug = dojoSlugFor(paper.conceptsIntroduced ?? '');
             if (dojoSlug) {
               chips.push(
-                <Link key="dojo" href={`/dojo/${dojoSlug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#1A1A1A] border border-[#2E4436] rounded-md text-[11px] text-[#60A5FA] font-medium hover:bg-[#262626]">
+                <Link key="dojo" href={`/dojo/${dojoSlug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2D2B28] border border-[#38523E] rounded-md text-[11px] text-[#D4825E] font-medium hover:bg-[#383530]">
                   Solve related problem →
                 </Link>
               );
             }
             return chips.length > 0 ? (
-              <div className="flex gap-2 pt-3 border-t border-[#1A1A1A] mt-2">
+              <div className="flex gap-2 pt-3 border-t border-[#2D2B28] mt-2">
                 {chips}
               </div>
             ) : null;
@@ -188,7 +182,9 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
 function PapersContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initTab = searchParams.get('tab') === 'library' ? 'Library' : 'Workspace';
+  // The curated library is the public catalog, so it is the default tab;
+  // "My Workspace" (uploads) is opted into with ?tab=workspace.
+  const initTab = searchParams.get('tab') === 'workspace' ? 'Workspace' : 'Library';
   const [activeTab, setActiveTab] = useState<'Library' | 'Workspace'>(initTab);
   const [uploading, setUploading] = useState(false);
   const [papers, setPapers] = useState<Paper[]>([]);
@@ -200,9 +196,12 @@ function PapersContent() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pollCancelledRef = useRef(false);
   const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isUserLoggedIn = isLoggedIn();
+  // Set after mount: this page is server-rendered now, and the server has no
+  // access token, so reading it during render would mismatch on hydration.
+  const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
 
   useEffect(() => {
+    setIsUserLoggedIn(isLoggedIn());
     fetchPapers();
     return () => {
       pollCancelledRef.current = true;
@@ -227,7 +226,7 @@ function PapersContent() {
   };
 
   const handleUploadClick = () => {
-    if (!isUserLoggedIn) {
+    if (!isLoggedIn()) {
       setError('Please sign in to upload papers.');
       return;
     }
@@ -313,31 +312,34 @@ function PapersContent() {
   return (
     <div className="flex flex-col overflow-hidden bg-transparent text-white" style={{ height: 'calc(100vh - 56px)' }}>
       {/* HEADER */}
-      <div className="h-[68px] bg-[#0A0A0A] border-b border-[#1A1A1A] flex items-center px-8 gap-6 flex-shrink-0">
+      <div className="h-[68px] bg-[#211F1C] border-b border-[#2D2B28] flex items-center px-8 gap-6 flex-shrink-0">
         <div className="flex items-center gap-4">
           <div className="text-[20px] font-bold text-white">Research Hub</div>
-          <div className="flex bg-[#111111] border border-[#262626] rounded-lg p-1">
-            <button
-              onClick={() => setActiveTab('Library')}
-              className={`px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Library' ? 'bg-[#A78BFA] text-black' : 'text-[#A3A3A3] hover:text-white'}`}
-            >
-              Golden Library
-            </button>
-            <button
-              onClick={() => setActiveTab('Workspace')}
-              className={`px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Workspace' ? 'bg-[#A78BFA] text-black' : 'text-[#A3A3A3] hover:text-white'}`}
-            >
-              My Workspace
-            </button>
+          <div className="bg-[#262421] border border-[#383530] rounded-lg p-1">
+            <div className="relative grid grid-cols-2">
+              <SlidingPill index={activeTab === 'Library' ? 0 : 1} count={2} className="rounded-md bg-[#D4825E]" />
+              <button
+                onClick={() => setActiveTab('Library')}
+                className={`relative z-10 px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Library' ? 'text-black' : 'text-[#B3AEA8] hover:text-white'}`}
+              >
+                Golden Library
+              </button>
+              <button
+                onClick={() => setActiveTab('Workspace')}
+                className={`relative z-10 px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Workspace' ? 'text-black' : 'text-[#B3AEA8] hover:text-white'}`}
+              >
+                My Workspace
+              </button>
+            </div>
           </div>
         </div>
         <div className="flex-1" />
         <input type="text" placeholder="Search papers..."
-          className="w-[240px] bg-[#111111] border border-[#262626] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-[#525252] focus:outline-none focus:border-[#A78BFA]/40" />
+          className="w-[240px] bg-[#262421] border border-[#383530] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-[#787269] focus:outline-none focus:border-[#D4825E]/40" />
       </div>
 
       {error && activeTab === 'Workspace' && (
-        <div className="bg-red-500/10 border-b border-red-500/20 px-8 py-2 text-xs text-red-500 flex justify-center">
+        <div className="bg-[#CF6F66]/10 border-b border-[#CF6F66]/20 px-8 py-2 text-xs text-[#CF6F66] flex justify-center">
           {error}
         </div>
       )}
@@ -348,9 +350,9 @@ function PapersContent() {
           <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full">
             {groupedPapers.map(([sectionName, sectionPapers]) => (
               <div key={sectionName} className="mb-10">
-                <div className="flex items-baseline justify-between border-b border-[#262626] pb-2 mb-4">
-                  <h2 className="text-[18px] font-bold text-[#A78BFA]">{sectionName}</h2>
-                  <span className="text-[12px] font-medium text-[#525252]">{sectionPapers.length} papers</span>
+                <div className="flex items-baseline justify-between border-b border-[#383530] pb-2 mb-4">
+                  <h2 className="text-[18px] font-bold text-[#D4825E]">{sectionName}</h2>
+                  <span className="text-[12px] font-medium text-[#787269]">{sectionPapers.length} papers</span>
                 </div>
                 <div>
                   {sectionPapers.map(p => (
@@ -369,30 +371,28 @@ function PapersContent() {
               <div onClick={handleUploadClick} role="button" tabIndex={0}
                 onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') handleUploadClick(); }}
                 aria-disabled={!termsAccepted || uploading}
-                className="border-2 border-dashed border-[#A78BFA]/35 rounded-2xl bg-[#0A0A0A] min-h-[220px] flex flex-col items-center justify-center gap-4 p-8 cursor-pointer hover:border-[#A78BFA]/30 hover:bg-[#A78BFA]/3 transition-all">
-                <div className="w-14 h-14 bg-[#A78BFA]/12 rounded-full flex items-center justify-center">
-                  <Upload className="text-[#A78BFA]" size={24} />
-                </div>
+                className="border-2 border-dashed border-[#D4825E]/35 rounded-2xl bg-[#211F1C] min-h-[220px] flex flex-col items-center justify-center gap-4 p-8 cursor-pointer hover:border-[#D4825E]/30 hover:bg-[#D4825E]/3 transition-all">
+                <Icon name="upload" className="text-[#D4825E]" size={28} />
                 <div className="text-[15px] font-semibold text-white">Drop your PDF here</div>
-                <div className="text-[12px] text-[#525252] -mt-2">or click to browse — arXiv PDFs supported</div>
-                <button type="button" disabled={!termsAccepted || uploading} className="bg-[#A78BFA] disabled:opacity-40 disabled:cursor-not-allowed text-black rounded-lg px-5 py-2.5 text-[13px] font-semibold mt-2 hover:brightness-110">
+                <div className="text-[12px] text-[#787269] -mt-2">or click to browse (arXiv PDFs supported)</div>
+                <button type="button" disabled={!termsAccepted || uploading} className="bg-[#D4825E] disabled:opacity-40 disabled:cursor-not-allowed text-black rounded-lg px-5 py-2.5 text-[13px] font-semibold mt-2 hover:bg-[#E8A98C]">
                   Browse Files
                 </button>
-                <div className="text-[11px] text-[#525252] mt-1">PDF files up to 20 MB</div>
+                <div className="text-[11px] text-[#787269] mt-1">PDF files up to 20 MB</div>
               </div>
 
-              <label className="flex items-start gap-2 mt-4 text-xs text-[#A3A3A3] cursor-pointer">
+              <label className="flex items-start gap-2 mt-4 text-xs text-[#B3AEA8] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={termsAccepted}
                   onChange={(event) => { setTermsAccepted(event.target.checked); if (event.target.checked) setError(''); }}
-                  className="mt-0.5 accent-[#A78BFA]"
+                  className="mt-0.5 accent-[#D4825E]"
                 />
-                <span>I accept the <Link href="/terms" className="text-[#A78BFA] hover:underline">Terms of Service</Link>.</span>
+                <span>I accept the <Link href="/terms" className="text-[#D4825E] hover:underline">Terms of Service</Link>.</span>
               </label>
 
               {!uploading && error && retryFile && (
-                <button type="button" onClick={() => startUpload(retryFile)} className="mt-4 w-full rounded-lg border border-[#A78BFA]/40 px-4 py-2 text-sm text-[#A78BFA] hover:bg-[#A78BFA]/10">
+                <button type="button" onClick={() => startUpload(retryFile)} className="mt-4 w-full rounded-lg border border-[#D4825E]/40 px-4 py-2 text-sm text-[#D4825E] hover:bg-[#D4825E]/10">
                   Retry upload
                 </button>
               )}
@@ -407,19 +407,19 @@ function PapersContent() {
               {loading ? (
                 <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                   {[1, 2, 3].map(i => (
-                    <div key={i} className="bg-[#111111] border border-[#262626] rounded-xl p-4 h-[140px] animate-pulse">
-                      <div className="h-1 bg-[#262626] rounded-full mb-3 w-1/4" />
-                      <div className="h-4 bg-[#262626] rounded mb-2" />
-                      <div className="h-4 bg-[#262626] rounded mb-4 w-3/4" />
-                      <div className="h-3 bg-[#262626] rounded w-1/2" />
+                    <div key={i} className="bg-[#262421] border border-[#383530] rounded-xl p-4 h-[140px] animate-pulse">
+                      <div className="h-1 bg-[#383530] rounded-full mb-3 w-1/4" />
+                      <div className="h-4 bg-[#383530] rounded mb-2" />
+                      <div className="h-4 bg-[#383530] rounded mb-4 w-3/4" />
+                      <div className="h-3 bg-[#383530] rounded w-1/2" />
                     </div>
                   ))}
                 </div>
               ) : papers.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-[#262626] rounded-xl bg-[#111111]">
-                  <div className="text-[#525252] text-sm mb-2">No papers yet</div>
+                <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-[#383530] rounded-xl bg-[#262421]">
+                  <div className="text-[#787269] text-sm mb-2">No papers yet</div>
                   {!isUserLoggedIn && (
-                    <button className="text-[#A78BFA] hover:underline text-sm font-semibold" onClick={() => (window as Window & typeof globalThis & { showAuthModal?: () => void }).showAuthModal?.()}>
+                    <button className="text-[#D4825E] hover:underline text-sm font-semibold" onClick={() => (window as Window & typeof globalThis & { showAuthModal?: () => void }).showAuthModal?.()}>
                       Sign up to upload your first paper
                     </button>
                   )}
@@ -428,22 +428,22 @@ function PapersContent() {
                 <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                   {papers.map(p => (
                     <Link key={p.id} href={`/papers/${p.id}`}
-                      className="bg-[#111111] border border-[#262626] rounded-xl p-4 cursor-pointer hover:border-[#A78BFA]/30 transition-colors flex flex-col h-full">
-                      <div className="h-1 rounded-full mb-3" style={{ backgroundColor: p.color || '#A78BFA' }} />
+                      className="bg-[#262421] border border-[#383530] rounded-xl p-4 cursor-pointer hover:border-[#D4825E]/30 transition-colors flex flex-col h-full">
+                      <div className="h-1 rounded-full mb-3" style={{ backgroundColor: p.color || '#D4825E' }} />
                       <div className="text-[12px] font-semibold text-white leading-snug line-clamp-2">{p.title}</div>
-                      <div className="text-[10px] text-[#525252] mt-1">{p.authors || 'Unknown Author'}</div>
+                      <div className="text-[10px] text-[#787269] mt-1">{p.authors || 'Unknown Author'}</div>
                       <div className="flex gap-2 mt-3 flex-wrap">
                         {(p.topics || []).map(t => (
-                          <span key={t} className="bg-[#1A1A1A] text-[#A3A3A3] text-[10px] px-2 py-0.5 rounded-md">{t}</span>
+                          <span key={t} className="bg-[#2D2B28] text-[#B3AEA8] text-[10px] px-2 py-0.5 rounded-md">{t}</span>
                         ))}
                       </div>
                       <div className="mt-auto pt-4 flex justify-between items-center">
                         <span className={p.status?.toLowerCase() === 'ready'
-                          ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#4ADE80]/12 text-[#4ADE80]'
-                          : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FACC15]/12 text-[#FACC15]'}>
+                          ? 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#7DB37D]/12 text-[#7DB37D]'
+                          : 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#D2A64A]/12 text-[#D2A64A]'}>
                           {p.status}
                         </span>
-                        <span className="text-[#A78BFA] text-[11px] font-semibold hover:underline">Open →</span>
+                        <span className="text-[#D4825E] text-[11px] font-semibold hover:underline">Open →</span>
                       </div>
                     </Link>
                   ))}
@@ -456,13 +456,13 @@ function PapersContent() {
 
       {uploading && (
         <div role="dialog" aria-modal="true" aria-label="Paper upload progress" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#262626] bg-[#111111] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#383530] bg-[#262421] p-6 shadow-2xl">
             <div className="text-base font-semibold text-white">Preparing your paper workspace</div>
-            <div className="mt-2 text-sm capitalize text-[#A78BFA]">{uploadStage.replace(/_/g, ' ')}</div>
-            <div className="h-1.5 bg-[#1A1A1A] rounded-full mt-4 overflow-hidden">
-              <div className="h-full bg-[#A78BFA] rounded-full w-2/3 animate-pulse" />
+            <div className="mt-2 text-sm capitalize text-[#D4825E]">{uploadStage.replace(/_/g, ' ')}</div>
+            <div className="h-1.5 bg-[#2D2B28] rounded-full mt-4 overflow-hidden">
+              <div className="h-full bg-[#D4825E] rounded-full w-2/3 animate-pulse" />
             </div>
-            <p className="mt-3 text-xs text-[#737373]">Keep this page open while the backend extracts the paper and generates code.</p>
+            <p className="mt-3 text-xs text-[#8D877C]">Keep this page open while the backend extracts the paper and generates code.</p>
           </div>
         </div>
       )}

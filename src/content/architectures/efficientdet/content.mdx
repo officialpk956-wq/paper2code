@@ -2,7 +2,7 @@
 
 ## 1. Overview
 EfficientDet, introduced in 2019 by Mingxing Tan, Ruoming Pang, and Quoc V. Le (Google Research, Brain Team), set a new paradigm for scalable, highly efficient object detection. Prior to EfficientDet, achieving high detection accuracy meant accepting massive model sizes and high computational costs (FLOPs). The Google team identified two major bottlenecks in existing architectures:
-1. **Inefficient Multi-Scale Feature Fusion:** Traditional feature pyramids (FPN, PANet, NAS-FPN) either processed features unidirectionally or treated all input features equally regardless of their resolution. EfficientDet introduced **BiFPN (Bidirectional Feature Pyramid Network)**—a weighted, bidirectional feature pyramid that enables fast, multi-scale feature fusion while applying trainable scalar weights to let the network learn the importance of each resolution level.
+1. **Inefficient Multi-Scale Feature Fusion:** Traditional feature pyramids (FPN, PANet, NAS-FPN) either processed features unidirectionally or treated all input features equally regardless of their resolution. EfficientDet introduced **BiFPN (Bidirectional Feature Pyramid Network)**: a weighted, bidirectional feature pyramid that enables fast, multi-scale feature fusion while applying trainable scalar weights to let the network learn the importance of each resolution level.
 2. **Uncoordinated Scaling:** Previous models scaled backbones, feature networks, or resolution independently. EfficientDet introduced **Compound Scaling**, scaling backbone depth/width, BiFPN layers, detection head layers, and input image resolution simultaneously using a single compound coefficient $\phi$.
 
 :::note

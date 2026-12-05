@@ -4,7 +4,7 @@
 
 BERT's core insight: **pre-train a Transformer encoder bidirectionally, then fine-tune on downstream tasks**.
 
-Unlike GPT which reads left-to-right, BERT reads the *entire* sequence at once — it is deeply bidirectional.
+Unlike GPT which reads left-to-right, BERT reads the *entire* sequence at once, it is deeply bidirectional.
 
 **Pre-training Objectives:**
 
@@ -59,7 +59,7 @@ class BertEmbeddings(nn.Module):
         self.norm    = nn.LayerNorm(hidden_size, eps=1e-12)
         self.dropout = nn.Dropout(dropout)
 
-        # Pre-generate position indices — not a parameter
+        # Pre-generate position indices - not a parameter
         self.register_buffer(
             "position_ids",
             torch.arange(max_position_embeddings).unsqueeze(0)  # (1, max_len)
@@ -89,14 +89,14 @@ class BertEmbeddings(nn.Module):
 ```
 
 :::note
-BERT uses **learned** positional embeddings (nn.Embedding), not sinusoidal. This is one reason BERT is limited to `max_position_embeddings=512` — it cannot generalize beyond sequence lengths it saw during training.
+BERT uses **learned** positional embeddings (nn.Embedding), not sinusoidal. This is one reason BERT is limited to `max_position_embeddings=512`: it cannot generalize beyond sequence lengths it saw during training.
 :::
 
 </Milestone>
 
 <Milestone title="2. Self-Attention (Bidirectional)">
 
-BERT uses standard Multi-Head Attention — no causal mask, so each token attends to all others.
+BERT uses standard Multi-Head Attention: no causal mask, so each token attends to all others.
 
 ```python
 class BertSelfAttention(nn.Module):
@@ -272,7 +272,7 @@ class BertNSPHead(nn.Module):
 
     def forward(self, sequence_output: torch.Tensor) -> torch.Tensor:
         # sequence_output: (batch, seq_len, hidden_size)
-        cls_token = sequence_output[:, 0, :]   # (batch, hidden_size) — [CLS] position
+        cls_token = sequence_output[:, 0, :]   # (batch, hidden_size) - [CLS] position
         pooled    = self.pooler(cls_token)
         return self.classifier(pooled)          # (batch, 2)
 ```
@@ -377,9 +377,9 @@ class BertForSequenceClassification(nn.Module):
 ```
 
 **Common Bugs:**
-- Using wrong mask format (multiplicative vs additive) — leads to silent, incorrect attention
+- Using wrong mask format (multiplicative vs additive): leads to silent, incorrect attention
 - Forgetting `token_type_ids` during fine-tuning on sentence-pair tasks
-- Using `eps=1e-12` (BERT's LayerNorm) vs PyTorch default `eps=1e-5` — small difference but matters for loading weights
+- Using `eps=1e-12` (BERT's LayerNorm) vs PyTorch default `eps=1e-5`: small difference but matters for loading weights
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-Chinchilla is the paper that proved the entire LLM industry was building models wrong. At the time of publication in March 2022, the field was racing to build ever-larger parameter counts — GPT-3 (175B), Gopher (280B), MT-NLG (530B). All were trained on datasets of 300B tokens or fewer.
+Chinchilla is the paper that proved the entire LLM industry was building models wrong. At the time of publication in March 2022, the field was racing to build ever-larger parameter counts, GPT-3 (175B), Gopher (280B), MT-NLG (530B). All were trained on datasets of 300B tokens or fewer.
 
 Hoffmann et al. asked a different question: given a fixed compute budget, what is the **optimal** balance between model size and number of training tokens? Using 400 training runs spanning models from 70M to 16B parameters and 5B to 500B tokens, they derived a clean empirical law: **for compute-optimal training, the number of parameters and number of training tokens should scale equally.** Since GPT-3 was trained with far too few tokens for its parameter count, a much smaller model (Chinchilla, 70B) trained on 4× more data (1.4T tokens) matched or beat Gopher (280B) on every benchmark.
 
@@ -16,9 +16,9 @@ This paper redirected the entire field. LLaMA, Mistral, and every subsequent eff
 
 ## 2. Historical Context
 
-OpenAI's scaling laws paper (Kaplan et al., 2020) had established that loss scales as a power law with compute, parameters, and tokens — and crucially concluded that **parameters should scale faster than data**. The field followed this prescription, building ever-larger models on relatively fixed datasets.
+OpenAI's scaling laws paper (Kaplan et al., 2020) had established that loss scales as a power law with compute, parameters, and tokens, and crucially concluded that **parameters should scale faster than data**. The field followed this prescription, building ever-larger models on relatively fixed datasets.
 
-DeepMind had just trained Gopher (280B parameters) on 300B tokens — an enormous parameter-to-token ratio. Then they ran the Chinchilla experiments and discovered their own model was severely undertrained. The math showed that a 70B model on 1.4T tokens would match Gopher at a fraction of the inference cost.
+DeepMind had just trained Gopher (280B parameters) on 300B tokens, an enormous parameter-to-token ratio. Then they ran the Chinchilla experiments and discovered their own model was severely undertrained. The math showed that a 70B model on 1.4T tokens would match Gopher at a fraction of the inference cost.
 
 ---
 
@@ -43,9 +43,9 @@ Formally: minimize $L(N, D)$ subject to $C = 6ND$ (the approximation that one to
 
 ## 5. Why Previous Methods Failed
 
-Kaplan et al. (2020) measured loss as a function of parameters *while holding data size constant*. This is equivalent to testing how full your plate is while keeping the amount of food constant — you're measuring the wrong thing. When you correctly optimize the compute frontier (both $N$ and $D$ free to vary given fixed $C$), the optimal trade-off is very different.
+Kaplan et al. (2020) measured loss as a function of parameters *while holding data size constant*. This is equivalent to testing how full your plate is while keeping the amount of food constant, you're measuring the wrong thing. When you correctly optimize the compute frontier (both $N$ and $D$ free to vary given fixed $C$), the optimal trade-off is very different.
 
-Specifically, Kaplan's law suggested $N \propto C^{0.73}$ and $D \propto C^{0.27}$. Chinchilla found $N \propto C^{0.5}$ and $D \propto C^{0.5}$ — equal scaling.
+Specifically, Kaplan's law suggested $N \propto C^{0.73}$ and $D \propto C^{0.27}$. Chinchilla found $N \propto C^{0.5}$ and $D \propto C^{0.5}$: equal scaling.
 
 ---
 
@@ -81,7 +81,7 @@ Chinchilla itself is a 70B parameter dense decoder-only Transformer (same archit
 | Architecture | Decoder-only Transformer |
 | Context length | 2048 |
 
-The architecture is unremarkable — the contribution is the *training compute allocation*, not architectural innovation.
+The architecture is unremarkable: the contribution is the *training compute allocation*, not architectural innovation.
 
 ---
 
@@ -101,7 +101,7 @@ Taking $\partial \hat{L}/\partial N = 0$ and $\partial \hat{L}/\partial D = 0$ s
 
 $$N_{opt}(C) \propto C^{a/(a+b)}, \quad D_{opt}(C) \propto C^{b/(a+b)}$$
 
-With $a = \alpha = 0.34$ and $b = \beta = 0.28$: $N_{opt} \propto C^{0.55}$, $D_{opt} \propto C^{0.45}$ — approximately equal.
+With $a = \alpha = 0.34$ and $b = \beta = 0.28$: $N_{opt} \propto C^{0.55}$, $D_{opt} \propto C^{0.45}$, approximately equal.
 
 ---
 
@@ -121,8 +121,8 @@ With $a = \alpha = 0.34$ and $b = \beta = 0.28$: $N_{opt} \propto C^{0.55}$, $D_
 | Model | Params | Tokens | Avg Benchmark Score |
 |:---|:---|:---|:---|
 | Gopher | 280B | 300B | 63.6 |
-| GPT-3 | 175B | 300B | — |
-| MT-NLG | 530B | 270B | — |
+| GPT-3 | 175B | 300B | n/a |
+| MT-NLG | 530B | 270B | n/a |
 | **Chinchilla** | **70B** | **1.4T** | **67.5** |
 
 Chinchilla (70B) outperforms Gopher (280B) while using **4× less compute at inference** (inference cost ∝ parameters).
@@ -159,7 +159,7 @@ Chinchilla (70B) outperforms Gopher (280B) while using **4× less compute at inf
 
 ## 14. Limitations
 
-- **The compute-optimal frontier assumes training once.** If you're building a model to be used by millions of users, the optimal point shifts toward smaller models (lower inference cost) with even more training tokens — "beyond Chinchilla optimal."
+- **The compute-optimal frontier assumes training once.** If you're building a model to be used by millions of users, the optimal point shifts toward smaller models (lower inference cost) with even more training tokens, "beyond Chinchilla optimal."
 - **Does not account for emergent capabilities.** Some capabilities emerge discontinuously with scale, meaning a slightly larger model trained slightly less may unlock capabilities that a smaller Chinchilla-optimal model lacks.
 - **Dataset quality was held fixed.** Chinchilla's law was derived on MassiveText. Higher-quality data (like code, textbooks) shifts the optimum.
 
@@ -180,7 +180,7 @@ Chinchilla (70B) outperforms Gopher (280B) while using **4× less compute at inf
 ## 16. Related Architectures
 
 - [Transformer](/architectures/transformer)
-- [LLaMA](/architectures/llama) — direct application of Chinchilla's insight
+- [LLaMA](/architectures/llama): direct application of Chinchilla's insight
 
 ---
 

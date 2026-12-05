@@ -45,9 +45,9 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
       style={{
         marginTop: 24,
         padding: '18px 20px',
-        background: '#111',
-        border: '1px solid #2a2a2a',
-        borderRadius: 12,
+        background: '#262421',
+        border: '1px solid #3B3833',
+        borderRadius: 4,
         display: 'flex',
         flexDirection: 'column',
         gap: 14,
@@ -58,25 +58,25 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
         <span style={{
           fontSize: 9,
           fontFamily: 'monospace',
-          color: '#f97316',
-          background: 'rgba(249,115,22,0.1)',
-          border: '1px solid rgba(249,115,22,0.2)',
+          color: '#C1844E',
+          background: 'rgba(193,132,78,0.1)',
+          border: '1px solid rgba(193,132,78,0.2)',
           padding: '2px 8px',
-          borderRadius: 4,
+          borderRadius: 2,
           letterSpacing: '0.06em',
         }}>
           PyTorch
         </span>
-        <span style={{ fontSize: 12, color: '#737373', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 260 }}>
+        <span style={{ fontSize: 12, color: '#8D877C', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 260 }}>
           {filename}
         </span>
       </div>
 
       {/* Shape input */}
       <div>
-        <label style={{ fontSize: 11, color: '#737373', display: 'block', marginBottom: 6 }}>
+        <label style={{ fontSize: 11, color: '#8D877C', display: 'block', marginBottom: 6 }}>
           Input tensor shape{' '}
-          <span style={{ color: '#525252' }}>(spatial dims — batch=1 added automatically)</span>
+          <span style={{ color: '#787269' }}>(spatial dims, batch=1 added automatically)</span>
         </label>
         <input
           value={raw}
@@ -85,25 +85,25 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
           placeholder="3, 224, 224"
           style={{
             width: '100%',
-            background: '#0a0a0a',
-            border: `1px solid ${err ? 'rgba(239,68,68,0.5)' : '#2a2a2a'}`,
-            borderRadius: 6,
+            background: '#211F1C',
+            border: `1px solid ${err ? 'rgba(207,111,102,0.5)' : '#3B3833'}`,
+            borderRadius: 3,
             padding: '7px 10px',
             fontSize: 13,
             fontFamily: 'monospace',
-            color: '#f5f5f5',
+            color: '#F0EDE7',
             outline: 'none',
             boxSizing: 'border-box',
           }}
         />
         {err && (
-          <p style={{ fontSize: 11, color: '#f87171', marginTop: 5 }}>{err}</p>
+          <p style={{ fontSize: 11, color: '#CF6F66', marginTop: 5 }}>{err}</p>
         )}
       </div>
 
       {/* Presets */}
       <div>
-        <p style={{ fontSize: 10, color: '#404040', marginBottom: 6, letterSpacing: '0.05em' }}>
+        <p style={{ fontSize: 10, color: '#524E48', marginBottom: 6, letterSpacing: '0.05em' }}>
           COMMON PRESETS
         </p>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -115,10 +115,10 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
               onClick={() => { setRaw(p.shape); setErr(''); }}
               style={{
                 fontSize: 11,
-                color: raw === p.shape ? '#A78BFA' : '#737373',
-                background: raw === p.shape ? 'rgba(167,139,250,0.08)' : 'transparent',
-                border: `1px solid ${raw === p.shape ? 'rgba(167,139,250,0.3)' : '#2a2a2a'}`,
-                borderRadius: 5,
+                color: raw === p.shape ? '#D4825E' : '#8D877C',
+                background: raw === p.shape ? 'rgba(212,130,94,0.08)' : 'transparent',
+                border: `1px solid ${raw === p.shape ? 'rgba(212,130,94,0.3)' : '#3B3833'}`,
+                borderRadius: 2,
                 padding: '3px 10px',
                 cursor: 'pointer',
                 transition: 'all 0.1s',
@@ -131,8 +131,8 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
       </div>
 
       {/* Slowness warning */}
-      <p style={{ fontSize: 11, color: '#525252', lineHeight: 1.5 }}>
-        <span style={{ color: '#f59e0b' }}>Note:</span> PyTorch parsing runs in an isolated sandbox.
+      <p style={{ fontSize: 11, color: '#787269', lineHeight: 1.5 }}>
+        <span style={{ color: '#D2A64A' }}>Note:</span> PyTorch parsing runs in an isolated sandbox.
         The first run may take 2–4 min if torch is not pre-installed in the template.
         Subsequent runs are faster.
       </p>
@@ -145,10 +145,10 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
           style={{
             flex: 1,
             padding: '8px 0',
-            background: disabled ? '#1a1a1a' : '#A78BFA',
-            color: disabled ? '#525252' : '#fff',
+            background: disabled ? '#2D2B28' : '#D4825E',
+            color: disabled ? '#787269' : '#F3F0EC',
             border: 'none',
-            borderRadius: 8,
+            borderRadius: 3,
             fontSize: 13,
             fontWeight: 600,
             cursor: disabled ? 'default' : 'pointer',
@@ -164,9 +164,9 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
           style={{
             padding: '8px 16px',
             background: 'none',
-            color: '#737373',
-            border: '1px solid #2a2a2a',
-            borderRadius: 8,
+            color: '#8D877C',
+            border: '1px solid #3B3833',
+            borderRadius: 3,
             fontSize: 13,
             cursor: disabled ? 'default' : 'pointer',
           }}

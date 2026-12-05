@@ -112,7 +112,7 @@ $$ \text{objective}(\phi) = \mathbb{E}_{(x,y) \sim D_{\pi_\phi^{RL}}} \left[ r_\
 2. **Phase 1 (SFT)**: 13,000 prompt/response pairs were collected. GPT-3 was fine-tuned for 16 epochs. This model was already much better at following instructions than GPT-3, but still hallucinated frequently.
 3. **Phase 2 (RM)**: 33,000 prompts were evaluated. For each prompt, the SFT model generated 4-9 responses. Humans ranked them. The 6B parameter RM was trained to minimize the pairwise ranking loss.
 4. **Phase 3 (PPO)**: 31,000 prompts (without human labels) were used. The SFT model generated responses, the RM scored them, and PPO updated the SFT model weights. This process was iterated for several epochs.
-5. **PTX Mitigation**: PPO training often causes "alignment tax"—the model gets worse at standard NLP benchmarks (like QA or summarization) because it is over-optimizing for the reward. InstructGPT fixed this by mixing standard pre-training data (predicting the next word) back into the PPO gradient updates, preserving its base knowledge.
+5. **PTX Mitigation**: PPO training often causes "alignment tax", the model gets worse at standard NLP benchmarks (like QA or summarization) because it is over-optimizing for the reward. InstructGPT fixed this by mixing standard pre-training data (predicting the next word) back into the PPO gradient updates, preserving its base knowledge.
 
 ## 9. PyTorch Implementation
 While implementing full PPO is incredibly complex, we can implement the Reward Model architecture and the pairwise ranking loss (Phase 2), which is the mathematical heart of RLHF.

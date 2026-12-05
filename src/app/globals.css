@@ -3,55 +3,57 @@
 @tailwind utilities;
 
 :root {
-  --radius: 0.875rem;
+  --radius: 0.25rem;
 
-  --background: #04070F;
-  --foreground: #F0F4FF;
-  --card: #0F1830;
-  --card-foreground: #F0F4FF;
-  --popover: #0F1830;
-  --popover-foreground: #F0F4FF;
-  --primary: #00E5FF;
-  --primary-foreground: #04070F;
-  --secondary: #14213D;
-  --secondary-foreground: #F0F4FF;
-  --muted: #14213D;
-  --muted-foreground: #7B8DB0;
-  --accent: #1A2744;
-  --accent-foreground: #F0F4FF;
-  --destructive: #FF1744;
-  --destructive-foreground: #F0F4FF;
-  --border: #1A2744;
-  --input: #1A2744;
-  --ring: #00E5FF;
+  /* shadcn-style semantic tokens */
+  --background: #211F1C;
+  --foreground: #F2EEEA;
+  --card: #262421;
+  --card-foreground: #F2EEEA;
+  --popover: #262421;
+  --popover-foreground: #F2EEEA;
+  --primary: #D4825E;
+  --primary-foreground: #211F1C;
+  --secondary: #2D2B28;
+  --secondary-foreground: #F2EEEA;
+  --muted: #2D2B28;
+  --muted-foreground: #A8A39B;
+  --accent: #2D2B28;
+  --accent-foreground: #F2EEEA;
+  --destructive: #CF6F66;
+  --destructive-foreground: #F2EEEA;
+  --border: #383530;
+  --input: #383530;
+  --ring: #D4825E;
 
-  /* paper2code brand tokens — "Emerald terminal" theme.
-     Single source of truth: page code should reference these (or the
-     matching Tailwind color names) rather than raw hex going forward. */
-  --brand:       #A78BFA;
-  --brand-hover: #C4B5FD;
-  --brand-2:     #A3E635;
-  --bg:          #0A120D;
-  --bg-elevated: #0A0A0A;
-  --surface:     #111111;
-  --surface-2:   #111111;
-  --surface-3:   #1A1A1A;
-  --border-1:    #1A1A1A;
-  --border-2:    #262626;
-  --border-3:    #2E4436;
-  --subtle:      #525252;
-  --text:        #FAFAFA;
+  /* paper2code brand tokens: warm charcoal neutrals and ONE clay accent.
+     Page code should reference these (or the matching Tailwind color names)
+     rather than raw hex going forward. */
+  --brand:       #D4825E;
+  --brand-hover: #E8A98C;
+  --brand-2:     #D4825E;
+  --bg:          #211F1C;
+  --bg-elevated: #211F1C;
+  --surface:     #262421;
+  --surface-2:   #262421;
+  --surface-3:   #2D2B28;
+  --border-1:    #2D2B28;
+  --border-2:    #383530;
+  --border-3:    #4E4A43;
+  --subtle:      #787269;
+  --text:        #F2EEEA;
 
-  --papers: #A78BFA;
-  --dojo:   #A78BFA;
-  --learn:  #60A5FA;
-  --labs:   #A78BFA;
-  --arch:   #A3E635;
-  --system: #F472B6;
+  /* sections share the one accent; only difficulty uses other hues, muted */
+  --papers: #D4825E;
+  --dojo:   #D4825E;
+  --learn:  #D4825E;
+  --labs:   #D4825E;
+  --arch:   #D4825E;
+  --system: #D4825E;
 
-  --easy:   #4ADE80;
-  --medium: #FACC15;
-  --hard:   #F87171;
+  --easy:   #7DB37D;
+  --medium: #D2A64A;
+  --hard:   #CF6F66;
 }
 
 @layer base {
@@ -69,12 +71,10 @@
     max-width: 100vw;
     overflow-x: hidden;
     color: var(--text);
-    font-family: Inter, system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* body stays transparent so the fixed z-index:-1 blob layer paints
-     between the html background and the page content */
   body {
     background: transparent;
   }
@@ -87,16 +87,16 @@
   /* thin scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #262626 transparent;
+    scrollbar-color: #383530 transparent;
   }
   *::-webkit-scrollbar { width: 8px; height: 8px; }
   *::-webkit-scrollbar-track { background: transparent; }
-  *::-webkit-scrollbar-thumb { background: #262626; border-radius: 8px; }
-  *::-webkit-scrollbar-thumb:hover { background: #2E4436; }
+  *::-webkit-scrollbar-thumb { background: #383530; border-radius: 2px; }
+  *::-webkit-scrollbar-thumb:hover { background: #4E4A43; }
 
+  /* hover/focus feedback is a colour change only: no movement, scale or shadow */
   a, button {
-    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease,
-      box-shadow 150ms ease, filter 150ms ease, transform 150ms ease;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
   }
 }
 
@@ -105,20 +105,9 @@
     animation: p2c-fade-in 200ms ease-out both;
   }
   .skeleton-row {
-    background-color: #111111;
+    background-color: #262421;
     animation: p2c-pulse-row 1.4s ease-in-out infinite;
-    border-radius: 8px;
-  }
-  .glow-cyan  { box-shadow: 0 0 0 1px rgba(0,229,255,0.4), 0 0 24px -4px rgba(0,229,255,0.35); }
-  .glow-blue  { box-shadow: 0 0 0 1px rgba(41,121,255,0.4), 0 0 24px -4px rgba(41,121,255,0.35); }
-  .glow-brand { box-shadow: 0 0 0 1px rgba(167,139,250,0.4), 0 0 24px -4px rgba(167,139,250,0.35); }
-
-  /* glass surface used by the reskinned landing-page cards */
-  .p2c-glass {
-    background: rgba(15, 24, 48, 0.55);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 229, 255, 0.12);
+    border-radius: 3px;
   }
 
   /* faint drifting data-science term labels behind landing-page content */
@@ -139,64 +128,51 @@
   0%, 100% { opacity: 0.5; }
   50%       { opacity: 0.85; }
 }
-
-/* ── Ambient animated background ─────────────────────────────
-   Fixed blob layer behind all content (z-index: -1, body is
-   transparent, html carries the solid bg). transform-only
-   animation = GPU-composited, no layout/paint cost. */
-.p2c-bg-blobs {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.p2c-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  will-change: transform;
-}
-.p2c-blob-a {
-  width: 560px; height: 560px;
-  background: var(--brand);
-  opacity: 0.07;
-  top: -180px; left: -120px;
-  animation: p2c-drift-a 26s ease-in-out infinite alternate;
-}
-.p2c-blob-b {
-  width: 620px; height: 620px;
-  background: var(--brand-2);
-  opacity: 0.05;
-  bottom: -240px; right: -180px;
-  animation: p2c-drift-b 32s ease-in-out infinite alternate;
-}
-.p2c-blob-c {
-  width: 420px; height: 420px;
-  background: var(--brand);
-  opacity: 0.04;
-  top: 42%; left: 56%;
-  animation: p2c-drift-c 38s ease-in-out infinite alternate;
-}
-@keyframes p2c-drift-a {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(140px, 90px) scale(1.15); }
-}
-@keyframes p2c-drift-b {
-  from { transform: translate(0, 0) scale(1.1); }
-  to   { transform: translate(-160px, -70px) scale(0.95); }
-}
-@keyframes p2c-drift-c {
-  from { transform: translate(0, 0); }
-  to   { transform: translate(-120px, 80px); }
-}
 @keyframes p2c-term-drift {
   0%   { opacity: 0;    transform: translateY(6px); }
   15%  { opacity: 0.16; transform: translateY(0); }
   85%  { opacity: 0.16; transform: translateY(-4px); }
   100% { opacity: 0;    transform: translateY(-10px); }
 }
+
+/* Above-the-fold entrance (hero): runs on first paint with no JS, so SSR content is never hidden. */
+@keyframes p2c-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.p2c-rise { animation: p2c-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ── Leap loader: a document leaps across the water line (LeapLoader.tsx) ───── */
+.p2c-leap { position: relative; width: 96px; height: 64px; overflow: hidden; }
+.p2c-leap-x { position: absolute; top: 16px; left: calc(50% - 12px); width: 24px; height: 24px; animation: p2c-leap-x 1.2s linear infinite; }
+.p2c-leap-body { animation: p2c-leap-arc 1.2s infinite; }
+.p2c-leap-spin { animation: p2c-leap-spin 1.2s linear infinite; }
+.p2c-leap-splash {
+  position: absolute; bottom: 2px; width: 28px; height: 8px; opacity: 0;
+  border: 1.5px solid rgba(212,130,94,0.7); border-radius: 9999px;
+}
+.p2c-leap-splash-out { left: calc(50% - 38px); animation: p2c-leap-splash-out 1.2s infinite; }
+.p2c-leap-splash-in  { left: calc(50% + 10px); animation: p2c-leap-splash-in 1.2s infinite; }
+@keyframes p2c-leap-x    { 0% { transform: translateX(-24px); } 85%, 100% { transform: translateX(24px); } }
+@keyframes p2c-leap-arc  {
+  0%   { transform: translateY(48px);  animation-timing-function: cubic-bezier(.25,.6,.45,1); }
+  42%  { transform: translateY(-14px); animation-timing-function: cubic-bezier(.55,0,.75,.4); }
+  85%, 100% { transform: translateY(48px); }
+}
+@keyframes p2c-leap-spin { 0% { transform: rotate(-15deg); } 85%, 100% { transform: rotate(85deg); } }
+@keyframes p2c-leap-splash-out {
+  0%, 1% { opacity: 0;   transform: scale(.3); }
+  3%     { opacity: .9;  transform: scale(.4); animation-timing-function: ease-out; }
+  32%, 100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes p2c-leap-splash-in {
+  0%, 68% { opacity: 0;  transform: scale(.3); }
+  70%     { opacity: .9; transform: scale(.4); animation-timing-function: ease-out; }
+  98%, 100% { opacity: 0; transform: scale(1.4); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .p2c-blob { animation: none; }
   .p2c-term { animation: none; opacity: 0.12; }
+  .p2c-rise,
+  .p2c-leap-x, .p2c-leap-body, .p2c-leap-spin, .p2c-leap-splash { animation: none; }
 }

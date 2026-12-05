@@ -13,7 +13,7 @@ interface LearnFieldProps {
  * Follows NeuralField pattern: lazy import, prefers-reduced-motion guard,
  * full cleanup. No top-level three import.
  */
-export function LearnField({ color = '#60A5FA' }: LearnFieldProps) {
+export function LearnField({ color = '#D4825E' }: LearnFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function LearnField({ color = '#60A5FA' }: LearnFieldProps) {
       try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       } catch {
-        return; // no WebGL — fallback gradient stays visible
+        return; // no WebGL - fallback gradient stays visible
       }
 
       const scene = new THREE.Scene();

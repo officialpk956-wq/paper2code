@@ -75,11 +75,11 @@ function highlight(code: string) {
   const COMMENT = /(#.*$)/gm;
 
   return code
-    .replace(COMMENT, `<span style="color:#5C6D8C">$1</span>`)
-    .replace(STR, `<span style="color:#A3E635">$1</span>`)
-    .replace(KW, `<span style="color:#00E5FF">$1</span>`)
-    .replace(BUILTIN, `<span style="color:#7C5CFF">$1</span>`)
-    .replace(NUM, `<span style="color:#66F5FF">$1</span>`);
+    .replace(COMMENT, `<span style="color:#8E877D">$1</span>`)
+    .replace(STR, `<span style="color:#D4825E">$1</span>`)
+    .replace(KW, `<span style="color:#D4825E">$1</span>`)
+    .replace(BUILTIN, `<span style="color:#D4825E">$1</span>`)
+    .replace(NUM, `<span style="color:#E8A98C">$1</span>`);
 }
 
 export function FormulaCodeMorph() {
@@ -95,11 +95,11 @@ export function FormulaCodeMorph() {
   const pair = PAIRS[i];
 
   return (
-    <div className="relative rounded-2xl border border-[#1A2744] bg-[#080C18] p-6 md:p-8">
+    <div className="relative rounded-2xl border border-[#3F3C37] bg-[#252320] p-6 md:p-8">
       <div className="mb-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#00E5FF]" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8FA3C4]">
+          <span className="h-2 w-2 rounded-full bg-[#D4825E]" />
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B9B4AE]">
             Paper → Code
           </span>
         </div>
@@ -110,8 +110,8 @@ export function FormulaCodeMorph() {
               type="button"
               aria-label={`Show pair ${k + 1}`}
               onClick={() => setI(k)}
-              className="h-1.5 rounded-full transition-all"
-              style={{ width: k === i ? 22 : 8, background: k === i ? '#00E5FF' : '#1A2744' }}
+              className="h-1.5 rounded-sm"
+              style={{ width: k === i ? 22 : 8, background: k === i ? '#D4825E' : '#3F3C37' }}
             />
           ))}
         </div>
@@ -121,7 +121,7 @@ export function FormulaCodeMorph() {
 
       <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
         {/* Formula */}
-        <div className="min-h-[160px] rounded-xl border border-[#1A2744] bg-[#050810] p-6 flex items-center justify-center overflow-hidden">
+        <div className="min-h-[160px] rounded-xl border border-[#3F3C37] bg-[#211F1D] p-6 flex items-center justify-center overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={`f-${i}`}
@@ -139,15 +139,9 @@ export function FormulaCodeMorph() {
         {/* Arrow */}
         <div className="hidden md:flex items-center justify-center px-2">
           <svg width="90" height="40" viewBox="0 0 90 40" fill="none">
-            <defs>
-              <linearGradient id="p2c-arrow" x1="0" y1="0" x2="90" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#00E5FF" />
-                <stop offset="100%" stopColor="#7C5CFF" />
-              </linearGradient>
-            </defs>
             <motion.path
               d="M 4 20 C 30 20, 55 20, 78 20"
-              stroke="url(#p2c-arrow)"
+              stroke="#D4825E"
               strokeWidth="2"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
@@ -157,7 +151,7 @@ export function FormulaCodeMorph() {
             />
             <motion.path
               d="M 72 12 L 84 20 L 72 28"
-              stroke="url(#p2c-arrow)"
+              stroke="#D4825E"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -169,15 +163,12 @@ export function FormulaCodeMorph() {
             />
           </svg>
         </div>
-        <div className="md:hidden flex justify-center text-[#00E5FF] text-2xl">↓</div>
+        <div className="md:hidden flex justify-center text-[#D4825E] text-2xl">↓</div>
 
         {/* Code */}
-        <div className="min-h-[160px] rounded-xl border border-[#1A2744] bg-[#050810] overflow-hidden">
-          <div className="flex items-center gap-1.5 border-b border-[#1A2744] px-3 py-2">
-            <span className="h-2 w-2 rounded-full bg-[#F87171]" />
-            <span className="h-2 w-2 rounded-full bg-[#FACC15]" />
-            <span className="h-2 w-2 rounded-full bg-[#4ADE80]" />
-            <span className="ml-2 text-[10px] text-[#5C6D8C] font-mono">attention.py</span>
+        <div className="min-h-[160px] rounded-xl border border-[#3F3C37] bg-[#211F1D] overflow-hidden">
+          <div className="border-b border-[#3F3C37] px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-[#8E877D]">
+            Python
           </div>
           <AnimatePresence mode="wait">
             <motion.pre
@@ -186,7 +177,7 @@ export function FormulaCodeMorph() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.4 }}
-              className="p-4 text-[12.5px] leading-relaxed font-mono text-[#D6DCF0] overflow-auto"
+              className="p-4 text-[12.5px] leading-relaxed font-mono text-[#EAE6DF] overflow-auto"
               dangerouslySetInnerHTML={{ __html: highlight(pair.code) }}
             />
           </AnimatePresence>

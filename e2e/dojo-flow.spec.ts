@@ -40,6 +40,26 @@ test('problem renders a usable editor and back link', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Problem List/ })).toHaveAttribute('href', '/dojo');
 });
 
+test('signed out: the problem is readable and Run asks for sign-in without calling the API', async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem('access_token'));
+  await openProblem(page);
+  let ran = false;
+  page.on('request', r => { if (r.url().endsWith('/api/dojo/runs')) ran = true; });
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
+  await expect(page.getByPlaceholder('Email')).toBeVisible();
+  expect(ran).toBe(false);
+});
+
+test('a problem links the paper it implements, and an uncatalogued citation is plain text', async ({ page }) => {
+  await page.goto('/dojo/transformer-multi-head-attention');
+  const paper = page.getByRole('link', { name: 'Paper: Attention Is All You Need, Sec 3.2.2' });
+  await expect(paper).toHaveAttribute('href', '/papers/attention-is-all-you-need');
+
+  await page.goto('/dojo/word2vec-softmax');
+  await expect(page.getByText('Source: Efficient Estimation of Word Representations')).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Paper:/ })).toHaveCount(0);
+});
+
 test('run posts code and renders the returned output', async ({ page }) => {
   await openProblem(page);
   const request = page.waitForRequest(r => r.url().endsWith('/api/dojo/runs') && r.method() === 'POST');

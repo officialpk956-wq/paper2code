@@ -2,7 +2,7 @@
 ## 1. Overview
 ConvNeXt, introduced by Zhuang Liu et al. (FAIR and UC Berkeley) in 2022, is a fascinating counter-offensive in the architectural wars of computer vision. By 2021, Vision Transformers (like ViT and Swin Transformer) had aggressively dethroned Convolutional Neural Networks (CNNs) as the state-of-the-art models for image classification. Transformers seemed strictly superior due to their self-attention mechanisms and massive scaling capabilities.
 
-The authors of ConvNeXt hypothesized that the superiority of Transformers was not necessarily due to the magical properties of self-attention, but rather due to advanced micro-architectural design choices and modern training recipes that CNNs had simply not yet adopted. To prove this, they started with a standard ResNet-50 (a 2015 CNN) and systematically "modernized" it step-by-step, borrowing specific design elements from the Swin Transformer (like $7 \times 7$ convolutions to mimic large attention windows, inverted bottlenecks, LayerNorm, and GELU activations). The resulting purely convolutional model—ConvNeXt—matched or exceeded the accuracy of the Swin Transformer across all major benchmarks, proving that CNNs are still highly competitive in the Transformer era.
+The authors of ConvNeXt hypothesized that the superiority of Transformers was not necessarily due to the magical properties of self-attention, but rather due to advanced micro-architectural design choices and modern training recipes that CNNs had simply not yet adopted. To prove this, they started with a standard ResNet-50 (a 2015 CNN) and systematically "modernized" it step-by-step, borrowing specific design elements from the Swin Transformer (like $7 \times 7$ convolutions to mimic large attention windows, inverted bottlenecks, LayerNorm, and GELU activations). The resulting purely convolutional model, ConvNeXt, matched or exceeded the accuracy of the Swin Transformer across all major benchmarks, proving that CNNs are still highly competitive in the Transformer era.
 
 ## 2. Historical Context
 In 2020, the Vision Transformer (ViT) proved that the Transformer architecture (originally designed for NLP) could process images by splitting them into 16x16 patches. However, ViT scaled poorly to high-resolution images because global self-attention has a quadratic computational cost. 
@@ -240,10 +240,10 @@ The current landscape of computer vision is now a healthy duality. Transformers 
 **A5:** In PyTorch, 2D convolutional layers expect tensors in `(Batch, Channels, Height, Width)` format. However, `nn.LayerNorm` natively normalizes over the *last* dimension. Furthermore, PyTorch's highly optimized `nn.Linear` (dense matrix multiply) operates on the last dimension. Therefore, the tensor is permuted to `(Batch, Height, Width, Channels)` to apply LayerNorm and the $1 \times 1$ expansions (acting as the MLP), and then permuted back for the residual addition.
 
 ## 14. Related Papers
-*   **A ConvNet for the 2020s** (Liu et al., 2022) — The primary ConvNeXt paper.
-*   **Swin Transformer: Hierarchical Vision Transformer using Shifted Windows** (Liu et al., 2021) — The state-of-the-art model that motivated ConvNeXt.
-*   **Deep Residual Learning for Image Recognition** (He et al., 2015) — The original ResNet paper that served as the starting baseline for the modernization process.
+*   **A ConvNet for the 2020s** (Liu et al., 2022): The primary ConvNeXt paper.
+*   **Swin Transformer: Hierarchical Vision Transformer using Shifted Windows** (Liu et al., 2021), The state-of-the-art model that motivated ConvNeXt.
+*   **Deep Residual Learning for Image Recognition** (He et al., 2015): The original ResNet paper that served as the starting baseline for the modernization process.
 
 ## 15. Further Reading
-*   [ConvNeXt Official GitHub Repository](https://github.com/facebookresearch/ConvNeXt) — See the original code and the modern `timm` training recipes used to achieve the results.
-*   [Understanding GELU Activation](https://paperswithcode.com/method/gelu) — Mathematical breakdown of why GELU smooths out the optimization landscape compared to ReLU.
+*   [ConvNeXt Official GitHub Repository](https://github.com/facebookresearch/ConvNeXt): See the original code and the modern `timm` training recipes used to achieve the results.
+*   [Understanding GELU Activation](https://paperswithcode.com/method/gelu): Mathematical breakdown of why GELU smooths out the optimization landscape compared to ReLU.

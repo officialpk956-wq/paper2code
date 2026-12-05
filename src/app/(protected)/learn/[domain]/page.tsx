@@ -1,31 +1,30 @@
 import type { Metadata } from 'next';
+import { withSeo, NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
-import { ChevronLeft, ArrowRight, Clock } from 'lucide-react';
 import { CURRICULUM, CurriculumTopic } from '@/data/content/curriculum';
 import { FadeIn } from '@/components/FadeIn';
-import TiltCard from '@/components/TiltCard';
-import { AuthGuard } from '@/components/AuthGuard';
 import { PageSummary } from '@/components/PageSummary';
 import { LearnField } from '@/components/learn/LearnField';
+import { Icon } from '@/components/ui/Icon';
 
 const getDifficultyColor = (diff: string) => {
   switch(diff) {
-    case 'Beginner': return '#4ADE80';
-    case 'Intermediate': return '#FACC15';
-    case 'Advanced': return '#F87171';
-    case 'Expert': return '#A78BFA';
-    default: return '#525252';
+    case 'Beginner': return '#7DB37D';
+    case 'Intermediate': return '#D2A64A';
+    case 'Advanced': return '#CF6F66';
+    case 'Expert': return '#D4825E';
+    default: return '#787269';
   }
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ domain: string }> }): Promise<Metadata> {
   const { domain: domainSlug } = await params;
   const domain = CURRICULUM.find(d => d.slug === domainSlug);
-  if (!domain) return { title: 'Domain Not Found | paper2code' };
-  return {
-    title: `${domain.name} — Learning Domain | paper2code`,
+  if (!domain) return { title: 'Domain Not Found | paper2code', ...NOINDEX };
+  return withSeo(`/learn/${domainSlug}`, {
+    title: `${domain.name}: Learning Domain | paper2code`,
     description: `Study ${domain.topics.length} topics in ${domain.name}, from beginner to expert level.`,
-  };
+  });
 }
 
 export default async function DomainPage({ params }: { params: Promise<{ domain: string }> }) {
@@ -37,7 +36,7 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
     return (
       <div className="min-h-screen bg-transparent text-white flex flex-col items-center justify-center">
         <h1 className="text-2xl font-bold mb-4">Domain not found</h1>
-        <Link href="/learn" className="text-[#60A5FA] hover:underline">
+        <Link href="/learn" className="text-[#D4825E] hover:underline">
           ← Back to Curriculum
         </Link>
       </div>
@@ -66,40 +65,39 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
       title={domain.name}
       description={`Study ${domain.topics.length} topics in ${domain.name}, from beginner to expert level.`}
     />
-    <AuthGuard>
     <div className="min-h-screen bg-transparent text-white">
       {/* Top Nav */}
       <FadeIn>
-        <div className="border-b border-[#262626] px-8 py-6 bg-[#0A0A0A] relative">
+        <div className="border-b border-[#383530] px-8 py-6 bg-[#211F1C] relative">
           <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
-            <LearnField color="#60A5FA" />
+            <LearnField color="#D4825E" />
           </div>
-          <Link href="/learn" className="text-[#A3A3A3] hover:text-white text-[13px] flex items-center gap-1.5 mb-6 transition-colors">
-            <ChevronLeft size={16} /> Back to Curriculum
+          <Link href="/learn" className="text-[#B3AEA8] hover:text-white text-[13px] flex items-center gap-1.5 mb-6 transition-colors">
+            <Icon name="chevron-left" size={16} /> Back to Curriculum
           </Link>
-          <div className="text-[12px] font-semibold text-[#60A5FA] mb-2 tracking-wider">DOMAIN {domain.number}</div>
+          <div className="text-[12px] font-semibold text-[#D4825E] mb-2 tracking-wider">DOMAIN {domain.number}</div>
           <h1 className="text-[32px] font-bold text-white leading-tight">{domain.name}</h1>
 
           {/* Stats pills */}
           <div className="flex flex-wrap items-center gap-2 mt-4">
-            <span className="text-[11px] text-[#525252] font-medium">{domain.topics.length} Topics</span>
+            <span className="text-[11px] text-[#787269] font-medium">{domain.topics.length} Topics</span>
             {beginnerCount > 0 && (
-              <span className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#4ADE8015', color: '#4ADE80' }}>
+              <span className="rounded px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#7DB37D15', color: '#7DB37D' }}>
                 {beginnerCount} Beginner
               </span>
             )}
             {intermediateCount > 0 && (
-              <span className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#FACC1515', color: '#FACC15' }}>
+              <span className="rounded px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#D2A64A15', color: '#D2A64A' }}>
                 {intermediateCount} Intermediate
               </span>
             )}
             {advancedCount > 0 && (
-              <span className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#F8717115', color: '#F87171' }}>
+              <span className="rounded px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#CF6F6615', color: '#CF6F66' }}>
                 {advancedCount} Advanced
               </span>
             )}
             {expertCount > 0 && (
-              <span className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#A78BFA15', color: '#A78BFA' }}>
+              <span className="rounded px-2.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#D4825E15', color: '#D4825E' }}>
                 {expertCount} Expert
               </span>
             )}
@@ -119,39 +117,39 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
                   <div className="text-[12px] font-bold tracking-widest uppercase mb-6 flex items-center gap-3"
                     style={{ color: getDifficultyColor(level) }}>
                     {level}
-                    <div className="flex-1 h-px bg-[#262626]"></div>
+                    <div className="flex-1 h-px bg-[#383530]"></div>
                   </div>
                 </FadeIn>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {topics.map((t, topicIdx) => (
                     <FadeIn key={t.slug} delay={topicIdx * 0.06}>
-                      <TiltCard className="relative h-full">
+                      <div className="relative h-full">
                         <Link
                           href={`/learn/${domain.slug}/${t.slug}`}
-                          className="bg-[#111111] border border-[#262626] p-6 rounded-xl block hover:border-[#60A5FA]/40 transition-colors group flex flex-col h-full"
+                          className="bg-[#262421] border border-[#383530] p-6 rounded-xl block hover:border-[#D4825E]/40 transition-colors group flex flex-col h-full"
                         >
                           <div className="flex items-start justify-between mb-4">
                             <div>
-                              <h3 className="text-[18px] font-bold text-white group-hover:text-[#60A5FA] transition-colors">{t.title}</h3>
-                              <div className="text-[14px] text-[#A3A3A3] mt-2 line-clamp-2 leading-relaxed">{t.why}</div>
+                              <h3 className="text-[18px] font-bold text-white group-hover:text-[#D4825E] transition-colors">{t.title}</h3>
+                              <div className="text-[14px] text-[#B3AEA8] mt-2 line-clamp-2 leading-relaxed">{t.why}</div>
                             </div>
                           </div>
-                          <div className="mt-auto pt-4 flex items-center justify-between border-t border-[#262626]">
+                          <div className="mt-auto pt-4 flex items-center justify-between border-t border-[#383530]">
                             <div className="flex items-center gap-3">
                               <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider"
                                 style={{ backgroundColor: `${getDifficultyColor(t.level)}15`, color: getDifficultyColor(t.level) }}>
                                 {t.level}
                               </span>
                               {t.studyTime && (
-                                <span className="flex items-center gap-1.5 text-[11px] text-[#A3A3A3]">
-                                  <Clock size={12} /> {t.studyTime}
+                                <span className="flex items-center gap-1.5 text-[11px] text-[#B3AEA8]">
+                                  {t.studyTime}
                                 </span>
                               )}
                             </div>
-                            <ArrowRight size={16} className="text-[#525252] group-hover:text-[#60A5FA] transition-colors" />
+                            <Icon name="arrow-right" size={16} className="text-[#787269] group-hover:text-[#D4825E] transition-colors" />
                           </div>
                         </Link>
-                      </TiltCard>
+                      </div>
                     </FadeIn>
                   ))}
                 </div>
@@ -161,7 +159,6 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
         })}
       </div>
     </div>
-    </AuthGuard>
     </>
   );
 }

@@ -34,9 +34,9 @@ export default function NodeCard({ data, selected }: NodeCardProps) {
           alignItems: 'stretch',
           width: 200,
           minHeight: 64,
-          background: '#111111',
-          border: `1px solid ${selected ? color : '#2a2a2a'}`,
-          borderRadius: 8,
+          background: '#262421',
+          border: `1px solid ${selected ? color : '#3B3833'}`,
+          borderRadius: 3,
           overflow: 'hidden',
           boxShadow: selected ? `0 0 0 1px ${color}40` : 'none',
           cursor: 'pointer',
@@ -65,7 +65,7 @@ export default function NodeCard({ data, selected }: NodeCardProps) {
               gap: 6,
               fontSize: 12,
               fontWeight: 600,
-              color: '#f5f5f5',
+              color: '#F0EDE7',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -90,7 +90,7 @@ export default function NodeCard({ data, selected }: NodeCardProps) {
             <div
               style={{
                 fontSize: 10,
-                color: '#737373',
+                color: '#8D877C',
                 fontFamily: 'monospace',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -102,7 +102,7 @@ export default function NodeCard({ data, selected }: NodeCardProps) {
           )}
 
           {(data.params > 0 || flopsStr) && (
-            <div style={{ fontSize: 9, color: '#525252', display: 'flex', gap: 8 }}>
+            <div style={{ fontSize: 9, color: '#787269', display: 'flex', gap: 8 }}>
               {data.params > 0 && <span>{data.params.toLocaleString()} params</span>}
               {flopsStr && <span style={{ color: severityColor(data.severity) }}>{flopsStr}</span>}
             </div>

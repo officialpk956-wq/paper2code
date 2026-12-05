@@ -16,15 +16,15 @@ export function MfaChallenge({ verify, cancel }: { verify: (code: string) => Pro
   }
   return <form onSubmit={submit} className="flex flex-col gap-3">
     <h2 className="text-xl font-semibold text-white">Two-step verification</h2>
-    <p className="text-sm text-[#A3A3A3]">Enter a code from your authenticator, or one unused backup code.</p>
+    <p className="text-sm text-[#B3AEA8]">Enter a code from your authenticator, or one unused backup code.</p>
     <label className="text-sm text-white">Authentication or backup code
       <input required autoFocus autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value)}
-        className="mt-2 w-full rounded-lg border border-[#525252] bg-[#111111] p-3 text-white" />
+        className="mt-2 w-full rounded-lg border border-[#787269] bg-[#262421] p-3 text-white" />
     </label>
-    {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
-    <button disabled={loading} type="submit" className="rounded-lg bg-[#A78BFA] p-3 text-black disabled:opacity-50">
+    {error && <p role="alert" className="text-sm text-[#CF6F66]">{error}</p>}
+    <button disabled={loading} type="submit" className="rounded-lg bg-[#D4825E] p-3 text-black disabled:opacity-50">
       {loading ? 'Verifying…' : 'Verify and sign in'}
     </button>
-    <button disabled={loading} type="button" onClick={cancel} className="text-sm text-[#A3A3A3]">Back to sign in</button>
+    <button disabled={loading} type="button" onClick={cancel} className="text-sm text-[#B3AEA8]">Back to sign in</button>
   </form>;
 }

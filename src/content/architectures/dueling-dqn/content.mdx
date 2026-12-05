@@ -4,7 +4,7 @@
 Dueling Deep Q-Network (Dueling DQN), introduced in 2015 by Ziyu Wang, Tom Schaul, Matteo Hessel, Hado van Hasselt, Marc Lanctot, and Nando de Freitas (Google DeepMind), introduced a fundamental architectural innovation for value-based reinforcement learning: **decoupling state value estimation from action advantage estimation**. In standard DQN, a single neural network stream directly outputs Q-values $Q(s, a)$ for every action. However, in many RL environments (e.g., driving a car on a highway), knowing the overall value of being in a state $V(s)$ (e.g., an impending collision) is critical, regardless of which specific action is taken. Dueling DQN uses a single shared convolutional feature extractor that splits into two separate streams: a scalar **State-Value Stream $V(s)$** and an **Advantage Stream $A(s, a)$**. These streams are combined using a mean-centered aggregation layer to produce Q-values: $Q(s, a) = V(s) + \left( A(s, a) - \frac{1}{|A|} \sum_{a'} A(s, a') \right)$. Dueling DQN won the Best Paper Award at ICML 2016 for dramatically accelerating policy learning in environments with large action spaces.
 
 :::note
-Dueling DQN's architectural principle: "Split network into two streams—a scalar Value Stream $V(s)$ and an Advantage Stream $A(s, a)$—and combine them via mean-centering: $Q = V + (A - \bar{A})$."
+Dueling DQN's architectural principle: "Split network into two streams, a scalar Value Stream $V(s)$ and an Advantage Stream $A(s, a)$, and combine them via mean-centering: $Q = V + (A - \bar{A})$."
 :::
 
 ## 2. Historical Context

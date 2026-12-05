@@ -7,7 +7,7 @@ The core innovation is the Squeeze-and-Excitation (SE) block, a lightweight arch
 ## 2. Historical Context
 By 2017, the ILSVRC ImageNet challenge was nearing its end (2017 was the final year of the classification competition). Architectures had become extremely mature, heavily relying on variations of the ResNet and Inception topologies. The community had squeezed almost all possible performance out of spatial filtering and increasing network depth or width. 
 
-Researchers began exploring "attention" mechanisms—a concept highly successful in Natural Language Processing (via RNNs and eventually Transformers)—and applying them to computer vision. Most early visual attention models focused on *spatial attention* (e.g., finding the "important" parts of an image, like a bird's beak). SENet took a radically different approach: *channel attention*. The authors realized that a 256-channel feature map contains some channels detecting edges, some detecting textures, and some detecting complex objects. By explicitly modeling the interdependencies between these channels, SENet could dynamically prioritize the feature maps that mattered most for the current image. When applied as a drop-in module to a ResNeXt-152 backbone, the resulting SENet-154 demolished the competition.
+Researchers began exploring "attention" mechanisms, a concept highly successful in Natural Language Processing (via RNNs and eventually Transformers), and applying them to computer vision. Most early visual attention models focused on *spatial attention* (e.g., finding the "important" parts of an image, like a bird's beak). SENet took a radically different approach: *channel attention*. The authors realized that a 256-channel feature map contains some channels detecting edges, some detecting textures, and some detecting complex objects. By explicitly modeling the interdependencies between these channels, SENet could dynamically prioritize the feature maps that mattered most for the current image. When applied as a drop-in module to a ResNeXt-152 backbone, the resulting SENet-154 demolished the competition.
 
 ## 3. Problem It Solves
 Standard convolutional filters operate on local spatial regions. A $3 \times 3$ filter looks at a small patch of pixels. While it aggregates information across all input channels simultaneously, it is fundamentally a *local* spatial operation. It has no understanding of the global context of the image.
@@ -205,13 +205,13 @@ Fundamentally, SENet proved that self-attention (using the input data to dynamic
 **A4:** Spatial attention answers the question "WHERE is the important information?" by highlighting specific regions of the $H \times W$ feature map. Channel attention (SENet) answers the question "WHAT is the important information?" by highlighting specific feature channels (e.g., suppressing the "edge detector" channel and amplifying the "texture detector" channel based on the image context).
 
 **Q5: Is SENet an architecture like VGG or ResNet?**
-**A5:** No, SENet is not a standalone macro-architecture. It is a lightweight structural module (the SE block) that can be integrated into existing architectures. For example, the ILSVRC 2017 winning model was technically "SE-ResNeXt-152" — a ResNeXt architecture with SE blocks inserted into every residual unit.
+**A5:** No, SENet is not a standalone macro-architecture. It is a lightweight structural module (the SE block) that can be integrated into existing architectures. For example, the ILSVRC 2017 winning model was technically "SE-ResNeXt-152", a ResNeXt architecture with SE blocks inserted into every residual unit.
 
 ## 14. Related Papers
-*   **Squeeze-and-Excitation Networks** (Hu et al., 2017) — The original SENet paper.
-*   **CBAM: Convolutional Block Attention Module** (Woo et al., 2018) — Extends SENet by adding a parallel spatial attention mechanism.
-*   **ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks** (Wang et al., 2020) — Proposes a simpler channel attention mechanism without dimensionality reduction using 1D convolutions.
+*   **Squeeze-and-Excitation Networks** (Hu et al., 2017): The original SENet paper.
+*   **CBAM: Convolutional Block Attention Module** (Woo et al., 2018): Extends SENet by adding a parallel spatial attention mechanism.
+*   **ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks** (Wang et al., 2020), Proposes a simpler channel attention mechanism without dimensionality reduction using 1D convolutions.
 
 ## 15. Further Reading
-*   [Attention in Deep Learning](https://lilianweng.github.io/posts/2018-06-24-attention/) — Lilian Weng's excellent blog post contextualizing visual attention alongside NLP attention.
+*   [Attention in Deep Learning](https://lilianweng.github.io/posts/2018-06-24-attention/): Lilian Weng's excellent blog post contextualizing visual attention alongside NLP attention.
 *   PyTorch Documentation on `nn.AdaptiveAvgPool2d` to understand how Global Average Pooling is implemented flexibly regardless of input resolution.
