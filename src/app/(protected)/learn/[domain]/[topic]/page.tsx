@@ -7,7 +7,6 @@ import { dojoSlugFor, findArch, resolveLearningReference } from '@/lib/crosslink
 import { FadeIn } from '@/components/FadeIn';
 import { getMdxContent } from '@/lib/mdx';
 import MdxRenderer from '@/components/MdxRenderer';
-import { PageSummary } from '@/components/PageSummary';
 import { Icon } from '@/components/ui/Icon';
 
 export async function generateMetadata({
@@ -103,11 +102,6 @@ export default async function TopicPage({
 
   return (
     <>
-    <PageSummary
-      eyebrow={`${domain.name} · ${topic.level}`}
-      title={topic.title}
-      description={topic.why || `Learn ${topic.title} in the ${domain.name} curriculum.`}
-    />
     <div className="min-h-screen bg-transparent text-white">
       {/* Top Nav */}
       <div className="border-b border-[#383530] px-8 py-4 bg-[#211F1C] flex items-center gap-2 sticky top-0 z-10 text-[13px] font-medium">

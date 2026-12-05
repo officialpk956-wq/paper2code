@@ -5,7 +5,6 @@ import { CURRICULUM } from '@/data/content/curriculum';
 import StaggerList from '@/components/StaggerList';
 import { MotionDiv } from '@/components/anim/MotionDiv';
 import { Reveal } from '@/components/anim';
-import { PageSummary } from '@/components/PageSummary';
 
 export const metadata: Metadata = withSeo('/learn', {
   title: `Curriculum: ${CURRICULUM.length} ML Learning Domains | paper2code`,
@@ -15,10 +14,6 @@ export const metadata: Metadata = withSeo('/learn', {
 export default function LearnPage() {
   return (
     <>
-    <PageSummary
-      title="Curriculum"
-      description={`A structured path from basics to advanced research, across ${CURRICULUM.length} domains.`}
-    />
     <div className="min-h-screen bg-transparent text-white p-8">
       <div className="max-w-6xl mx-auto">
         <Reveal className="mb-8">

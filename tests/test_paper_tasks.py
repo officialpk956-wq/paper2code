@@ -60,6 +60,15 @@ def test_generate_code_from_pdf_task_rewired(db_session):
 
     try:
         with mock_db, mock_fetch as mf, mock_ingest as mi, mock_index as mx, mock_notify as mn, mock_cleanup as mc:
+            def ingest_with_progress(**kwargs):
+                # Progress must reach the task row while ingestion is still running.
+                for stage in ("analyzing", "diagram", "generating"):
+                    kwargs["progress"](stage)
+                    assert repo.get(task_id).result["stage"] == stage
+                    assert repo.get(task_id).status == "running"
+                return mi.return_value
+
+            mi.side_effect = ingest_with_progress
             # Run Celery task synchronously
             generate_code_from_pdf_task(
                 task_id=task_id,

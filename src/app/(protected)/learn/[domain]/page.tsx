@@ -3,7 +3,6 @@ import { withSeo, NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
 import { CURRICULUM, CurriculumTopic } from '@/data/content/curriculum';
 import { FadeIn } from '@/components/FadeIn';
-import { PageSummary } from '@/components/PageSummary';
 import { LearnField } from '@/components/learn/LearnField';
 import { Icon } from '@/components/ui/Icon';
 
@@ -60,11 +59,6 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
 
   return (
     <>
-    <PageSummary
-      eyebrow={`Domain ${domain.number}`}
-      title={domain.name}
-      description={`Study ${domain.topics.length} topics in ${domain.name}, from beginner to expert level.`}
-    />
     <div className="min-h-screen bg-transparent text-white">
       {/* Top Nav */}
       <FadeIn>

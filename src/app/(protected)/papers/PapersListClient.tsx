@@ -8,6 +8,8 @@ import { PAPERS, PaperEntry } from '@/data/content/papers';
 import { findArchLoose, dojoSlugFor, LIBRARY_TO_WORKSPACE_ID } from '@/lib/crosslinks';
 import { METHODOLOGY_TRACK_SLUGS } from '@/data/content/methodologyTracks';
 import { SlidingPill } from '@/components/anim/SlidingPill';
+import { PaperProcessingProgress } from '@/components/paper/PaperProcessingProgress';
+import { paperFailure } from '@/lib/paper-processing';
 
 type Paper = {
   id: string | number;
@@ -186,6 +188,7 @@ function PapersContent() {
   // "My Workspace" (uploads) is opted into with ?tab=workspace.
   const initTab = searchParams.get('tab') === 'workspace' ? 'Workspace' : 'Library';
   const [activeTab, setActiveTab] = useState<'Library' | 'Workspace'>(initTab);
+  const [search, setSearch] = useState('');
   const [uploading, setUploading] = useState(false);
   const [papers, setPapers] = useState<Paper[]>([]);
   const [loading, setLoading] = useState(true);
@@ -193,6 +196,8 @@ function PapersContent() {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [uploadStage, setUploadStage] = useState('Uploading PDF');
   const [retryFile, setRetryFile] = useState<File | null>(null);
+  const [uploadFailure, setUploadFailure] = useState<ReturnType<typeof paperFailure> | null>(null);
+  const [reviewPaperId, setReviewPaperId] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pollCancelledRef = useRef(false);
   const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -252,6 +257,10 @@ function PapersContent() {
         const paperId = task.result?.paper_id;
         if (!paperId) throw new Error('Processing completed without a paper ID.');
         setUploadStage('complete');
+        if (task.result?.generation_status === 'needs_review') {
+          setReviewPaperId(paperId);
+          return;
+        }
         router.push(`/papers/${paperId}`);
         return;
       }
@@ -263,6 +272,10 @@ function PapersContent() {
   };
 
   const startUpload = async (file: File) => {
+    if (!isLoggedIn()) { setError('Please sign in to upload papers.'); return; }
+    if (!termsAccepted) { setError('You must accept the Terms of Service before uploading.'); return; }
+    setUploadFailure(null);
+    setReviewPaperId(null);
     if (!file.name.toLowerCase().endsWith('.pdf') || (file.type && file.type !== 'application/pdf')) {
       setError('Only PDF files are supported.');
       return;
@@ -289,7 +302,9 @@ function PapersContent() {
       setUploadStage('pending');
       await pollPaperTask(task.poll_url);
     } catch (err: unknown) {
-      setError((err as Error).message || 'Upload failed');
+      const message = (err as Error).message || 'Upload failed';
+      setError(message);
+      setUploadFailure(paperFailure(message));
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -302,8 +317,12 @@ function PapersContent() {
   };
 
   // Group papers by section in file order
+  const query = search.trim().toLowerCase();
+  const matchesSearch = (...fields: (string | undefined)[]) => fields.some(field => field?.toLowerCase().includes(query));
+  const visiblePapers = papers.filter(p => matchesSearch(p.title, p.authors, ...(p.topics ?? [])));
   const sectionMap = new Map<string, PaperEntry[]>();
   for (const p of PAPERS) {
+    if (!matchesSearch(p.title, p.authors, p.section, p.conceptsIntroduced, p.architecturesIntroduced)) continue;
     if (!sectionMap.has(p.section)) sectionMap.set(p.section, []);
     sectionMap.get(p.section)!.push(p);
   }
@@ -312,7 +331,7 @@ function PapersContent() {
   return (
     <div className="flex flex-col overflow-hidden bg-transparent text-white" style={{ height: 'calc(100vh - 56px)' }}>
       {/* HEADER */}
-      <div className="h-[68px] bg-[#211F1C] border-b border-[#2D2B28] flex items-center px-8 gap-6 flex-shrink-0">
+      <div className="min-h-[68px] bg-[#211F1C] border-b border-[#2D2B28] flex flex-wrap items-center px-4 py-3 sm:px-8 gap-3 flex-shrink-0">
         <div className="flex items-center gap-4">
           <div className="text-[20px] font-bold text-white">Research Hub</div>
           <div className="bg-[#262421] border border-[#383530] rounded-lg p-1">
@@ -334,11 +353,15 @@ function PapersContent() {
           </div>
         </div>
         <div className="flex-1" />
-        <input type="text" placeholder="Search papers..."
+        <div aria-label="Paper tools" className="flex gap-3 text-xs text-[#B3AEA8]">
+          <Link href="/extract-code" className="hover:text-white">Extract code</Link>
+          <Link href="/model-viz" className="hover:text-white">Visualize a model</Link>
+        </div>
+        <input type="search" aria-label="Search papers" placeholder="Search papers..." value={search} onChange={e => setSearch(e.target.value)}
           className="w-[240px] bg-[#262421] border border-[#383530] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-[#787269] focus:outline-none focus:border-[#D4825E]/40" />
       </div>
 
-      {error && activeTab === 'Workspace' && (
+      {error && !uploadFailure && activeTab === 'Workspace' && (
         <div className="bg-[#CF6F66]/10 border-b border-[#CF6F66]/20 px-8 py-2 text-xs text-[#CF6F66] flex justify-center">
           {error}
         </div>
@@ -348,6 +371,7 @@ function PapersContent() {
       <div className="flex flex-1 overflow-hidden">
         {activeTab === 'Library' ? (
           <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full">
+            {groupedPapers.length === 0 && <p role="status" className="py-12 text-center text-[#B3AEA8]">No papers match “{search}”. Try another title, author or topic.</p>}
             {groupedPapers.map(([sectionName, sectionPapers]) => (
               <div key={sectionName} className="mb-10">
                 <div className="flex items-baseline justify-between border-b border-[#383530] pb-2 mb-4">
@@ -391,10 +415,16 @@ function PapersContent() {
                 <span>I accept the <Link href="/terms" className="text-[#D4825E] hover:underline">Terms of Service</Link>.</span>
               </label>
 
-              {!uploading && error && retryFile && (
-                <button type="button" onClick={() => startUpload(retryFile)} className="mt-4 w-full rounded-lg border border-[#D4825E]/40 px-4 py-2 text-sm text-[#D4825E] hover:bg-[#D4825E]/10">
-                  Retry upload
-                </button>
+              {!uploading && uploadFailure && (
+                <div role="alert" className="mt-4 rounded-xl border border-[#CF6F66]/30 bg-[#CF6F66]/10 p-4 text-sm">
+                  <h3 className="font-semibold text-[#CF6F66]">{uploadFailure.title}</h3>
+                  <p className="mt-2 text-[#B3AEA8]">{uploadFailure.advice}</p>
+                  <details className="mt-3 text-xs text-[#8D877C]"><summary>Technical details</summary><p className="mt-2 break-words">{error}</p></details>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {retryFile && <button type="button" onClick={() => startUpload(retryFile)} className="rounded-lg border border-[#D4825E]/40 px-3 py-2 text-[#D4825E]">Retry upload</button>}
+                    <button type="button" onClick={handleUploadClick} className="rounded-lg border border-[#383530] px-3 py-2 text-white">Choose another PDF</button>
+                  </div>
+                </div>
               )}
             </div>
 
@@ -415,9 +445,9 @@ function PapersContent() {
                     </div>
                   ))}
                 </div>
-              ) : papers.length === 0 ? (
+              ) : visiblePapers.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-[#383530] rounded-xl bg-[#262421]">
-                  <div className="text-[#787269] text-sm mb-2">No papers yet</div>
+                  <div className="text-[#787269] text-sm mb-2">{query ? `No papers match “${search}”.` : 'No papers yet'}</div>
                   {!isUserLoggedIn && (
                     <button className="text-[#D4825E] hover:underline text-sm font-semibold" onClick={() => (window as Window & typeof globalThis & { showAuthModal?: () => void }).showAuthModal?.()}>
                       Sign up to upload your first paper
@@ -426,7 +456,7 @@ function PapersContent() {
                 </div>
               ) : (
                 <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                  {papers.map(p => (
+                  {visiblePapers.map(p => (
                     <Link key={p.id} href={`/papers/${p.id}`}
                       className="bg-[#262421] border border-[#383530] rounded-xl p-4 cursor-pointer hover:border-[#D4825E]/30 transition-colors flex flex-col h-full">
                       <div className="h-1 rounded-full mb-3" style={{ backgroundColor: p.color || '#D4825E' }} />
@@ -454,15 +484,19 @@ function PapersContent() {
         )}
       </div>
 
-      {uploading && (
+      {(uploading || reviewPaperId !== null) && (
         <div role="dialog" aria-modal="true" aria-label="Paper upload progress" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
           <div className="w-full max-w-md rounded-2xl border border-[#383530] bg-[#262421] p-6 shadow-2xl">
             <div className="text-base font-semibold text-white">Preparing your paper workspace</div>
-            <div className="mt-2 text-sm capitalize text-[#D4825E]">{uploadStage.replace(/_/g, ' ')}</div>
-            <div className="h-1.5 bg-[#2D2B28] rounded-full mt-4 overflow-hidden">
-              <div className="h-full bg-[#D4825E] rounded-full w-2/3 animate-pulse" />
-            </div>
-            <p className="mt-3 text-xs text-[#8D877C]">Keep this page open while the backend extracts the paper and generates code.</p>
+            <PaperProcessingProgress stage={uploadStage} />
+            {reviewPaperId !== null ? (
+              <div role="alert" className="mt-5 rounded-lg border border-[#D2A64A]/30 bg-[#D2A64A]/10 p-4 text-sm text-[#B3AEA8]">
+                <h3 className="font-semibold text-[#D2A64A]">Your workspace needs a review</h3>
+                <p className="mt-2">We saved the extracted content, but could not verify the generated code. Check the evidence and validation report before using it. A full, text-readable PDF may give better results.</p>
+                <Link href={`/papers/${reviewPaperId}`} className="mt-4 inline-block rounded bg-[#D4825E] px-3 py-2 font-semibold text-black">Review workspace</Link>
+                <button type="button" onClick={() => setReviewPaperId(null)} className="mt-3 block text-xs underline">Back to uploads</button>
+              </div>
+            ) : <p className="mt-4 text-xs text-[#8D877C]">Keep this page open. Steps advance when the processing service reports progress; published paper exercises appear in the workspace.</p>}
           </div>
         </div>
       )}

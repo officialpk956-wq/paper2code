@@ -77,7 +77,12 @@ def test_ask_paper_success(mock_create, client, db_session):
     db_session.add_all([p1, p2])
     db_session.commit()
 
-    mock_create.return_value = PaperAnswer(answer="This is a great paper. References included.", referenced_papers=[123])
+    from backend.models import PaperChunk
+    chunk = PaperChunk(paper_id=p1.id, page=3, text='The input has 512 dimensions.')
+    db_session.add(chunk)
+    db_session.commit()
+
+    mock_create.return_value = PaperAnswer(answer="This is a great paper. References included.", referenced_papers=[123], cited_chunk_ids=[chunk.id])
     
     resp = client.post(
         f"/api/papers/{p1.id}/ask", 
@@ -89,6 +94,9 @@ def test_ask_paper_success(mock_create, client, db_session):
     data = resp.json()
     assert data["answer"] == "This is a great paper. References included."
     assert isinstance(data["referenced_papers"], list)
+    prompt = mock_create.call_args.kwargs['messages'][1]['content']
+    assert 'The input has 512 dimensions.' in prompt
+    assert 'page 3' in prompt
 
 def test_ask_paper_not_found(client, db_session):
     headers, _ = get_token(client, db_session, f"test4_{uuid.uuid4()}@test.com")

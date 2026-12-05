@@ -150,14 +150,6 @@ export default function LabsClient() {
 
   return (
     <div className="min-h-screen bg-transparent text-white pb-24">
-      {/* HEADER */}
-      <div className="border-b border-[#2D2B28] bg-[#211F1C] px-8 py-6">
-        <h1 className="text-[26px] font-bold text-white">Interactive Architecture Labs</h1>
-        <p className="mt-1 text-[13px] text-[#787269]">
-          Mutate architectures and see the impact on compute, memory, and training costs in real-time.
-        </p>
-      </div>
-
       <div className="mx-auto max-w-6xl px-8 py-8 space-y-12">
         {error && (
           <div className="flex items-center gap-3 rounded-xl border border-[#CF6F66]/20 bg-[#CF6F66]/10 p-4 text-sm text-[#CF6F66]">

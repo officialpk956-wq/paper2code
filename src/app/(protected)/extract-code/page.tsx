@@ -40,13 +40,7 @@ export default function ExtractCodePage() {
     />
     <AuthGuard>
     <div className="min-h-screen bg-[#211F1C] text-white">
-      <div className="mx-auto max-w-5xl px-8 pb-20 pt-28">
-        <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
-          Turn research papers into ready-to-use code
-        </h1>
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#B3AEA8]">
-          Upload any ML or AI paper in PDF format. We parse the architecture, math, and concepts to generate complete, runnable PyTorch implementations.
-        </p>
+      <div className="mx-auto max-w-5xl px-8 pb-20 pt-8">
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Link href="/papers?tab=workspace" className="rounded bg-[#D4825E] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#E8A98C]">
             Upload your first paper

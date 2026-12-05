@@ -32,6 +32,16 @@ function mdxText(text) {
   return text.replaceAll("<", "&lt;");
 }
 
+// Ignore editorial punctuation while retaining every word and word boundary.
+function comparable(text) {
+  return mdxText(text).normalize("NFKC").toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function containsText(body, text) {
+  return comparable(body).includes(comparable(text));
+}
+
 for (const system of systems) {
   const directory = path.join(ROOT, "src/content/system-design", system.slug);
   const contentFile = path.join(directory, "content.mdx");
@@ -72,13 +82,13 @@ for (const system of systems) {
     }
 
     for (const objective of module.learningObjectives) {
-      if (!section.includes(mdxText(objective))) errors.push(`${relative}: ${module.level} objective missing: ${objective}`);
+      if (!containsText(section, objective)) errors.push(`${relative}: ${module.level} objective missing: ${objective}`);
     }
     for (const prerequisite of module.prerequisites) {
-      if (!section.includes(prerequisite)) errors.push(`${relative}: ${module.level} prerequisite missing: ${prerequisite}`);
+      if (!containsText(section, prerequisite)) errors.push(`${relative}: ${module.level} prerequisite missing: ${prerequisite}`);
     }
     for (const diagram of module.diagramsNeeded) {
-      if (!section.includes(mdxText(diagram))) errors.push(`${relative}: ${module.level} diagram missing: ${diagram}`);
+      if (!containsText(section, diagram)) errors.push(`${relative}: ${module.level} diagram missing: ${diagram}`);
     }
     const diagramCount = section.match(/^#### Diagram \d+:/gm)?.length ?? 0;
     if (diagramCount !== module.diagramsNeeded.length) {
@@ -86,28 +96,29 @@ for (const system of systems) {
     }
 
     for (const study of module.caseStudies) {
-      const marker = `#### ${mdxText(study)}`;
-      const studyStart = section.indexOf(marker);
-      if (studyStart < 0) {
+      const heading = [...section.matchAll(/^#### (.+)$/gm)]
+        .find((match) => comparable(match[1]) === comparable(study));
+      if (!heading) {
         errors.push(`${relative}: ${module.level} case study missing: ${study}`);
         continue;
       }
-      const nextHeading = section.indexOf("\n#### ", studyStart + marker.length);
-      const caseBody = section.slice(studyStart + marker.length, nextHeading < 0 ? section.length : nextHeading);
+      const contentStart = heading.index + heading[0].length;
+      const nextHeading = section.indexOf("\n#### ", contentStart);
+      const caseBody = section.slice(contentStart, nextHeading < 0 ? section.length : nextHeading);
       if (words(caseBody) < 150) {
         errors.push(`${relative}: case study '${study}' has ${words(caseBody)} words; expected at least 150`);
       }
     }
 
     for (const question of module.interviewQuestions) {
-      if (!section.includes(mdxText(question))) errors.push(`${relative}: ${module.level} interview question missing: ${question}`);
+      if (!containsText(section, question)) errors.push(`${relative}: ${module.level} interview question missing: ${question}`);
     }
 
     if (module.handsOnProjects.length === 0 && !body.includes(`**${module.level} project (proposed):`)) {
       errors.push(`${relative}: ${module.level} proposed projects missing`);
     }
     for (const project of module.handsOnProjects) {
-      if (!body.includes(project)) errors.push(`${relative}: listed hands-on project missing: ${project}`);
+      if (!containsText(body, project)) errors.push(`${relative}: listed hands-on project missing: ${project}`);
     }
   }
 

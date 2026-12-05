@@ -61,6 +61,41 @@ def test_get_paper_challenges(auth_client: TestClient, test_paper_challenges_see
     part2 = next(p for p in parts if p["id"] == part2_id)
     assert part2["is_locked"] == True
 
+
+def test_private_paper_challenges_are_not_exposed(auth_client, test_paper_challenges_seed, db_session):
+    ids = test_paper_challenges_seed
+    paper = db_session.get(Paper, ids["paper_id"])
+    paper.visibility = "private"
+    paper.uploaded_by = 99
+    db_session.commit()
+    base = f'/api/papers/{paper.id}/challenges'
+    part = f'{base}/{ids["challenge_id"]}/parts/{ids["part1_id"]}'
+    assert auth_client.get(base).status_code == 404
+    assert auth_client.get(part).status_code == 404
+    assert auth_client.get(f"{part}/progress").status_code == 404
+    assert auth_client.post(f"{part}/executions", json={"code": "pass"}).status_code == 404
+
+
+def test_challenge_part_must_belong_to_route_paper(auth_client, test_paper_challenges_seed, db_session):
+    ids = test_paper_challenges_seed
+    other = Paper(title="Another public paper", visibility="public")
+    db_session.add(other)
+    db_session.commit()
+    part = f'/api/papers/{other.id}/challenges/{ids["challenge_id"]}/parts/{ids["part1_id"]}'
+    assert auth_client.get(part).status_code == 404
+    assert auth_client.get(f"{part}/progress").status_code == 404
+    assert auth_client.post(f"{part}/executions", json={"code": "pass"}).status_code == 404
+
+
+def test_unpublished_challenge_parts_are_unavailable(auth_client, test_paper_challenges_seed, db_session):
+    ids = test_paper_challenges_seed
+    challenge = db_session.get(PaperChallenge, ids["challenge_id"])
+    challenge.is_published = False
+    db_session.commit()
+    base = f'/api/papers/{ids["paper_id"]}/challenges'
+    assert auth_client.get(base).json() == []
+    assert auth_client.get(f'{base}/{challenge.id}/parts/{ids["part1_id"]}').status_code == 404
+
 def test_run_challenge_part_locked(auth_client: TestClient, test_paper_challenges_seed):
     paper_id = test_paper_challenges_seed["paper_id"]
     challenge_id = test_paper_challenges_seed["challenge_id"]

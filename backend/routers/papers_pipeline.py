@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.dependencies import get_current_user, get_optional_user
-from backend.models import Paper, Task
+from backend.models import Paper, PaperChunk, Task
 from backend.repositories.task_repository import TaskRepository
 
 router = APIRouter(prefix="/api", tags=["Papers Pipeline"])
@@ -971,6 +971,10 @@ def ask_paper(
         "title": p.title,
         "abstract": p.abstract,
         "architecture_graph": p.architecture_graph,
+        "source_chunks": [
+            {"id": c.id, "page": c.page, "text": c.text}
+            for c in db.query(PaperChunk).filter_by(paper_id=p.id).order_by(PaperChunk.id).all()
+        ],
     }
     try:
         from backend.routers.learning import _get_budget_callback

@@ -20,6 +20,7 @@ from __future__ import annotations
 import io
 import logging
 import re
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -466,13 +467,20 @@ def ingest_pdf_paper(
     pdf_bytes: bytes,
     source_filename: str,
     paper_name: str | None = None,
+    progress: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """Run the full ingestion pipeline and persist the resulting paper."""
     base_title = _normalize_title(paper_name or source_filename)
     title = _resolve_unique_title(db, base_title)
 
+    if progress:
+        progress("parsing")
     ingestion = build_ingestion_payload(pdf_bytes, source_filename, title)
-    result_dict = _GENERATOR.from_pdf(io.BytesIO(pdf_bytes), title)
+    if progress:
+        result_dict = _GENERATOR.from_pdf(io.BytesIO(pdf_bytes), title, progress=progress)
+        progress("saving")
+    else:
+        result_dict = _GENERATOR.from_pdf(io.BytesIO(pdf_bytes), title)
 
     spec = result_dict.get("spec", {})
     import logging

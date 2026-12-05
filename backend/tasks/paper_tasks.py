@@ -28,7 +28,7 @@ def generate_code_from_pdf_task(
     tempfile path (dev/test). Resolved by storage_service.fetch_pdf().
 
     Stage progression emitted to task.result.stage for frontend polling:
-      pending → extracting → analyzing → generating → saving → complete
+      pending → parsing → analyzing → diagram → generating → saving → complete
     """
     db = SessionLocal()
     repo = TaskRepository(db)
@@ -38,11 +38,10 @@ def generate_code_from_pdf_task(
         repo.set_running(task_id)
 
         # ── Stage 1: fetch the PDF ────────────────────────────────────────────
-        repo.set_stage(task_id, "extracting")
+        repo.set_stage(task_id, "parsing")
         pdf_bytes = fetch_pdf(storage_ref)
 
         # ── Stage 2: run the generator ────────────────────────────────────────
-        repo.set_stage(task_id, "generating")
         from backend.services.paper_ingestion_service import ingest_pdf_paper
 
         ingest_result = ingest_pdf_paper(
@@ -50,6 +49,7 @@ def generate_code_from_pdf_task(
             pdf_bytes=pdf_bytes,
             source_filename=f"{paper_name}.pdf",
             paper_name=paper_name,
+            progress=lambda stage: repo.set_stage(task_id, stage),
         )
 
         # ── Stage 3: persist Paper row ────────────────────────────────────────

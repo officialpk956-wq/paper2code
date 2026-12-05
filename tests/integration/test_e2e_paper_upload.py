@@ -20,8 +20,14 @@ def test_e2e_paper_upload_to_workspace(
         "output_shape": [1, 1000],
     }
 
-    def deterministic_ingest(*, db, pdf_bytes, source_filename, paper_name):
+    observed_stages = []
+
+    def deterministic_ingest(*, db, pdf_bytes, source_filename, paper_name, progress=None):
         assert pdf_bytes.startswith(b"%PDF-")
+        assert callable(progress)
+        for stage in ("parsing", "analyzing", "diagram", "generating", "saving"):
+            progress(stage)
+            observed_stages.append(stage)
         paper = Paper(
             title=paper_name,
             visibility="private",
@@ -82,6 +88,7 @@ def test_e2e_paper_upload_to_workspace(
             task = client.get(envelope["poll_url"], headers=regular_user_headers)
             assert task.status_code == 200, task.text
             assert task.json()["status"] == "completed"
+            assert observed_stages == ["parsing", "analyzing", "diagram", "generating", "saving"]
             paper_id = task.json()["result"]["paper_id"]
 
             detail = client.get(f"/api/papers/{paper_id}", headers=regular_user_headers)

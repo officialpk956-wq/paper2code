@@ -34,11 +34,10 @@ export default function ArchitecturesListClient() {
     <div className="min-h-screen bg-transparent text-white">
       {/* HEADER */}
       <div className="border-b border-[#383530] bg-[#262421] px-8 py-6">
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex flex-wrap justify-between items-center gap-4 mb-4">
           <Reveal>
-            <h1 className="text-[26px] font-bold text-white">Architecture Library</h1>
             <p className="mt-1 text-[13px] text-[#B3AEA8]">
-              {filtered.length} of 207 architectures
+              {filtered.length} of {ARCHITECTURES.length} architectures
             </p>
           </Reveal>
           <input
@@ -48,6 +47,10 @@ export default function ArchitecturesListClient() {
             onChange={(e) => setSearch(e.target.value)}
             className="w-[240px] bg-[#262421] border border-[#383530] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-[#787269] focus:outline-none focus:border-[#D4825E]/40"
           />
+        </div>
+        <div className="mb-4 flex flex-wrap gap-4 text-sm text-[#D4825E]">
+          <Link href="/architectures/compare" className="hover:underline">Compare architectures</Link>
+          <Link href="/model-viz" className="hover:underline">Visualize your own model</Link>
         </div>
         <div className="flex flex-wrap gap-2">
           {categories.map(c => (

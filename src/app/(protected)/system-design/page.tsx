@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { SD_SYSTEMS } from '@/data/content/systemDesign';
 
 import { MotionDiv } from '@/components/anim/MotionDiv';
-import { Reveal } from '@/components/anim';
 import { PageSummary } from '@/components/PageSummary';
 import { Icon } from '@/components/ui/Icon';
 
@@ -21,17 +20,6 @@ export default function SystemDesignPage() {
       description="Master the architecture of production AI systems. Learn how to design scalable, robust infrastructure for vector search, LLM serving, RAG, and agentic workflows."
     />
     <div className="min-h-screen bg-transparent text-white">
-      {/* HEADER */}
-      <div className="border-b border-[#383530] bg-[#211F1C] px-8 py-10 text-center">
-        <Reveal>
-          <h1 className="text-[32px] font-bold text-white mb-3">AI System Design</h1>
-          <p className="text-[15px] text-[#B3AEA8] max-w-2xl mx-auto">
-            Master the architecture of production AI systems. Learn how to design scalable,
-            robust infrastructure for vector search, LLM serving, RAG, and agentic workflows.
-          </p>
-        </Reveal>
-      </div>
-
       {/* GRID */}
       <div className="max-w-6xl mx-auto px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

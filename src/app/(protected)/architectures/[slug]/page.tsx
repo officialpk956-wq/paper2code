@@ -12,7 +12,6 @@ import { toDiagramSlug } from '@/components/arch/archFlows';
 import SectionGrid from '@/components/arch/SectionGrid';
 import ArchHeroBackground from '@/components/arch/ArchHeroBackground';
 import { ARCHITECTURE_ROUTE_ALIASES } from '@/data/content/routeAliases';
-import { PageSummary } from '@/components/PageSummary';
 import { Icon } from '@/components/ui/Icon';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -135,11 +134,6 @@ export default async function ArchitectureSlugPage({ params }: { params: Promise
 
   return (
     <>
-      <PageSummary
-        eyebrow={`${arch.category} · ${arch.year}`}
-        title={arch.name}
-        description={arch.keyInnovation || `By ${arch.authors}.`}
-      />
       <div className="flex h-[calc(100vh-56px)] bg-transparent text-white overflow-hidden">
       {/* LEFT SIDEBAR (Nav) */}
       <ArchSidebar sections={headings} slug={arch.slug} />

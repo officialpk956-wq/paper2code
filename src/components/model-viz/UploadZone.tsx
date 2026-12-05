@@ -124,12 +124,6 @@ export default function UploadZone({ onParsed }: Props) {
             <line x1="17" y1="19" x2="14" y2="14" />
           </svg>
         </div>
-        <h1 style={{ fontSize: 24, fontWeight: 700, color: '#F0EDE7', marginBottom: 6 }}>
-          Model Visualizer
-        </h1>
-        <p style={{ fontSize: 13, color: '#8D877C' }}>
-          Upload an ONNX or PyTorch model to render its architecture as an interactive graph
-        </p>
       </div>
 
       {/* Drop zone - hidden while awaiting shape */}

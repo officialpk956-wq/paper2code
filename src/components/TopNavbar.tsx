@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuthModal } from './AuthModalContext';
 import { Icon } from '@/components/ui/Icon';
@@ -25,20 +25,44 @@ const NAV: NavEntry[] = [
       { label: 'Labs', href: '/labs', desc: 'Interactive experiments' },
     ],
   },
-  {
-    label: 'Tools',
-    items: [
-      { label: 'Model Viz', href: '/model-viz', desc: 'Visualize architectures' },
-      { label: 'Extract Code', href: '/extract-code', desc: 'PDF → runnable code' },
-      { label: 'Compare Architectures', href: '/architectures/compare', desc: 'Side-by-side' },
-    ],
-  },
 ];
 
 export function TopNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [desktopGroup, setDesktopGroup] = useState<string | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
   const { open: openAuth, user, signOut } = useAuthModal();
+
+  useEffect(() => {
+    setOpen(false);
+    setDesktopGroup(null);
+    setMobileGroup(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const drawer = drawerRef.current;
+    drawer?.querySelector<HTMLButtonElement>('button')?.focus();
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false); }
+      if (event.key !== 'Tab' || !drawer) return;
+      const elements = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+      const first = elements[0], last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', keydown);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener('keydown', keydown);
+      menuRef.current?.focus();
+    };
+  }, [open]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
   const groupActive = (e: NavEntry) =>
@@ -76,13 +100,18 @@ export function TopNavbar() {
             }
 
             return (
-              <div key={entry.label} className="group relative h-full">
-                <button type="button" className={triggerCls(active) + ' outline-none'}>
+              <div key={entry.label} className="relative h-full" onMouseEnter={() => setDesktopGroup(entry.label)}
+                onMouseLeave={() => setDesktopGroup(null)} onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setDesktopGroup(null);
+                }} onKeyDown={event => { if (event.key === 'Escape') { setDesktopGroup(null); event.currentTarget.querySelector('button')?.focus(); } }}>
+                <button type="button" aria-expanded={desktopGroup === entry.label} aria-controls={`desktop-nav-${entry.label}`}
+                  onClick={() => setDesktopGroup(desktopGroup === entry.label ? null : entry.label)}
+                  className={triggerCls(active) + ' outline-none focus-visible:ring-2 focus-visible:ring-[#D4825E]'}>
                   {entry.label}
                   <Icon name="chevron-down" size={12} className="opacity-60" />
                 </button>
                 {/* Dropdown (pt-2 bridges the hover gap): plain show/hide, no movement. */}
-                <div className="invisible absolute left-0 top-full z-50 min-w-[260px] pt-2 group-hover:visible group-focus-within:visible">
+                <div id={`desktop-nav-${entry.label}`} className={(desktopGroup === entry.label ? 'visible' : 'invisible') + ' absolute left-0 top-full z-50 min-w-[260px] pt-2'}>
                   <div className="rounded border border-[#383530] bg-[#23211E] p-1.5">
                     {entry.items.map((item) => {
                       const iActive = isActive(item.href);
@@ -135,7 +164,7 @@ export function TopNavbar() {
           </div>
 
           {/* Mobile menu toggle */}
-          <button type="button" aria-label="Open menu" onClick={() => setOpen(true)}
+          <button ref={menuRef} type="button" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}
             className="flex items-center justify-center p-1.5 text-[#B3AEA8] hover:text-white md:hidden">
             <Icon name="menu" size={20} />
           </button>
@@ -148,7 +177,9 @@ export function TopNavbar() {
         <div key="drawer" className="fixed inset-0 z-50 md:hidden">
           <motion.div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
-          <motion.aside className="absolute left-0 top-0 flex h-full w-72 flex-col overflow-y-auto bg-[#262421] p-4"
+          <motion.aside ref={drawerRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation"
+            onClick={event => { if ((event.target as HTMLElement).closest('a')) setOpen(false); }}
+            className="absolute left-0 top-0 flex h-full w-72 flex-col overflow-y-auto bg-[#262421] p-4"
             style={{ borderRight: '1px solid #2D2B28' }}
             initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}>
@@ -176,19 +207,24 @@ export function TopNavbar() {
                 }
                 return (
                   <div key={entry.label} className="mt-2">
-                    <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#787269]">
+                    <button type="button" aria-expanded={mobileGroup === entry.label} aria-controls={`mobile-nav-${entry.label}`}
+                      onClick={() => setMobileGroup(mobileGroup === entry.label ? null : entry.label)}
+                      className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm text-[#B3AEA8] hover:bg-white/5">
                       {entry.label}
-                    </div>
+                      <Icon name="chevron-down" size={14} />
+                    </button>
+                    {mobileGroup === entry.label && <div id={`mobile-nav-${entry.label}`} className="ml-3 border-l border-[#383530] pl-2">
                     {entry.items.map((item) => {
                       const active = isActive(item.href);
                       return (
                         <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
-                          className={'rounded-md px-3 py-2 text-sm transition-colors ' +
+                          className={'block rounded-md px-3 py-2.5 text-sm transition-colors ' +
                             (active ? 'bg-[#D4825E]/10 text-[#D4825E]' : 'text-[#B3AEA8] hover:bg-white/5 hover:text-white')}>
                           {item.label}
                         </Link>
                       );
                     })}
+                    </div>}
                   </div>
                 );
               })}

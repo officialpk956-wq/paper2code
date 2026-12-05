@@ -15,13 +15,38 @@ class RunCodeRequest(BaseModel):
     code: str
 
 
+def _require_paper_access(db: Session, paper_id: int, user: User) -> Paper:
+    paper = db.query(Paper).filter(Paper.id == paper_id).first()
+    if not paper or (
+        paper.visibility != "public" and paper.uploaded_by != user.id and not user.is_admin
+    ):
+        raise HTTPException(status_code=404, detail="Paper not found")
+    return paper
+
+
+def _require_part(db: Session, paper_id: int, challenge_id: int, part_id: int, user: User):
+    _require_paper_access(db, paper_id, user)
+    part = (
+        db.query(PaperChallengePart)
+        .join(PaperChallenge, PaperChallengePart.challenge_id == PaperChallenge.id)
+        .filter(
+            PaperChallengePart.id == part_id,
+            PaperChallenge.id == challenge_id,
+            PaperChallenge.paper_id == paper_id,
+            PaperChallenge.is_published == True,
+        )
+        .first()
+    )
+    if not part:
+        raise HTTPException(status_code=404, detail="Part not found")
+    return part
+
+
 @router.get("/{paper_id}/challenges")
 def get_paper_challenges(
     paper_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ):
-    paper = db.query(Paper).filter(Paper.id == paper_id).first()
-    if not paper:
-        raise HTTPException(status_code=404, detail="Paper not found")
+    _require_paper_access(db, paper_id, current_user)
 
     challenges = (
         db.query(PaperChallenge)
@@ -91,13 +116,7 @@ def get_challenge_part(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    part = (
-        db.query(PaperChallengePart)
-        .filter(PaperChallengePart.id == part_id, PaperChallengePart.challenge_id == challenge_id)
-        .first()
-    )
-    if not part:
-        raise HTTPException(status_code=404, detail="Part not found")
+    part = _require_part(db, paper_id, challenge_id, part_id, current_user)
 
     if part.unlock_requires_part_id:
         has_passed = (
@@ -137,13 +156,7 @@ def run_challenge_part(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    part = (
-        db.query(PaperChallengePart)
-        .filter(PaperChallengePart.id == part_id, PaperChallengePart.challenge_id == challenge_id)
-        .first()
-    )
-    if not part:
-        raise HTTPException(status_code=404, detail="Part not found")
+    part = _require_part(db, paper_id, challenge_id, part_id, current_user)
 
     if part.unlock_requires_part_id:
         has_passed = (
@@ -218,6 +231,7 @@ def get_part_progress(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    _require_part(db, paper_id, challenge_id, part_id, current_user)
     subs = (
         db.query(PaperPartSubmission)
         .filter(

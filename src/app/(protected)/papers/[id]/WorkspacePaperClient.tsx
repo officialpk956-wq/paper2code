@@ -11,6 +11,8 @@ import ArchDiagramView from '@/components/arch/ArchDiagramView';
 import { paperToArchSlug } from '@/components/arch/archFlows';
 import { FLAGSHIP_META, FLAGSHIP_GRAPH, FLAGSHIP_BLUEPRINT, FLAGSHIP_CODE } from '@/data/flagship-papers';
 import { loader } from '@monaco-editor/react';
+import { PaperChallenges } from '@/components/paper/PaperChallenges';
+import { paperFailure } from '@/lib/paper-processing';
 
 loader.config({ paths: { vs: '/monaco-editor/vs' } });
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
@@ -355,12 +357,6 @@ const PAPER_CHALLENGES: Record<string, Challenge[]> = {
   ],
 };
 
-const DEFAULT_CHALLENGES: Challenge[] = [
-  { num: '#010', title: 'Scaled Dot-Product Attention', difficulty: 'Hard',   href: '/dojo/ml-attention' },
-  { num: '#006', title: 'Softmax Function',             difficulty: 'Medium', href: '/dojo/ml-softmax' },
-  { num: '#009', title: 'Gradient Descent Step',        difficulty: 'Medium', href: '/dojo/ml-gradient-descent' },
-];
-
 const DIFF_COLOR: Record<string, string> = {
   Easy: 'text-[#7DB37D]', Medium: 'text-[#D2A64A]', Hard: 'text-[#CF6F66]',
 };
@@ -375,6 +371,11 @@ const FLAGSHIP_TITLE_WORDS: Record<string, string> = {
 };
 
 export default function WorkspacePaperClient({ id }: { id: string }) {
+  // Navigating between papers must discard cached tabs and in-flight UI state.
+  return <WorkspaceContent key={id} id={id} />;
+}
+
+function WorkspaceContent({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>('summary');
   
   // Data states
@@ -387,6 +388,7 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
   const [textSource, setTextSource] = useState<string | undefined>();
   const [verificationReport, setVerificationReport] = useState<VerificationReport | null>(null);
   const [codeSource, setCodeSource] = useState<string | undefined>();
+  const [needsReview, setNeedsReview] = useState(false);
   const [implData, setImplData] = useState<ImplData | null>(null);
   const [implCode, setImplCode] = useState('');
   const [generatedRunState, setGeneratedRunState] = useState<'idle' | 'running' | 'passed' | 'failed'>('idle');
@@ -414,10 +416,12 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
   const [tutorSessionId, setTutorSessionId] = useState<string | null>(null);
 
   useEffect(() => {
+    setError('');
     fetchSummary();
   }, [id]);
 
   useEffect(() => {
+    setError('');
     if (tab === 'graph') fetchGraph();
     else if (tab === 'blueprint') fetchBlueprint();
     else if (tab === 'executable') fetchExecutable();
@@ -452,6 +456,7 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
       const normalizedMeta = normalizePaperMeta(data);
       setMeta(normalizedMeta);
       if (isRecord(data)) {
+        setNeedsReview(data.generation_status === 'needs_review');
         setEvidence(normalizeEvidence(data.evidence));
         setChunks(normalizeChunks(data.chunks));
         setVerificationReport(normalizeVerificationReport(data.verification_report));
@@ -470,8 +475,8 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
     }
   };
 
-  const fetchGraph = async () => {
-    if (graphData) return;
+  const fetchGraph = async (refresh = false) => {
+    if (graphData && !refresh) return;
     if (FLAGSHIP_GRAPH[id]) { setGraphData(FLAGSHIP_GRAPH[id]); return; }
     setTabLoading(true);
     try {
@@ -484,8 +489,8 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
     }
   };
 
-  const fetchBlueprint = async () => {
-    if (blueprintData) return;
+  const fetchBlueprint = async (refresh = false) => {
+    if (blueprintData && !refresh) return;
     if (FLAGSHIP_BLUEPRINT[id]) { setBlueprintData(FLAGSHIP_BLUEPRINT[id]); return; }
     setTabLoading(true);
     try {
@@ -498,8 +503,8 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
     }
   };
 
-  const fetchExecutable = async () => {
-    if (executableData) return;
+  const fetchExecutable = async (refresh = false) => {
+    if (executableData && !refresh) return;
     if (FLAGSHIP_CODE[id]) { setExecutableData(FLAGSHIP_CODE[id]); return; }
     setTabLoading(true);
     try {
@@ -549,20 +554,22 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
 
   // Poll for processing status
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (
       (tab === 'graph' && graphData?.status === 'processing') ||
       (tab === 'blueprint' && blueprintData?.status === 'processing') ||
       (tab === 'executable' && executableData?.status === 'processing')
     ) {
-      interval = setInterval(() => {
-        if (tab === 'graph') fetchGraph();
-        if (tab === 'blueprint') fetchBlueprint();
-        if (tab === 'executable') fetchExecutable();
+      // Schedule the next request only after a response updates the data.
+      // This bypasses the completed-data cache without overlapping slow requests.
+      timer = setTimeout(() => {
+        if (tab === 'graph') fetchGraph(true);
+        if (tab === 'blueprint') fetchBlueprint(true);
+        if (tab === 'executable') fetchExecutable(true);
       }, 3000);
     }
-    return () => clearInterval(interval);
-  }, [tab, graphData, blueprintData, executableData]);
+    return () => clearTimeout(timer);
+  }, [id, tab, graphData, blueprintData, executableData]);
 
   const sendMessage = async () => {
     const userMsg = input.trim();
@@ -630,6 +637,8 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
             ? `We couldn't load this paper workspace: ${error}`
             : 'No paper data is available for this workspace yet.'}
         </p>
+        {error && <p className="max-w-lg text-sm text-[#B3AEA8]">{paperFailure(error).advice}</p>}
+        <button type="button" onClick={fetchSummary} className="text-sm text-[#D4825E] underline">Retry workspace</button>
         <Link href="/papers" className="mt-2 rounded-lg border border-[#383530] px-4 py-2 text-sm text-[#B3AEA8] hover:text-white">
           Back to papers
         </Link>
@@ -637,7 +646,7 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
     );
   }
 
-  const challenges = PAPER_CHALLENGES[id] ?? DEFAULT_CHALLENGES;
+  const challenges = PAPER_CHALLENGES[id] ?? [];
   const archSlug = paperToArchSlug(id);
 
   return (
@@ -645,8 +654,14 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
       {/* HEADER */}
       <div className="border-b border-[#2D2B28] bg-[#211F1C] px-6 py-4 flex-shrink-0">
         {error && (
-          <div className="mb-4 bg-[#CF6F66]/10 border border-[#CF6F66]/20 px-4 py-2 text-xs text-[#CF6F66] rounded">
+          <div role="alert" className="mb-4 bg-[#CF6F66]/10 border border-[#CF6F66]/20 px-4 py-2 text-xs text-[#CF6F66] rounded">
             Could not load data ({error})
+            {['graph', 'blueprint', 'executable'].includes(tab) && <button type="button" className="ml-3 underline" onClick={() => {
+              setError('');
+              if (tab === 'graph') fetchGraph(true);
+              if (tab === 'blueprint') fetchBlueprint(true);
+              if (tab === 'executable') fetchExecutable(true);
+            }}>Retry loading</button>}
           </div>
         )}
         <Link href="/papers" className="inline-flex items-center gap-1 text-[11px] text-[#787269] hover:text-white mb-3">← Research Hub</Link>
@@ -709,6 +724,11 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
 
         {tab === 'summary' && (
           <div className="max-w-2xl space-y-6">
+            {needsReview && <div role="alert" className="rounded-xl border border-[#D2A64A]/30 bg-[#D2A64A]/10 p-4 text-sm text-[#B3AEA8]">
+              <h2 className="font-semibold text-[#D2A64A]">Generated output needs review</h2>
+              <p className="mt-2">We could not verify all of the generated code. Compare the extracted evidence with the paper and review the validation report before using it.</p>
+              <Link href="/papers?tab=workspace" className="mt-2 inline-block text-[#D4825E] underline">Try a clearer PDF</Link>
+            </div>}
             {archSlug && (
               <div>
                 <div className="text-[13px] font-semibold text-white mb-3">Architecture</div>
@@ -796,6 +816,13 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
                 </div>
               )}
             </div>
+            {blueprintData.confidence_score !== undefined && blueprintData.confidence_score < 0.70 && (
+              <div role="alert" className="mb-4 rounded-lg border border-[#D2A64A]/30 bg-[#D2A64A]/10 p-4 text-sm text-[#B3AEA8]">
+                <p className="font-semibold text-[#D2A64A]">Check this blueprint against the paper</p>
+                <p className="mt-2">Some connections or layer details are uncertain. Review the source diagrams and methods before using the generated code.</p>
+                <Link href="/papers?tab=workspace" className="mt-2 inline-block text-[#D4825E] underline">Upload the full paper or a clearer PDF</Link>
+              </div>
+            )}
             <div className="text-sm text-[#B3AEA8]">
               {blueprintData.components?.map((c: BlueprintComponent) => (
                 <div key={c.name} className="mb-2 p-2 bg-[#2D2B28] rounded">
@@ -854,11 +881,13 @@ export default function WorkspacePaperClient({ id }: { id: string }) {
           </div>
         )}
 
-        {tab === 'challenges' && (
+        {tab === 'challenges' && !PAPER_CHALLENGES[id] && /^\d+$/.test(id) && <PaperChallenges key={id} paperId={id} />}
+        {tab === 'challenges' && (PAPER_CHALLENGES[id] || !/^\d+$/.test(id)) && (
           <div className="space-y-3 max-w-2xl">
             <div className="text-[12px] text-[#787269] mb-4">
-              Coding challenges derived from <span className="text-white">{meta.title}</span>
+              Curated Dojo practice related to <span className="text-white">{meta.title}</span>
             </div>
+            {challenges.length === 0 && <p className="text-sm text-[#B3AEA8]">No curated exercises are available for this paper. <Link href="/dojo" className="text-[#D4825E] underline">Browse the Dojo</Link>.</p>}
             {challenges.map(p => (
               <div key={p.num} className="flex items-center justify-between rounded-xl border border-[#383530] bg-[#262421] px-4 py-3">
                 <div>

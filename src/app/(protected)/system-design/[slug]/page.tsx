@@ -9,7 +9,6 @@ import ArchDiagramView from '@/components/arch/ArchDiagramView';
 import { systemToFlowSlug } from '@/components/arch/archFlows';
 import { Reveal } from '@/components/anim';
 import { SYSTEM_DESIGN_ROUTE_ALIASES } from '@/data/content/routeAliases';
-import { PageSummary } from '@/components/PageSummary';
 import { Icon } from '@/components/ui/Icon';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -43,15 +42,9 @@ export default async function SystemDesignSlugPage({ params }: { params: Promise
   }
 
   const mdxContent = getMdxContent('system-design', slug);
-  const projectCount = sys.modules.reduce((acc, mod) => acc + mod.handsOnProjects.length, 0);
 
   return (
     <>
-    <PageSummary
-      eyebrow={`System ${sys.number}`}
-      title={sys.name}
-      description={`Design ${sys.name} from first principles: ${sys.modules.length} levels from Beginner to Research, with ${projectCount} hands-on projects.`}
-    />
     <div className="min-h-screen bg-transparent text-white flex flex-col">
       {/* HEADER */}
       <div className="border-b border-[#383530] bg-[#211F1C]">

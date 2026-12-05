@@ -44,7 +44,10 @@ const curriculumTopics = new Set(
     .map((file) => path.relative(curriculumRoot, path.dirname(file)).replaceAll("\\", "/")),
 );
 
-const dojoSlugs = slugsFrom("src/data/problems.ts");
+// The frontend registry imports the generated projection of the backend seed.
+const dojoSlugs = new Set(
+  JSON.parse(read("src/generated/dojo-problems.json")).map((problem) => problem.slug),
+);
 
 function validateRoute(route) {
   const clean = route.split("#", 1)[0].replace(/\/$/, "");

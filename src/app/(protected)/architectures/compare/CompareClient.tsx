@@ -166,8 +166,6 @@ function CompareContent() {
         <Link href={aName ? `/architectures/${aName}` : '/architectures'} className="text-[12px] text-[#B3AEA8] hover:text-white flex items-center gap-1.5 mb-4 w-fit">
           <Icon name="arrow-left" size={14} /> Back
         </Link>
-        <h1 className="text-2xl font-bold">Compare Architectures</h1>
-        <p className="text-[#B3AEA8] text-sm mt-1">Analyzing structural differences and metric deltas</p>
       </div>
 
       <div className="w-full max-w-6xl p-6">

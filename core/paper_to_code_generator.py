@@ -16,6 +16,7 @@ import json
 import logging
 import pprint
 import re
+from collections.abc import Callable
 from copy import deepcopy
 from typing import Any
 
@@ -51,7 +52,9 @@ class PaperToCodeGenerator:
         self.config_extractor = ConfigExtractor(chunk_retriever=chunk_retriever)
         self.groq_available = bool(GROQ_API_KEY)
 
-    def from_pdf(self, file_obj, paper_name: str = "paper") -> dict[str, Any]:
+    def from_pdf(
+        self, file_obj, paper_name: str = "paper", progress: Callable[[str], None] | None = None
+    ) -> dict[str, Any]:
         """
         Process PDF stream through the complete pipeline.
 
@@ -71,6 +74,8 @@ class PaperToCodeGenerator:
             - verification_report: dict
             - generation_status: "success" | "needs_review"
         """
+        if progress:
+            progress("parsing")
         try:
             import pdfplumber
         except ImportError:
@@ -104,7 +109,9 @@ class PaperToCodeGenerator:
                 raise
             raise ValueError(f"Failed to parse PDF: {str(e)}")
 
-        return self._run_pipeline(raw_text, paper_name, source_chunks=source_chunks)
+        return self._run_pipeline(
+            raw_text, paper_name, source_chunks=source_chunks, progress=progress
+        )
 
     def from_arxiv(self, url: str) -> dict[str, Any]:
         """
@@ -138,6 +145,7 @@ class PaperToCodeGenerator:
         text: str,
         paper_name: str,
         source_chunks: list[dict[str, Any]] | None = None,
+        progress: Callable[[str], None] | None = None,
     ) -> dict[str, Any]:
         """
         Run the full extraction, code generation, validation, and repair pipeline.
@@ -150,6 +158,8 @@ class PaperToCodeGenerator:
             Complete result dict with code, graph, and verification report
         """
         # Step 1: Primary Extraction via ConfigExtractor (RAG / Few-shot / Normalizer)
+        if progress:
+            progress("analyzing")
         config_dict = None
         legacy_spec: dict[str, Any] | None = None
         try:
@@ -166,6 +176,8 @@ class PaperToCodeGenerator:
             config_dict = self._spec_to_config_dict(legacy_spec, paper_name)
 
         # Step 2: Build ArchitectureGraph and explanation
+        if progress:
+            progress("diagram")
         pipeline_result = self.pipeline.run_single(config_dict)
         graph = pipeline_result["graph"]
         if len(graph.nodes) < 2:
@@ -197,6 +209,8 @@ class PaperToCodeGenerator:
         spec["family"] = family
 
         # Step 4: Generate PyTorch code
+        if progress:
+            progress("generating")
         code, code_source = self._generate_code(spec, graph)
         verification_report = self.validate_generated_code(code, code_source, spec)
 
