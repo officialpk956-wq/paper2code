@@ -34,7 +34,7 @@ export default async function SystemDesignSlugPage({ params }: { params: Promise
     return (
       <div className="min-h-screen bg-transparent text-white flex flex-col items-center justify-center">
         <h1 className="text-2xl font-bold mb-4">System not found</h1>
-        <Link href="/system-design" className="text-[#D4825E] hover:underline flex items-center gap-2">
+        <Link href="/system-design" className="text-[#DC9674] hover:underline flex items-center gap-2">
           <Icon name="arrow-left" size={16} /> Back to System Design
         </Link>
       </div>
@@ -47,53 +47,53 @@ export default async function SystemDesignSlugPage({ params }: { params: Promise
     <>
     <div className="min-h-screen bg-transparent text-white flex flex-col">
       {/* HEADER */}
-      <div className="border-b border-[#383530] bg-[#211F1C]">
-        <div className="max-w-4xl mx-auto px-8 py-8">
-          <Link href="/system-design" className="text-[#B3AEA8] hover:text-white text-[13px] flex items-center gap-1.5 mb-6 transition-colors inline-flex">
+      <div className="border-b border-[#45413A] bg-[#211F1C]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8">
+          <Link href="/system-design" className="text-[#BDB7AE] hover:text-white text-sm flex items-center gap-1.5 mb-6 transition-colors inline-flex">
             <Icon name="arrow-left" size={16} /> Back to Systems
           </Link>
-          <div className="text-[12px] font-bold text-[#D4825E] uppercase tracking-wider mb-3">
+          <div className="text-[12px] font-bold text-[#DC9674] uppercase tracking-wider mb-3">
             System {sys.number}
           </div>
-          <h1 className="text-[40px] font-bold text-white mb-4 leading-tight">{sys.name}</h1>
+          <h1 className="text-[28px] md:text-[36px] font-bold text-white mb-4 leading-tight">{sys.name}</h1>
         </div>
       </div>
 
       {/* CONTENT */}
-      <div className="flex-1 max-w-4xl mx-auto w-full px-8 py-12">
+      <div className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-8">
         <Reveal className="mb-10">
-          <div className="text-[11px] font-bold text-[#B3AEA8] uppercase tracking-wider mb-4">
+          <div className="text-xs font-bold text-[#BDB7AE] uppercase tracking-wider mb-4">
             System Architecture
           </div>
-          <ArchDiagramView slug={systemToFlowSlug(sys.slug + ' ' + sys.name)} />
+          <ArchDiagramView slug={systemToFlowSlug(sys.slug + ' ' + sys.name)} familyFallback />
         </Reveal>
         {mdxContent ? (
           <MdxRenderer source={mdxContent} />
         ) : (
-          <div className="text-center py-20 text-[#B3AEA8] border border-[#383530] border-dashed rounded-xl bg-[#211F1C]">
+          <div className="text-center py-20 text-[#BDB7AE] border border-[#45413A] border-dashed rounded-xl bg-[#211F1C]">
             <p className="text-[16px] font-semibold text-white mb-2">Deep system content coming soon</p>
-            <p className="text-[13px]">We are actively implementing the deep template for {sys.name}.</p>
+            <p className="text-sm">We are actively implementing the deep template for {sys.name}.</p>
           </div>
         )}
       </div>
 
       {/* FOOTER CTAs */}
-      <div className="border-t border-[#383530] bg-[#211F1C] py-12 mt-auto">
-        <div className="max-w-4xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Link href="/architectures" className="bg-[#262421] border border-[#383530] p-6 rounded-xl hover:border-[#D4825E]/50 transition-colors group flex items-center justify-between">
+      <div className="border-t border-[#45413A] bg-[#211F1C] py-12 mt-auto">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Link href="/architectures" className="bg-[#282622] border border-[#45413A] p-6 rounded-xl hover:border-[#DC9674]/50 transition-colors group flex items-center justify-between">
             <div>
-              <div className="text-[16px] font-bold text-white group-hover:text-[#D4825E] transition-colors mb-1">Browse Architectures</div>
-              <div className="text-[13px] text-[#B3AEA8]">Explore ML models behind the systems.</div>
+              <div className="text-[16px] font-bold text-white group-hover:text-[#DC9674] transition-colors mb-1">Browse Architectures</div>
+              <div className="text-sm text-[#BDB7AE]">Explore ML models behind the systems.</div>
             </div>
-            <Icon name="arrow-right" size={20} className="text-[#787269] group-hover:text-[#D4825E] transition-colors" />
+            <Icon name="arrow-right" size={20} className="text-[#BDB7AE] group-hover:text-[#DC9674] transition-colors" />
           </Link>
 
-          <Link href="/dojo" className="bg-[#262421] border border-[#383530] p-6 rounded-xl hover:border-[#D4825E]/50 transition-colors group flex items-center justify-between">
+          <Link href="/dojo" className="bg-[#282622] border border-[#45413A] p-6 rounded-xl hover:border-[#DC9674]/50 transition-colors group flex items-center justify-between">
             <div>
-              <div className="text-[16px] font-bold text-white group-hover:text-[#D4825E] transition-colors mb-1">Practice in Dojo</div>
-              <div className="text-[13px] text-[#B3AEA8]">Implement core components from scratch.</div>
+              <div className="text-[16px] font-bold text-white group-hover:text-[#DC9674] transition-colors mb-1">Practice in Dojo</div>
+              <div className="text-sm text-[#BDB7AE]">Implement core components from scratch.</div>
             </div>
-            <Icon name="arrow-right" size={20} className="text-[#787269] group-hover:text-[#D4825E] transition-colors" />
+            <Icon name="arrow-right" size={20} className="text-[#BDB7AE] group-hover:text-[#DC9674] transition-colors" />
           </Link>
         </div>
       </div>

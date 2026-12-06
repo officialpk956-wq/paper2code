@@ -15,6 +15,7 @@ export default function InspectPanel({ node, onClose }: Props) {
 
   return (
     <div
+      className="p2c-inspector"
       style={{
         width: 300,
         height: '100%',
@@ -44,12 +45,12 @@ export default function InspectPanel({ node, onClose }: Props) {
           </span>
         </div>
         <button
-          onClick={onClose}
+          onClick={onClose} aria-label="Close layer inspector"
           style={{
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            color: '#787269',
+            color: '#BDB7AE',
             display: 'flex',
             padding: 2,
           }}
@@ -153,7 +154,7 @@ export default function InspectPanel({ node, onClose }: Props) {
         {/* Node name / internal label */}
         {node.label && node.label !== node.op_type && (
           <Section title="Internal Name">
-            <span style={{ fontSize: 11, color: '#787269', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+            <span style={{ fontSize: 11, color: '#BDB7AE', fontFamily: 'monospace', wordBreak: 'break-all' }}>
               {node.label}
             </span>
           </Section>
@@ -195,7 +196,7 @@ function Row({ children }: { children: React.ReactNode }) {
 
 function Mono({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
-    <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#B3AEA8', ...style }}>
+    <span style={{ fontFamily: 'monospace', fontSize: 11, color: '#BDB7AE', ...style }}>
       {children}
     </span>
   );
@@ -207,7 +208,7 @@ function TensorName({ children }: { children: React.ReactNode }) {
       style={{
         fontFamily: 'monospace',
         fontSize: 10,
-        color: '#787269',
+        color: '#BDB7AE',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
@@ -219,7 +220,7 @@ function TensorName({ children }: { children: React.ReactNode }) {
 }
 
 function Gray({ children }: { children: React.ReactNode }) {
-  return <span style={{ fontSize: 11, color: '#787269' }}>{children}</span>;
+  return <span style={{ fontSize: 11, color: '#BDB7AE' }}>{children}</span>;
 }
 
 function truncate(s: string, n: number) {

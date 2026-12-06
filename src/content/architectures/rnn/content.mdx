@@ -8,6 +8,17 @@
 
 ## 4. Architecture Diagram Data
 
+A vanilla recurrent neural network shares the same recurrent cell and weights at every time step.
+
+```text
+ [h0] ------> [RNN cell 1] --> [RNN cell 2] --> [RNN cell 3]
+                   ^    |           ^    |           ^    |
+                   |    v           |    v           |    v
+                 [x1] [y1]        [x2] [y2]        [x3] [y3]
+```
+
+Each cell combines its current input with the previous hidden state. The horizontal connections pass the hidden state, not the output prediction.
+
 ## 5. Layer-by-Layer Explanation
 
 ## 6. Tensor Flow Walkthrough

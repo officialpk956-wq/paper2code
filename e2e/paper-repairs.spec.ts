@@ -21,7 +21,7 @@ test('paper search filters the library and restores results when cleared', async
   await expect(page.getByRole('status')).toContainText('No papers match');
   await search.fill('');
   await expect(title).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Extract code', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Paper tools').getByRole('link', { name: 'Extract code', exact: true })).toBeVisible();
 });
 
 for (const [tab, endpoint, payload, text] of [

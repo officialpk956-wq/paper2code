@@ -26,7 +26,7 @@ export default function ProtectedError({
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => reset()}
-          className="px-5 py-2.5 rounded bg-[#D4825E] text-black font-semibold text-sm hover:bg-[#E8A98C] cursor-pointer"
+          className="px-5 py-2.5 rounded bg-[#DC9674] text-black font-semibold text-sm hover:bg-[#E8A98C] cursor-pointer"
         >
           Try again
         </button>

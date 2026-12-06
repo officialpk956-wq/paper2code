@@ -14,7 +14,7 @@ export function LeapLoader({ label = 'Loading' }: { label?: string }) {
         <div className="p2c-leap-x">
           <div className="p2c-leap-body">
             <div className="p2c-leap-spin">
-              <Icon name="doc" size={24} className="text-[#D4825E]" />
+              <Icon name="doc" size={24} className="text-[#DC9674]" />
             </div>
           </div>
         </div>

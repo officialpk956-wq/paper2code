@@ -13,7 +13,7 @@ interface LearnFieldProps {
  * Follows NeuralField pattern: lazy import, prefers-reduced-motion guard,
  * full cleanup. No top-level three import.
  */
-export function LearnField({ color = '#D4825E' }: LearnFieldProps) {
+export function LearnField({ color = '#DC9674' }: LearnFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

@@ -34,7 +34,7 @@ export default function NodeCard({ data, selected }: NodeCardProps) {
           alignItems: 'stretch',
           width: 200,
           minHeight: 64,
-          background: '#262421',
+          background: '#282622',
           border: `1px solid ${selected ? color : '#3B3833'}`,
           borderRadius: 3,
           overflow: 'hidden',
@@ -102,7 +102,7 @@ export default function NodeCard({ data, selected }: NodeCardProps) {
           )}
 
           {(data.params > 0 || flopsStr) && (
-            <div style={{ fontSize: 9, color: '#787269', display: 'flex', gap: 8 }}>
+            <div style={{ fontSize: 9, color: '#BDB7AE', display: 'flex', gap: 8 }}>
               {data.params > 0 && <span>{data.params.toLocaleString()} params</span>}
               {flopsStr && <span style={{ color: severityColor(data.severity) }}>{flopsStr}</span>}
             </div>

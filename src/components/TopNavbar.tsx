@@ -5,12 +5,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuthModal } from './AuthModalContext';
+import Brand from './Brand';
 import { Icon } from '@/components/ui/Icon';
 
 type NavItem = { label: string; href: string; desc?: string };
 type NavEntry = { label: string; href?: string; items?: NavItem[] };
 
-const ACCENT = '#D4825E';
+
 
 // Grouped navigation — only routes that exist in this app (nothing 404s).
 const NAV: NavEntry[] = [
@@ -23,6 +24,8 @@ const NAV: NavEntry[] = [
       { label: 'Architectures', href: '/architectures', desc: 'Model blueprints' },
       { label: 'System Design', href: '/system-design', desc: 'ML case studies' },
       { label: 'Labs', href: '/labs', desc: 'Interactive experiments' },
+      { label: 'Model visualizer', href: '/model-viz', desc: 'Inspect model layers' },
+      { label: 'Extract code', href: '/extract-code', desc: 'From paper to implementation' },
     ],
   },
 ];
@@ -30,6 +33,7 @@ const NAV: NavEntry[] = [
 export function TopNavbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [desktopGroup, setDesktopGroup] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const drawerRef = useRef<HTMLElement>(null);
@@ -38,6 +42,7 @@ export function TopNavbar() {
 
   useEffect(() => {
     setOpen(false);
+    setAccountOpen(false);
     setDesktopGroup(null);
     setMobileGroup(null);
   }, [pathname]);
@@ -69,31 +74,30 @@ export function TopNavbar() {
     e.href ? isActive(e.href) : !!e.items?.some((i) => isActive(i.href));
 
   const triggerCls = (active: boolean) =>
-    'flex h-full items-center gap-1 px-4 text-[13px] transition-colors ' +
+    'flex h-full items-center gap-1 px-4 text-sm transition-colors ' +
     (active
-      ? 'text-[#D4825E] border-b-2 border-[#D4825E] bg-[#D4825E]/[0.08]'
-      : 'text-[#B3AEA8] hover:text-white border-b-2 border-transparent');
+      ? 'text-[#DC9674] border-b-2 border-[#DC9674] bg-[#DC9674]/[0.08]'
+      : 'text-[#BDB7AE] hover:text-white border-b-2 border-transparent');
 
   return (
     <header
-      className="sticky top-0 z-50 h-14 border-b"
+      className={`sticky top-0 z-50 h-14 border-b ${NAV.some(entry => groupActive(entry)) ? 'p2c-product-header' : ''}`}
       style={{ background: 'rgba(33,31,28,0.95)', borderColor: '#2D2B28' }}
     >
       <div className="mx-auto flex h-full items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <span className="inline-block rounded-full" style={{ width: 10, height: 10, background: ACCENT }} />
-          <span className="text-[15px] font-bold text-white">paper2code</span>
+          <Brand />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden h-full items-center md:flex">
+        <nav className="p2c-top-nav hidden h-full items-center md:flex">
           {NAV.map((entry) => {
             const active = groupActive(entry);
 
             if (!entry.items) {
               return (
-                <Link key={entry.label} href={entry.href!} className={triggerCls(active)}>
+                <Link key={entry.label} href={entry.href!} aria-current={active ? 'page' : undefined} className={triggerCls(active)}>
                   {entry.label}
                 </Link>
               );
@@ -106,25 +110,25 @@ export function TopNavbar() {
                 }} onKeyDown={event => { if (event.key === 'Escape') { setDesktopGroup(null); event.currentTarget.querySelector('button')?.focus(); } }}>
                 <button type="button" aria-expanded={desktopGroup === entry.label} aria-controls={`desktop-nav-${entry.label}`}
                   onClick={() => setDesktopGroup(desktopGroup === entry.label ? null : entry.label)}
-                  className={triggerCls(active) + ' outline-none focus-visible:ring-2 focus-visible:ring-[#D4825E]'}>
+                  className={triggerCls(active) + ' outline-none focus-visible:ring-2 focus-visible:ring-[#DC9674]'}>
                   {entry.label}
                   <Icon name="chevron-down" size={12} className="opacity-60" />
                 </button>
                 {/* Dropdown (pt-2 bridges the hover gap): plain show/hide, no movement. */}
                 <div id={`desktop-nav-${entry.label}`} className={(desktopGroup === entry.label ? 'visible' : 'invisible') + ' absolute left-0 top-full z-50 min-w-[260px] pt-2'}>
-                  <div className="rounded border border-[#383530] bg-[#23211E] p-1.5">
+                  <div className="rounded border border-[#45413A] bg-[#23211E] p-1.5">
                     {entry.items.map((item) => {
                       const iActive = isActive(item.href);
                       return (
                         <Link
                           key={item.href}
                           href={item.href}
-                          className={'block rounded px-3 py-2 ' + (iActive ? 'bg-[#D4825E]/10' : 'hover:bg-white/[0.06]')}
+                          className={'block rounded px-3 py-2 ' + (iActive ? 'bg-[#DC9674]/10' : 'hover:bg-white/[0.06]')}
                         >
-                          <div className={'text-[13px] font-medium ' + (iActive ? 'text-[#D4825E]' : 'text-white')}>
+                          <div className={'text-sm font-medium ' + (iActive ? 'text-[#DC9674]' : 'text-white')}>
                             {item.label}
                           </div>
-                          {item.desc && <div className="mt-0.5 text-[11px] text-[#787269]">{item.desc}</div>}
+                          {item.desc && <div className="mt-0.5 text-xs text-[#BDB7AE]">{item.desc}</div>}
                         </Link>
                       );
                     })}
@@ -139,24 +143,18 @@ export function TopNavbar() {
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-2 md:flex">
             {user ? (
-              <>
-                <div title={user.name}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4825E] text-xs font-bold text-black">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <button type="button" onClick={signOut}
-                  className="rounded-lg border border-[#383530] bg-[#262421] px-3 py-1.5 text-xs text-[#B3AEA8] transition-colors hover:text-white hover:bg-[#2D2B28]">
-                  Sign Out
-                </button>
-              </>
+              <div className="relative" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setAccountOpen(false); }} onKeyDown={event => { if (event.key === 'Escape') { setAccountOpen(false); event.currentTarget.querySelector('button')?.focus(); } }}>
+                <button type="button" aria-label="Account menu" aria-expanded={accountOpen} onClick={() => setAccountOpen(v => !v)} className="p2c-button p2c-button-ghost"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-black">{user.name.charAt(0).toUpperCase()}</span><Icon name="chevron-down" /></button>
+                {accountOpen && <div className="absolute right-0 top-full mt-2 w-52 rounded-lg border border-border bg-surface p-2 shadow-lg"><div className="px-3 py-2 text-sm font-medium break-words">{user.name}</div><Link href="/papers?tab=workspace" className="block rounded px-3 py-2 text-sm hover:bg-surface-3" onClick={() => setAccountOpen(false)}>My workspace</Link><button type="button" onClick={() => {setAccountOpen(false); signOut();}} className="w-full rounded px-3 py-2 text-left text-sm hover:bg-surface-3">Sign Out</button></div>}
+              </div>
             ) : (
               <>
                 <button type="button" onClick={() => openAuth('signin')}
-                  className="rounded-lg border border-[#383530] bg-[#262421] px-3 py-1.5 text-xs text-[#F2EEEA] transition-colors hover:bg-[#2D2B28]">
+                  className="rounded-lg border border-[#45413A] bg-[#282622] px-3 py-1.5 text-xs text-[#F0EDE6] transition-colors hover:bg-[#2D2B28]">
                   Sign In
                 </button>
                 <button type="button" onClick={() => openAuth('signup')}
-                  className="rounded bg-[#D4825E] px-4 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-[#E8A98C]">
+                  className="rounded bg-[#DC9674] px-4 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-[#E8A98C]">
                   Get Started
                 </button>
               </>
@@ -165,7 +163,7 @@ export function TopNavbar() {
 
           {/* Mobile menu toggle */}
           <button ref={menuRef} type="button" aria-label="Open menu" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}
-            className="flex items-center justify-center p-1.5 text-[#B3AEA8] hover:text-white md:hidden">
+            className="flex items-center justify-center min-h-11 min-w-11 p-2 text-[#BDB7AE] hover:text-white md:hidden">
             <Icon name="menu" size={20} />
           </button>
         </div>
@@ -179,17 +177,16 @@ export function TopNavbar() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
           <motion.aside ref={drawerRef} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation"
             onClick={event => { if ((event.target as HTMLElement).closest('a')) setOpen(false); }}
-            className="absolute left-0 top-0 flex h-full w-72 flex-col overflow-y-auto bg-[#262421] p-4"
+            className="absolute left-0 top-0 flex h-full w-72 flex-col overflow-y-auto bg-[#282622] p-4"
             style={{ borderRight: '1px solid #2D2B28' }}
             initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}>
             <div className="mb-6 flex items-center justify-between">
               <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2">
-                <span className="inline-block rounded-full" style={{ width: 10, height: 10, background: ACCENT }} />
-                <span className="text-[15px] font-bold text-white">paper2code</span>
+                <Brand />
               </Link>
               <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}
-                className="p-1.5 text-[#B3AEA8] hover:text-white">
+                className="p-1.5 text-[#BDB7AE] hover:text-white">
                 <Icon name="x" size={20} />
               </button>
             </div>
@@ -200,7 +197,7 @@ export function TopNavbar() {
                   return (
                     <Link key={entry.label} href={entry.href!} onClick={() => setOpen(false)}
                       className={'rounded-md px-3 py-2.5 text-sm transition-colors ' +
-                        (active ? 'bg-[#D4825E]/10 text-[#D4825E]' : 'text-[#B3AEA8] hover:bg-white/5 hover:text-white')}>
+                        (active ? 'bg-[#DC9674]/10 text-[#DC9674]' : 'text-[#BDB7AE] hover:bg-white/5 hover:text-white')}>
                       {entry.label}
                     </Link>
                   );
@@ -209,17 +206,17 @@ export function TopNavbar() {
                   <div key={entry.label} className="mt-2">
                     <button type="button" aria-expanded={mobileGroup === entry.label} aria-controls={`mobile-nav-${entry.label}`}
                       onClick={() => setMobileGroup(mobileGroup === entry.label ? null : entry.label)}
-                      className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm text-[#B3AEA8] hover:bg-white/5">
+                      className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm text-[#BDB7AE] hover:bg-white/5">
                       {entry.label}
                       <Icon name="chevron-down" size={14} />
                     </button>
-                    {mobileGroup === entry.label && <div id={`mobile-nav-${entry.label}`} className="ml-3 border-l border-[#383530] pl-2">
+                    {mobileGroup === entry.label && <div id={`mobile-nav-${entry.label}`} className="ml-3 border-l border-[#45413A] pl-2">
                     {entry.items.map((item) => {
                       const active = isActive(item.href);
                       return (
                         <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
                           className={'block rounded-md px-3 py-2.5 text-sm transition-colors ' +
-                            (active ? 'bg-[#D4825E]/10 text-[#D4825E]' : 'text-[#B3AEA8] hover:bg-white/5 hover:text-white')}>
+                            (active ? 'bg-[#DC9674]/10 text-[#DC9674]' : 'text-[#BDB7AE] hover:bg-white/5 hover:text-white')}>
                           {item.label}
                         </Link>
                       );
@@ -233,24 +230,24 @@ export function TopNavbar() {
               {user ? (
                 <>
                   <div className="flex items-center gap-2 px-1 py-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4825E] text-xs font-bold text-black">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DC9674] text-xs font-bold text-black">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
                     <span className="text-sm text-white truncate">{user.name}</span>
                   </div>
                   <button type="button" onClick={() => { setOpen(false); signOut(); }}
-                    className="rounded-lg border border-[#383530] bg-[#262421] px-3 py-2 text-xs text-[#F2EEEA]">
+                    className="rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-xs text-[#F0EDE6]">
                     Sign Out
                   </button>
                 </>
               ) : (
                 <>
                   <button type="button" onClick={() => { setOpen(false); openAuth('signin'); }}
-                    className="rounded-lg border border-[#383530] bg-[#262421] px-3 py-2 text-xs text-[#F2EEEA]">
+                    className="rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-xs text-[#F0EDE6]">
                     Sign In
                   </button>
                   <button type="button" onClick={() => { setOpen(false); openAuth('signup'); }}
-                    className="rounded bg-[#D4825E] px-4 py-2 text-xs font-semibold text-black">
+                    className="rounded bg-[#DC9674] px-4 py-2 text-xs font-semibold text-black">
                     Get Started
                   </button>
                 </>

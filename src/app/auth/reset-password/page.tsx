@@ -39,9 +39,9 @@ function ResetPasswordContent() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#24221F] px-4">
-      <div className="w-full max-w-[420px] rounded-2xl border border-[#383530] bg-[#262421] p-8">
+      <div className="w-full max-w-[420px] rounded-2xl border border-[#45413A] bg-[#282622] p-8">
         <h1 className="text-xl font-bold text-white">Choose a new password</h1>
-        <p className="mt-1 text-sm text-[#787269]">At least 8 characters.</p>
+        <p className="mt-1 text-sm text-[#BDB7AE]">At least 8 characters.</p>
 
         {done ? (
           <div className="mt-6 rounded-lg border border-[#7DB37D]/20 bg-[#7DB37D]/10 p-4 text-sm text-[#7DB37D]">
@@ -57,7 +57,7 @@ function ResetPasswordContent() {
               minLength={8}
               required
               autoComplete="new-password"
-              className="w-full rounded-lg border border-[#383530] bg-[#24221F] px-3 py-2.5 text-sm text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E] transition-colors"
+              className="w-full rounded-lg border border-[#45413A] bg-[#24221F] px-3 py-2.5 text-sm text-white placeholder:text-[#BDB7AE] outline-none focus:border-[#DC9674] transition-colors"
             />
             <input
               type="password"
@@ -67,7 +67,7 @@ function ResetPasswordContent() {
               minLength={8}
               required
               autoComplete="new-password"
-              className="w-full rounded-lg border border-[#383530] bg-[#24221F] px-3 py-2.5 text-sm text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E] transition-colors"
+              className="w-full rounded-lg border border-[#45413A] bg-[#24221F] px-3 py-2.5 text-sm text-white placeholder:text-[#BDB7AE] outline-none focus:border-[#DC9674] transition-colors"
             />
             {error && (
               <div className="rounded border border-[#CF6F66]/20 bg-[#CF6F66]/10 p-2 text-xs text-[#CF6F66]">{error}</div>
@@ -75,14 +75,14 @@ function ResetPasswordContent() {
             <button
               type="submit"
               disabled={loading || !token}
-              className="mt-2 w-full rounded-lg bg-[#D4825E] py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50"
+              className="mt-2 w-full rounded-lg bg-[#DC9674] py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50"
             >
               {loading ? 'Updating...' : 'Update password'}
             </button>
           </form>
         )}
 
-        <Link href="/" className="mt-4 block text-center text-xs text-[#787269] hover:text-white transition-colors">
+        <Link href="/" className="mt-4 block text-center text-xs text-[#BDB7AE] hover:text-white transition-colors">
           Back to home
         </Link>
       </div>

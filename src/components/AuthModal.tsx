@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, useRef, type FormEvent } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuthModal } from './AuthModalContext';
 import { useAuthActions } from './useAuthActions';
@@ -9,13 +9,15 @@ import { SlidingPill } from './anim/SlidingPill';
 import { warmUpBackend } from '@/lib/api';
 import { Icon } from '@/components/ui/Icon';
 
-const inp ='w-full bg-[#262421] border border-[#383530] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E] transition-colors';
+const inp ='w-full bg-[#282622] border border-[#45413A] rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-[#BDB7AE] outline-none focus:border-[#DC9674] transition-colors';
 const COLD_BACKEND_MESSAGE = 'Waking up the server (it sleeps when idle). This can take up to a minute…';
 
 export function AuthModal() {
   const { isOpen, tab, setTab, close, signIn } = useAuthModal();
   const { loginWithPassword, signupWithPassword, loginWithGoogle, mfaChallenge, verifyMfa, cancelMfa } = useAuthActions();
   const shouldReduceMotion = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
@@ -26,9 +28,11 @@ export function AuthModal() {
   useEffect(() => {
     if (!isOpen) { cancelMfa(); return; }
     warmUpBackend();
-    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    const previous = document.activeElement as HTMLElement | null;
+    const timer = window.setTimeout(() => dialogRef.current?.querySelector<HTMLElement>('input, button')?.focus(), 30);
+    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); if (e.key === 'Tab') { const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href]') ?? []); if (e.shiftKey && document.activeElement === controls[0]) { e.preventDefault(); controls.at(-1)?.focus(); } else if (!e.shiftKey && document.activeElement === controls.at(-1)) { e.preventDefault(); controls[0]?.focus(); } } };
     window.addEventListener('keydown', fn);
-    return () => window.removeEventListener('keydown', fn);
+    return () => { window.clearTimeout(timer); window.removeEventListener('keydown', fn); previous?.focus(); };
   }, [isOpen, close, cancelMfa]);
 
   useEffect(() => {
@@ -91,7 +95,7 @@ export function AuthModal() {
       {isOpen && (
         <motion.div
           key="auth-backdrop"
-          className="fixed inset-0 z-50 bg-black/70"
+          className="fixed inset-0 z-[70] overflow-y-auto bg-black/70 p-4"
           onClick={close}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -99,8 +103,8 @@ export function AuthModal() {
           transition={{ duration: 0.18, ease: 'easeOut' }}
         >
           <motion.div
-            key="auth-card"
-            className="relative mx-auto mt-[12vh] w-full max-w-[420px] rounded-2xl border border-[#383530] bg-[#262421] p-8"
+            key="auth-card" ref={dialogRef} role="dialog" aria-modal="true" aria-label={tab === 'signin' ? 'Sign in' : 'Create account'}
+            className="relative mx-auto my-8 sm:mt-[10vh] w-full max-w-[420px] rounded-2xl border border-[#45413A] bg-[#282622] p-5 sm:p-8"
             onClick={e => e.stopPropagation()}
             variants={cardVariants}
             initial="hidden"
@@ -114,17 +118,17 @@ export function AuthModal() {
             }}
           >
             <button type="button" onClick={close} aria-label="Close"
-              className="absolute right-4 top-4 text-[#787269] transition-colors hover:text-white">
+              className="absolute right-4 top-4 text-[#BDB7AE] transition-colors hover:text-white">
               <Icon name="x" size={18} />
             </button>
 
             {mfaChallenge ? <MfaChallenge verify={async code => { signIn(await verifyMfa(code)); }} cancel={cancelMfa} /> : <>
             <div className="relative mb-6 grid w-fit grid-cols-2 items-center">
-              <SlidingPill index={tab === 'signin' ? 0 : 1} count={2} className="rounded bg-[#D4825E]" />
+              <SlidingPill index={tab === 'signin' ? 0 : 1} count={2} className="rounded bg-[#DC9674]" />
               {(['signin', 'signup'] as const).map(t => (
                 <button key={t} type="button" onClick={() => setTab(t)}
                   className={'relative z-10 rounded px-4 py-1.5 text-sm transition-colors ' +
-                    (tab === t ? 'font-semibold text-black' : 'text-[#B3AEA8] hover:text-white')}>
+                    (tab === t ? 'font-semibold text-black' : 'text-[#BDB7AE] hover:text-white')}>
                   {t === 'signin' ? 'Sign In' : 'Sign Up'}
                 </button>
               ))}
@@ -132,48 +136,48 @@ export function AuthModal() {
 
             <form onSubmit={submit} className="flex flex-col gap-3">
               {tab === 'signup' && (
-                <input className={inp} placeholder="Username" value={username}
+                <input className={inp} aria-label="Username" placeholder="Username" value={username}
                   onChange={e => setUsername(e.target.value)} autoComplete="username" />
               )}
-              <input className={inp} placeholder="Email" type="email" value={email}
+              <input className={inp} aria-label="Email" placeholder="Email" type="email" value={email}
                 onChange={e => setEmail(e.target.value)} autoComplete="email" />
-              <input className={inp} placeholder="Password" type="password" value={password}
+              <div className="flex gap-2"><input className={inp} aria-label="Password" placeholder="Password" type={showPassword ? 'text' : 'password'} value={password}
                 onChange={e => setPassword(e.target.value)}
                 minLength={tab === 'signup' ? 10 : undefined}
-                autoComplete={tab === 'signup' ? 'new-password' : 'current-password'} />
+                autoComplete={tab === 'signup' ? 'new-password' : 'current-password'} /><button type="button" className="p2c-button p2c-button-secondary" onClick={() => setShowPassword(v => !v)}>{showPassword ? 'Hide' : 'Show'}</button></div>
               {tab === 'signup' && (
-                <div className="text-[11px] text-[#787269] -mt-1.5">At least 10 characters</div>
+                <div className="text-xs text-[#BDB7AE] -mt-1.5">At least 10 characters</div>
               )}
               {tab === 'signin' && (
                 <div className="flex justify-end">
-                  <a href="/auth/forgot-password" className="text-xs text-[#B3AEA8] transition-colors hover:text-[#D4825E]">
+                  <a href="/auth/forgot-password" className="text-xs text-[#BDB7AE] transition-colors hover:text-[#DC9674]">
                     Forgot password?
                   </a>
                 </div>
               )}
-              {error && <div className="text-xs text-[#CF6F66] bg-[#CF6F66]/10 border border-[#CF6F66]/20 p-2 rounded">{error}</div>}
+              {error && <div role="alert" className="text-xs text-[#CF6F66] bg-[#CF6F66]/10 border border-[#CF6F66]/20 p-2 rounded">{error}</div>}
               {showWakeStatus && !error && (
-                <div role="status" aria-live="polite" className="text-xs text-[#B3AEA8]">
+                <div role="status" aria-live="polite" className="text-xs text-[#BDB7AE]">
                   {COLD_BACKEND_MESSAGE}
                 </div>
               )}
               <button type="submit" disabled={loading}
-                className="mt-4 w-full rounded-lg bg-[#D4825E] py-2.5 font-semibold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50">
+                className="mt-4 w-full rounded-lg bg-[#DC9674] py-2.5 font-semibold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50">
                 {loading ? 'Processing...' : (tab === 'signin' ? 'Sign In' : 'Create Account')}
               </button>
             </form>
 
             <div className="mt-6 mb-6 flex items-center gap-4">
-              <div className="h-px flex-1 bg-[#383530]"></div>
-              <span className="text-xs text-[#787269]">OR</span>
-              <div className="h-px flex-1 bg-[#383530]"></div>
+              <div className="h-px flex-1 bg-[#45413A]"></div>
+              <span className="text-xs text-[#BDB7AE]">OR</span>
+              <div className="h-px flex-1 bg-[#45413A]"></div>
             </div>
 
             <div className="flex flex-col gap-3">
               <button
                 onClick={handleGoogleSignIn}
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#383530] bg-[#262421] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2D2B28] hover:border-[#524E48] disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#45413A] bg-[#282622] py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2D2B28] hover:border-[#524E48] disabled:opacity-50"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

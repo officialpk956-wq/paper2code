@@ -1,64 +1,147 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Newsreader, JetBrains_Mono } from 'next/font/google';
-import { ARCHITECTURES } from '@/data/content/architectures';
-import { PAPERS } from '@/data/content/papers';
-import { CURRICULUM } from '@/data/content/curriculum';
-import { SD_SYSTEMS } from '@/data/content/systemDesign';
-import { PROBLEMS, getProblemBySlug } from '@/data/problems';
-import { LEGAL } from '@/lib/legal';
-import { FadeIn } from '@/components/FadeIn';
-import { CountUp } from '@/components/CountUp';
-import { ScrollProgressBar, CyclingWord, FormulaCodeMorph, Marquee, Reveal } from '@/components/anim';
+import Link from "next/link";
+import Brand from "@/components/Brand";
+import HeroFlow from "@/components/hero/HeroFlow";
+import Image from "next/image";
+import { ARCHITECTURES } from "@/data/content/architectures";
+import { PAPERS } from "@/data/content/papers";
+import { CURRICULUM } from "@/data/content/curriculum";
+import { SD_SYSTEMS } from "@/data/content/systemDesign";
+import { PROBLEMS, getProblemBySlug } from "@/data/problems";
+import { LEGAL } from "@/lib/legal";
+import { FadeIn } from "@/components/FadeIn";
+import { ScrollProgressBar, FormulaCodeMorph, Reveal } from "@/components/anim";
 
-const display = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-display' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' });
-
-const DISPLAY = '[font-family:var(--font-display)]';
-const MONO = '[font-family:var(--font-mono)]';
-const ACCENT = '#D4825E';
+const DISPLAY = "[font-family:var(--font-display)]";
+const MONO = "[font-family:var(--font-mono)]";
+const ACCENT = "#DC9674";
 
 const STATS = [
-  { value: `${ARCHITECTURES.length}`, label: 'Architectures', href: '/architectures' },
-  { value: `${PAPERS.length}`, label: 'Papers', href: '/papers' },
-  { value: `${CURRICULUM.length}`, label: 'Learning domains', href: '/learn' },
-  { value: `${SD_SYSTEMS.length}`, label: 'System designs', href: '/system-design' },
-  { value: `${PROBLEMS.length}`, label: 'Dojo problems', href: '/dojo' },
+  {
+    value: `${ARCHITECTURES.length}`,
+    label: "Architectures",
+    href: "/architectures",
+  },
+  { value: `${PAPERS.length}`, label: "Papers", href: "/papers" },
+  { value: `${CURRICULUM.length}`, label: "Learning domains", href: "/learn" },
+  {
+    value: `${SD_SYSTEMS.length}`,
+    label: "System designs",
+    href: "/system-design",
+  },
+  { value: `${PROBLEMS.length}`, label: "Dojo problems", href: "/dojo" },
 ];
 
 const PAPER_PARTS = [
-  { title: 'PDF upload', desc: 'Drop any arXiv paper and extract its structure: sections, equations and hyperparameters.' },
-  { title: 'Knowledge graph', desc: 'See how the concepts, methods and citations in a paper connect.' },
-  { title: 'Architecture blueprint', desc: 'An interactive diagram of the model the paper describes.' },
-  { title: 'Executable code', desc: 'A reference implementation you can run next to the text.' },
+  {
+    title: "PDF upload",
+    desc: "Drop any arXiv paper and extract its structure: sections, equations and hyperparameters.",
+  },
+  {
+    title: "Knowledge graph",
+    desc: "See how the concepts, methods and citations in a paper connect.",
+  },
+  {
+    title: "Architecture blueprint",
+    desc: "An interactive diagram of the model the paper describes.",
+  },
+  {
+    title: "Executable code",
+    desc: "A reference implementation you can run next to the text.",
+  },
 ];
 
-const SHOWCASE_SLUGS = ['ml-sigmoid', 'ml-gradient-descent', 'ml-attention'];
-const SHOWCASE = SHOWCASE_SLUGS.map((slug) => getProblemBySlug(slug)).filter((p): p is NonNullable<typeof p> => !!p);
+const SHOWCASE_SLUGS = ["ml-sigmoid", "ml-gradient-descent", "ml-attention"];
+const SHOWCASE = SHOWCASE_SLUGS.map((slug) => getProblemBySlug(slug)).filter(
+  (p): p is NonNullable<typeof p> => !!p
+);
 
-const DIFF_TEXT: Record<string, string> = { Easy: 'text-[#7DB37D]', Medium: 'text-[#D2A64A]', Hard: 'text-[#CF6F66]' };
+const DIFF_TEXT: Record<string, string> = {
+  Easy: "text-[#7DB37D]",
+  Medium: "text-[#D2A64A]",
+  Hard: "text-[#CF6F66]",
+};
 
 const MARQUEE_TOP = [
-  'Transformer', 'ResNet', 'BERT', 'GPT-4', 'Diffusion', 'CLIP', 'LoRA',
-  'Attention', 'VAE', 'GAN', 'MoE', 'Mamba', 'Whisper', 'AlphaFold',
+  "Transformer",
+  "ResNet",
+  "BERT",
+  "GPT-4",
+  "Diffusion",
+  "CLIP",
+  "LoRA",
+  "Attention",
+  "VAE",
+  "GAN",
+  "MoE",
+  "Mamba",
+  "Whisper",
+  "AlphaFold",
 ];
 const MARQUEE_BOT = [
-  'Adam', 'LayerNorm', 'RoPE', 'Flash Attn', 'Softmax', 'ReLU', 'GeLU',
-  'Dropout', 'BatchNorm', 'Cross-Entropy', 'Contrastive', 'RLHF',
-  'Chain-of-Thought', 'Tokenizer',
+  "Adam",
+  "LayerNorm",
+  "RoPE",
+  "Flash Attn",
+  "Softmax",
+  "ReLU",
+  "GeLU",
+  "Dropout",
+  "BatchNorm",
+  "Cross-Entropy",
+  "Contrastive",
+  "RLHF",
+  "Chain-of-Thought",
+  "Tokenizer",
 ];
 
 const FOOTER_COLS = [
-  { title: 'Product', links: [{ label: 'Dojo', href: '/dojo' }, { label: 'Papers', href: '/papers' }, { label: 'Learn', href: '/learn' }, { label: 'Labs', href: '/labs' }] },
-  { title: 'Company', links: [{ label: 'System Design', href: '/system-design' }, { label: 'Architectures', href: '/architectures' }, { label: 'Contact', href: `mailto:${LEGAL.contactEmail}` }] },
-  { title: 'Legal', links: [{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }, { label: 'Security', href: '/security' }, { label: 'Cookies', href: '/cookies' }] },
+  {
+    title: "Product",
+    links: [
+      { label: "Dojo", href: "/dojo" },
+      { label: "Papers", href: "/papers" },
+      { label: "Learn", href: "/learn" },
+      { label: "Labs", href: "/labs" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "System Design", href: "/system-design" },
+      { label: "Architectures", href: "/architectures" },
+      { label: "Contact", href: `mailto:${LEGAL.contactEmail}` },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Security", href: "/security" },
+      { label: "Cookies", href: "/cookies" },
+    ],
+  },
 ];
 
-function SectionHead({ title, children }: { title: string; children?: React.ReactNode }) {
+function SectionHead({
+  title,
+  children,
+}: {
+  title: string;
+  children?: React.ReactNode;
+}) {
   return (
     <Reveal>
-      <h2 className={`text-[34px] font-semibold leading-tight tracking-tight text-white md:text-[40px] ${DISPLAY}`}>{title}</h2>
-      {children && <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#B9B4AE]">{children}</p>}
+      <h2
+        className={`text-[34px] font-semibold leading-tight tracking-tight text-white md:text-[28px] md:text-[36px] ${DISPLAY}`}
+      >
+        {title}
+      </h2>
+      {children && (
+        <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#B9B4AE]">
+          {children}
+        </p>
+      )}
     </Reveal>
   );
 }
@@ -67,44 +150,69 @@ export default function HomePage() {
   const topDomains = CURRICULUM.slice(0, 3);
 
   return (
-    <div className={`${display.variable} ${mono.variable} relative text-white`}>
+    <div className={`relative text-white`}>
       <ScrollProgressBar />
 
       {/* HERO */}
-      <section className="mx-auto max-w-6xl px-6 pb-20 pt-24 md:pt-32">
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pt-16">
         {/* CSS entrance (not framer) so the server-rendered hero is visible without waiting for hydration. */}
-        <div className="p2c-rise">
-          <p className={`mb-6 text-[12px] uppercase tracking-[0.16em] text-[#8E877D] ${MONO}`}>Research papers, implemented</p>
-          <h1 className={`max-w-4xl text-[44px] font-semibold leading-[1.04] tracking-tight text-white sm:text-[60px] md:text-[76px] ${DISPLAY}`}>
-            From research papers<br />
-            to{' '}
-            <CyclingWord
-              words={['Running Code', 'Neural Nets', 'Transformers', 'Understanding', 'Production']}
-              className="align-baseline italic"
-            />
-          </h1>
-          <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-[#B9B4AE]">
-            Upload an ML paper and get coding challenges, architecture diagrams and a guided implementation.
-            Or start with one of the {PROBLEMS.length} Dojo problems, where your code runs against tests.
-          </p>
-        </div>
+        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <div className="p2c-rise">
+              <p
+                className={`mb-6 text-[12px] uppercase tracking-[0.16em] text-[#8E877D] ${MONO}`}
+              >
+                Research papers, implemented
+              </p>
+              <h1
+                className={`max-w-4xl text-[38px] font-semibold leading-[1.08] tracking-tight text-white sm:text-[52px] md:text-[64px] ${DISPLAY}`}
+              >
+                Understand the paper.
+                <br />
+                <span className="text-brand italic">Build the model.</span>
+              </h1>
+              <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-[#B9B4AE]">
+                Upload an ML paper and get coding challenges, architecture
+                diagrams and a guided implementation. Or start with one of the{" "}
+                {PROBLEMS.length} Dojo problems, where your code runs against
+                tests.
+              </p>
+            </div>
 
-        <div className="p2c-rise mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={{ animationDelay: '150ms' }}>
-          <Link href="/papers" className="rounded bg-[#D4825E] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#E8A98C]">
-            Start with a paper
-          </Link>
-          <Link href="/dojo" className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#D4825E] hover:text-white">
-            Browse the problems
-          </Link>
+            <div
+              className="p2c-rise mt-6 flex flex-wrap items-center gap-x-8 gap-y-4"
+              style={{ animationDelay: "150ms" }}
+            >
+              <Link
+                href="/papers"
+                className="rounded bg-[#DC9674] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#E8A98C]"
+              >
+                Start with a paper
+              </Link>
+              <Link
+                href="/dojo"
+                className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#DC9674] hover:text-white"
+              >
+                Browse the problems
+              </Link>
+            </div>
+          </div>
+          <HeroFlow />
         </div>
-
-        <dl className="mt-20 grid grid-cols-2 gap-y-8 border-y border-[#3F3C37] py-8 sm:grid-cols-3 md:grid-cols-5">
+        <dl className="mt-12 grid grid-cols-2 gap-y-8 border-y border-[#3F3C37] py-8 sm:grid-cols-3 md:grid-cols-5">
           {STATS.map((s, idx) => (
             <FadeIn key={s.label} delay={idx * 0.05}>
               <Link href={s.href} className="group block">
-                <dt className={`text-[11px] uppercase tracking-[0.14em] text-[#8E877D] group-hover:text-[#B9B4AE] ${MONO}`}>{s.label}</dt>
-                <dd className={`mt-1 text-[34px] font-semibold leading-none ${DISPLAY}`} style={{ color: ACCENT }}>
-                  <CountUp value={s.value} />
+                <dt
+                  className={`text-xs uppercase tracking-[0.14em] text-[#8E877D] group-hover:text-[#B9B4AE] ${MONO}`}
+                >
+                  {s.label}
+                </dt>
+                <dd
+                  className={`mt-1 text-[34px] font-semibold leading-none ${DISPLAY}`}
+                  style={{ color: ACCENT }}
+                >
+                  {s.value}
                 </dd>
               </Link>
             </FadeIn>
@@ -114,13 +222,17 @@ export default function HomePage() {
 
       {/* PRODUCT: real screenshots of the running app */}
       <section className="border-t border-[#3F3C37]">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <SectionHead title="The product, as it runs">
-            Screenshots of the live app. Every problem page is public; running code asks you to sign in.
+            Screenshots of the live app. Every problem page is public; running
+            code asks you to sign in.
           </SectionHead>
           <Reveal className="mt-12">
             <figure>
-              <Link href="/dojo/ml-attention" className="block border border-[#3F3C37] hover:border-[#8E877D]">
+              <Link
+                href="/dojo/ml-attention"
+                className="block border border-[#3F3C37] hover:border-[#8E877D]"
+              >
                 <Image
                   src="/product/dojo-editor.jpg"
                   alt="The Dojo editor on the scaled dot-product attention problem: problem statement beside a Python editor"
@@ -131,14 +243,18 @@ export default function HomePage() {
                 />
               </Link>
               <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">
-                A Dojo problem: the statement, constraints and examples next to a Python editor with starter code.
+                A Dojo problem: the statement, constraints and examples next to
+                a Python editor with starter code.
               </figcaption>
             </figure>
           </Reveal>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <Reveal>
               <figure>
-                <Link href="/dojo" className="block border border-[#3F3C37] hover:border-[#8E877D]">
+                <Link
+                  href="/dojo"
+                  className="block border border-[#3F3C37] hover:border-[#8E877D]"
+                >
                   <Image
                     src="/product/dojo-list.jpg"
                     alt="The Dojo problem list with topic and difficulty filters"
@@ -148,12 +264,18 @@ export default function HomePage() {
                     className="h-auto w-full"
                   />
                 </Link>
-                <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">All {PROBLEMS.length} problems, filterable by topic, difficulty and status.</figcaption>
+                <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">
+                  All {PROBLEMS.length} problems, filterable by topic,
+                  difficulty and status.
+                </figcaption>
               </figure>
             </Reveal>
             <Reveal delay={0.1}>
               <figure>
-                <Link href="/papers/attention-is-all-you-need" className="block border border-[#3F3C37] hover:border-[#8E877D]">
+                <Link
+                  href="/papers/attention-is-all-you-need"
+                  className="block border border-[#3F3C37] hover:border-[#8E877D]"
+                >
                   <Image
                     src="/product/paper-page.jpg"
                     alt="The paper page for Attention Is All You Need"
@@ -163,7 +285,10 @@ export default function HomePage() {
                     className="h-auto w-full"
                   />
                 </Link>
-                <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">A paper page: the summary and an architecture diagram, followed by the full write-up.</figcaption>
+                <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">
+                  A paper page: the summary and an architecture diagram,
+                  followed by the full write-up.
+                </figcaption>
               </figure>
             </Reveal>
           </div>
@@ -172,16 +297,25 @@ export default function HomePage() {
 
       {/* PAPERS */}
       <section className="border-t border-[#3F3C37]">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[320px_1fr]">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-12 md:py-16 md:grid-cols-[320px_1fr]">
           <SectionHead title="Upload. Extract. Understand.">
             Turn dense PDFs into graphs, diagrams and code that runs.
           </SectionHead>
           <Reveal>
             <dl className="divide-y divide-[#3F3C37] border-y border-[#3F3C37]">
               {PAPER_PARTS.map((p) => (
-                <div key={p.title} className="grid gap-1 py-5 sm:grid-cols-[220px_1fr] sm:gap-6">
-                  <dt className={`text-[17px] font-semibold text-white ${DISPLAY}`}>{p.title}</dt>
-                  <dd className="text-[15px] leading-relaxed text-[#B9B4AE]">{p.desc}</dd>
+                <div
+                  key={p.title}
+                  className="grid gap-1 py-5 sm:grid-cols-[220px_1fr] sm:gap-6"
+                >
+                  <dt
+                    className={`text-[17px] font-semibold text-white ${DISPLAY}`}
+                  >
+                    {p.title}
+                  </dt>
+                  <dd className="text-[15px] leading-relaxed text-[#B9B4AE]">
+                    {p.desc}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -198,7 +332,7 @@ export default function HomePage() {
 
       {/* DOJO */}
       <section className="border-t border-[#3F3C37] bg-[#252320]">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <SectionHead title="Code ML from scratch.">
             Problems that build intuition, from a sigmoid to a full transformer.
           </SectionHead>
@@ -206,16 +340,34 @@ export default function HomePage() {
             <ul className="divide-y divide-[#3F3C37] border-y border-[#3F3C37]">
               {SHOWCASE.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/dojo/${p.slug}`} className="grid items-baseline gap-x-6 gap-y-1 py-5 hover:bg-[#2D2B28] sm:grid-cols-[64px_1fr_220px_90px]">
-                    <span className={`text-[12px] text-[#8E877D] ${MONO}`}>#{String(p.index).padStart(3, '0')}</span>
-                    <span className={`text-[18px] font-semibold text-white ${DISPLAY}`}>{p.title}</span>
-                    <span className={`text-[12px] text-[#8E877D] ${MONO}`}>{p.topics.slice(0, 2).join(', ')}</span>
-                    <span className={`text-[13px] font-medium sm:text-right ${DIFF_TEXT[p.difficulty]}`}>{p.difficulty}</span>
+                  <Link
+                    href={`/dojo/${p.slug}`}
+                    className="grid items-baseline gap-x-6 gap-y-1 py-5 hover:bg-[#2D2B28] sm:grid-cols-[64px_1fr_220px_90px]"
+                  >
+                    <span className={`text-[12px] text-[#8E877D] ${MONO}`}>
+                      #{String(p.index).padStart(3, "0")}
+                    </span>
+                    <span
+                      className={`text-[18px] font-semibold text-white ${DISPLAY}`}
+                    >
+                      {p.title}
+                    </span>
+                    <span className={`text-[12px] text-[#8E877D] ${MONO}`}>
+                      {p.topics.slice(0, 2).join(", ")}
+                    </span>
+                    <span
+                      className={`text-sm font-medium sm:text-right ${DIFF_TEXT[p.difficulty]}`}
+                    >
+                      {p.difficulty}
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/dojo" className="mt-6 inline-block border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#D4825E] hover:text-white">
+            <Link
+              href="/dojo"
+              className="mt-6 inline-block border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#DC9674] hover:text-white"
+            >
               All {PROBLEMS.length} problems
             </Link>
           </Reveal>
@@ -223,7 +375,7 @@ export default function HomePage() {
       </section>
 
       {/* LEARN */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <SectionHead title="Master ML from first principles.">
           Structured tracks that take you from the math to the model.
         </SectionHead>
@@ -231,9 +383,18 @@ export default function HomePage() {
           <ul className="divide-y divide-[#3F3C37] border-y border-[#3F3C37]">
             {topDomains.map((d) => (
               <li key={d.slug}>
-                <Link href={`/learn/${d.slug}`} className="flex items-baseline justify-between gap-6 py-5 hover:bg-[#2D2B28]">
-                  <span className={`text-[18px] font-semibold text-white ${DISPLAY}`}>{d.name}</span>
-                  <span className={`text-[12px] text-[#8E877D] ${MONO}`}>{d.topics.length} topics</span>
+                <Link
+                  href={`/learn/${d.slug}`}
+                  className="flex items-baseline justify-between gap-6 py-5 hover:bg-[#2D2B28]"
+                >
+                  <span
+                    className={`text-[18px] font-semibold text-white ${DISPLAY}`}
+                  >
+                    {d.name}
+                  </span>
+                  <span className={`text-[12px] text-[#8E877D] ${MONO}`}>
+                    {d.topics.length} topics
+                  </span>
                 </Link>
               </li>
             ))}
@@ -244,27 +405,33 @@ export default function HomePage() {
       {/* VOCABULARY */}
       <section className="border-y border-[#3F3C37] py-16">
         <Reveal className="mx-auto mb-8 max-w-6xl px-6">
-          <div className={`text-[11px] uppercase tracking-[0.2em] text-[#8E877D] ${MONO}`}>Covering the vocabulary of modern ML</div>
+          <div
+            className={`text-xs uppercase tracking-[0.2em] text-[#8E877D] ${MONO}`}
+          >
+            Covering the vocabulary of modern ML
+          </div>
         </Reveal>
         <div className="space-y-3">
-          <Marquee
-            speed={55}
-            direction="left"
-            items={MARQUEE_TOP.map((t) => (
-              <span key={t} className={`inline-flex items-center rounded border border-[#3F3C37] px-4 py-2 text-[13px] text-[#EAE6DF] ${MONO}`}>
+          <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4">
+            {MARQUEE_TOP.map((t) => (
+              <span
+                key={t}
+                className={`inline-flex items-center rounded border border-[#3F3C37] px-4 py-2 text-sm text-[#EAE6DF] ${MONO}`}
+              >
                 {t}
               </span>
             ))}
-          />
-          <Marquee
-            speed={65}
-            direction="right"
-            items={MARQUEE_BOT.map((t) => (
-              <span key={t} className={`inline-flex items-center rounded border border-[#3F3C37] px-4 py-2 text-[13px] text-[#B9B4AE] ${MONO}`}>
+          </div>
+          <div className="mx-auto flex max-w-6xl flex-wrap gap-2 px-4">
+            {MARQUEE_BOT.map((t) => (
+              <span
+                key={t}
+                className={`inline-flex items-center rounded border border-[#3F3C37] px-4 py-2 text-sm text-[#B9B4AE] ${MONO}`}
+              >
                 {t}
               </span>
             ))}
-          />
+          </div>
         </div>
       </section>
 
@@ -272,24 +439,44 @@ export default function HomePage() {
       <footer className="px-6 py-16 md:px-12">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-sm">
-            <div className={`text-[20px] font-semibold text-white ${DISPLAY}`}>paper2code</div>
-            <p className="mt-2 text-sm text-[#B9B4AE]">Bridge research and practice.</p>
+            <Brand />
+            <p className="mt-2 text-sm text-[#B9B4AE]">
+              Bridge research and practice.
+            </p>
           </div>
           <div className="flex flex-wrap gap-12">
             {FOOTER_COLS.map((col) => (
               <div key={col.title} className="flex flex-col gap-2">
-                <div className={`text-xs font-semibold uppercase tracking-[0.14em] text-white ${MONO}`}>{col.title}</div>
+                <div
+                  className={`text-xs font-semibold uppercase tracking-[0.14em] text-white ${MONO}`}
+                >
+                  {col.title}
+                </div>
                 {col.links.map((l) => (
-                  <Link key={l.label} href={l.href} className="text-sm text-[#8E877D] hover:text-white">{l.label}</Link>
+                  <Link
+                    key={l.label}
+                    href={l.href}
+                    className="text-sm text-[#8E877D] hover:text-white"
+                  >
+                    {l.label}
+                  </Link>
                 ))}
               </div>
             ))}
           </div>
         </div>
         <div className="mx-auto mt-12 flex max-w-6xl items-center justify-between border-t border-[#3F3C37] pt-6">
-          <div className={`text-xs text-[#8E877D] ${MONO}`}>© 2026 paper2code</div>
           <div className={`text-xs text-[#8E877D] ${MONO}`}>
-            <Link href="/privacy" className="hover:text-white">Privacy</Link> · <Link href="/terms" className="hover:text-white">Terms</Link>
+            © 2026 paper2code
+          </div>
+          <div className={`text-xs text-[#8E877D] ${MONO}`}>
+            <Link href="/privacy" className="hover:text-white">
+              Privacy
+            </Link>{" "}
+            ·{" "}
+            <Link href="/terms" className="hover:text-white">
+              Terms
+            </Link>
           </div>
         </div>
       </footer>

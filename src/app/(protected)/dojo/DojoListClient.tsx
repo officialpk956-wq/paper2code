@@ -127,7 +127,7 @@ export default function DojoListClient() {
 
   const filtered = useMemo(() => problems.filter(p => {
     if (topic !== 'All' && !p.topics.includes(topic)) return false;
-    if (search && !p.title.toLowerCase().includes(search.toLowerCase())) return false;
+    if (search && ![p.title, ...p.topics].join(" ").toLowerCase().includes(search.toLowerCase())) return false;
     if (status === 'Solved'   && !p.solved) return false;
     if (status === 'Unsolved' &&  p.solved) return false;
     if (difficulty !== 'All'  && p.difficulty !== difficulty) return false;
@@ -137,24 +137,24 @@ export default function DojoListClient() {
   return (
     <div className="flex flex-col md:flex-row min-h-[calc(100dvh-56px)] md:h-[calc(100dvh-56px)] overflow-hidden bg-transparent text-white">
       {/* LEFT SIDEBAR */}
-      <aside className="flex w-full md:w-[260px] flex-shrink-0 flex-col gap-3 overflow-y-auto border-r border-[#2D2B28] bg-[#211F1C] p-4">
+      <aside className="order-2 md:order-none flex w-full md:w-[240px] flex-shrink-0 flex-col gap-3 overflow-y-auto border-r border-[#2D2B28] bg-[#211F1C] p-4">
         {/* POTD */}
         <Link href="/dojo/ml-attention" className="block">
           <motion.div 
-            className="rounded-xl border border-[#D4825E]/25 bg-[#2D2B27] p-4 hover:border-[#D4825E]/30 transition-colors h-full"
+            className="rounded-xl border border-[#DC9674]/25 bg-[#2D2B27] p-4 hover:border-[#DC9674]/30 transition-colors h-full"
             transition={{ type: 'spring', stiffness: 400, damping: 25 }}
           >
-            <div className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#D4825E]">Problem of the Day</div>
-            <div className="mt-1 text-[13px] font-semibold text-white">Scaled Dot-Product Attention</div>
+            <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#DC9674]">Problem of the Day</div>
+            <div className="mt-1 text-sm font-semibold text-white">Scaled Dot-Product Attention</div>
             <div className="mt-3 flex items-center justify-between">
-              <span className="rounded-md bg-[#CF6F66]/12 px-2 py-0.5 text-[11px] font-semibold text-[#CF6F66]">Hard</span>
-              <span className="font-mono text-xs text-[#D4825E]">{countdown}</span>
+              <span className="rounded-md bg-[#CF6F66]/12 px-2 py-0.5 text-xs font-semibold text-[#CF6F66]">Hard</span>
+              <span className="font-mono text-xs text-[#DC9674]">{countdown}</span>
             </div>
           </motion.div>
         </Link>
 
         {/* PROGRESS — real counts derived from submission history */}
-        <div className="rounded-xl border border-[#383530] bg-[#262421] p-4">
+        <div className="rounded-xl border border-[#45413A] bg-[#282622] p-4">
           <div className="mb-3 text-[12px] font-semibold text-white">Your Progress</div>
           <div className="grid grid-cols-3 gap-2">
             {(['Easy', 'Medium', 'Hard'] as const).map(level => {
@@ -163,7 +163,7 @@ export default function DojoListClient() {
               return (
                 <div key={level} className="rounded-lg border border-[#2D2B28] bg-transparent p-2 text-center">
                   <div className={'text-xl font-bold ' + color}>{n}</div>
-                  <div className="mt-0.5 text-[10px] text-[#787269]">{level}</div>
+                  <div className="mt-0.5 text-xs text-[#BDB7AE]">{level}</div>
                 </div>
               );
             })}
@@ -175,8 +175,8 @@ export default function DojoListClient() {
             <button key={t} type="button" onClick={() => setTab(t)}
               className={'flex-1 rounded-lg px-4 py-2 text-xs ' +
                 (tab === t
-                  ? 'bg-[#D4825E] font-semibold text-black'
-                  : 'border border-[#383530] bg-[#262421] text-[#B3AEA8] hover:text-white')}>
+                  ? 'bg-[#DC9674] font-semibold text-black'
+                  : 'border border-[#45413A] bg-[#282622] text-[#BDB7AE] hover:text-white')}>
               {t === 'problems' ? 'Problems' : 'Leaderboard'}
             </button>
           ))}
@@ -184,7 +184,7 @@ export default function DojoListClient() {
       </aside>
 
       {/* MAIN */}
-      <main className="flex flex-1 min-w-0 min-h-[600px] md:min-h-0 flex-col overflow-hidden relative">
+      <main className="order-1 md:order-none flex flex-1 min-w-0 min-h-[600px] md:min-h-0 flex-col overflow-hidden relative">
         {error && (
           <div className="bg-[#CF6F66]/10 border-b border-[#CF6F66]/20 px-8 py-2 text-xs text-[#CF6F66] flex justify-center">
             Could not load data, retrying… ({error})
@@ -193,42 +193,42 @@ export default function DojoListClient() {
         {tab === 'problems' ? (
           <>
             {/* Topic chips */}
-            <div className="flex flex-wrap shrink-0 gap-2 border-b border-[#2D2B28] px-5 py-3">
+            <div className="order-2 flex flex-wrap shrink-0 gap-2 border-b border-[#2D2B28] px-5 py-3">
               {TOPIC_CHIPS.map(t => (
                 <button key={t} type="button" onClick={() => setTopic(t)}
-                  className={'rounded px-3 py-1 text-[11px] transition-colors ' +
+                  className={'rounded min-h-10 px-3 py-1 text-xs transition-colors ' +
                     (topic === t
-                      ? 'bg-[#D4825E] font-semibold text-black'
-                      : 'border border-[#383530] bg-[#262421] text-[#B3AEA8] hover:text-white')}>
+                      ? 'bg-[#DC9674] font-semibold text-black'
+                      : 'border border-[#45413A] bg-[#282622] text-[#BDB7AE] hover:text-white')}>
                   {t}
                 </button>
               ))}
             </div>
 
             {/* Filter bar */}
-            <div className="flex flex-wrap shrink-0 items-center gap-3 border-b border-[#2D2B28] px-5 py-3">
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search problems..."
-                className="w-[220px] rounded-lg border border-[#383530] bg-[#262421] px-3 py-2 text-[13px] text-white placeholder:text-[#787269] outline-none focus:border-[#D4825E]" />
+            <div className="order-1 flex flex-wrap shrink-0 items-center gap-3 border-b border-[#2D2B28] px-5 py-3">
+              <input value={search} onChange={e => setSearch(e.target.value)} aria-label="Search problems" placeholder="Search problems..."
+                className="w-full sm:w-[220px] rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-sm text-white placeholder:text-[#BDB7AE] outline-none focus:border-[#DC9674]" />
               <select value={status} onChange={e => setStatus(e.target.value)}
-                className="w-[120px] rounded-lg border border-[#383530] bg-[#262421] px-3 py-2 text-[13px] text-white outline-none">
+                className="w-[120px] rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-sm text-white outline-none">
                 <option value="All">All Status</option>
                 <option>Solved</option><option>Unsolved</option>
               </select>
               <select value={difficulty} onChange={e => setDifficulty(e.target.value)}
-                className="w-[120px] rounded-lg border border-[#383530] bg-[#262421] px-3 py-2 text-[13px] text-white outline-none">
+                className="w-[120px] rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-sm text-white outline-none">
                 <option value="All">All</option>
                 <option>Easy</option><option>Medium</option><option>Hard</option>
               </select>
-              <div className="ml-auto text-[12px] text-[#787269]">{filtered.length} problems</div>
+              <div className="ml-auto text-[12px] text-[#BDB7AE]">{filtered.length} problems</div>
             </div>
 
             {/* Table */}
-            <div className="flex-1 overflow-y-auto">
-              <div className="sticky top-0 z-10 flex h-10 items-center border-b border-[#2D2B28] bg-[#211F1C] px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#787269]">
+            <div className="order-3 flex-1 overflow-y-auto">
+              <div className="sticky top-0 z-10 flex h-10 items-center border-b border-[#2D2B28] bg-[#211F1C] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-[#BDB7AE]">
                 <div className="w-7 flex-shrink-0"></div>
                 <div className="min-w-0 flex-1"># Title</div>
                 <div className="w-[68px] flex-shrink-0 text-right">Difficulty</div>
-                <div className="w-[60px] flex-shrink-0 text-right">Accept.</div>
+                <div className="hidden sm:block w-[60px] flex-shrink-0 text-right">Accept.</div>
               </div>
               {/* Filtered rows change after the list has entered the viewport.
                   A one-shot StaggerList leaves replacement rows at opacity 0. */}
@@ -236,26 +236,26 @@ export default function DojoListClient() {
                 {filtered.map((p, i) => {
                   const Row = (
                     <motion.div 
-                      className="flex items-center border-b border-[#2D2B28]/60 px-4 py-2.5 hover:bg-[#262421] cursor-pointer min-h-[52px]"
+                      className="flex items-center border-b border-[#2D2B28]/60 px-4 py-2.5 hover:bg-[#282622] cursor-pointer min-h-[52px]"
                       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                     >
                       <div className="w-7 flex-shrink-0">
                         <span className="inline-block h-2 w-2 rounded-full"
-                          style={{ background: p.solved ? '#7DB37D' : '#383530' }} />
+                          style={{ background: p.solved ? '#7DB37D' : '#45413A' }} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="flex-shrink-0 text-[11px] text-[#787269]">{fmtId(p.id)}</span>
-                          <span className="truncate text-[13px] font-semibold text-white">{p.title}</span>
+                          <span className="flex-shrink-0 text-xs text-[#BDB7AE]">{fmtId(p.id)}</span>
+                          <span className="break-words text-sm font-semibold text-white">{p.title}</span>
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {p.topics.slice(0, 2).map(t => (
-                            <span key={t} className="rounded bg-[#2D2B28] px-1.5 py-px text-[10px] text-[#787269]">{t}</span>
+                            <span key={t} className="rounded bg-[#2D2B28] px-1.5 py-px text-xs text-[#BDB7AE]">{t}</span>
                           ))}
                         </div>
                       </div>
                       <div className={'w-[68px] flex-shrink-0 text-right text-[12px] font-semibold ' + DIFF_TEXT[p.difficulty]}>{p.difficulty}</div>
-                      <div className="w-[60px] flex-shrink-0 text-right text-[11px] text-[#787269]">{p.acceptance}</div>
+                      <div className="hidden sm:block w-[60px] flex-shrink-0 text-right text-xs text-[#BDB7AE]">{p.acceptance}</div>
                     </motion.div>
                   );
                   // Entrance runs on mount (not in-view), so rows that appear after a filter change still show.
@@ -267,7 +267,7 @@ export default function DojoListClient() {
                   );
                 })}
                 {filtered.length === 0 && (
-                  <div className="py-20 text-center text-[#787269] border border-[#383530] border-dashed rounded-xl mx-4 mt-4">
+                  <div className="py-20 text-center text-[#BDB7AE] border border-[#45413A] border-dashed rounded-xl mx-4 mt-4">
                     No problems match your filters.
                   </div>
                 )}
@@ -278,13 +278,13 @@ export default function DojoListClient() {
           <div className="flex flex-1 flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-[#2D2B28] px-5 py-4">
               <h2 className="text-[18px] font-bold text-white">Leaderboard</h2>
-              <div className="rounded-lg border border-[#383530] bg-[#262421] p-1">
+              <div className="rounded-lg border border-[#45413A] bg-[#282622] p-1">
                 <div className="relative grid grid-cols-2">
-                  <SlidingPill index={board === 'Weekly' ? 0 : 1} count={2} className="rounded-md bg-[#D4825E]" />
+                  <SlidingPill index={board === 'Weekly' ? 0 : 1} count={2} className="rounded-md bg-[#DC9674]" />
                   {(['Weekly', 'All-time'] as const).map(b => (
                     <button key={b} type="button" onClick={() => setBoard(b)}
                       className={'relative z-10 rounded-md px-3 py-1 text-xs ' +
-                        (board === b ? 'font-semibold text-black' : 'text-[#B3AEA8] hover:text-white')}>
+                        (board === b ? 'font-semibold text-black' : 'text-[#BDB7AE] hover:text-white')}>
                       {b}
                     </button>
                   ))}
@@ -292,7 +292,7 @@ export default function DojoListClient() {
               </div>
             </div>
             <div className="flex-1 overflow-y-auto">
-              <div className="sticky top-0 z-10 flex h-10 items-center border-b border-[#2D2B28] bg-[#211F1C] px-5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#787269]">
+              <div className="sticky top-0 z-10 flex h-10 items-center border-b border-[#2D2B28] bg-[#211F1C] px-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#BDB7AE]">
                 <div className="w-16">Rank</div><div className="flex-1">User</div>
                 <div className="w-24">Solved</div><div className="w-24">XP</div><div className="w-24">Streak</div>
               </div>
@@ -300,17 +300,17 @@ export default function DojoListClient() {
               {loading && leaderboard.length === 0 ? (
                 <div className="p-4 space-y-4">
                   {[1, 2, 3, 4, 5].map(i => (
-                    <div key={i} className="flex h-[40px] items-center border border-[#2D2B28] bg-[#262421] animate-pulse rounded px-5">
-                      <div className="w-16 h-4 bg-[#383530] rounded"></div>
+                    <div key={i} className="flex h-[40px] items-center border border-[#2D2B28] bg-[#282622] animate-pulse rounded px-5">
+                      <div className="w-16 h-4 bg-[#45413A] rounded"></div>
                       <div className="flex flex-1 items-center gap-3">
-                        <div className="w-8 h-8 bg-[#383530] rounded-full"></div>
-                        <div className="w-32 h-4 bg-[#383530] rounded"></div>
+                        <div className="w-8 h-8 bg-[#45413A] rounded-full"></div>
+                        <div className="w-32 h-4 bg-[#45413A] rounded"></div>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : leaderboard.length === 0 ? (
-                <div className="p-8 text-center text-[#787269] text-sm">
+                <div className="p-8 text-center text-[#BDB7AE] text-sm">
                   No leaderboard data available.
                 </div>
               ) : (
@@ -320,19 +320,19 @@ export default function DojoListClient() {
                   return (
                     <div key={row.rank}
                       className={'flex h-[56px] items-center border-b border-[#2D2B28]/60 px-5 ' +
-                        (isYou ? 'bg-[#D4825E]/10' : 'hover:bg-[#262421]')}>
-                      <div className="w-16 text-[13px] font-semibold text-white">#{row.rank}</div>
+                        (isYou ? 'bg-[#DC9674]/10' : 'hover:bg-[#282622]')}>
+                      <div className="w-16 text-sm font-semibold text-white">#{row.rank}</div>
                       <div className="flex flex-1 items-center gap-3">
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2D2B28] text-xs font-bold text-white">
                           {row.name ? row.name.charAt(0).toUpperCase() : '?'}
                         </div>
-                        <span className={'text-[13px] ' + (isYou ? 'font-semibold text-[#D4825E]' : 'text-white')}>
+                        <span className={'text-sm ' + (isYou ? 'font-semibold text-[#DC9674]' : 'text-white')}>
                           {isYou ? 'You' : row.name}
                         </span>
                       </div>
-                      <div className="w-24 text-[13px] text-white">{row.problems_solved}</div>
-                      <div className="w-24 text-[13px] text-[#D4825E]">{row.points?.toLocaleString()}</div>
-                      <div className="w-24 text-[13px] text-[#D2A64A]">{row.streak}</div>
+                      <div className="w-24 text-sm text-white">{row.problems_solved}</div>
+                      <div className="w-24 text-sm text-[#DC9674]">{row.points?.toLocaleString()}</div>
+                      <div className="w-24 text-sm text-[#D2A64A]">{row.streak}</div>
                     </div>
                   );
                 })}

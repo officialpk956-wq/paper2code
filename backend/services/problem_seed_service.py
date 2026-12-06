@@ -59,6 +59,8 @@ def seed_dojo_problems(db) -> int:
                 learning_points=[],
                 python_template=e.get("python_template", ""),
                 test_cases=e.get("test_cases", []),
+                reference_solution=e.get("reference_solution"),
+                memory_limit_mb=e.get("memory_limit_mb"),
                 hints={},
                 explanation={},
             )

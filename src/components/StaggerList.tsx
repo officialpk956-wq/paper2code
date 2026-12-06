@@ -13,18 +13,18 @@ const containerVariants = (delay: number) => ({
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.06,
+      staggerChildren: 0.015,
       delayChildren: delay,
     },
   },
 });
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0.85, y: 4 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: 'easeOut' as const },
+    transition: { duration: 0.22, ease: 'easeOut' as const },
   },
 };
 

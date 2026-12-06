@@ -164,14 +164,14 @@ export default function GraphCanvas({
         <Controls
           showInteractive={false}
           style={{
-            background: '#262421',
+            background: '#282622',
             border: '1px solid #3B3833',
             borderRadius: 3,
           }}
         />
         <MiniMap
           style={{
-            background: '#262421',
+            background: '#282622',
             border: '1px solid #3B3833',
             borderRadius: 3,
           }}

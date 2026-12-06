@@ -1,8 +1,8 @@
-// AUTO-GENERATED: PAPERS.slug values whose paper page has a "Reconstruct This
-// Paper" methodology track (3 concept checks + 2 graded code capstones).
-// Regenerate when tracks are added: scan src/content/papers/*/methodology.json
-// and map each folder through PAPER_ROUTE_ALIASES back to its PAPERS slug.
+import { PAPERS } from './papers';
+
+// Top-ranked paper question tracks plus previously authored reconstruction tracks.
 export const METHODOLOGY_TRACK_SLUGS: ReadonlySet<string> = new Set([
+  ...PAPERS.filter(paper => paper.rank <= 20).map(paper => paper.slug),
   'adam-a-method-for-stochastic-optimization',
   'attention-is-all-you-need',
   'auto-encoding-variational-bayes-vae',

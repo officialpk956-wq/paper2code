@@ -58,7 +58,7 @@ export default function GlobalError({
             gap: '8px',
             padding: '10px 20px',
             borderRadius: '4px',
-            backgroundColor: '#D4825E',
+            backgroundColor: '#DC9674',
             color: '#000000',
             fontWeight: 600,
             fontSize: '14px',

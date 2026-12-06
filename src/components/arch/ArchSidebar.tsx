@@ -46,13 +46,13 @@ export default function ArchSidebar({ sections, slug }: ArchSidebarProps) {
   }, [sections]);
 
   return (
-    <div className="w-[260px] border-r border-[#383530] bg-[#211F1C] flex-shrink-0 flex flex-col h-full">
-      <div className="p-4 border-b border-[#383530]">
-        <Link href="/architectures" className="text-[12px] text-[#B3AEA8] hover:text-white flex items-center gap-1.5 transition-colors">
+    <div className="w-full xl:w-[200px] border-b xl:border-b-0 xl:border-r border-[#45413A] bg-[#211F1C] flex-shrink-0 flex flex-col xl:h-full">
+      <div className="p-4 border-b border-[#45413A]">
+        <Link href="/architectures" className="text-[12px] text-[#BDB7AE] hover:text-white flex items-center gap-1.5 transition-colors">
           <Icon name="arrow-left" size={14} /> Back to Library
         </Link>
       </div>
-      <div className="flex-1 overflow-y-auto p-4 space-y-1">
+      <div className="flex-1 max-h-48 xl:max-h-none overflow-y-auto p-4 space-y-1">
         {sections.map((section, idx) => {
           const id = slugify(section);
           const isActive = activeId === id;
@@ -62,8 +62,8 @@ export default function ArchSidebar({ sections, slug }: ArchSidebarProps) {
               href={`#${id}`}
               className={`block text-[12px] px-3 py-2 rounded-md transition-colors truncate ${
                 isActive
-                  ? 'text-[#D4825E] bg-[#D4825E]/10 font-medium'
-                  : 'text-[#B3AEA8] hover:text-white hover:bg-[#262421]'
+                  ? 'text-[#DC9674] bg-[#DC9674]/10 font-medium'
+                  : 'text-[#BDB7AE] hover:text-white hover:bg-[#282622]'
               }`}
             >
               {idx + 1}. {section}

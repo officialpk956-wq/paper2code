@@ -15,7 +15,7 @@ type LayoutKind = 'linear' | 'encoder-decoder' | 'gan' | 'unet';
 const SLAB_WIDTH = 1.8;
 const SLAB_HEIGHT = 0.92;
 const SLAB_DEPTH = 0.36;
-const CORE_COLOR = '#D4825E';
+const CORE_COLOR = '#DC9674';
 
 export function resolve3DFlowBlocks(slug: string): GenBlock[] {
   return GENERIC_FLOWS[slug] ?? GENERIC_FLOWS[toDiagramSlug(slug) ?? ''] ?? [];
@@ -161,7 +161,7 @@ function createLabelTexture(block: GenBlock, accent: string): THREE.CanvasTextur
 
   const titleSize = fitFont(context, block.label, 430, block.sub ? 42 : 48);
   context.font = `700 ${titleSize}px IBM Plex Sans, Arial, sans-serif`;
-  context.fillStyle = '#F2EEEA';
+  context.fillStyle = '#F0EDE6';
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillText(block.label, 256, block.sub ? 104 : 128, 430);
@@ -436,7 +436,7 @@ export default function ArchDiagram3D({ slug }: ArchDiagram3DProps) {
   return (
     <div
       data-arch-diagram="3d"
-      className="relative h-[360px] w-full overflow-hidden rounded-xl border border-[#383530] bg-[#211F1C]"
+      className="relative h-[360px] w-full overflow-hidden rounded-xl border border-[#45413A] bg-[#211F1C]"
     >
       <canvas
         ref={canvasRef}

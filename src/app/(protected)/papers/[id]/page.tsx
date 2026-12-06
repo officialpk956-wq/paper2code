@@ -8,6 +8,8 @@ import MethodologyTrack from '@/components/paper/MethodologyTrack';
 import WorkspacePaperClient from './WorkspacePaperClient';
 import ArchDiagramView from '@/components/arch/ArchDiagramView';
 import { paperToArchSlug } from '@/components/arch/archFlows';
+import { extractArchitectureBlueprint } from '@/components/arch/architectureSource';
+import DocumentedArchitecture from '@/components/arch/DocumentedArchitecture';
 import { Reveal } from '@/components/anim';
 import { PAPER_ROUTE_ALIASES } from '@/data/content/routeAliases';
 import { PAPERS } from '@/data/content/papers';
@@ -73,21 +75,22 @@ export default async function PaperWorkspacePage({ params }: { params: Promise<{
 
   if (mdxContent) {
     const archSlug = paperToArchSlug(id);
+    const blueprint = extractArchitectureBlueprint(mdxContent);
     const methodology = getPaperMethodology(id);
     return (
       <>
         {info && <PageSummary eyebrow="Paper" title={info.title} description={info.description} />}
         <div className="min-h-screen bg-transparent text-white overflow-y-auto">
-          <div className="max-w-4xl mx-auto p-12">
-            <Link href="/papers?tab=library" className="text-[#B3AEA8] hover:text-white text-[13px] flex items-center gap-1.5 mb-6 transition-colors inline-flex">
+          <div className="max-w-4xl mx-auto p-4 sm:p-8">
+            <Link href="/papers?tab=library" className="text-[#BDB7AE] hover:text-white text-sm flex items-center gap-1.5 mb-6 transition-colors inline-flex">
               <Icon name="arrow-left" size={16} /> Back to Library
             </Link>
-            {archSlug && (
+            {(archSlug || blueprint) && (
               <Reveal className="mb-10">
-                <div className="text-[11px] font-bold text-[#B3AEA8] uppercase tracking-wider mb-4">
+                <div className="text-xs font-bold text-[#BDB7AE] uppercase tracking-wider mb-4">
                   Architecture
                 </div>
-                <ArchDiagramView slug={archSlug} />
+                {blueprint ? <DocumentedArchitecture key={id} blueprint={blueprint} /> : <ArchDiagramView slug={id} />}
               </Reveal>
             )}
             {methodology && (

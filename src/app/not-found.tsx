@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="px-5 py-2.5 rounded bg-[#D4825E] text-black font-semibold text-sm hover:bg-[#E8A98C]"
+          className="px-5 py-2.5 rounded bg-[#DC9674] text-black font-semibold text-sm hover:bg-[#E8A98C]"
         >
           Back to Home
         </Link>

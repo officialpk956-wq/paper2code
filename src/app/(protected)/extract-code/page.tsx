@@ -42,10 +42,10 @@ export default function ExtractCodePage() {
     <div className="min-h-screen bg-[#211F1C] text-white">
       <div className="mx-auto max-w-5xl px-8 pb-20 pt-8">
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link href="/papers?tab=workspace" className="rounded bg-[#D4825E] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#E8A98C]">
+          <Link href="/papers?tab=workspace" className="rounded bg-[#DC9674] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#E8A98C]">
             Upload your first paper
           </Link>
-          <Link href="/papers" className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#D4825E] hover:text-white">
+          <Link href="/papers" className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#DC9674] hover:text-white">
             Browse the library
           </Link>
         </div>
@@ -54,14 +54,14 @@ export default function ExtractCodePage() {
       <div className="border-y border-[#2D2B28] bg-[#23211E]">
         <div className="mx-auto max-w-5xl px-8 py-20">
           <h2 className="mb-2 text-3xl font-semibold">How it works</h2>
-          <p className="mb-10 text-[#B3AEA8]">From PDF to code in three steps.</p>
-          <ol className="divide-y divide-[#383530] border-y border-[#383530]">
+          <p className="mb-10 text-[#BDB7AE]">From PDF to code in three steps.</p>
+          <ol className="divide-y divide-[#45413A] border-y border-[#45413A]">
             {STEPS.map((step, idx) => (
               <FadeIn key={step.title} delay={idx * 0.1}>
                 <li className="grid gap-2 py-6 sm:grid-cols-[56px_240px_1fr] sm:gap-6">
-                  <span className="font-mono text-[13px] text-[#787269]">{String(idx + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-sm text-[#BDB7AE]">{String(idx + 1).padStart(2, '0')}</span>
                   <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-[#B3AEA8]">{step.desc}</p>
+                  <p className="text-[15px] leading-relaxed text-[#BDB7AE]">{step.desc}</p>
                 </li>
               </FadeIn>
             ))}
@@ -71,17 +71,17 @@ export default function ExtractCodePage() {
 
       <div className="mx-auto max-w-5xl px-8 py-20">
         <h2 className="mb-4 max-w-2xl text-2xl font-semibold">Stop manually parsing complex equations.</h2>
-        <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-[#B3AEA8]">
+        <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-[#BDB7AE]">
           Reading ML papers is hard. Re-implementing them is harder. Paper2Code extracts tensor shapes, normalization layers, and dropout probabilities, and gives you a working template to start from.
         </p>
-        <ul className="max-w-2xl divide-y divide-[#383530] border-y border-[#383530]">
+        <ul className="max-w-2xl divide-y divide-[#45413A] border-y border-[#45413A]">
           {FEATURES.map((f, idx) => (
             <FadeIn key={f} delay={idx * 0.08}>
               <li className="py-3 text-[15px] text-[#E4DDD4]">{f}</li>
             </FadeIn>
           ))}
         </ul>
-        <Link href="/papers?tab=workspace" className="mt-8 inline-block border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#D4825E] hover:text-white">
+        <Link href="/papers?tab=workspace" className="mt-8 inline-block border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#DC9674] hover:text-white">
           Try it in your workspace
         </Link>
       </div>

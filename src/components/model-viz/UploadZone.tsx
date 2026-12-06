@@ -108,11 +108,11 @@ export default function UploadZone({ onParsed }: Props) {
             width: 44,
             height: 44,
             borderRadius: '50%',
-            background: '#D4825E1A',
+            background: '#DC96741A',
             marginBottom: 12,
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4825E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC9674" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="3" />
             <circle cx="5" cy="5" r="2" />
             <circle cx="19" cy="5" r="2" />
@@ -134,7 +134,7 @@ export default function UploadZone({ onParsed }: Props) {
           onDrop={onDrop}
           onClick={() => status !== 'parsing' && inputRef.current?.click()}
           style={{
-            border: `2px dashed ${dragging ? '#D4825E' : '#3B3833'}`,
+            border: `2px dashed ${dragging ? '#DC9674' : '#3B3833'}`,
             borderRadius: 4,
             padding: '48px 32px',
             textAlign: 'center',
@@ -158,13 +158,13 @@ export default function UploadZone({ onParsed }: Props) {
           {status === 'parsing' ? (
             <>
               <Spinner size={28}
-                style={{ color: '#D4825E', margin: '0 auto 12px', display: 'block' }} />
-              <p style={{ fontSize: 13, color: '#B3AEA8' }}>
+                style={{ color: '#DC9674', margin: '0 auto 12px', display: 'block' }} />
+              <p style={{ fontSize: 13, color: '#BDB7AE' }}>
                 {pendingFile?.name.endsWith('.onnx') === false
                   ? 'Sending to sandbox…'
                   : 'Reading graph structure…'}
               </p>
-              <p style={{ fontSize: 11, color: '#787269', marginTop: 4 }}>
+              <p style={{ fontSize: 11, color: '#BDB7AE', marginTop: 4 }}>
                 {pendingFile && !pendingFile.name.endsWith('.onnx')
                   ? 'Running in E2B sandbox: may take 2–4 min on first use'
                   : 'Running shape inference on all tensors'}
@@ -174,16 +174,16 @@ export default function UploadZone({ onParsed }: Props) {
             <>
               <Icon name="upload" 
                 size={28}
-                style={{ color: '#787269', margin: '0 auto 12px', display: 'block' }}
+                style={{ color: '#BDB7AE', margin: '0 auto 12px', display: 'block' }}
               />
-              <p style={{ fontSize: 13, color: '#B3AEA8', marginBottom: 4 }}>
+              <p style={{ fontSize: 13, color: '#BDB7AE', marginBottom: 4 }}>
                 Drop your{' '}
                 <span style={{ color: '#F0EDE7', fontFamily: 'monospace' }}>.onnx</span>
                 {' / '}
                 <span style={{ color: '#C1844E', fontFamily: 'monospace' }}>.pt</span>
                 {' '}file here
               </p>
-              <p style={{ fontSize: 11, color: '#787269' }}>or click to browse · max 50 MB</p>
+              <p style={{ fontSize: 11, color: '#BDB7AE' }}>or click to browse · max 50 MB</p>
             </>
           )}
         </div>
@@ -244,7 +244,7 @@ export default function UploadZone({ onParsed }: Props) {
                   onClick={(e) => e.stopPropagation()}
                   style={{
                     fontSize: 11,
-                    color: '#D4825E',
+                    color: '#DC9674',
                     padding: '4px 12px',
                     border: '1px solid rgba(212,130,94,0.2)',
                     borderRadius: 3,
@@ -262,15 +262,15 @@ export default function UploadZone({ onParsed }: Props) {
             style={{
               marginTop: 24,
               padding: '10px 14px',
-              background: '#262421',
+              background: '#282622',
               borderRadius: 3,
               border: '1px solid #2D2B28',
             }}
           >
-            <p style={{ fontSize: 10, color: '#787269', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <p style={{ fontSize: 10, color: '#BDB7AE', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               Export your PyTorch model
             </p>
-            <code style={{ fontSize: 11, color: '#B3AEA8', display: 'block', lineHeight: 1.6, fontFamily: 'monospace' }}>
+            <code style={{ fontSize: 11, color: '#BDB7AE', display: 'block', lineHeight: 1.6, fontFamily: 'monospace' }}>
               <span style={{ color: '#8D877C' }}># Option A: ONNX (recommended)</span><br />
               torch.onnx.export(model, dummy, &quot;model.onnx&quot;, opset_version=17)<br />
               <br />

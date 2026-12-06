@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { getPaperCodingTrack } from '@/data/content/additionalMethodology';
 
 export type MethodologyConceptPart = {
   n: number;
@@ -35,6 +36,8 @@ export function getMdxContent(category: string, slug: string): string | null {
 }
 
 export function getMethodology(paperSlug: string): Methodology | null {
+  const codingTrack = getPaperCodingTrack(paperSlug);
+  if (codingTrack) return codingTrack;
   const filePath = path.join(
     process.cwd(),
     'src',

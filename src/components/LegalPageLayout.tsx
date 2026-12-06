@@ -19,20 +19,20 @@ export function LegalPageLayout({
       <div className="mx-auto max-w-3xl px-6 py-16">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-1.5 text-[13px] text-[#B3AEA8] transition-colors hover:text-white"
+          className="mb-8 inline-flex items-center gap-1.5 text-sm text-[#BDB7AE] transition-colors hover:text-white"
         >
           <Icon name="arrow-left" size={15} /> Back to home
         </Link>
 
         <h1 className="text-[32px] font-bold leading-tight text-white">{title}</h1>
-        <p className="mt-2 text-[13px] text-[#787269]">Effective {LEGAL.effectiveDate}</p>
-        <p className="mt-6 text-[15px] leading-relaxed text-[#B3AEA8]">{intro}</p>
+        <p className="mt-2 text-sm text-[#BDB7AE]">Effective {LEGAL.effectiveDate}</p>
+        <p className="mt-6 text-[15px] leading-relaxed text-[#BDB7AE]">{intro}</p>
 
         <div className="legal-prose mt-10 space-y-10">{children}</div>
 
-        <div className="mt-16 border-t border-[#383530] pt-6 text-[13px] text-[#787269]">
+        <div className="mt-16 border-t border-[#45413A] pt-6 text-sm text-[#BDB7AE]">
           Questions about this document? Contact us at{' '}
-          <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#D4825E] hover:underline">
+          <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#DC9674] hover:underline">
             {LEGAL.contactEmail}
           </a>
           .
@@ -47,7 +47,7 @@ export function LegalSection({ heading, children }: { heading: string; children:
   return (
     <section>
       <h2 className="mb-3 text-[18px] font-semibold text-white">{heading}</h2>
-      <div className="space-y-3 text-[14px] leading-relaxed text-[#B3AEA8]">{children}</div>
+      <div className="space-y-3 text-[14px] leading-relaxed text-[#BDB7AE]">{children}</div>
     </section>
   );
 }

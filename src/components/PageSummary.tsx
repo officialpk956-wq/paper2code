@@ -12,12 +12,12 @@ export function PageSummary({
   description: string;
 }) {
   return (
-    <div className="border-b border-[#383530] bg-[#211F1C] px-8 py-10">
+    <div className="border-b border-[#45413A] bg-[#211F1C] px-4 py-5 sm:px-8 sm:py-6">
       {eyebrow && (
-        <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#B3AEA8]">{eyebrow}</div>
+        <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#BDB7AE]">{eyebrow}</div>
       )}
-      <h1 className="text-[26px] font-bold text-white">{title}</h1>
-      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#B3AEA8]">{description}</p>
+      <h1 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-white">{title}</h1>
+      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#BDB7AE]">{description}</p>
     </div>
   );
 }

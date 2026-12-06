@@ -16,7 +16,7 @@ interface ArchNeuralProps {
  * useEffect, full cleanup, prefers-reduced-motion guard.
  * No pointer tracking so content remains easily readable.
  */
-export function ArchNeural({ color = '#D4825E' }: ArchNeuralProps) {
+export function ArchNeural({ color = '#DC9674' }: ArchNeuralProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

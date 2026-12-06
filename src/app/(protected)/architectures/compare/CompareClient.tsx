@@ -55,7 +55,7 @@ function ArchitectureCombobox({ id, label, selectedSlug, onSelect, excludeSlug }
 
   return (
     <div className="relative">
-      <label htmlFor={id} className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#B3AEA8]">
+      <label htmlFor={id} className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#BDB7AE]">
         {label}
       </label>
       <input
@@ -74,13 +74,13 @@ function ArchitectureCombobox({ id, label, selectedSlug, onSelect, excludeSlug }
           onSelect('');
           setOpen(true);
         }}
-        className="w-full rounded-lg border border-[#433F3A] bg-[#211F1C] px-3 py-2.5 text-sm text-white outline-none placeholder:text-[#787269] focus:border-[#D4825E]"
+        className="w-full rounded-lg border border-[#433F3A] bg-[#211F1C] px-3 py-2.5 text-sm text-white outline-none placeholder:text-[#BDB7AE] focus:border-[#DC9674]"
       />
       {open && (
         <div
           id={`${id}-options`}
           role="listbox"
-          className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border border-[#433F3A] bg-[#262421] p-1.5 shadow-2xl"
+          className="absolute z-20 mt-2 max-h-72 w-full overflow-y-auto rounded-xl border border-[#433F3A] bg-[#282622] p-1.5 shadow-2xl"
         >
           {options.length > 0 ? options.map((architecture) => (
             <button
@@ -98,9 +98,9 @@ function ArchitectureCombobox({ id, label, selectedSlug, onSelect, excludeSlug }
             >
               <span>
                 <span className="block text-sm font-medium text-white">{architecture.name}</span>
-                <span className="block text-[11px] text-[#787269]">{architecture.slug}</span>
+                <span className="block text-xs text-[#BDB7AE]">{architecture.slug}</span>
               </span>
-              <span className="text-xs text-[#B3AEA8]">{architecture.year}</span>
+              <span className="text-xs text-[#BDB7AE]">{architecture.year}</span>
             </button>
           )) : (
             <div className="px-3 py-4 text-center text-xs text-[#8D877C]">No architectures found.</div>
@@ -163,13 +163,13 @@ function CompareContent() {
   return (
     <div className="flex flex-col h-full bg-[#1E1C1A] text-white overflow-y-auto">
       <div className="p-6 border-b border-[#2D2B28]">
-        <Link href={aName ? `/architectures/${aName}` : '/architectures'} className="text-[12px] text-[#B3AEA8] hover:text-white flex items-center gap-1.5 mb-4 w-fit">
+        <Link href={aName ? `/architectures/${aName}` : '/architectures'} className="text-[12px] text-[#BDB7AE] hover:text-white flex items-center gap-1.5 mb-4 w-fit">
           <Icon name="arrow-left" size={14} /> Back
         </Link>
       </div>
 
       <div className="w-full max-w-6xl p-6">
-        <div className="rounded-xl border border-[#383530] bg-[#262421] p-6">
+        <div className="rounded-xl border border-[#45413A] bg-[#282622] p-6">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <ArchitectureCombobox
               id="architecture-a"
@@ -196,7 +196,7 @@ function CompareContent() {
               type="button"
               disabled={!canCompare}
               onClick={compareSelected}
-              className="rounded-lg bg-[#D4825E] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#E8A98C] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg bg-[#DC9674] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#E8A98C] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Compare selected
             </button>
@@ -206,29 +206,29 @@ function CompareContent() {
 
       {hasComparison && <div className="p-6 pt-0 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl w-full">
         {/* Arch A Info */}
-        <div className="bg-[#262421] border border-[#383530] rounded-xl p-6">
-          <div className="text-[11px] font-bold text-[#B3AEA8] uppercase tracking-wider mb-2">Architecture A</div>
+        <div className="bg-[#282622] border border-[#45413A] rounded-xl p-6">
+          <div className="text-xs font-bold text-[#BDB7AE] uppercase tracking-wider mb-2">Architecture A</div>
           <h2 className="text-xl font-bold text-white">{archA?.name || aName}</h2>
-          <div className="text-sm text-[#787269] mt-1">{archA?.year} · {archA?.difficulty}</div>
-          {data?.paper_a && <div className="mt-4 text-[11px] text-[#787269]">Source: {data.paper_a.title}</div>}
+          <div className="text-sm text-[#BDB7AE] mt-1">{archA?.year} · {archA?.difficulty}</div>
+          {data?.paper_a && <div className="mt-4 text-xs text-[#BDB7AE]">Source: {data.paper_a.title}</div>}
         </div>
         
         {/* Arch B Info */}
-        <div className="bg-[#262421] border border-[#383530] rounded-xl p-6">
-          <div className="text-[11px] font-bold text-[#B3AEA8] uppercase tracking-wider mb-2">Architecture B</div>
+        <div className="bg-[#282622] border border-[#45413A] rounded-xl p-6">
+          <div className="text-xs font-bold text-[#BDB7AE] uppercase tracking-wider mb-2">Architecture B</div>
           <h2 className="text-xl font-bold text-white">{archB?.name || bName}</h2>
-          <div className="text-sm text-[#787269] mt-1">{archB?.year} · {archB?.difficulty}</div>
-          {data?.paper_b && <div className="mt-4 text-[11px] text-[#787269]">Source: {data.paper_b.title}</div>}
+          <div className="text-sm text-[#BDB7AE] mt-1">{archB?.year} · {archB?.difficulty}</div>
+          {data?.paper_b && <div className="mt-4 text-xs text-[#BDB7AE]">Source: {data.paper_b.title}</div>}
         </div>
       </div>}
 
       <div className="px-6 pb-12 max-w-6xl w-full space-y-6">
-        {hasComparison && <h2 className="text-lg font-semibold border-b border-[#383530] pb-2">Differences</h2>}
+        {hasComparison && <h2 className="text-lg font-semibold border-b border-[#45413A] pb-2">Differences</h2>}
         
         {loading && (
           <div className="animate-pulse space-y-4">
-            <div className="h-4 bg-[#383530] rounded w-1/4" />
-            <div className="h-8 bg-[#383530] rounded w-1/2" />
+            <div className="h-4 bg-[#45413A] rounded w-1/4" />
+            <div className="h-8 bg-[#45413A] rounded w-1/2" />
           </div>
         )}
 
@@ -245,7 +245,7 @@ function CompareContent() {
         )}
 
         {!loading && !error && data?.status === 'incomplete' && (
-          <div className="text-[#B3AEA8] bg-[#2D2B28] border border-[#383530] p-4 rounded-xl text-sm">
+          <div className="text-[#BDB7AE] bg-[#2D2B28] border border-[#45413A] p-4 rounded-xl text-sm">
             {data.message || "Architecture data unavailable for comparison"}
           </div>
         )}
@@ -254,14 +254,14 @@ function CompareContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-6">
               {/* Added Nodes */}
-              <div className="bg-[#262421] border border-[#7DB37D]/30 rounded-xl p-5">
+              <div className="bg-[#282622] border border-[#7DB37D]/30 rounded-xl p-5">
                 <h3 className="text-sm font-semibold text-[#7DB37D] mb-3">Added in B</h3>
                 {data.diff.added_nodes.length === 0 ? (
-                  <p className="text-xs text-[#787269]">None</p>
+                  <p className="text-xs text-[#BDB7AE]">None</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {data.diff.added_nodes.map(n => (
-                      <li key={n} className="text-[13px] text-white flex items-center gap-2">
+                      <li key={n} className="text-sm text-white flex items-center gap-2">
                         <span className="text-[#7DB37D]">+</span> {n}
                       </li>
                     ))}
@@ -270,14 +270,14 @@ function CompareContent() {
               </div>
 
               {/* Removed Nodes */}
-              <div className="bg-[#262421] border border-[#CF6F66]/30 rounded-xl p-5">
+              <div className="bg-[#282622] border border-[#CF6F66]/30 rounded-xl p-5">
                 <h3 className="text-sm font-semibold text-[#CF6F66] mb-3">Removed from A</h3>
                 {data.diff.removed_nodes.length === 0 ? (
-                  <p className="text-xs text-[#787269]">None</p>
+                  <p className="text-xs text-[#BDB7AE]">None</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {data.diff.removed_nodes.map(n => (
-                      <li key={n} className="text-[13px] text-white flex items-center gap-2">
+                      <li key={n} className="text-sm text-white flex items-center gap-2">
                         <span className="text-[#CF6F66]">-</span> {n}
                       </li>
                     ))}
@@ -286,18 +286,18 @@ function CompareContent() {
               </div>
               
               {/* Changed Nodes */}
-              <div className="bg-[#262421] border border-[#D2A64A]/30 rounded-xl p-5">
+              <div className="bg-[#282622] border border-[#D2A64A]/30 rounded-xl p-5">
                 <h3 className="text-sm font-semibold text-[#D2A64A] mb-3">Changed Nodes</h3>
                 {(!data.diff.changed_params || data.diff.changed_params.length === 0) ? (
-                  <p className="text-xs text-[#787269]">None</p>
+                  <p className="text-xs text-[#BDB7AE]">None</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {data.diff.changed_params.map((n, idx) => (
-                      <li key={idx} className="text-[13px] text-white flex items-start gap-2">
+                      <li key={idx} className="text-sm text-white flex items-start gap-2">
                         <span className="text-[#D2A64A] mt-0.5">~</span> 
                         <div>
                           <div>{n.label}</div>
-                          {n.type_changed && <div className="text-[11px] text-[#B3AEA8] mt-1">Type: {n.from.type} &rarr; {n.to.type}</div>}
+                          {n.type_changed && <div className="text-xs text-[#BDB7AE] mt-1">Type: {n.from.type} &rarr; {n.to.type}</div>}
                         </div>
                       </li>
                     ))}
@@ -307,8 +307,8 @@ function CompareContent() {
             </div>
 
             {/* Metrics */}
-            <div className="bg-[#262421] border border-[#383530] rounded-xl p-5 h-fit">
-              <h3 className="text-sm font-semibold text-white mb-4 border-b border-[#383530] pb-2">Metric Deltas (A &rarr; B)</h3>
+            <div className="bg-[#282622] border border-[#45413A] rounded-xl p-5 h-fit">
+              <h3 className="text-sm font-semibold text-white mb-4 border-b border-[#45413A] pb-2">Metric Deltas (A &rarr; B)</h3>
               <div className="space-y-3">
                 {Object.entries(data.diff.deltas).map(([k, v]) => {
                   if (v === null || v === undefined) return null;
@@ -316,8 +316,8 @@ function CompareContent() {
                   const isNeg = v < 0;
                   return (
                     <div key={k} className="flex justify-between items-center py-1">
-                      <span className="text-[13px] text-[#B3AEA8] capitalize">{k}</span>
-                      <span className={`text-[13px] font-mono ${isPos ? 'text-[#7DB37D]' : isNeg ? 'text-[#D4825E]' : 'text-[#787269]'}`}>
+                      <span className="text-sm text-[#BDB7AE] capitalize">{k}</span>
+                      <span className={`text-sm font-mono ${isPos ? 'text-[#7DB37D]' : isNeg ? 'text-[#DC9674]' : 'text-[#BDB7AE]'}`}>
                         {v > 0 ? '+' : ''}{v}
                       </span>
                     </div>
@@ -325,7 +325,7 @@ function CompareContent() {
                 })}
               </div>
               {data.diff.summary && (
-                <div className="mt-6 pt-4 border-t border-[#383530] text-[12px] leading-relaxed text-[#B3AEA8]">
+                <div className="mt-6 pt-4 border-t border-[#45413A] text-[12px] leading-relaxed text-[#BDB7AE]">
                   {data.diff.summary}
                 </div>
               )}

@@ -52,13 +52,13 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
             refY="3"
             orient="auto"
           >
-            <path d="M0,0 L0,6 L6,3 Z" fill="#787269" />
+            <path d="M0,0 L0,6 L6,3 Z" fill="#BDB7AE" />
           </marker>
         </defs>
         <motion.path
           d={pathData}
           fill="none"
-          stroke="#787269"
+          stroke="#BDB7AE"
           strokeWidth="2"
           markerEnd={`url(#${markerId})`}
           variants={pathVariants}
@@ -83,13 +83,13 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
             refY="3"
             orient="auto"
           >
-            <path d="M0,0 L0,6 L6,3 Z" fill="#D4825E" />
+            <path d="M0,0 L0,6 L6,3 Z" fill="#DC9674" />
           </marker>
         </defs>
         <motion.path
           d={pathData}
           fill="none"
-          stroke="#D4825E"
+          stroke="#DC9674"
           strokeWidth="2"
           strokeDasharray="4 4"
           markerEnd={`url(#${markerId})`}
@@ -103,7 +103,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -125,14 +125,14 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="320" y="30" width="200" height="140" rx="12" fill="#433F3A" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="320" y="30" width="200" height="140" rx="12" fill="#433F3A" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="420" y="55" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">N× ENCODER BLOCK</text>
 
-          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="420" y="97" fill="#D4825E" fontSize="11" fontWeight="semibold" textAnchor="middle">Self-Attention</text>
+          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="420" y="97" fill="#DC9674" fontSize="11" fontWeight="semibold" textAnchor="middle">Self-Attention</text>
 
-          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="420" y="142" fill="#D4825E" fontSize="11" fontWeight="semibold" textAnchor="middle">Feed-Forward (FFN)</text>
+          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="420" y="142" fill="#DC9674" fontSize="11" fontWeight="semibold" textAnchor="middle">Feed-Forward (FFN)</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
@@ -152,7 +152,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -175,16 +175,16 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="270" y="30" width="220" height="140" rx="12" fill="#3D3A35" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="270" y="30" width="220" height="140" rx="12" fill="#3D3A35" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="380" y="55" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">N× RESIDUAL BLOCK</text>
 
-          <rect x="290" y="75" width="80" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="330" y="97" fill="#D4825E" fontSize="11" fontWeight="semibold" textAnchor="middle">Conv 3x3</text>
+          <rect x="290" y="75" width="80" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="330" y="97" fill="#DC9674" fontSize="11" fontWeight="semibold" textAnchor="middle">Conv 3x3</text>
 
-          <rect x="390" y="75" width="80" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="430" y="97" fill="#D4825E" fontSize="11" fontWeight="semibold" textAnchor="middle">Conv 3x3</text>
+          <rect x="390" y="75" width="80" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="430" y="97" fill="#DC9674" fontSize="11" fontWeight="semibold" textAnchor="middle">Conv 3x3</text>
 
-          <rect x="340" y="125" width="100" height="30" rx="6" fill="#433F3A" stroke="#D4825E" strokeWidth="1.5" />
+          <rect x="340" y="125" width="100" height="30" rx="6" fill="#433F3A" stroke="#DC9674" strokeWidth="1.5" />
           <text x="390" y="144" fill="#E8A98C" fontSize="10" fontWeight="bold" textAnchor="middle">Add (F(x) + x)</text>
         </motion.g>
 
@@ -205,7 +205,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -230,10 +230,10 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <rect x="380" y="30" width="200" height="140" rx="12" fill="#482F25" stroke="#E8A98C" strokeWidth="2" strokeDasharray="3 3" />
           <text x="480" y="55" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">12× or 24× ENCODER</text>
 
-          <rect x="400" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="400" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="480" y="97" fill="#E8A98C" fontSize="11" fontWeight="semibold" textAnchor="middle">Multi-Head Attn</text>
 
-          <rect x="400" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="400" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="480" y="142" fill="#E8A98C" fontSize="11" fontWeight="semibold" textAnchor="middle">FFN Block</text>
         </motion.g>
 
@@ -250,7 +250,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -272,14 +272,14 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="320" y="30" width="200" height="140" rx="12" fill="#433F3A" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="320" y="30" width="200" height="140" rx="12" fill="#433F3A" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="420" y="55" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">12× TRANSFORMER</text>
 
-          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="420" y="97" fill="#D4825E" fontSize="11" fontWeight="semibold" textAnchor="middle">Self-Attention</text>
+          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="420" y="97" fill="#DC9674" fontSize="11" fontWeight="semibold" textAnchor="middle">Self-Attention</text>
 
-          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="420" y="142" fill="#D4825E" fontSize="11" fontWeight="semibold" textAnchor="middle">FFN Block</text>
+          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="420" y="142" fill="#DC9674" fontSize="11" fontWeight="semibold" textAnchor="middle">FFN Block</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
@@ -299,7 +299,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -324,10 +324,10 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <rect x="320" y="30" width="200" height="140" rx="12" fill="#592722" stroke="#CB986C" strokeWidth="2" strokeDasharray="3 3" />
           <text x="420" y="55" fill="#E9D3BF" fontSize="11" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">N× DECODER BLOCK</text>
 
-          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="420" y="97" fill="#CB986C" fontSize="11" fontWeight="semibold" textAnchor="middle">Masked Self-Attn</text>
 
-          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="420" y="142" fill="#CB986C" fontSize="11" fontWeight="semibold" textAnchor="middle">FFN Block</text>
         </motion.g>
 
@@ -349,7 +349,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -374,10 +374,10 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <rect x="320" y="30" width="200" height="140" rx="12" fill="#284730" stroke="#7DB37D" strokeWidth="2" strokeDasharray="3 3" />
           <text x="420" y="55" fill="#BFDBC6" fontSize="11" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">LLaMA BLOCK</text>
 
-          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="340" y="75" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="420" y="97" fill="#7DB37D" fontSize="11" fontWeight="semibold" textAnchor="middle">RoPE Self-Attn (GQA)</text>
 
-          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="340" y="120" width="160" height="35" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="420" y="142" fill="#7DB37D" fontSize="11" fontWeight="semibold" textAnchor="middle">SwiGLU FFN</text>
         </motion.g>
 
@@ -399,7 +399,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -414,19 +414,19 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         <motion.path
           d="M 480 130 Q 320 195 200 87"
           fill="none"
-          stroke="#D4825E"
+          stroke="#DC9674"
           strokeWidth="1.5"
           strokeDasharray="4 4"
           variants={pathVariants}
         />
-        <text x="330" y="188" fill="#D4825E" fontSize="9" textAnchor="middle">adversarial loss</text>
+        <text x="330" y="188" fill="#DC9674" fontSize="9" textAnchor="middle">adversarial loss</text>
 
         <motion.g variants={itemVariants}>
           <rect x="20" y="30" width="90" height="50" rx="8" fill="#433F3A" stroke="#81462E" strokeWidth="1.5" />
           <text x="65" y="60" fill="#E9C6B8" fontSize="12" fontWeight="bold" textAnchor="middle">Noise z</text>
         </motion.g>
         <motion.g variants={itemVariants}>
-          <rect x="140" y="25" width="120" height="60" rx="8" fill="#433F3A" stroke="#D4825E" strokeWidth="2" />
+          <rect x="140" y="25" width="120" height="60" rx="8" fill="#433F3A" stroke="#DC9674" strokeWidth="2" />
           <text x="200" y="60" fill="#E8A98C" fontSize="12" fontWeight="bold" textAnchor="middle">Generator</text>
         </motion.g>
         <motion.g variants={itemVariants}>
@@ -455,7 +455,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -469,7 +469,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         <motion.path
           d="M 400 46 Q 280 14 160 46"
           fill="none"
-          stroke="#D4825E"
+          stroke="#DC9674"
           strokeWidth="1.5"
           strokeDasharray="4 4"
           markerEnd=""
@@ -484,14 +484,14 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="140" y="52" width="280" height="118" rx="12" fill="#433F3A" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="140" y="52" width="280" height="118" rx="12" fill="#433F3A" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="280" y="70" fill="#E8A98C" fontSize="10" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">U-NET (ε-prediction)</text>
-          <rect x="160" y="82" width="66" height="78" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="193" y="126" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Down</text>
-          <rect x="247" y="102" width="66" height="42" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="280" y="127" fill="#D4825E" fontSize="9" fontWeight="semibold" textAnchor="middle">Bottleneck</text>
-          <rect x="334" y="82" width="66" height="78" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="367" y="126" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Up</text>
+          <rect x="160" y="82" width="66" height="78" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="193" y="126" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Down</text>
+          <rect x="247" y="102" width="66" height="42" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="280" y="127" fill="#DC9674" fontSize="9" fontWeight="semibold" textAnchor="middle">Bottleneck</text>
+          <rect x="334" y="82" width="66" height="78" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="367" y="126" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Up</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
@@ -515,7 +515,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -541,13 +541,13 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <line x1="255" y1="72" x2="485" y2="72" stroke="#D2A64A" strokeWidth="1.5" strokeDasharray="2 3" />
           <text x="270" y="68" fill="#D2A64A" fontSize="8" textAnchor="start">c_t</text>
 
-          <rect x="258" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="258" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="291" y="113" fill="#CF6F66" fontSize="10" fontWeight="semibold" textAnchor="middle">Forget σ</text>
-          <rect x="334" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="367" y="113" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Input σ</text>
-          <rect x="410" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="443" y="113" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Output σ</text>
-          <rect x="334" y="132" width="66" height="26" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="334" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="367" y="113" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Input σ</text>
+          <rect x="410" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="443" y="113" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Output σ</text>
+          <rect x="334" y="132" width="66" height="26" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="367" y="149" fill="#7DB37D" fontSize="10" fontWeight="semibold" textAnchor="middle">tanh</text>
         </motion.g>
 
@@ -573,7 +573,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -593,19 +593,19 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <text x="60" y="105" fill="#E9C6B8" fontSize="12" fontWeight="bold" textAnchor="middle">Input</text>
         </motion.g>
         <motion.g variants={itemVariants}>
-          <rect x="130" y="70" width="100" height="60" rx="8" fill="#383530" stroke="#D4825E" strokeWidth="2" />
+          <rect x="130" y="70" width="100" height="60" rx="8" fill="#45413A" stroke="#DC9674" strokeWidth="2" />
           <text x="180" y="96" fill="#E8A98C" fontSize="12" fontWeight="bold" textAnchor="middle">Router</text>
-          <text x="180" y="113" fill="#D4825E" fontSize="9" textAnchor="middle">top-k gating</text>
+          <text x="180" y="113" fill="#DC9674" fontSize="9" textAnchor="middle">top-k gating</text>
         </motion.g>
         {experts.map((e, i) => (
           <motion.g key={`e-${i}`} variants={itemVariants}>
             <rect
               x="300" y={e.y} width="110" height="34" rx="6"
               fill={e.on ? '#433F3A' : '#211F1C'}
-              stroke={e.on ? '#D4825E' : '#383530'}
+              stroke={e.on ? '#DC9674' : '#45413A'}
               strokeWidth={e.on ? 2 : 1.5}
             />
-            <text x="355" y={e.y + 21} fill={e.on ? '#E8A98C' : '#787269'} fontSize="10" fontWeight="semibold" textAnchor="middle">
+            <text x="355" y={e.y + 21} fill={e.on ? '#E8A98C' : '#BDB7AE'} fontSize="10" fontWeight="semibold" textAnchor="middle">
               Expert {i + 1}
             </text>
           </motion.g>
@@ -628,7 +628,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -643,10 +643,10 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         {drawArrow(720, 45, 735, 45)}
 
         {/* skip connections (dashed) */}
-        <motion.path d="M 155 45 L 645 45" fill="none" stroke="#D4825E" strokeWidth="1.5" strokeDasharray="4 4" variants={pathVariants} />
-        <motion.path d="M 245 88 L 555 88" fill="none" stroke="#D4825E" strokeWidth="1.5" strokeDasharray="4 4" variants={pathVariants} />
-        <motion.path d="M 335 130 L 465 130" fill="none" stroke="#D4825E" strokeWidth="1.5" strokeDasharray="4 4" variants={pathVariants} />
-        <text x="400" y="40" fill="#D4825E" fontSize="9" textAnchor="middle">skip connections</text>
+        <motion.path d="M 155 45 L 645 45" fill="none" stroke="#DC9674" strokeWidth="1.5" strokeDasharray="4 4" variants={pathVariants} />
+        <motion.path d="M 245 88 L 555 88" fill="none" stroke="#DC9674" strokeWidth="1.5" strokeDasharray="4 4" variants={pathVariants} />
+        <motion.path d="M 335 130 L 465 130" fill="none" stroke="#DC9674" strokeWidth="1.5" strokeDasharray="4 4" variants={pathVariants} />
+        <text x="400" y="40" fill="#DC9674" fontSize="9" textAnchor="middle">skip connections</text>
 
         <motion.g variants={itemVariants}>
           <rect x="15" y="25" width="55" height="40" rx="7" fill="#433F3A" stroke="#81462E" strokeWidth="1.5" />
@@ -692,7 +692,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -714,14 +714,14 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         <motion.g variants={itemVariants}>
           <rect x="225" y="35" width="300" height="130" rx="12" fill="#284730" stroke="#7DB37D" strokeWidth="2" strokeDasharray="3 3" />
           <text x="375" y="54" fill="#BFDBC6" fontSize="10" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">N× MAMBA BLOCK</text>
-          <rect x="243" y="88" width="62" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="274" y="109" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Linear ↑</text>
-          <rect x="313" y="88" width="60" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="343" y="109" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Conv1d</text>
+          <rect x="243" y="88" width="62" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="274" y="109" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Linear ↑</text>
+          <rect x="313" y="88" width="60" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="343" y="109" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Conv1d</text>
           <rect x="381" y="88" width="126" height="34" rx="6" fill="#211F1C" stroke="#7DB37D" strokeWidth="1.5" />
           <text x="444" y="109" fill="#7DB37D" fontSize="10" fontWeight="semibold" textAnchor="middle">SSM (selective scan)</text>
-          <rect x="313" y="128" width="194" height="26" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="410" y="145" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Gate ⊗ SiLU</text>
+          <rect x="313" y="128" width="194" height="26" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="410" y="145" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Gate ⊗ SiLU</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
@@ -741,7 +741,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -765,15 +765,15 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="158" y="40" width="280" height="120" rx="12" fill="#433F3A" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="158" y="40" width="280" height="120" rx="12" fill="#433F3A" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="298" y="60" fill="#E8A98C" fontSize="10" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">K× GNN LAYER</text>
-          <rect x="176" y="80" width="76" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="214" y="101" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Message</text>
-          <rect x="262" y="80" width="76" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="300" y="101" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Aggregate Σ</text>
-          <rect x="348" y="80" width="76" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="386" y="101" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Update</text>
-          <text x="298" y="140" fill="#787269" fontSize="9" textAnchor="middle">message passing</text>
+          <rect x="176" y="80" width="76" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="214" y="101" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Message</text>
+          <rect x="262" y="80" width="76" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="300" y="101" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Aggregate Σ</text>
+          <rect x="348" y="80" width="76" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="386" y="101" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Update</text>
+          <text x="298" y="140" fill="#BDB7AE" fontSize="9" textAnchor="middle">message passing</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
@@ -793,7 +793,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -813,15 +813,15 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="240" y="35" width="260" height="130" rx="12" fill="#3D3A35" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="240" y="35" width="260" height="130" rx="12" fill="#3D3A35" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="370" y="54" fill="#E8A98C" fontSize="10" fontWeight="bold" textAnchor="middle" letterSpacing="0.1em">GRU CELL · unrolled ×T</text>
           <line x1="255" y1="72" x2="485" y2="72" stroke="#D2A64A" strokeWidth="1.5" strokeDasharray="2 3" />
           <text x="270" y="68" fill="#D2A64A" fontSize="8" textAnchor="start">h_t</text>
-          <rect x="270" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="270" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="303" y="113" fill="#CF6F66" fontSize="10" fontWeight="semibold" textAnchor="middle">Reset σ</text>
-          <rect x="346" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="379" y="113" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Update σ</text>
-          <rect x="308" y="132" width="104" height="26" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="346" y="92" width="66" height="34" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="379" y="113" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Update σ</text>
+          <rect x="308" y="132" width="104" height="26" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="360" y="149" fill="#7DB37D" fontSize="10" fontWeight="semibold" textAnchor="middle">Candidate tanh</text>
         </motion.g>
 
@@ -841,7 +841,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -858,19 +858,19 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <text x="55" y="105" fill="#E9C6B8" fontSize="12" fontWeight="bold" textAnchor="middle">Input</text>
         </motion.g>
         <motion.g variants={itemVariants}>
-          <rect x="118" y="70" width="90" height="60" rx="8" fill="#383530" stroke="#D4825E" strokeWidth="1.5" />
+          <rect x="118" y="70" width="90" height="60" rx="8" fill="#45413A" stroke="#DC9674" strokeWidth="1.5" />
           <text x="163" y="105" fill="#E8A98C" fontSize="12" fontWeight="bold" textAnchor="middle">Encoder</text>
         </motion.g>
         <motion.g variants={itemVariants}>
-          <rect x="236" y="58" width="66" height="34" rx="6" fill="#211F1C" stroke="#D4825E" strokeWidth="1.5" />
+          <rect x="236" y="58" width="66" height="34" rx="6" fill="#211F1C" stroke="#DC9674" strokeWidth="1.5" />
           <text x="269" y="79" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle">μ</text>
-          <rect x="236" y="108" width="66" height="34" rx="6" fill="#211F1C" stroke="#D4825E" strokeWidth="1.5" />
+          <rect x="236" y="108" width="66" height="34" rx="6" fill="#211F1C" stroke="#DC9674" strokeWidth="1.5" />
           <text x="269" y="129" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle">σ</text>
         </motion.g>
         <motion.g variants={itemVariants}>
-          <rect x="354" y="70" width="90" height="60" rx="8" fill="#433F3A" stroke="#D4825E" strokeWidth="2" />
+          <rect x="354" y="70" width="90" height="60" rx="8" fill="#433F3A" stroke="#DC9674" strokeWidth="2" />
           <text x="399" y="96" fill="#E8A98C" fontSize="11" fontWeight="bold" textAnchor="middle">z ~ N(μ,σ²)</text>
-          <text x="399" y="113" fill="#D4825E" fontSize="8" textAnchor="middle">reparameterize</text>
+          <text x="399" y="113" fill="#DC9674" fontSize="8" textAnchor="middle">reparameterize</text>
         </motion.g>
         <motion.g variants={itemVariants}>
           <rect x="472" y="70" width="90" height="60" rx="8" fill="#482F25" stroke="#E8A98C" strokeWidth="1.5" />
@@ -889,7 +889,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -908,9 +908,9 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
           <text x="60" y="105" fill="#E9C6B8" fontSize="12" fontWeight="bold" textAnchor="middle">Prompt</text>
         </motion.g>
         <motion.g variants={itemVariants}>
-          <rect x="128" y="70" width="114" height="60" rx="8" fill="#433F3A" stroke="#D4825E" strokeWidth="2" />
+          <rect x="128" y="70" width="114" height="60" rx="8" fill="#433F3A" stroke="#DC9674" strokeWidth="2" />
           <text x="185" y="96" fill="#E8A98C" fontSize="12" fontWeight="bold" textAnchor="middle">Policy</text>
-          <text x="185" y="113" fill="#D4825E" fontSize="9" textAnchor="middle">LLM πθ</text>
+          <text x="185" y="113" fill="#DC9674" fontSize="9" textAnchor="middle">LLM πθ</text>
         </motion.g>
         <motion.g variants={itemVariants}>
           <rect x="270" y="75" width="92" height="50" rx="8" fill="#2F2D29" stroke="#5B564F" strokeWidth="1.5" />
@@ -933,7 +933,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -942,7 +942,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         {drawArrow(520, 100, 548, 100)}
         {drawArrow(660, 100, 688, 100)}
         {/* memory / cross-attention */}
-        <motion.path d="M 250 100 L 335 100" fill="none" stroke="#D4825E" strokeWidth="2" strokeDasharray="4 4" variants={pathVariants} />
+        <motion.path d="M 250 100 L 335 100" fill="none" stroke="#DC9674" strokeWidth="2" strokeDasharray="4 4" variants={pathVariants} />
         <text x="292" y="92" fill="#E8A98C" fontSize="8" textAnchor="middle">memory</text>
 
         <motion.g variants={itemVariants}>
@@ -951,23 +951,23 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         </motion.g>
 
         <motion.g variants={itemVariants}>
-          <rect x="95" y="35" width="155" height="130" rx="12" fill="#3D3A35" stroke="#D4825E" strokeWidth="2" strokeDasharray="3 3" />
+          <rect x="95" y="35" width="155" height="130" rx="12" fill="#3D3A35" stroke="#DC9674" strokeWidth="2" strokeDasharray="3 3" />
           <text x="172" y="54" fill="#E8A98C" fontSize="10" fontWeight="bold" textAnchor="middle">N× ENCODER</text>
-          <rect x="112" y="72" width="120" height="30" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="172" y="91" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Self-Attention</text>
-          <rect x="112" y="112" width="120" height="30" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="172" y="131" fill="#D4825E" fontSize="10" fontWeight="semibold" textAnchor="middle">Feed-Forward</text>
+          <rect x="112" y="72" width="120" height="30" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="172" y="91" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Self-Attention</text>
+          <rect x="112" y="112" width="120" height="30" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="172" y="131" fill="#DC9674" fontSize="10" fontWeight="semibold" textAnchor="middle">Feed-Forward</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
           <rect x="335" y="35" width="185" height="130" rx="12" fill="#592722" stroke="#CB986C" strokeWidth="2" strokeDasharray="3 3" />
           <text x="427" y="54" fill="#E9D3BF" fontSize="10" fontWeight="bold" textAnchor="middle">N× DECODER</text>
-          <rect x="352" y="66" width="150" height="26" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
+          <rect x="352" y="66" width="150" height="26" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
           <text x="427" y="84" fill="#CB986C" fontSize="9" fontWeight="semibold" textAnchor="middle">Masked Self-Attn</text>
-          <rect x="352" y="98" width="150" height="26" rx="6" fill="#211F1C" stroke="#D4825E" strokeWidth="1.5" />
+          <rect x="352" y="98" width="150" height="26" rx="6" fill="#211F1C" stroke="#DC9674" strokeWidth="1.5" />
           <text x="427" y="116" fill="#E8A98C" fontSize="9" fontWeight="semibold" textAnchor="middle">Cross-Attention</text>
-          <rect x="352" y="130" width="150" height="26" rx="6" fill="#211F1C" stroke="#383530" strokeWidth="1.5" />
-          <text x="427" y="148" fill="#D4825E" fontSize="9" fontWeight="semibold" textAnchor="middle">Feed-Forward</text>
+          <rect x="352" y="130" width="150" height="26" rx="6" fill="#211F1C" stroke="#45413A" strokeWidth="1.5" />
+          <text x="427" y="148" fill="#DC9674" fontSize="9" fontWeight="semibold" textAnchor="middle">Feed-Forward</text>
         </motion.g>
 
         <motion.g variants={itemVariants}>
@@ -997,7 +997,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
     return (
       <motion.svg
         viewBox="0 0 800 200"
-        className="w-full h-[200px] bg-[#211F1C] border border-[#383530] rounded-xl p-4"
+        className="w-full h-[200px] bg-[#211F1C] border border-[#45413A] rounded-xl p-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -1007,7 +1007,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
         )}
         {blocks.map((b, i) => {
           const x = startX + i * step;
-          const accent = b.accent || '#D4825E';
+          const accent = b.accent || '#DC9674';
           return (
             <motion.g key={i} variants={itemVariants}>
               <rect x={x} y={y} width={boxW} height={boxH} rx="8" fill="#211F1C" stroke={accent} strokeWidth="1.5" />
@@ -1022,7 +1022,7 @@ export default function ArchDiagram({ slug }: ArchDiagramProps) {
                 {b.label}
               </text>
               {b.sub && (
-                <text x={x + boxW / 2} y={y + 46} fill="#B3AEA8" fontSize="9" textAnchor="middle">
+                <text x={x + boxW / 2} y={y + 46} fill="#BDB7AE" fontSize="9" textAnchor="middle">
                   {b.sub}
                 </text>
               )}

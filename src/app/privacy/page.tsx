@@ -47,7 +47,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection heading="5. Cookies and local storage">
-        <p>We use your browser&apos;s local storage to keep you signed in (authentication tokens) and to remember interface preferences. We do not use third-party advertising cookies. See our <a href="/cookies" className="text-[#D4825E] hover:underline">Cookie Policy</a> for details.</p>
+        <p>We use your browser&apos;s local storage to keep you signed in (authentication tokens) and to remember interface preferences. We do not use third-party advertising cookies. See our <a href="/cookies" className="text-[#DC9674] hover:underline">Cookie Policy</a> for details.</p>
       </LegalSection>
 
       <LegalSection heading="6. Data retention">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection heading="8. Security">
-        <p>We take reasonable technical and organizational measures to protect your data, including encryption in transit, hashed passwords, and sandboxed code execution. No system is perfectly secure; see our <a href="/security" className="text-[#D4825E] hover:underline">Security page</a> for what we do and how to report a vulnerability.</p>
+        <p>We take reasonable technical and organizational measures to protect your data, including encryption in transit, hashed passwords, and sandboxed code execution. No system is perfectly secure; see our <a href="/security" className="text-[#DC9674] hover:underline">Security page</a> for what we do and how to report a vulnerability.</p>
       </LegalSection>
 
       <LegalSection heading="9. Children">

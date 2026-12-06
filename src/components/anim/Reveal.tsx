@@ -31,8 +31,8 @@ export function Reveal({
   children,
   delay = 0,
   direction = 'up',
-  distance = 16,
-  duration = 0.6,
+  distance = 5,
+  duration = 0.22,
   className,
   once = true,
 }: RevealProps) {
@@ -41,7 +41,7 @@ export function Reveal({
   if (reduced) return <div className={className}>{children}</div>;
 
   const variants: Variants = {
-    hidden: { opacity: 0, ...offsetFor(direction, distance) },
+    hidden: { opacity: 0.85, ...offsetFor(direction, distance) },
     visible: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration, delay, ease: [0.22, 1, 0.36, 1] } },
   };
 

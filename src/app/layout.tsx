@@ -5,11 +5,11 @@ import { TopNavbar } from '@/components/TopNavbar';
 import { AuthModalProvider } from '@/components/AuthModalContext';
 import { AuthModal } from '@/components/AuthModal';
 import 'katex/dist/katex.min.css';
-import PageTransition from '@/components/PageTransition';
 import { MotionProvider } from '@/components/anim';
 import { SITE_URL } from '@/lib/seo';
 
 const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans' });
+
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: { icon: "/paper2code-icon.svg" },
   title: 'paper2code: From Papers to Code',
   description: 'Upload ML papers and get coding challenges, architecture diagrams, and guided implementations.',
 };
@@ -30,9 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <AuthModalProvider>
             <TopNavbar />
-            <PageTransition>
-              <div className="page-fade-in">{children}</div>
-            </PageTransition>
+            {children}
             <AuthModal />
           </AuthModalProvider>
         </MotionProvider>

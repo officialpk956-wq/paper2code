@@ -76,9 +76,9 @@ function highlight(code: string) {
 
   return code
     .replace(COMMENT, `<span style="color:#8E877D">$1</span>`)
-    .replace(STR, `<span style="color:#D4825E">$1</span>`)
-    .replace(KW, `<span style="color:#D4825E">$1</span>`)
-    .replace(BUILTIN, `<span style="color:#D4825E">$1</span>`)
+    .replace(STR, `<span style="color:#DC9674">$1</span>`)
+    .replace(KW, `<span style="color:#DC9674">$1</span>`)
+    .replace(BUILTIN, `<span style="color:#DC9674">$1</span>`)
     .replace(NUM, `<span style="color:#E8A98C">$1</span>`);
 }
 
@@ -98,8 +98,8 @@ export function FormulaCodeMorph() {
     <div className="relative rounded-2xl border border-[#3F3C37] bg-[#252320] p-6 md:p-8">
       <div className="mb-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#D4825E]" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B9B4AE]">
+          <span className="h-2 w-2 rounded-full bg-[#DC9674]" />
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B9B4AE]">
             Paper → Code
           </span>
         </div>
@@ -111,13 +111,13 @@ export function FormulaCodeMorph() {
               aria-label={`Show pair ${k + 1}`}
               onClick={() => setI(k)}
               className="h-1.5 rounded-sm"
-              style={{ width: k === i ? 22 : 8, background: k === i ? '#D4825E' : '#3F3C37' }}
+              style={{ width: k === i ? 22 : 8, background: k === i ? '#DC9674' : '#3F3C37' }}
             />
           ))}
         </div>
       </div>
 
-      <div className="mb-3 text-[13px] font-semibold text-white">{pair.label}</div>
+      <div className="mb-3 text-sm font-semibold text-white">{pair.label}</div>
 
       <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
         {/* Formula */}
@@ -141,7 +141,7 @@ export function FormulaCodeMorph() {
           <svg width="90" height="40" viewBox="0 0 90 40" fill="none">
             <motion.path
               d="M 4 20 C 30 20, 55 20, 78 20"
-              stroke="#D4825E"
+              stroke="#DC9674"
               strokeWidth="2"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
@@ -151,7 +151,7 @@ export function FormulaCodeMorph() {
             />
             <motion.path
               d="M 72 12 L 84 20 L 72 28"
-              stroke="#D4825E"
+              stroke="#DC9674"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -163,11 +163,11 @@ export function FormulaCodeMorph() {
             />
           </svg>
         </div>
-        <div className="md:hidden flex justify-center text-[#D4825E] text-2xl">↓</div>
+        <div className="md:hidden flex justify-center text-[#DC9674] text-2xl">↓</div>
 
         {/* Code */}
         <div className="min-h-[160px] rounded-xl border border-[#3F3C37] bg-[#211F1D] overflow-hidden">
-          <div className="border-b border-[#3F3C37] px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-[#8E877D]">
+          <div className="border-b border-[#3F3C37] px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#8E877D]">
             Python
           </div>
           <AnimatePresence mode="wait">

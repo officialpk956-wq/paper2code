@@ -21,7 +21,7 @@ export default function SystemDesignPage() {
     />
     <div className="min-h-screen bg-transparent text-white">
       {/* GRID */}
-      <div className="max-w-6xl mx-auto px-8 py-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SD_SYSTEMS.map(sys => {
             // Count total hands-on projects across all modules
@@ -30,26 +30,26 @@ export default function SystemDesignPage() {
             return (
               <Link key={sys.slug} href={`/system-design/${sys.slug}`} className="block">
                 <MotionDiv
-                  className="group bg-[#262421] border border-[#383530] rounded-2xl p-6 hover:border-[#D4825E]/50 transition-all flex flex-col h-full"
+                  className="group bg-[#282622] border border-[#45413A] rounded-2xl p-6 hover:border-[#DC9674]/50 transition-all flex flex-col h-full"
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 >
-                  <div className="text-[11px] font-bold text-[#D4825E] uppercase tracking-wider mb-2">
+                  <div className="text-xs font-bold text-[#DC9674] uppercase tracking-wider mb-2">
                     System {sys.number}
                   </div>
-                  <h2 className="text-[20px] font-bold text-white mb-3 group-hover:text-[#D4825E] transition-colors leading-tight">
+                  <h2 className="text-[20px] font-bold text-white mb-3 group-hover:text-[#DC9674] transition-colors leading-tight">
                     {sys.name}
                   </h2>
                   
                   <div className="mt-auto space-y-3">
-                    <div className="flex items-center text-[12px] text-[#B3AEA8]">
+                    <div className="flex items-center text-[12px] text-[#BDB7AE]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#7DB37D] mr-2"></span>
                       4 levels · Beginner → Research
                     </div>
-                    <div className="flex items-center justify-between pt-4 border-t border-[#383530]">
-                      <span className="text-[12px] font-medium text-[#787269]">
+                    <div className="flex items-center justify-between pt-4 border-t border-[#45413A]">
+                      <span className="text-[12px] font-medium text-[#BDB7AE]">
                         {projectCount} Hands-on Projects
                       </span>
-                      <Icon name="arrow-right" size={16} className="text-[#787269] group-hover:text-[#D4825E] transition-colors" />
+                      <Icon name="arrow-right" size={16} className="text-[#BDB7AE] group-hover:text-[#DC9674] transition-colors" />
                     </div>
                   </div>
                 </MotionDiv>

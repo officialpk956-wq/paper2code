@@ -55,7 +55,7 @@ function OAuthCallbackContent() {
       {error ? (
         <div className="text-center">
           <p className="text-[#CF6F66] mb-4">{error}</p>
-          <button onClick={() => router.push('/')} className="text-[#D4825E] hover:underline">
+          <button onClick={() => router.push('/')} className="text-[#DC9674] hover:underline">
             Return to Home
           </button>
         </div>

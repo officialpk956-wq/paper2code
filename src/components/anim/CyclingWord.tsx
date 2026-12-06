@@ -12,7 +12,7 @@ interface Props {
   color?: string;
 }
 
-export function CyclingWord({ words, interval = 3500, className, color = '#D4825E' }: Props) {
+export function CyclingWord({ words, interval = 3500, className, color = '#DC9674' }: Props) {
   const [i, setI] = useState(0);
   const reduced = usePrefersReducedMotion();
 

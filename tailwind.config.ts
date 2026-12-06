@@ -7,7 +7,7 @@ const config: Config = {
       colors: {
         // Canonical theme tokens live in globals.css (:root). These names
         // resolve to the CSS variables so a future re-theme is a one-file edit.
-        white:        '#F2EEEA', // warm off-white instead of pure #fff
+        white:        '#F0EDE6', // warm off-white instead of pure #fff
         brand:        'var(--brand)',
         'brand-hover': 'var(--brand-hover)',
         'brand-2':    'var(--brand-2)',
@@ -18,7 +18,7 @@ const config: Config = {
         'surface-3':  'var(--surface-3)',
         border:       'var(--border-2)',
         'border-strong': 'var(--border-3)',
-        muted:        '#B3AEA8',
+        muted:        '#BDB7AE',
         subtle:       'var(--subtle)',
         text:         'var(--text)',
         papers:       'var(--papers)',
@@ -32,12 +32,12 @@ const config: Config = {
       },
       // Sharper corners than Tailwind's defaults; rounded-full stays for dots and avatars.
       borderRadius: {
-        sm: '2px', DEFAULT: '3px', md: '3px', lg: '4px', xl: '4px', '2xl': '6px', '3xl': '6px',
+        sm: '4px', DEFAULT: '6px', md: '7px', lg: '8px', xl: '10px', '2xl': '12px', '3xl': '14px',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'IBM Plex Sans', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'Fira Code', 'monospace'],
       },
     },
   },

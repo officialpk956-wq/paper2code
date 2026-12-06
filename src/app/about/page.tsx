@@ -41,7 +41,7 @@ const EXPLORE = [
   { label: 'Labs', href: '/labs' },
 ];
 
-const EYEBROW = 'mb-4 text-[11px] font-bold uppercase tracking-widest text-[#9F9A91]';
+const EYEBROW = 'mb-4 text-xs font-bold uppercase tracking-widest text-[#9F9A91]';
 
 export default function AboutPage() {
   return (
@@ -53,9 +53,9 @@ export default function AboutPage() {
           <div className={EYEBROW}>About the creator</div>
           <h1 className="mb-6 text-[46px] font-semibold leading-[1.08] tracking-tight text-white">
             Built for developers who<br />
-            <span className="italic text-[#D4825E]">learn by doing.</span>
+            <span className="italic text-[#DC9674]">learn by doing.</span>
           </h1>
-          <p className="max-w-[600px] text-[16px] leading-[1.85] text-[#B3AEA8]">
+          <p className="max-w-[600px] text-[16px] leading-[1.85] text-[#BDB7AE]">
             paper2code was created to close the gap between a landmark ML paper and the running,
             debuggable code that proves you actually understand it.
           </p>
@@ -83,7 +83,7 @@ export default function AboutPage() {
             <div>
               <div className={EYEBROW}>The story</div>
               <h2 className="mb-6 text-[28px] font-semibold leading-tight text-white">How it started</h2>
-              <div className="space-y-4 text-[14px] leading-[1.85] text-[#B3AEA8]">
+              <div className="space-y-4 text-[14px] leading-[1.85] text-[#BDB7AE]">
                 <p>
                   I spent months reading the Attention Is All You Need paper, staring at the
                   multi-head attention diagram, and still not having a single passing unit test for
@@ -107,9 +107,9 @@ export default function AboutPage() {
               <ol className="divide-y divide-[#34322D] border-y border-[#34322D]">
                 {TIMELINE.map(({ year, label, detail }) => (
                   <li key={year} className="py-5">
-                    <div className="mb-0.5 text-[11px] font-semibold text-[#D4825E]">{year}</div>
+                    <div className="mb-0.5 text-xs font-semibold text-[#DC9674]">{year}</div>
                     <div className="mb-1 text-[14px] font-semibold text-white">{label}</div>
-                    <div className="text-[13px] leading-relaxed text-[#9F9A91]">{detail}</div>
+                    <div className="text-sm leading-relaxed text-[#9F9A91]">{detail}</div>
                   </li>
                 ))}
               </ol>
@@ -126,7 +126,7 @@ export default function AboutPage() {
           <ul className="flex flex-wrap gap-x-8 gap-y-3">
             {EXPLORE.map(({ label, href }) => (
               <li key={label}>
-                <Link href={href} className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#E4DDD4] hover:border-[#D4825E] hover:text-white">
+                <Link href={href} className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#E4DDD4] hover:border-[#DC9674] hover:text-white">
                   {label}
                 </Link>
               </li>
@@ -148,7 +148,7 @@ export default function AboutPage() {
             </div>
             <a
               href={`mailto:${LEGAL.contactEmail}`}
-              className="flex-shrink-0 rounded bg-[#D4825E] px-7 py-3 text-[14px] font-semibold text-black hover:bg-[#E8A98C]"
+              className="flex-shrink-0 rounded bg-[#DC9674] px-7 py-3 text-[14px] font-semibold text-black hover:bg-[#E8A98C]"
             >
               {LEGAL.contactEmail}
             </a>

@@ -45,7 +45,7 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
       style={{
         marginTop: 24,
         padding: '18px 20px',
-        background: '#262421',
+        background: '#282622',
         border: '1px solid #3B3833',
         borderRadius: 4,
         display: 'flex',
@@ -76,7 +76,7 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
       <div>
         <label style={{ fontSize: 11, color: '#8D877C', display: 'block', marginBottom: 6 }}>
           Input tensor shape{' '}
-          <span style={{ color: '#787269' }}>(spatial dims, batch=1 added automatically)</span>
+          <span style={{ color: '#BDB7AE' }}>(spatial dims, batch=1 added automatically)</span>
         </label>
         <input
           value={raw}
@@ -115,7 +115,7 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
               onClick={() => { setRaw(p.shape); setErr(''); }}
               style={{
                 fontSize: 11,
-                color: raw === p.shape ? '#D4825E' : '#8D877C',
+                color: raw === p.shape ? '#DC9674' : '#8D877C',
                 background: raw === p.shape ? 'rgba(212,130,94,0.08)' : 'transparent',
                 border: `1px solid ${raw === p.shape ? 'rgba(212,130,94,0.3)' : '#3B3833'}`,
                 borderRadius: 2,
@@ -131,7 +131,7 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
       </div>
 
       {/* Slowness warning */}
-      <p style={{ fontSize: 11, color: '#787269', lineHeight: 1.5 }}>
+      <p style={{ fontSize: 11, color: '#BDB7AE', lineHeight: 1.5 }}>
         <span style={{ color: '#D2A64A' }}>Note:</span> PyTorch parsing runs in an isolated sandbox.
         The first run may take 2–4 min if torch is not pre-installed in the template.
         Subsequent runs are faster.
@@ -145,8 +145,8 @@ export default function InputShapeForm({ filename, onSubmit, onCancel, disabled 
           style={{
             flex: 1,
             padding: '8px 0',
-            background: disabled ? '#2D2B28' : '#D4825E',
-            color: disabled ? '#787269' : '#F3F0EC',
+            background: disabled ? '#2D2B28' : '#DC9674',
+            color: disabled ? '#BDB7AE' : '#F3F0EC',
             border: 'none',
             borderRadius: 3,
             fontSize: 13,

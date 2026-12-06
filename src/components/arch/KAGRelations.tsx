@@ -35,8 +35,8 @@ export default function KAGRelations({ slug }: { slug: string }) {
 
   if (loading) {
     return (
-      <div className="bg-[#262421] border border-[#2D2B28] rounded-xl p-4 mb-4">
-        <h3 className="text-[10px] uppercase font-bold text-[#D4825E] tracking-widest mb-3">
+      <div className="bg-[#282622] border border-[#2D2B28] rounded-xl p-4 mb-4">
+        <h3 className="text-[10px] uppercase font-bold text-[#DC9674] tracking-widest mb-3">
           Architecture Constraints
         </h3>
         <div className="space-y-3">
@@ -53,8 +53,8 @@ export default function KAGRelations({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="bg-[#262421] border border-[#2D2B28] rounded-xl p-4 mb-4">
-      <h3 className="text-[10px] uppercase font-bold text-[#D4825E] tracking-widest mb-3">
+    <div className="bg-[#282622] border border-[#2D2B28] rounded-xl p-4 mb-4">
+      <h3 className="text-[10px] uppercase font-bold text-[#DC9674] tracking-widest mb-3">
         Architecture Constraints
       </h3>
       <div className="space-y-3">
@@ -67,11 +67,11 @@ export default function KAGRelations({ slug }: { slug: string }) {
                   className="w-1.5 h-1.5 rounded-full shrink-0"
                   style={{ backgroundColor: isCompatible ? '#7DB37D' : '#CF6F66' }}
                 ></span>
-                <span className="text-[12px] text-[#B3AEA8]">
+                <span className="text-[12px] text-[#BDB7AE]">
                   {c.from} &rarr; {c.to}
                 </span>
               </div>
-              <span className="text-[11px] text-[#787269] ml-3.5 mt-0.5">
+              <span className="text-[11px] text-[#BDB7AE] ml-3.5 mt-0.5">
                 {c.reason}
               </span>
             </div>

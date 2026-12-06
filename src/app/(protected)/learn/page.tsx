@@ -18,7 +18,7 @@ export default function LearnPage() {
       <div className="max-w-6xl mx-auto">
         <Reveal className="mb-8">
           <h1 className="text-[26px] font-bold text-white mb-2">Curriculum</h1>
-          <p className="text-[13px] text-[#B3AEA8]">
+          <p className="text-sm text-[#BDB7AE]">
             A structured path from basics to advanced research.
           </p>
         </Reveal>
@@ -35,15 +35,15 @@ export default function LearnPage() {
               <div key={domain.slug} className="relative h-full">
                 <Link 
                   href={`/learn/${domain.slug}`}
-                  className="bg-[#262421] border border-[#383530] rounded-xl p-5 hover:border-[#D4825E]/40 transition-colors flex flex-col h-full block"
+                  className="bg-[#282622] border border-[#45413A] rounded-xl p-5 hover:border-[#DC9674]/40 transition-colors flex flex-col h-full block"
                 >
-                  <div className="text-[11px] font-semibold text-[#D4825E] mb-2 uppercase tracking-wider">
+                  <div className="text-xs font-semibold text-[#DC9674] mb-2 uppercase tracking-wider">
                     Domain {domain.number}
                   </div>
                   <h2 className="text-[18px] font-bold text-white mb-4 leading-tight">{domain.name}</h2>
                   <div className="mt-auto">
                     <div className="flex justify-between items-end mb-2">
-                      <span className="text-[12px] font-medium text-[#B3AEA8]">{topicCount} Topics</span>
+                      <span className="text-[12px] font-medium text-[#BDB7AE]">{topicCount} Topics</span>
                     </div>
                     
                     {/* 4-segment level bar */}
@@ -53,13 +53,13 @@ export default function LearnPage() {
                           <MotionDiv className="h-full bg-[#7DB37D] rounded-l-sm" initial={{ width: 0 }} whileInView={{ width: `${(beginnerCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0 * 0.08 }} title={`Beginner: ${beginnerCount}`} />
                           <MotionDiv className="h-full bg-[#D2A64A]" initial={{ width: 0 }} whileInView={{ width: `${(intermediateCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 1 * 0.08 }} title={`Intermediate: ${intermediateCount}`} />
                           <MotionDiv className="h-full bg-[#CF6F66]" initial={{ width: 0 }} whileInView={{ width: `${(advancedCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 2 * 0.08 }} title={`Advanced: ${advancedCount}`} />
-                          <MotionDiv className="h-full bg-[#D4825E] rounded-r-sm" initial={{ width: 0 }} whileInView={{ width: `${(expertCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 3 * 0.08 }} title={`Expert: ${expertCount}`} />
+                          <MotionDiv className="h-full bg-[#DC9674] rounded-r-sm" initial={{ width: 0 }} whileInView={{ width: `${(expertCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 3 * 0.08 }} title={`Expert: ${expertCount}`} />
                         </>
                       ) : (
-                        <div className="h-full w-full bg-[#383530] rounded-sm" />
+                        <div className="h-full w-full bg-[#45413A] rounded-sm" />
                       )}
                     </div>
-                    <div className="flex justify-between text-[10px] text-[#787269] mt-1">
+                    <div className="flex justify-between text-xs text-[#BDB7AE] mt-1">
                       <span>Beg</span>
                       <span>Int</span>
                       <span>Adv</span>
@@ -73,7 +73,7 @@ export default function LearnPage() {
         </StaggerList>
 
         {CURRICULUM.length === 0 && (
-          <div className="py-20 text-center text-[#787269] border border-[#383530] border-dashed rounded-xl">
+          <div className="py-20 text-center text-[#BDB7AE] border border-[#45413A] border-dashed rounded-xl">
             No results found.
           </div>
         )}

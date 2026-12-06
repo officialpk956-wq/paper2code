@@ -35,14 +35,14 @@ export function VerifyEmail() {
     return () => { active = false; };
   }, [token]);
   return <div className="flex min-h-screen items-center justify-center bg-[#24221F] px-4">
-    <div className="w-full max-w-[420px] rounded-2xl border border-[#383530] bg-[#262421] p-8 text-center">
+    <div className="w-full max-w-[420px] rounded-2xl border border-[#45413A] bg-[#282622] p-8 text-center">
       <h1 className="text-xl font-bold text-white">{headings[state]}</h1>
-      {state === 'pending' ? <p role="status" className="mt-3 text-[#B3AEA8]">Verifying your email…</p> :
-        <p className="mt-3 text-sm text-[#B3AEA8]">{state === 'success' ? 'Your email address is confirmed.' :
+      {state === 'pending' ? <p role="status" className="mt-3 text-[#BDB7AE]">Verifying your email…</p> :
+        <p className="mt-3 text-sm text-[#BDB7AE]">{state === 'success' ? 'Your email address is confirmed.' :
           state === 'used' ? 'This link has already been redeemed. Sign in to your account.' :
           state === 'error' ? 'We could not confirm verification. Check your connection and try reopening the link.' :
           'Open a complete, current verification link from your email, or request a new one.'}</p>}
-      <Link href="/" className="mt-6 inline-block rounded-lg bg-[#D4825E] px-6 py-2.5 text-sm font-semibold text-black">Go to paper2code</Link>
+      <Link href="/" className="mt-6 inline-block rounded-lg bg-[#DC9674] px-6 py-2.5 text-sm font-semibold text-black">Go to paper2code</Link>
     </div>
   </div>;
 }

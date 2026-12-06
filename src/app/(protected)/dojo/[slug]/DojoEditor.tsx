@@ -67,7 +67,7 @@ function CaseResults({ cases, numPassed, total }: { cases: CaseResult[]; numPass
           const expandable = isSample && (c.got !== undefined || c.expected !== undefined);
           const isOpen = open === i;
           return (
-            <div key={i} style={{ background: '#262421', border: '1px solid #2D2B28', borderRadius: 3, overflow: 'hidden' }}>
+            <div key={i} style={{ background: '#282622', border: '1px solid #2D2B28', borderRadius: 3, overflow: 'hidden' }}>
               <button
                 onClick={() => expandable && setOpen(isOpen ? null : i)}
                 style={{
@@ -86,7 +86,7 @@ function CaseResults({ cases, numPassed, total }: { cases: CaseResult[]; numPass
                   {c.passed ? 'Passed' : 'Failed'}{c.time_ms != null ? ` · ${c.time_ms}ms` : ''}
                 </span>
                 {expandable && (
-                  <Icon name="chevron-down" size={13} style={{ color: '#787269', flexShrink: 0, transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }} />
+                  <Icon name="chevron-down" size={13} style={{ color: '#BDB7AE', flexShrink: 0, transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }} />
                 )}
               </button>
               {!c.passed && c.feedback && (
@@ -96,12 +96,12 @@ function CaseResults({ cases, numPassed, total }: { cases: CaseResult[]; numPass
               )}
               {isOpen && expandable && (
                 <div style={{ padding: '0 10px 10px 32px', fontSize: 11.5, fontFamily: 'JetBrains Mono, monospace', lineHeight: 1.7 }}>
-                  {c.explain && <div style={{ color: '#787269', marginBottom: 5 }}># {c.explain}</div>}
+                  {c.explain && <div style={{ color: '#BDB7AE', marginBottom: 5 }}># {c.explain}</div>}
                   {c.expected !== undefined && (
-                    <div><span style={{ color: '#D4825E' }}>expected&nbsp;</span><span style={{ color: '#B3AEA8' }}>{c.expected}</span></div>
+                    <div><span style={{ color: '#DC9674' }}>expected&nbsp;</span><span style={{ color: '#BDB7AE' }}>{c.expected}</span></div>
                   )}
                   {c.got !== undefined && (
-                    <div><span style={{ color: c.passed ? '#7DB37D' : '#CF6F66' }}>got&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style={{ color: '#B3AEA8' }}>{c.got}</span></div>
+                    <div><span style={{ color: c.passed ? '#7DB37D' : '#CF6F66' }}>got&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style={{ color: '#BDB7AE' }}>{c.got}</span></div>
                   )}
                 </div>
               )}
@@ -137,7 +137,7 @@ function Timer() {
   }, []);
   const m = String(Math.floor(secs / 60)).padStart(2, '0');
   const s = String(secs % 60).padStart(2, '0');
-  return <span className="font-mono text-[13px] text-white tabular-nums">{m}:{s}</span>;
+  return <span className="font-mono text-sm text-white tabular-nums">{m}:{s}</span>;
 }
 
 /* ── Difficulty badge ───────────────────────────────────── */
@@ -147,7 +147,7 @@ function DiffBadge({ d }: { d: string }) {
     d === 'Medium' ? 'bg-[#D2A64A]/12 text-[#D2A64A]' :
                      'bg-[#CF6F66]/12 text-[#CF6F66]';
   return (
-    <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-md ${cls}`}>{d}</span>
+    <span className={`text-xs font-semibold px-2 py-0.5 rounded-md ${cls}`}>{d}</span>
   );
 }
 
@@ -297,8 +297,8 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
   if (!problem) {
     return (
       <div className="min-h-screen bg-[#211F1C] text-white flex flex-col items-center justify-center gap-4">
-        <p className="text-[#787269]">Problem not found.</p>
-        <Link href="/dojo" className="text-[#D4825E] hover:underline text-[13px]">← Back to Dojo</Link>
+        <p className="text-[#BDB7AE]">Problem not found.</p>
+        <Link href="/dojo" className="text-[#DC9674] hover:underline text-sm">← Back to Dojo</Link>
       </div>
     );
   }
@@ -306,27 +306,27 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
   /* ── Layout ───────────────────────────────────────────── */
   return (
     <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)', background: '#211F1C', color: '#F3F0EC' }}>
-      <p className="shrink-0 px-4 py-2 text-xs text-[#B3AEA8]">Saved only in this browser: code drafts and notes. They are not synced to your account; clearing browser data removes them, and others using this browser can see them.</p>
+      <details className="shrink-0 px-4 py-2 text-xs text-subtle"><summary className="cursor-pointer">Drafts saved in this browser</summary><p className="mt-1">Code drafts and notes are not synced to your account; clearing browser data removes them, and others using this browser can see them.</p></details>
       {/* TOP BAR */}
       <div style={{
-        height: 44, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0 16px', borderBottom: '1px solid #2D2B28', flexShrink: 0,
+        minHeight: 44, display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between',
+        padding: '6px 16px', borderBottom: '1px solid #2D2B28', flexShrink: 0,
       }}>
         <div className="flex items-center gap-2">
-          <Link href="/dojo" style={{ color: '#787269', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12 }}>
+          <Link href="/dojo" style={{ color: '#BDB7AE', display: 'flex', alignItems: 'center', gap: 4, fontSize: 12 }}>
             <Icon name="arrow-left" size={14} /> Problem List
           </Link>
-          <span style={{ color: '#383530', fontSize: 12 }}>|</span>
+          <span style={{ color: '#45413A', fontSize: 12 }}>|</span>
           <div className="flex items-center gap-1">
             {prevProblem ? (
-              <Link href={`/dojo/${prevProblem.slug}`} style={{ color: '#787269', padding: '2px 6px' }}>
+              <Link href={`/dojo/${prevProblem.slug}`} aria-label="Previous problem" className="inline-flex min-h-10 min-w-10 items-center justify-center" style={{ color: '#BDB7AE', padding: '2px 6px' }}>
                 <Icon name="chevron-left" size={14} />
               </Link>
             ) : (
               <span style={{ color: '#3B3833', padding: '2px 6px' }}><Icon name="chevron-left" size={14} /></span>
             )}
             {nextProblem ? (
-              <Link href={`/dojo/${nextProblem.slug}`} style={{ color: '#787269', padding: '2px 6px' }}>
+              <Link href={`/dojo/${nextProblem.slug}`} aria-label="Next problem" className="inline-flex min-h-10 min-w-10 items-center justify-center" style={{ color: '#BDB7AE', padding: '2px 6px' }}>
                 <Icon name="chevron-right" size={14} />
               </Link>
             ) : (
@@ -341,8 +341,8 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
             disabled={runState === 'running'}
             style={{
               display: 'flex', alignItems: 'center', gap: 5,
-              background: '#2D2B28', border: '1px solid #383530',
-              borderRadius: 3, padding: '5px 12px', fontSize: 12, color: '#E4DDD4', cursor: 'pointer',
+              background: '#2D2B28', border: '1px solid #45413A',
+              borderRadius: 7, padding: '8px 12px', fontSize: 14, minHeight: 40, color: '#E4DDD4', cursor: 'pointer',
             }}
           >
             {runState === 'running' && lastAction === 'run' ? <LoadingDots /> : <><Icon name="play" size={13} /> Run</>}
@@ -352,8 +352,8 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
             disabled={runState === 'running'}
             style={{
               display: 'flex', alignItems: 'center', gap: 5,
-              background: '#D4825E', border: 'none',
-              borderRadius: 3, padding: '5px 12px', fontSize: 12, fontWeight: 600, color: '#000000', cursor: 'pointer',
+              background: '#DC9674', border: 'none',
+              borderRadius: 7, padding: '8px 12px', fontSize: 14, minHeight: 40, fontWeight: 600, color: '#000000', cursor: 'pointer',
             }}
           >
             {runState === 'running' && lastAction === 'submit' ? <LoadingDots /> : <>Submit</>}
@@ -372,11 +372,11 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
         ).map(tab => (
           <button
             key={tab.id}
-            onClick={() => setMobileTab(tab.id)}
-            className="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            onClick={() => setMobileTab(tab.id)} aria-pressed={mobileTab === tab.id}
+            className="flex-1 min-h-11 py-2.5 text-sm font-semibold transition-colors cursor-pointer"
             style={{
-              color: mobileTab === tab.id ? '#D4825E' : '#787269',
-              borderBottom: mobileTab === tab.id ? '2px solid #D4825E' : '2px solid transparent',
+              color: mobileTab === tab.id ? '#DC9674' : '#BDB7AE',
+              borderBottom: mobileTab === tab.id ? '2px solid #DC9674' : '2px solid transparent',
               background: 'none',
             }}
           >
@@ -405,13 +405,13 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                 style={{
                   padding: '0 12px 10px',
                   fontSize: 13,
-                  color: leftTab === t ? '#D4825E' : '#787269',
-                  borderBottom: leftTab === t ? '2px solid #D4825E' : '2px solid transparent',
+                  color: leftTab === t ? '#DC9674' : '#BDB7AE',
+                  borderBottom: leftTab === t ? '2px solid #DC9674' : '2px solid transparent',
                   background: 'none',
                   cursor: 'pointer',
                 }}
-                onMouseEnter={e => { if (leftTab !== t) e.currentTarget.style.color = '#B3AEA8'; }}
-                onMouseLeave={e => { if (leftTab !== t) e.currentTarget.style.color = '#787269'; }}
+                onMouseEnter={e => { if (leftTab !== t) e.currentTarget.style.color = '#BDB7AE'; }}
+                onMouseLeave={e => { if (leftTab !== t) e.currentTarget.style.color = '#BDB7AE'; }}
               >
                 {t}
               </button>
@@ -421,7 +421,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
               style={{
                 padding: '0 12px 10px',
                 fontSize: 13,
-                color: '#787269',
+                color: '#BDB7AE',
                 borderBottom: '2px solid transparent',
                 background: 'none',
                 cursor: 'default',
@@ -436,19 +436,19 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
           </div>
 
           {/* tab content */}
-          <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: 'thin', scrollbarColor: '#383530 transparent' }}>
+          <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: 'thin', scrollbarColor: '#45413A transparent' }}>
 
             {/* DESCRIPTION */}
             {leftTab === 'description' && (
               <div className="p-6">
-                <h1 style={{ fontSize: 19, fontWeight: 700, color: '#F2EEEA' }}>{problem.title}</h1>
+                <h1 style={{ fontSize: 19, fontWeight: 700, color: '#F0EDE6' }}>{problem.title}</h1>
 
                 <div className="flex flex-wrap gap-2 mt-3">
                   {problem.topics.map(t => (
                     <span
                       key={t}
                       style={{
-                        background: '#2D2B28', color: '#D4825E',
+                        background: '#2D2B28', color: '#DC9674',
                         fontSize: 11, padding: '4px 8px', borderRadius: 3,
                       }}
                     >{t}</span>
@@ -458,18 +458,18 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                 <hr style={{ borderColor: '#2D2B28', margin: '16px 0' }} />
 
                 {children ? (
-                  <div className="mdx-content text-[13px] leading-[1.85] text-[#B3AEA8]">
+                  <div className="mdx-content text-sm leading-[1.85] text-[#BDB7AE]">
                     {children}
                   </div>
                 ) : (
-                  <p style={{ fontSize: 13, color: '#B3AEA8', lineHeight: 1.85, whiteSpace: 'pre-line' }}>
+                  <p style={{ fontSize: 15, color: '#BDB7AE', lineHeight: 1.75, whiteSpace: 'pre-line' }}>
                     {problem.description}
                   </p>
                 )}
 
                 {problem.examples.map((ex, i) => (
                   <div key={i} className="mt-5">
-                    <p style={{ fontSize: 11, fontWeight: 600, color: '#787269', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>
+                    <p style={{ fontSize: 11, fontWeight: 600, color: '#BDB7AE', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>
                       Example {i + 1}
                     </p>
                     <div
@@ -478,14 +478,14 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                     >
                       <div>
                         <span style={{ color: '#7DB37D' }}>Input: </span>
-                        <span style={{ color: '#F2EEEA' }}>{ex.input}</span>
+                        <span style={{ color: '#F0EDE6' }}>{ex.input}</span>
                       </div>
                       <div>
-                        <span style={{ color: '#D4825E' }}>Output: </span>
-                        <span style={{ color: '#F2EEEA' }}>{ex.output}</span>
+                        <span style={{ color: '#DC9674' }}>Output: </span>
+                        <span style={{ color: '#F0EDE6' }}>{ex.output}</span>
                       </div>
                       {ex.explanation && (
-                        <div style={{ color: '#787269', marginTop: 4 }}># {ex.explanation}</div>
+                        <div style={{ color: '#BDB7AE', marginTop: 4 }}># {ex.explanation}</div>
                       )}
                     </div>
                   </div>
@@ -495,16 +495,16 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                 <div
                   style={{
                     marginTop: 20, background: '#211F1C',
-                    border: '1px solid #383530', borderRadius: 4, padding: 16,
+                    border: '1px solid #45413A', borderRadius: 4, padding: 16,
                   }}
                 >
-                  <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: '#D4825E', textTransform: 'uppercase', marginBottom: 12 }}>
+                  <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', color: '#DC9674', textTransform: 'uppercase', marginBottom: 12 }}>
                     Constraints
                   </p>
                   <ul className="space-y-2">
                     {problem.constraints.map((c, i) => (
-                      <li key={i} className="flex items-start gap-2" style={{ fontSize: 12, color: '#B3AEA8' }}>
-                        <span style={{ color: '#787269', marginTop: 2 }}>•</span>
+                      <li key={i} className="flex items-start gap-2" style={{ fontSize: 12, color: '#BDB7AE' }}>
+                        <span style={{ color: '#BDB7AE', marginTop: 2 }}>•</span>
                         {c}
                       </li>
                     ))}
@@ -515,15 +515,15 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                 {problem.hints.length > 0 && (
                   <div
                     style={{
-                      marginTop: 16, border: '1px solid #383530',
+                      marginTop: 16, border: '1px solid #45413A',
                       borderRadius: 4, padding: 16,
                     }}
                   >
-                    <p style={{ fontSize: 10, fontWeight: 600, color: '#787269', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>
+                    <p style={{ fontSize: 10, fontWeight: 600, color: '#BDB7AE', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>
                       Hints
                     </p>
                     {problem.hints.map((h, i) => (
-                      <p key={i} style={{ fontSize: 12, color: '#B3AEA8', marginTop: 6 }}>{h}</p>
+                      <p key={i} style={{ fontSize: 12, color: '#BDB7AE', marginTop: 6 }}>{h}</p>
                     ))}
                   </div>
                 )}
@@ -544,43 +544,43 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                   const learnPath = r?.learn_path ?? s.learnPath;
                   const learnName = r?.learn_name ?? s.learnName;
                   return (archSlug || paperSlug || cited || learnPath) ? (
-                    <div style={{ marginTop: 20, border: '1px solid #383530', borderRadius: 4, padding: 16 }}>
-                      <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#D4825E', textTransform: 'uppercase', marginBottom: 12 }}>
+                    <div style={{ marginTop: 20, border: '1px solid #45413A', borderRadius: 4, padding: 16 }}>
+                      <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: '#DC9674', textTransform: 'uppercase', marginBottom: 12 }}>
                         Related
                       </p>
                       <div className="space-y-2">
                         {learnPath && (
                           <Link href={learnPath}
-                            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#B3AEA8', textDecoration: 'none' }}
+                            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#BDB7AE', textDecoration: 'none' }}
                             onMouseEnter={e => (e.currentTarget.style.color = '#F3F0EC')}
-                            onMouseLeave={e => (e.currentTarget.style.color = '#B3AEA8')}
+                            onMouseLeave={e => (e.currentTarget.style.color = '#BDB7AE')}
                           >
-                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#D4825E', flexShrink: 0 }} />
+                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#DC9674', flexShrink: 0 }} />
                             Learn: {learnName}
                           </Link>
                         )}
                         {archSlug && (
                           <Link href={`/architectures/${archSlug}`}
-                            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#B3AEA8', textDecoration: 'none' }}
+                            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#BDB7AE', textDecoration: 'none' }}
                             onMouseEnter={e => (e.currentTarget.style.color = '#F3F0EC')}
-                            onMouseLeave={e => (e.currentTarget.style.color = '#B3AEA8')}
+                            onMouseLeave={e => (e.currentTarget.style.color = '#BDB7AE')}
                           >
-                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#D4825E', flexShrink: 0 }} />
+                            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#DC9674', flexShrink: 0 }} />
                             Architecture: {archName}
                           </Link>
                         )}
                         {paperSlug && (
                           <Link href={paperSlug}
-                            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#B3AEA8', textDecoration: 'none' }}
+                            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#BDB7AE', textDecoration: 'none' }}
                             onMouseEnter={e => (e.currentTarget.style.color = '#F3F0EC')}
-                            onMouseLeave={e => (e.currentTarget.style.color = '#B3AEA8')}
+                            onMouseLeave={e => (e.currentTarget.style.color = '#BDB7AE')}
                           >
                             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#C1844E', flexShrink: 0 }} />
                             Paper: {paperTitle}
                           </Link>
                         )}
                         {cited && !paperSlug && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#B3AEA8' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#BDB7AE' }}>
                             <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#C1844E', flexShrink: 0 }} />
                             Source: {paperTitle}
                           </div>
@@ -593,7 +593,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                 <div style={{ marginTop: 16 }}>
                   <DiffBadge d={problem.difficulty} />
                   {problem.acceptance !== 'n/a' && (
-                    <span style={{ marginLeft: 8, fontSize: 11, color: '#787269' }}>
+                    <span style={{ marginLeft: 8, fontSize: 11, color: '#BDB7AE' }}>
                       {problem.acceptance} acceptance
                     </span>
                   )}
@@ -604,15 +604,15 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
             {/* SUBMISSIONS */}
             {leftTab === 'submissions' && (
               <div className="p-6">
-                <p style={{ fontSize: 12, fontWeight: 600, color: '#787269', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>
+                <p style={{ fontSize: 12, fontWeight: 600, color: '#BDB7AE', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>
                   Your Submissions
                 </p>
                 {submissions.length === 0 ? (
-                  <p style={{ fontSize: 13, color: '#787269' }}>No submissions yet.</p>
+                  <p style={{ fontSize: 13, color: '#BDB7AE' }}>No submissions yet.</p>
                 ) : (
                   <div className="space-y-2">
                     {submissions.map((s, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#262421', borderRadius: 3, padding: '8px 12px' }}>
+                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#282622', borderRadius: 3, padding: '8px 12px' }}>
                         {s.status === 'accepted' ? (
                           <Icon name="check" size={14} style={{ color: '#7DB37D', flexShrink: 0 }} />
                         ) : (
@@ -621,7 +621,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                         <span style={{ fontSize: 12, color: s.status === 'accepted' ? '#7DB37D' : '#CF6F66', fontWeight: 600, textTransform: 'capitalize', flexShrink: 0 }}>
                           {s.status.replace('_', ' ')}
                         </span>
-                        <span style={{ fontSize: 11, color: '#787269', marginLeft: 'auto' }}>{s.created_at}</span>
+                        <span style={{ fontSize: 11, color: '#BDB7AE', marginLeft: 'auto' }}>{s.created_at}</span>
                       </div>
                     ))}
                   </div>
@@ -632,7 +632,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
             {/* NOTES */}
             {leftTab === 'notes' && (
               <div className="p-6 h-full flex flex-col">
-                <p style={{ fontSize: 12, fontWeight: 600, color: '#787269', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>
+                <p style={{ fontSize: 12, fontWeight: 600, color: '#BDB7AE', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 12 }}>
                   Your Notes
                 </p>
                 <textarea
@@ -641,10 +641,10 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                   placeholder="Jot down your approach, edge cases, or key insights…"
                   style={{
                     flex: 1,
-                    background: '#262421', border: '1px solid #383530', borderRadius: 4,
+                    background: '#282622', border: '1px solid #45413A', borderRadius: 4,
                     color: '#E4DDD4', fontSize: 13, lineHeight: 1.7,
                     padding: 12, resize: 'none', outline: 'none', fontFamily: 'inherit',
-                    scrollbarWidth: 'thin', scrollbarColor: '#383530 transparent',
+                    scrollbarWidth: 'thin', scrollbarColor: '#45413A transparent',
                   }}
                 />
               </div>
@@ -661,18 +661,18 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
               padding: '0 12px', height: 36, borderBottom: '1px solid #2D2B28', flexShrink: 0,
             }}>
-              <span style={{ fontSize: 11, color: '#787269', fontFamily: 'monospace' }}>Python 3</span>
+              <span style={{ fontSize: 11, color: '#BDB7AE', fontFamily: 'monospace' }}>Python 3</span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => { if (problem) setCode(problem.starter_code); }}
-                  style={{ background: 'none', border: 'none', color: '#787269', cursor: 'pointer', padding: '2px 6px', fontSize: 11, display: 'flex', alignItems: 'center', gap: 4 }}
+                  style={{ background: 'none', border: 'none', color: '#BDB7AE', cursor: 'pointer', padding: '2px 6px', fontSize: 11, display: 'flex', alignItems: 'center', gap: 4 }}
                   title="Reset to starter"
                 >
                   <Icon name="rotate" size={12} /> Reset
                 </button>
                 <button
                   onClick={() => navigator.clipboard.writeText(code)}
-                  style={{ background: 'none', border: 'none', color: '#787269', cursor: 'pointer', padding: '2px 6px', fontSize: 11, display: 'flex', alignItems: 'center', gap: 4 }}
+                  style={{ background: 'none', border: 'none', color: '#BDB7AE', cursor: 'pointer', padding: '2px 6px', fontSize: 11, display: 'flex', alignItems: 'center', gap: 4 }}
                   title="Copy code"
                 >
                   <Icon name="copy" size={12} /> Copy
@@ -713,8 +713,8 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                 <button key={t} onClick={() => setConsoleTab(t)}
                   style={{
                     padding: '6px 12px 8px', fontSize: 12, background: 'none',
-                    color: consoleTab === t ? '#D4825E' : '#787269',
-                    borderBottom: consoleTab === t ? '2px solid #D4825E' : '2px solid transparent',
+                    color: consoleTab === t ? '#DC9674' : '#BDB7AE',
+                    borderBottom: consoleTab === t ? '2px solid #DC9674' : '2px solid transparent',
                     cursor: 'pointer', textTransform: 'capitalize',
                   }}>
                   {t === 'testcase' ? 'Test Case' : 'Result'}
@@ -722,7 +722,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
               ))}
             </div>
 
-            <div style={{ flex: 1, overflow: 'auto', padding: 12, scrollbarWidth: 'thin', scrollbarColor: '#383530 transparent' }}>
+            <div style={{ flex: 1, overflow: 'auto', padding: 12, scrollbarWidth: 'thin', scrollbarColor: '#45413A transparent' }}>
               <AnimatePresence mode="wait">
               {consoleTab === 'testcase' && (
                 <motion.div
@@ -732,12 +732,12 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                   exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.15 }}
                 >
-                  <p style={{ fontSize: 10, fontWeight: 600, color: '#787269', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>stdin</p>
+                  <p style={{ fontSize: 10, fontWeight: 600, color: '#BDB7AE', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>stdin</p>
                   <textarea
                     value={testInput}
                     onChange={e => setTestInput(e.target.value)}
                     style={{
-                      width: '100%', background: '#262421', border: '1px solid #383530',
+                      width: '100%', background: '#282622', border: '1px solid #45413A',
                       borderRadius: 3, color: '#E4DDD4', fontSize: 12,
                       fontFamily: 'JetBrains Mono, monospace', padding: 8, resize: 'none',
                       outline: 'none', height: 120, scrollbarWidth: 'thin',
@@ -755,10 +755,10 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                   transition={{ duration: 0.15 }}
                 >
                   {runState === 'idle' && (
-                    <p style={{ fontSize: 13, color: '#787269' }}>Run your code to see results here.</p>
+                    <p style={{ fontSize: 13, color: '#BDB7AE' }}>Run your code to see results here.</p>
                   )}
                   {runState === 'running' && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#D4825E' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#DC9674' }}>
                       <Spinner size={14} />
                       <span style={{ fontSize: 13 }}>Running…</span>
                     </div>
@@ -794,7 +794,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
                         <CaseResults cases={cases} numPassed={summary?.num_passed ?? 0} total={summary?.total ?? cases.length} />
                       ) : stdout ? (
                         <div>
-                          <p style={{ fontSize: 10, fontWeight: 600, color: '#787269', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>Output</p>
+                          <p style={{ fontSize: 10, fontWeight: 600, color: '#BDB7AE', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>Output</p>
                           <pre style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: runState === 'passed' ? '#7DB37D' : '#CF6F66', whiteSpace: 'pre-wrap' }}>{stdout}</pre>
                         </div>
                       ) : null}

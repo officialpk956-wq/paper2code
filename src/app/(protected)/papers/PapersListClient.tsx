@@ -53,8 +53,8 @@ const getDifficultyColor = (diff: string) => {
     case 'Beginner': return '#7DB37D';
     case 'Intermediate': return '#D2A64A';
     case 'Advanced': return '#CF6F66';
-    case 'Expert': return '#D4825E';
-    default: return '#787269';
+    case 'Expert': return '#DC9674';
+    default: return '#BDB7AE';
   }
 };
 
@@ -72,47 +72,47 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
 
   return (
     <motion.div 
-      className="border border-[#383530] rounded-xl bg-[#262421] mb-3 overflow-hidden"
+      className="border border-[#45413A] rounded-xl bg-[#282622] mb-3 overflow-hidden"
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
     >
       <div 
-        className="p-4 flex gap-4 cursor-pointer hover:bg-[#262421] transition-colors"
+        className="p-4 flex gap-2 sm:gap-4 cursor-pointer hover:bg-[#282622] transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
-        <div className="w-8 text-[#B3AEA8] font-mono text-[12px] font-medium pt-0.5">#{paper.rank}</div>
-        <div className="flex-1">
-          <div className="flex items-start justify-between">
+        <div className="hidden sm:block w-8 text-[#BDB7AE] font-mono text-[12px] font-medium pt-0.5">#{paper.rank}</div>
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-2">
             {href ? (
-              <Link href={href} className="text-[15px] font-bold text-white hover:text-[#D4825E] transition-colors" onClick={(e) => e.stopPropagation()}>
+              <Link href={href} className="text-[15px] font-bold text-white hover:text-[#DC9674] transition-colors" onClick={(e) => e.stopPropagation()}>
                 {paper.title}
               </Link>
             ) : (
               <div className="text-[15px] font-bold text-white">{paper.title}</div>
             )}
-            <div className="flex items-center gap-2 flex-shrink-0 ml-4">
+            <div className="flex flex-wrap items-center gap-2 sm:flex-shrink-0 sm:ml-4">
               {hasTrack && (
                 <Link
-                  href={`/papers/${paper.slug}`}
+                  href={`/papers/${paper.slug}#paper-questions`}
                   onClick={(e) => e.stopPropagation()}
-                  title="Rebuild this paper step by step: 3 concept checks + 2 graded code capstones"
-                  className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md font-medium bg-[#D4825E]/15 text-[#D4825E] hover:bg-[#D4825E]/25 transition-colors"
+                  title={paper.rank <= 20 ? "Five graded Python coding exercises" : "Practice paper-specific exercises"}
+                  className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-md font-medium bg-[#DC9674]/15 text-[#DC9674] hover:bg-[#DC9674]/25 transition-colors"
                 >
                   
                   Reconstruct
                 </Link>
               )}
-              {paper.year && <span className="text-[11px] text-[#787269]">{paper.year}</span>}
+              {paper.year && <span className="text-xs text-[#BDB7AE]">{paper.year}</span>}
               {paper.difficulty && (
-                <span className="text-[10px] px-2 py-0.5 rounded-md font-medium" style={{ backgroundColor: `${getDifficultyColor(paper.difficulty)}20`, color: getDifficultyColor(paper.difficulty) }}>
+                <span className="text-xs px-2 py-0.5 rounded-md font-medium" style={{ backgroundColor: `${getDifficultyColor(paper.difficulty)}20`, color: getDifficultyColor(paper.difficulty) }}>
                   {paper.difficulty}
                 </span>
               )}
-              {expanded ? <Icon name="chevron-down" size={14} className="text-[#B3AEA8]" /> : <Icon name="chevron-right" size={14} className="text-[#B3AEA8]" />}
+              <button type="button" aria-label={expanded ? "Collapse paper details" : "Expand paper details"} aria-expanded={expanded} onClick={e => { e.stopPropagation(); setExpanded(v => !v); }} className="p-2 text-[#BDB7AE]"><Icon name={expanded ? "chevron-down" : "chevron-right"} size={16} /></button>
             </div>
           </div>
-          {paper.authors && <div className="text-[12px] text-[#B3AEA8] mt-1">{paper.authors}</div>}
+          {paper.authors && <div className="text-[12px] text-[#BDB7AE] mt-1">{paper.authors}</div>}
           {paper.whyImportant && (
-            <div className="text-[12px] text-[#B3AEA8] mt-2 line-clamp-2 leading-relaxed">
+            <div className="text-[12px] text-[#BDB7AE] mt-2 line-clamp-2 leading-relaxed">
               {paper.whyImportant}
             </div>
           )}
@@ -120,25 +120,25 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
       </div>
       
       {expanded && (
-        <div className="border-t border-[#383530] bg-transparent p-4 text-[12px] space-y-3">
+        <div className="border-t border-[#45413A] bg-transparent p-4 text-[12px] space-y-3">
           {paper.conceptsIntroduced && (
             <div>
-              <span className="text-[#D4825E] font-medium">Concepts:</span> <span className="text-[#B3AEA8]">{paper.conceptsIntroduced}</span>
+              <span className="text-[#DC9674] font-medium">Concepts:</span> <span className="text-[#BDB7AE]">{paper.conceptsIntroduced}</span>
             </div>
           )}
           {paper.architecturesIntroduced && (
             <div>
-              <span className="text-[#D4825E] font-medium">Architectures:</span> <span className="text-[#B3AEA8]">{paper.architecturesIntroduced}</span>
+              <span className="text-[#DC9674] font-medium">Architectures:</span> <span className="text-[#BDB7AE]">{paper.architecturesIntroduced}</span>
             </div>
           )}
           {paper.industryImpact && (
             <div>
-              <span className="text-[#D4825E] font-medium">Industry Impact:</span> <span className="text-[#B3AEA8]">{paper.industryImpact}</span>
+              <span className="text-[#DC9674] font-medium">Industry Impact:</span> <span className="text-[#BDB7AE]">{paper.industryImpact}</span>
             </div>
           )}
           {paper.builtUponBy && (
             <div>
-              <span className="text-[#D4825E] font-medium">Built Upon By:</span> <span className="text-[#B3AEA8]">{paper.builtUponBy}</span>
+              <span className="text-[#DC9674] font-medium">Built Upon By:</span> <span className="text-[#BDB7AE]">{paper.builtUponBy}</span>
             </div>
           )}
           {(() => {
@@ -153,7 +153,7 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
                  if (a && !seen.has(a.slug)) {
                    seen.add(a.slug);
                    chips.push(
-                     <Link key={a.slug} href={`/architectures/${a.slug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2D2B28] border border-[#38523E] rounded-md text-[11px] text-[#D4825E] font-medium hover:bg-[#383530]">
+                     <Link key={a.slug} href={`/architectures/${a.slug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2D2B28] border border-[#38523E] rounded-md text-xs text-[#DC9674] font-medium hover:bg-[#45413A]">
                        Architecture: {a.name} →
                      </Link>
                    );
@@ -164,7 +164,7 @@ function PaperRow({ paper }: { paper: PaperEntry }) {
             const dojoSlug = dojoSlugFor(paper.conceptsIntroduced ?? '');
             if (dojoSlug) {
               chips.push(
-                <Link key="dojo" href={`/dojo/${dojoSlug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2D2B28] border border-[#38523E] rounded-md text-[11px] text-[#D4825E] font-medium hover:bg-[#383530]">
+                <Link key="dojo" href={`/dojo/${dojoSlug}`} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2D2B28] border border-[#38523E] rounded-md text-xs text-[#DC9674] font-medium hover:bg-[#45413A]">
                   Solve related problem →
                 </Link>
               );
@@ -188,6 +188,7 @@ function PapersContent() {
   // "My Workspace" (uploads) is opted into with ?tab=workspace.
   const initTab = searchParams.get('tab') === 'workspace' ? 'Workspace' : 'Library';
   const [activeTab, setActiveTab] = useState<'Library' | 'Workspace'>(initTab);
+  useEffect(() => { setActiveTab(initTab); }, [initTab]);
   const [search, setSearch] = useState('');
   const [uploading, setUploading] = useState(false);
   const [papers, setPapers] = useState<Paper[]>([]);
@@ -332,20 +333,20 @@ function PapersContent() {
     <div className="flex flex-col overflow-hidden bg-transparent text-white" style={{ height: 'calc(100vh - 56px)' }}>
       {/* HEADER */}
       <div className="min-h-[68px] bg-[#211F1C] border-b border-[#2D2B28] flex flex-wrap items-center px-4 py-3 sm:px-8 gap-3 flex-shrink-0">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <div className="text-[20px] font-bold text-white">Research Hub</div>
-          <div className="bg-[#262421] border border-[#383530] rounded-lg p-1">
+          <div className="bg-[#282622] border border-[#45413A] rounded-lg p-1">
             <div className="relative grid grid-cols-2">
-              <SlidingPill index={activeTab === 'Library' ? 0 : 1} count={2} className="rounded-md bg-[#D4825E]" />
+              <SlidingPill index={activeTab === 'Library' ? 0 : 1} count={2} className="rounded-md bg-[#DC9674]" />
               <button
                 onClick={() => setActiveTab('Library')}
-                className={`relative z-10 px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Library' ? 'text-black' : 'text-[#B3AEA8] hover:text-white'}`}
+                className={`relative z-10 px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Library' ? 'text-black' : 'text-[#BDB7AE] hover:text-white'}`}
               >
                 Golden Library
               </button>
               <button
                 onClick={() => setActiveTab('Workspace')}
-                className={`relative z-10 px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Workspace' ? 'text-black' : 'text-[#B3AEA8] hover:text-white'}`}
+                className={`relative z-10 px-4 py-1.5 text-[12px] font-medium rounded-md transition-colors ${activeTab === 'Workspace' ? 'text-black' : 'text-[#BDB7AE] hover:text-white'}`}
               >
                 My Workspace
               </button>
@@ -353,12 +354,12 @@ function PapersContent() {
           </div>
         </div>
         <div className="flex-1" />
-        <div aria-label="Paper tools" className="flex gap-3 text-xs text-[#B3AEA8]">
+        <div aria-label="Paper tools" className="flex gap-3 text-xs text-[#BDB7AE]">
           <Link href="/extract-code" className="hover:text-white">Extract code</Link>
           <Link href="/model-viz" className="hover:text-white">Visualize a model</Link>
         </div>
         <input type="search" aria-label="Search papers" placeholder="Search papers..." value={search} onChange={e => setSearch(e.target.value)}
-          className="w-[240px] bg-[#262421] border border-[#383530] rounded-lg px-3 py-2 text-[13px] text-white placeholder:text-[#787269] focus:outline-none focus:border-[#D4825E]/40" />
+          className="w-full sm:w-[240px] bg-[#282622] border border-[#45413A] rounded-lg px-3 py-2 text-sm text-white placeholder:text-[#BDB7AE] focus:outline-none focus:border-[#DC9674]/40" />
       </div>
 
       {error && !uploadFailure && activeTab === 'Workspace' && (
@@ -370,13 +371,13 @@ function PapersContent() {
       {/* BODY */}
       <div className="flex flex-1 overflow-hidden">
         {activeTab === 'Library' ? (
-          <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full">
-            {groupedPapers.length === 0 && <p role="status" className="py-12 text-center text-[#B3AEA8]">No papers match “{search}”. Try another title, author or topic.</p>}
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 max-w-4xl mx-auto w-full">
+            {groupedPapers.length === 0 && <p role="status" className="py-12 text-center text-[#BDB7AE]">No papers match “{search}”. Try another title, author or topic.</p>}
             {groupedPapers.map(([sectionName, sectionPapers]) => (
               <div key={sectionName} className="mb-10">
-                <div className="flex items-baseline justify-between border-b border-[#383530] pb-2 mb-4">
-                  <h2 className="text-[18px] font-bold text-[#D4825E]">{sectionName}</h2>
-                  <span className="text-[12px] font-medium text-[#787269]">{sectionPapers.length} papers</span>
+                <div className="flex items-baseline justify-between border-b border-[#45413A] pb-2 mb-4">
+                  <h2 className="text-[18px] font-bold text-[#DC9674]">{sectionName}</h2>
+                  <span className="text-[12px] font-medium text-[#BDB7AE]">{sectionPapers.length} papers</span>
                 </div>
                 <div>
                   {sectionPapers.map(p => (
@@ -387,42 +388,42 @@ function PapersContent() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-1 gap-8 p-8 overflow-hidden w-full">
+          <div className="flex flex-1 flex-col lg:flex-row gap-6 p-4 sm:p-6 overflow-auto w-full">
             {/* UPLOAD */}
-            <div className="w-[400px] flex-shrink-0">
+            <div className="w-full lg:w-[340px] flex-shrink-0">
               <input type="file" accept=".pdf" ref={fileInputRef} className="hidden" onChange={handleFileChange} />
               
               <div onClick={handleUploadClick} role="button" tabIndex={0}
                 onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') handleUploadClick(); }}
                 aria-disabled={!termsAccepted || uploading}
-                className="border-2 border-dashed border-[#D4825E]/35 rounded-2xl bg-[#211F1C] min-h-[220px] flex flex-col items-center justify-center gap-4 p-8 cursor-pointer hover:border-[#D4825E]/30 hover:bg-[#D4825E]/3 transition-all">
-                <Icon name="upload" className="text-[#D4825E]" size={28} />
+                className="border-2 border-dashed border-[#DC9674]/35 rounded-2xl bg-[#211F1C] min-h-[220px] flex flex-col items-center justify-center gap-4 p-8 cursor-pointer hover:border-[#DC9674]/30 hover:bg-[#DC9674]/3 transition-all">
+                <Icon name="upload" className="text-[#DC9674]" size={28} />
                 <div className="text-[15px] font-semibold text-white">Drop your PDF here</div>
-                <div className="text-[12px] text-[#787269] -mt-2">or click to browse (arXiv PDFs supported)</div>
-                <button type="button" disabled={!termsAccepted || uploading} className="bg-[#D4825E] disabled:opacity-40 disabled:cursor-not-allowed text-black rounded-lg px-5 py-2.5 text-[13px] font-semibold mt-2 hover:bg-[#E8A98C]">
+                <div className="text-[12px] text-[#BDB7AE] -mt-2">or click to browse (arXiv PDFs supported)</div>
+                <button type="button" disabled={!termsAccepted || uploading} className="bg-[#DC9674] disabled:opacity-40 disabled:cursor-not-allowed text-black rounded-lg px-5 py-2.5 text-sm font-semibold mt-2 hover:bg-[#E8A98C]">
                   Browse Files
                 </button>
-                <div className="text-[11px] text-[#787269] mt-1">PDF files up to 20 MB</div>
+                <div className="text-xs text-[#BDB7AE] mt-1">PDF files up to 20 MB</div>
               </div>
 
-              <label className="flex items-start gap-2 mt-4 text-xs text-[#B3AEA8] cursor-pointer">
+              <label className="flex items-start gap-2 mt-4 text-xs text-[#BDB7AE] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={termsAccepted}
                   onChange={(event) => { setTermsAccepted(event.target.checked); if (event.target.checked) setError(''); }}
-                  className="mt-0.5 accent-[#D4825E]"
+                  className="mt-0.5 accent-[#DC9674]"
                 />
-                <span>I accept the <Link href="/terms" className="text-[#D4825E] hover:underline">Terms of Service</Link>.</span>
+                <span>I accept the <Link href="/terms" className="text-[#DC9674] hover:underline">Terms of Service</Link>.</span>
               </label>
 
               {!uploading && uploadFailure && (
                 <div role="alert" className="mt-4 rounded-xl border border-[#CF6F66]/30 bg-[#CF6F66]/10 p-4 text-sm">
                   <h3 className="font-semibold text-[#CF6F66]">{uploadFailure.title}</h3>
-                  <p className="mt-2 text-[#B3AEA8]">{uploadFailure.advice}</p>
+                  <p className="mt-2 text-[#BDB7AE]">{uploadFailure.advice}</p>
                   <details className="mt-3 text-xs text-[#8D877C]"><summary>Technical details</summary><p className="mt-2 break-words">{error}</p></details>
                   <div className="mt-4 flex flex-wrap gap-3">
-                    {retryFile && <button type="button" onClick={() => startUpload(retryFile)} className="rounded-lg border border-[#D4825E]/40 px-3 py-2 text-[#D4825E]">Retry upload</button>}
-                    <button type="button" onClick={handleUploadClick} className="rounded-lg border border-[#383530] px-3 py-2 text-white">Choose another PDF</button>
+                    {retryFile && <button type="button" onClick={() => startUpload(retryFile)} className="rounded-lg border border-[#DC9674]/40 px-3 py-2 text-[#DC9674]">Retry upload</button>}
+                    <button type="button" onClick={handleUploadClick} className="rounded-lg border border-[#45413A] px-3 py-2 text-white">Choose another PDF</button>
                   </div>
                 </div>
               )}
@@ -435,45 +436,46 @@ function PapersContent() {
               </div>
               
               {loading ? (
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {[1, 2, 3].map(i => (
-                    <div key={i} className="bg-[#262421] border border-[#383530] rounded-xl p-4 h-[140px] animate-pulse">
-                      <div className="h-1 bg-[#383530] rounded-full mb-3 w-1/4" />
-                      <div className="h-4 bg-[#383530] rounded mb-2" />
-                      <div className="h-4 bg-[#383530] rounded mb-4 w-3/4" />
-                      <div className="h-3 bg-[#383530] rounded w-1/2" />
+                    <div key={i} className="bg-[#282622] border border-[#45413A] rounded-xl p-4 h-[140px] animate-pulse">
+                      <div className="h-1 bg-[#45413A] rounded-full mb-3 w-1/4" />
+                      <div className="h-4 bg-[#45413A] rounded mb-2" />
+                      <div className="h-4 bg-[#45413A] rounded mb-4 w-3/4" />
+                      <div className="h-3 bg-[#45413A] rounded w-1/2" />
                     </div>
                   ))}
                 </div>
               ) : visiblePapers.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-[#383530] rounded-xl bg-[#262421]">
-                  <div className="text-[#787269] text-sm mb-2">{query ? `No papers match “${search}”.` : 'No papers yet'}</div>
-                  {!isUserLoggedIn && (
-                    <button className="text-[#D4825E] hover:underline text-sm font-semibold" onClick={() => (window as Window & typeof globalThis & { showAuthModal?: () => void }).showAuthModal?.()}>
+                <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-[#45413A] rounded-xl bg-[#282622]">
+                  <div className="text-[#BDB7AE] text-sm mb-2">{error ? 'Unable to load your papers' : query ? `No papers match “${search}”.` : 'No papers yet'}</div>
+                  {error && <button type="button" onClick={fetchPapers} className="p2c-button p2c-button-secondary">Try again</button>}
+                  {!error && !isUserLoggedIn && (
+                    <button className="text-[#DC9674] hover:underline text-sm font-semibold" onClick={() => (window as Window & typeof globalThis & { showAuthModal?: () => void }).showAuthModal?.()}>
                       Sign up to upload your first paper
                     </button>
                   )}
                 </div>
               ) : (
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {visiblePapers.map(p => (
                     <Link key={p.id} href={`/papers/${p.id}`}
-                      className="bg-[#262421] border border-[#383530] rounded-xl p-4 cursor-pointer hover:border-[#D4825E]/30 transition-colors flex flex-col h-full">
-                      <div className="h-1 rounded-full mb-3" style={{ backgroundColor: p.color || '#D4825E' }} />
+                      className="bg-[#282622] border border-[#45413A] rounded-xl p-4 cursor-pointer hover:border-[#DC9674]/30 transition-colors flex flex-col h-full">
+                      <div className="h-1 rounded-full mb-3" style={{ backgroundColor: p.color || '#DC9674' }} />
                       <div className="text-[12px] font-semibold text-white leading-snug line-clamp-2">{p.title}</div>
-                      <div className="text-[10px] text-[#787269] mt-1">{p.authors || 'Unknown Author'}</div>
+                      <div className="text-xs text-[#BDB7AE] mt-1">{p.authors || 'Unknown Author'}</div>
                       <div className="flex gap-2 mt-3 flex-wrap">
                         {(p.topics || []).map(t => (
-                          <span key={t} className="bg-[#2D2B28] text-[#B3AEA8] text-[10px] px-2 py-0.5 rounded-md">{t}</span>
+                          <span key={t} className="bg-[#2D2B28] text-[#BDB7AE] text-xs px-2 py-0.5 rounded-md">{t}</span>
                         ))}
                       </div>
                       <div className="mt-auto pt-4 flex justify-between items-center">
                         <span className={p.status?.toLowerCase() === 'ready'
-                          ? 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#7DB37D]/12 text-[#7DB37D]'
-                          : 'text-[10px] font-semibold px-2 py-0.5 rounded bg-[#D2A64A]/12 text-[#D2A64A]'}>
+                          ? 'text-xs font-semibold px-2 py-0.5 rounded bg-[#7DB37D]/12 text-[#7DB37D]'
+                          : 'text-xs font-semibold px-2 py-0.5 rounded bg-[#D2A64A]/12 text-[#D2A64A]'}>
                           {p.status}
                         </span>
-                        <span className="text-[#D4825E] text-[11px] font-semibold hover:underline">Open →</span>
+                        <span className="text-[#DC9674] text-xs font-semibold hover:underline">Open →</span>
                       </div>
                     </Link>
                   ))}
@@ -486,14 +488,14 @@ function PapersContent() {
 
       {(uploading || reviewPaperId !== null) && (
         <div role="dialog" aria-modal="true" aria-label="Paper upload progress" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#383530] bg-[#262421] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#45413A] bg-[#282622] p-6 shadow-2xl">
             <div className="text-base font-semibold text-white">Preparing your paper workspace</div>
             <PaperProcessingProgress stage={uploadStage} />
             {reviewPaperId !== null ? (
-              <div role="alert" className="mt-5 rounded-lg border border-[#D2A64A]/30 bg-[#D2A64A]/10 p-4 text-sm text-[#B3AEA8]">
+              <div role="alert" className="mt-5 rounded-lg border border-[#D2A64A]/30 bg-[#D2A64A]/10 p-4 text-sm text-[#BDB7AE]">
                 <h3 className="font-semibold text-[#D2A64A]">Your workspace needs a review</h3>
                 <p className="mt-2">We saved the extracted content, but could not verify the generated code. Check the evidence and validation report before using it. A full, text-readable PDF may give better results.</p>
-                <Link href={`/papers/${reviewPaperId}`} className="mt-4 inline-block rounded bg-[#D4825E] px-3 py-2 font-semibold text-black">Review workspace</Link>
+                <Link href={`/papers/${reviewPaperId}`} className="mt-4 inline-block rounded bg-[#DC9674] px-3 py-2 font-semibold text-black">Review workspace</Link>
                 <button type="button" onClick={() => setReviewPaperId(null)} className="mt-3 block text-xs underline">Back to uploads</button>
               </div>
             ) : <p className="mt-4 text-xs text-[#8D877C]">Keep this page open. Steps advance when the processing service reports progress; published paper exercises appear in the workspace.</p>}

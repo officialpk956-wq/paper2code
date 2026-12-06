@@ -151,11 +151,12 @@ function ModelVizContent() {
       {/* Top bar */}
       <div
         style={{
-          height: 48,
+          minHeight: 48,
+          flexWrap: 'wrap',
           display: 'flex',
           alignItems: 'center',
           gap: 12,
-          padding: '0 16px',
+          padding: '8px 16px',
           borderBottom: '1px solid #2D2B28',
           flexShrink: 0,
         }}
@@ -180,7 +181,7 @@ function ModelVizContent() {
           style={{
             fontSize: 9,
             fontFamily: 'monospace',
-            color: modelFormat === 'pytorch' ? '#C1844E' : '#D4825E',
+            color: modelFormat === 'pytorch' ? '#C1844E' : '#DC9674',
             background: modelFormat === 'pytorch' ? 'rgba(193,132,78,0.1)' : 'rgba(212,130,94,0.1)',
             border: `1px solid ${modelFormat === 'pytorch' ? 'rgba(193,132,78,0.2)' : 'rgba(212,130,94,0.2)'}`,
             padding: '2px 8px',
@@ -208,16 +209,16 @@ function ModelVizContent() {
         )}
 
         {/* Node search — highlights matches, dims the rest */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#262421', border: '1px solid #3B3833', borderRadius: 3, padding: '3px 8px' }}>
-          <Icon name="search" size={12} style={{ color: '#787269', flexShrink: 0 }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#282622', border: '1px solid #3B3833', borderRadius: 3, padding: '3px 8px' }}>
+          <Icon name="search" size={12} style={{ color: '#BDB7AE', flexShrink: 0 }} />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search layers…"
-            style={{ background: 'none', border: 'none', outline: 'none', color: '#EBE6E0', fontSize: 11, width: 120 }}
+            aria-label="Search layers" placeholder="Search layers…"
+            style={{ background: 'none', border: 'none', outline: 'none', color: '#EBE6E0', fontSize: 14, width: 120 }}
           />
           {searchMatches && (
-            <span style={{ fontSize: 10, color: searchMatches.size ? '#D4825E' : '#8D877C', flexShrink: 0 }}>
+            <span style={{ fontSize: 10, color: searchMatches.size ? '#DC9674' : '#8D877C', flexShrink: 0 }}>
               {searchMatches.size}
             </span>
           )}
@@ -230,9 +231,9 @@ function ModelVizContent() {
             title={`${graph.meta.grouped_nodes ?? 0} nodes across ${graph.meta.motif_count ?? 0} repeated block type(s)`}
             style={{
               fontSize: 11,
-              color: grouping ? '#211F1C' : '#B3AEA8',
-              background: grouping ? '#D4825E' : 'none',
-              border: `1px solid ${grouping ? '#D4825E' : '#3B3833'}`,
+              color: grouping ? '#211F1C' : '#BDB7AE',
+              background: grouping ? '#DC9674' : 'none',
+              border: `1px solid ${grouping ? '#DC9674' : '#3B3833'}`,
               padding: '4px 12px',
               borderRadius: 3,
               cursor: 'pointer',
@@ -266,7 +267,7 @@ function ModelVizContent() {
       </div>
 
       {/* Canvas + Inspect Panel */}
-      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+      <div className="p2c-model-body" style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <GraphCanvas
             nodes={graph.nodes}
@@ -304,7 +305,7 @@ export default function ModelVizClient() {
         justifyContent: 'center',
         background: '#211F1C',
       }}>
-        <Spinner size={24} style={{ color: '#787269' }} />
+        <Spinner size={24} style={{ color: '#BDB7AE' }} />
       </div>
     }>
       <ModelVizContent />
@@ -322,7 +323,7 @@ function StatBadge({ label, value }: { label: string; value: string | number }) 
         alignItems: 'center',
         gap: 5,
         padding: '3px 8px',
-        background: '#262421',
+        background: '#282622',
         borderRadius: 3,
         border: '1px solid #2D2B28',
       }}
@@ -330,7 +331,7 @@ function StatBadge({ label, value }: { label: string; value: string | number }) 
       <span style={{ fontSize: 9, color: '#524E48', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
         {label}
       </span>
-      <span style={{ fontSize: 11, fontWeight: 600, color: '#B3AEA8', fontFamily: 'monospace' }}>
+      <span style={{ fontSize: 11, fontWeight: 600, color: '#BDB7AE', fontFamily: 'monospace' }}>
         {value}
       </span>
     </div>
@@ -389,7 +390,7 @@ function ShareButton({
         alignItems: 'center',
         gap: 6,
         fontSize: 11,
-        color: state === 'saving' ? '#787269' : '#D4825E',
+        color: state === 'saving' ? '#BDB7AE' : '#DC9674',
         background: 'none',
         border: `1px solid ${state === 'saving' ? '#3B3833' : 'rgba(212,130,94,0.3)'}`,
         padding: '4px 12px',

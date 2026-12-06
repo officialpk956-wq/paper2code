@@ -30,7 +30,7 @@ export default function CookiesPage() {
       </LegalSection>
 
       <LegalSection heading="Changes">
-        <p>We may update this policy as the service evolves. Material changes will be reflected in the effective date above. For more on how we handle your data overall, see our <a href="/privacy" className="text-[#D4825E] hover:underline">Privacy Policy</a>.</p>
+        <p>We may update this policy as the service evolves. Material changes will be reflected in the effective date above. For more on how we handle your data overall, see our <a href="/privacy" className="text-[#DC9674] hover:underline">Privacy Policy</a>.</p>
       </LegalSection>
     </LegalPageLayout>
   );

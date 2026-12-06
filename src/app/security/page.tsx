@@ -26,7 +26,7 @@ export default function SecurityPage() {
 
       <LegalSection heading="Reporting a vulnerability">
         <p>If you believe you have found a security vulnerability, we want to hear from you. Please email{' '}
-          <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#D4825E] hover:underline">{LEGAL.contactEmail}</a>{' '}
+          <a href={`mailto:${LEGAL.contactEmail}`} className="text-[#DC9674] hover:underline">{LEGAL.contactEmail}</a>{' '}
           with:
         </p>
         <ul className="list-disc space-y-1.5 pl-5">

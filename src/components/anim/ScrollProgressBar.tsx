@@ -8,7 +8,7 @@ interface Props {
   color?: string;
 }
 
-export function ScrollProgressBar({ className, color = '#D4825E' }: Props) {
+export function ScrollProgressBar({ className, color = '#DC9674' }: Props) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 20, mass: 0.3 });
 

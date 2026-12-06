@@ -42,18 +42,18 @@ function PartEditor({ paperId, challengeId, part, onPassed }: {
   };
 
   return (
-    <section aria-label={part.title} className="mt-5 rounded-xl border border-[#383530] bg-[#262421] p-5">
+    <section aria-label={part.title} className="mt-5 rounded-xl border border-[#45413A] bg-[#282622] p-5">
       <h3 className="font-semibold text-white">{part.title}</h3>
-      <div className="prose prose-invert mt-3 max-w-none text-sm text-[#B3AEA8]">
+      <div className="prose prose-invert mt-3 max-w-none text-sm text-[#BDB7AE]">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{part.description_md}</ReactMarkdown>
         {part.paper_section_md && <ReactMarkdown remarkPlugins={[remarkGfm]}>{part.paper_section_md}</ReactMarkdown>}
       </div>
-      <label className="mt-4 block text-xs text-[#B3AEA8]" htmlFor={`part-code-${part.id}`}>Your solution</label>
+      <label className="mt-4 block text-xs text-[#BDB7AE]" htmlFor={`part-code-${part.id}`}>Your solution</label>
       <textarea id={`part-code-${part.id}`} value={code} onChange={e => setCode(e.target.value)} spellCheck={false}
         disabled={running || part.is_locked}
-        className="mt-2 min-h-60 w-full rounded-lg border border-[#383530] bg-[#211F1C] p-3 font-mono text-sm text-white focus:border-[#D4825E] focus:outline-none" />
+        className="mt-2 min-h-60 w-full rounded-lg border border-[#45413A] bg-[#211F1C] p-3 font-mono text-sm text-white focus:border-[#DC9674] focus:outline-none" />
       <button type="button" onClick={run} disabled={running || part.is_locked || !code.trim()}
-        className="mt-3 rounded-lg bg-[#D4825E] px-4 py-2 text-sm font-semibold text-black disabled:opacity-50">
+        className="mt-3 rounded-lg bg-[#DC9674] px-4 py-2 text-sm font-semibold text-black disabled:opacity-50">
         {running ? 'Checking solution…' : 'Run checks'}
       </button>
       {error && <p role="alert" className="mt-3 text-sm text-[#CF6F66]">{error}</p>}
@@ -94,23 +94,23 @@ export function PaperChallenges({ paperId }: { paperId: string }) {
 
   return (
     <div className="max-w-3xl">
-      <p className="mb-4 text-sm text-[#B3AEA8]">Published exercises for this paper. Passing a part unlocks its next step.</p>
+      <p className="mb-4 text-sm text-[#BDB7AE]">Published exercises for this paper. Passing a part unlocks its next step.</p>
       {loading && <p role="status" className="text-sm text-[#8D877C]">Loading paper exercises…</p>}
       {error && <div role="alert" className="rounded-xl border border-[#CF6F66]/30 p-4 text-sm text-[#CF6F66]">
         {error}<button type="button" onClick={() => setRevision(n => n + 1)} className="ml-3 underline">Retry exercises</button>
       </div>}
-      {!loading && !error && challenges.length === 0 && <div className="rounded-xl border border-[#383530] bg-[#262421] p-5 text-sm text-[#B3AEA8]">
+      {!loading && !error && challenges.length === 0 && <div className="rounded-xl border border-[#45413A] bg-[#282622] p-5 text-sm text-[#BDB7AE]">
         <h3 className="font-semibold text-white">No exercises published for this paper yet</h3>
         <p className="mt-2">You can explore the extracted architecture and code, or practice separately in the Dojo.</p>
-        <Link href="/dojo" className="mt-3 inline-block text-[#D4825E] underline">Browse general Dojo practice</Link>
+        <Link href="/dojo" className="mt-3 inline-block text-[#DC9674] underline">Browse general Dojo practice</Link>
       </div>}
       {!error && challenges.map(challenge => <section key={challenge.id} className="mt-4">
         <h2 className="font-semibold text-white">{challenge.title}</h2>
-        {challenge.description && <p className="mt-1 text-sm text-[#B3AEA8]">{challenge.description}</p>}
+        {challenge.description && <p className="mt-1 text-sm text-[#BDB7AE]">{challenge.description}</p>}
         <div className="mt-3 flex flex-wrap gap-2">{challenge.parts.map(part => (
           <button type="button" key={part.id} disabled={part.is_locked || loading} onClick={() => setSelectedId(part.id)}
             aria-pressed={selectedId === part.id}
-            className="rounded-lg border border-[#383530] px-3 py-2 text-sm text-[#B3AEA8] hover:border-[#D4825E] disabled:opacity-50">
+            className="rounded-lg border border-[#45413A] px-3 py-2 text-sm text-[#BDB7AE] hover:border-[#DC9674] disabled:opacity-50">
             {part.title} {part.is_locked ? '(locked)' : part.user_passed ? '(passed)' : ''}
           </button>
         ))}</div>

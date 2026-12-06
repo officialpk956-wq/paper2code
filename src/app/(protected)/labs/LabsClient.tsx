@@ -126,7 +126,7 @@ export default function LabsClient() {
   };
 
   const renderMetricDelta = (before: number, after: number, isLowerBetter = false) => {
-    if (before === after) return <div className="flex items-center gap-1 text-[#787269]">0%</div>;
+    if (before === after) return <div className="flex items-center gap-1 text-[#BDB7AE]">0%</div>;
     const diff = after - before;
     const pct = (diff / before) * 100;
     const isImprovement = isLowerBetter ? diff < 0 : diff > 0;
@@ -145,8 +145,8 @@ export default function LabsClient() {
     return acc;
   }, {} as Record<string, ({ key: string } & MutationDef)[]>);
 
-  const inp = "w-full bg-[#262421] border border-[#383530] rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#D4825E] transition-colors";
-  const selectInp = "bg-[#262421] border border-[#383530] rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#D4825E] transition-colors appearance-none";
+  const inp = "w-full bg-[#282622] border border-[#45413A] rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#DC9674] transition-colors";
+  const selectInp = "bg-[#282622] border border-[#45413A] rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#DC9674] transition-colors appearance-none";
 
   return (
     <div className="min-h-screen bg-transparent text-white pb-24">
@@ -160,12 +160,12 @@ export default function LabsClient() {
 
         {/* Global Architecture Selector */}
         <div className="flex items-center gap-4">
-          <span className="text-sm font-semibold text-[#B3AEA8]">Base Architecture:</span>
+          <span className="text-sm font-semibold text-[#BDB7AE]">Base Architecture:</span>
           <div className="flex gap-2">
             {ARCHITECTURES.map(arch => (
               <button key={arch} onClick={() => { setArchitecture(arch); setLabResult(null); setEstimateResult(null); }}
                 className={`rounded-lg px-4 py-2 text-sm transition-colors ${
-                  architecture === arch ? 'bg-[#D4825E] text-black font-semibold' : 'bg-[#262421] border border-[#383530] text-[#B3AEA8] hover:border-[#D4825E]/40 hover:text-white'
+                  architecture === arch ? 'bg-[#DC9674] text-black font-semibold' : 'bg-[#282622] border border-[#45413A] text-[#BDB7AE] hover:border-[#DC9674]/40 hover:text-white'
                 }`}>
                 {arch}
               </button>
@@ -177,28 +177,28 @@ export default function LabsClient() {
         <section className="space-y-6">
           <div className="border-b border-[#2D2B28] pb-4">
             <h2 className="text-xl font-bold flex items-center gap-2">Architecture Mutator</h2>
-            <p className="text-sm text-[#B3AEA8] mt-1">Select structural changes to apply to {architecture}.</p>
+            <p className="text-sm text-[#BDB7AE] mt-1">Select structural changes to apply to {architecture}.</p>
           </div>
 
           {Object.keys(mutationsDef).length === 0 ? (
-            <div className="py-8 flex justify-center"><Spinner className="text-[#787269]" /></div>
+            <div className="py-8 flex justify-center"><Spinner className="text-[#BDB7AE]" /></div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {Object.entries(groupedMutations).map(([category, items]) => (
                 <div key={category} className="space-y-3">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#787269]">{category}</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#BDB7AE]">{category}</div>
                   <div className="flex flex-col gap-2">
                     {items.map(item => {
                       const active = selectedMutations.includes(item.key);
                       return (
                         <button key={item.key} onClick={() => toggleMutation(item.key)}
                           className={`flex flex-col items-start p-3 rounded-xl border text-left transition-all ${
-                            active ? 'bg-[#D4825E]/10 border-[#D4825E]/50' : 'bg-[#262421] border-[#383530] hover:border-[#433F3A]'
+                            active ? 'bg-[#DC9674]/10 border-[#DC9674]/50' : 'bg-[#282622] border-[#45413A] hover:border-[#433F3A]'
                           }`}>
-                          <div className={`text-sm font-semibold ${active ? 'text-[#D4825E]' : 'text-white'}`}>
+                          <div className={`text-sm font-semibold ${active ? 'text-[#DC9674]' : 'text-white'}`}>
                             {item.label}
                           </div>
-                          <div className={`text-xs mt-1 ${active ? 'text-[#D4825E]/70' : 'text-[#787269]'}`}>
+                          <div className={`text-xs mt-1 ${active ? 'text-[#DC9674]/70' : 'text-[#BDB7AE]'}`}>
                             {item.description}
                           </div>
                         </button>
@@ -212,7 +212,7 @@ export default function LabsClient() {
 
           <div className="flex justify-end">
             <button onClick={applyMutations} disabled={labLoading || selectedMutations.length === 0}
-              className="flex items-center gap-2 rounded-xl bg-[#D4825E] px-6 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50">
+              className="flex items-center gap-2 rounded-xl bg-[#DC9674] px-6 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[#E8A98C] disabled:opacity-50">
               {labLoading ? <Spinner size={16} /> : null}
               Apply Mutations & Analyze
             </button>
@@ -220,41 +220,41 @@ export default function LabsClient() {
 
           {labResult && (
             <FadeIn>
-              <div className="mt-8 rounded-2xl border border-[#383530] bg-[#211F1C] overflow-hidden">
+              <div className="mt-8 rounded-2xl border border-[#45413A] bg-[#211F1C] overflow-hidden">
                 <table className="w-full text-sm text-left">
-                  <thead className="bg-[#262421] text-[#B3AEA8] text-xs uppercase tracking-wider">
+                  <thead className="bg-[#282622] text-[#BDB7AE] text-xs uppercase tracking-wider">
                     <tr>
-                      <th className="px-6 py-4 font-semibold border-b border-[#383530]">Metric</th>
-                      <th className="px-6 py-4 font-semibold border-b border-[#383530]">Baseline</th>
-                      <th className="px-6 py-4 font-semibold border-b border-[#383530]">Mutated</th>
-                      <th className="px-6 py-4 font-semibold border-b border-[#383530]">Delta</th>
+                      <th className="px-6 py-4 font-semibold border-b border-[#45413A]">Metric</th>
+                      <th className="px-6 py-4 font-semibold border-b border-[#45413A]">Baseline</th>
+                      <th className="px-6 py-4 font-semibold border-b border-[#45413A]">Mutated</th>
+                      <th className="px-6 py-4 font-semibold border-b border-[#45413A]">Delta</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#2D2B28]">
-                    <tr className="hover:bg-[#262421]/50 transition-colors">
+                    <tr className="hover:bg-[#282622]/50 transition-colors">
                       <td className="px-6 py-4 text-white font-medium">Parameters</td>
-                      <td className="px-6 py-4 text-[#B3AEA8]">{(labResult.before.metrics.params / 1e6).toFixed(1)}M</td>
+                      <td className="px-6 py-4 text-[#BDB7AE]">{(labResult.before.metrics.params / 1e6).toFixed(1)}M</td>
                       <td className="px-6 py-4 text-white">{(labResult.after.metrics.params / 1e6).toFixed(1)}M</td>
                       <td className="px-6 py-4">{renderMetricDelta(labResult.before.metrics.params, labResult.after.metrics.params, true)}</td>
                     </tr>
-                    <tr className="hover:bg-[#262421]/50 transition-colors">
+                    <tr className="hover:bg-[#282622]/50 transition-colors">
                       <td className="px-6 py-4 text-white font-medium">FLOPs Score</td>
-                      <td className="px-6 py-4 text-[#B3AEA8]">{labResult.before.metrics.flops_score.toFixed(1)}</td>
+                      <td className="px-6 py-4 text-[#BDB7AE]">{labResult.before.metrics.flops_score.toFixed(1)}</td>
                       <td className="px-6 py-4 text-white">{labResult.after.metrics.flops_score.toFixed(1)}</td>
                       <td className="px-6 py-4">{renderMetricDelta(labResult.before.metrics.flops_score, labResult.after.metrics.flops_score, true)}</td>
                     </tr>
                     {/* The backend reports 0 when it has no activation-memory estimate for a graph; a "0 MB" row would be a made-up number. */}
                     {(labResult.before.metrics.memory_mb > 0 || labResult.after.metrics.memory_mb > 0) && (
-                      <tr className="hover:bg-[#262421]/50 transition-colors">
+                      <tr className="hover:bg-[#282622]/50 transition-colors">
                         <td className="px-6 py-4 text-white font-medium">Activation Memory</td>
-                        <td className="px-6 py-4 text-[#B3AEA8]">{labResult.before.metrics.memory_mb.toFixed(1)} MB</td>
+                        <td className="px-6 py-4 text-[#BDB7AE]">{labResult.before.metrics.memory_mb.toFixed(1)} MB</td>
                         <td className="px-6 py-4 text-white">{labResult.after.metrics.memory_mb.toFixed(1)} MB</td>
                         <td className="px-6 py-4">{renderMetricDelta(labResult.before.metrics.memory_mb, labResult.after.metrics.memory_mb, true)}</td>
                       </tr>
                     )}
-                    <tr className="hover:bg-[#262421]/50 transition-colors">
+                    <tr className="hover:bg-[#282622]/50 transition-colors">
                       <td className="px-6 py-4 text-white font-medium">Network Depth</td>
-                      <td className="px-6 py-4 text-[#B3AEA8]">{labResult.before.metrics.depth}</td>
+                      <td className="px-6 py-4 text-[#BDB7AE]">{labResult.before.metrics.depth}</td>
                       <td className="px-6 py-4 text-white">{labResult.after.metrics.depth}</td>
                       <td className="px-6 py-4">{renderMetricDelta(labResult.before.metrics.depth, labResult.after.metrics.depth, false)}</td>
                     </tr>
@@ -269,34 +269,34 @@ export default function LabsClient() {
         <section className="space-y-6 pt-12 border-t border-[#2D2B28]">
           <div className="border-b border-[#2D2B28] pb-4">
             <h2 className="text-xl font-bold flex items-center gap-2">Training Cost Estimator</h2>
-            <p className="text-sm text-[#B3AEA8] mt-1">Estimate wall-clock time and cost for training {architecture} for 10 epochs. Planning estimates, not measured performance; allow ±30–50% uncertainty. VRAM includes weights, Adam state, and activations.</p>
+            <p className="text-sm text-[#BDB7AE] mt-1">Estimate wall-clock time and cost for training {architecture} for 10 epochs. Planning estimates, not measured performance; allow ±30–50% uncertainty. VRAM includes weights, Adam state, and activations.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-[#B3AEA8] uppercase tracking-wider">Dataset Size</label>
+              <label className="text-xs font-semibold text-[#BDB7AE] uppercase tracking-wider">Dataset Size</label>
               <input type="number" className={inp} value={datasetSize} onChange={e => setDatasetSize(Number(e.target.value))} min={1} />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-[#B3AEA8] uppercase tracking-wider">Batch Size</label>
+              <label className="text-xs font-semibold text-[#BDB7AE] uppercase tracking-wider">Batch Size</label>
               <input type="number" className={inp} value={batchSize} onChange={e => setBatchSize(Number(e.target.value))} min={1} />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-[#B3AEA8] uppercase tracking-wider">GPU Instance</label>
+              <label className="text-xs font-semibold text-[#BDB7AE] uppercase tracking-wider">GPU Instance</label>
               <div className="relative">
                 <select className={`${selectInp} w-full`} value={gpuType} onChange={e => setGpuType(e.target.value)}>
                   {GPU_TYPES.map(g => <option key={g} value={g}>{g}</option>)}
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#787269]">▼</div>
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#BDB7AE]">▼</div>
               </div>
             </div>
             <div className="space-y-3 pt-6">
               <label className="flex items-center gap-2 text-sm text-white cursor-pointer">
-                <input type="checkbox" checked={mixedPrecision} onChange={e => setMixedPrecision(e.target.checked)} className="accent-[#D4825E] w-4 h-4" />
+                <input type="checkbox" checked={mixedPrecision} onChange={e => setMixedPrecision(e.target.checked)} className="accent-[#DC9674] w-4 h-4" />
                 Mixed Precision (fp16)
               </label>
               <label className="flex items-center gap-2 text-sm text-white cursor-pointer">
-                <input type="checkbox" checked={gradientCheckpointing} onChange={e => setGradientCheckpointing(e.target.checked)} className="accent-[#D4825E] w-4 h-4" />
+                <input type="checkbox" checked={gradientCheckpointing} onChange={e => setGradientCheckpointing(e.target.checked)} className="accent-[#DC9674] w-4 h-4" />
                 Gradient Checkpointing
               </label>
             </div>
@@ -304,7 +304,7 @@ export default function LabsClient() {
 
           <div className="flex justify-end">
             <button onClick={runEstimator} disabled={estimatorLoading}
-              className="flex items-center gap-2 rounded-xl border border-[#383530] bg-[#262421] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:border-[#D4825E]/50 hover:bg-[#2D2B28] disabled:opacity-50">
+              className="flex items-center gap-2 rounded-xl border border-[#45413A] bg-[#282622] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:border-[#DC9674]/50 hover:bg-[#2D2B28] disabled:opacity-50">
               {estimatorLoading ? <Spinner size={16} /> : null}
               Estimate Training Cost
             </button>
@@ -313,32 +313,32 @@ export default function LabsClient() {
           {estimateResult && (
             <FadeIn>
               <div className="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="rounded-xl border border-[#383530] bg-[#211F1C] p-5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#B3AEA8]">Est. Time</div>
+                <div className="rounded-xl border border-[#45413A] bg-[#211F1C] p-5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#BDB7AE]">Est. Time</div>
                   <div className="mt-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold text-white">{estimateResult.training_hours.toFixed(1)}</span>
-                    <span className="text-sm text-[#787269]">hours</span>
+                    <span className="text-sm text-[#BDB7AE]">hours</span>
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#D4825E]/30 bg-[#D4825E]/5 p-5 relative overflow-hidden">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#D4825E]">Est. Cost</div>
+                <div className="rounded-xl border border-[#DC9674]/30 bg-[#DC9674]/5 p-5 relative overflow-hidden">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#DC9674]">Est. Cost</div>
                   <div className="mt-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold text-white">${estimateResult.compute_cost_usd.toFixed(2)}</span>
-                    <span className="text-sm text-[#D4825E]/70">USD</span>
+                    <span className="text-sm text-[#DC9674]/70">USD</span>
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#383530] bg-[#211F1C] p-5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#B3AEA8]">Training Steps</div>
+                <div className="rounded-xl border border-[#45413A] bg-[#211F1C] p-5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#BDB7AE]">Training Steps</div>
                   <div className="mt-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold text-white">{estimateResult.steps_total}</span>
-                    <span className="text-sm text-[#787269]">steps</span>
+                    <span className="text-sm text-[#BDB7AE]">steps</span>
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#383530] bg-[#211F1C] p-5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#B3AEA8]">VRAM Required</div>
+                <div className="rounded-xl border border-[#45413A] bg-[#211F1C] p-5">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#BDB7AE]">VRAM Required</div>
                   <div className="mt-2 flex items-baseline gap-1">
                     <span className="text-2xl font-bold text-white">{estimateResult.gpu_memory_gb.toFixed(1)}</span>
-                    <span className="text-sm text-[#787269]">GB</span>
+                    <span className="text-sm text-[#BDB7AE]">GB</span>
                   </div>
                 </div>
               </div>
