@@ -145,11 +145,14 @@ jobs:
           PGDATABASE: p2c_ci
           PGSSLMODE: disable
         run: |
-          sudo apt-get update && sudo apt-get install -y postgresql-client
-          pg_dump --format=custom --no-password --file=/tmp/p2c-ci.dump
-          pg_restore --list /tmp/p2c-ci.dump > /dev/null
-          createdb p2c_ci_restore
-          pg_restore --exit-on-error --no-owner --dbname=p2c_ci_restore /tmp/p2c-ci.dump
+          set -eu
+          container="${{ job.services.postgres.id }}"
+          docker exec "$container" pg_dump --version
+          docker exec "$container" pg_restore --version
+          docker exec -e PGPASSWORD="$PGPASSWORD" "$container" pg_dump -U "$PGUSER" -d "$PGDATABASE" --format=custom --no-password > /tmp/p2c-ci.dump
+          docker exec -i "$container" pg_restore --list < /tmp/p2c-ci.dump > /dev/null
+          docker exec -e PGPASSWORD="$PGPASSWORD" "$container" createdb -U "$PGUSER" p2c_ci_restore
+          docker exec -i -e PGPASSWORD="$PGPASSWORD" "$container" pg_restore -U "$PGUSER" --exit-on-error --no-owner --dbname=p2c_ci_restore < /tmp/p2c-ci.dump
           DATABASE_URL=postgresql+psycopg2://p2c:ci-only@127.0.0.1:5432/p2c_ci_restore python -c "from backend.database import engine; from backend.modules.security.schema_readiness import validate_schema_readiness; validate_schema_readiness(engine)"
       - run: python -m pytest --noconftest tests/test_phase10_backup.py -q
 
