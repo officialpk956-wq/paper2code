@@ -348,7 +348,10 @@ class TensorTracker:
                 return (B, C, 1, 1)
 
             if node.type.lower() in ["linear", "dense"]:
-                out_features = node.params.get("out_features", node.params.get("hidden_size", node.params.get("channels", 1000)))
+                out_features = node.params.get(
+                    "out_features",
+                    node.params.get("hidden_size", node.params.get("channels", 1000)),
+                )
                 # Auto-flatten rule: If 4D tensor hits Linear, it flattens.
                 return (B, out_features)
 
@@ -415,7 +418,10 @@ class TensorTracker:
             "value_projection",
             "attention_merge",
         ]:
-            out_features = node.params.get("out_features", node.params.get("hidden_size", node.params.get("channels", in_shape[-1])))
+            out_features = node.params.get(
+                "out_features",
+                node.params.get("hidden_size", node.params.get("channels", in_shape[-1])),
+            )
             return (*in_shape[:-1], out_features)
 
         if node.type.lower() == "feedforward":

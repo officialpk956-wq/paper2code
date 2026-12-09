@@ -1,12 +1,16 @@
 """Bounded retention of expired credentials; never remove active sessions or user content."""
+
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import MetaData, Table, delete, select
 
 # Keep expired credentials for 30 days for incident investigation.
 CREDENTIAL_TABLES = (
-    "user_sessions", "verification_tokens", "reset_tokens",
-    "email_verification_tokens", "password_reset_tokens",
+    "user_sessions",
+    "verification_tokens",
+    "reset_tokens",
+    "email_verification_tokens",
+    "password_reset_tokens",
 )
 
 
@@ -26,14 +30,17 @@ def prune_expired_credentials(db, *, dry_run=True, batch_size=500, now=None):
             expiry = table.c.expires_at
             boundary = cutoff if expiry.type.timezone else cutoff.replace(tzinfo=None)
             eligible = expiry < boundary
-            query = (select(table.c.id).where(eligible)
-                     .order_by(expiry, table.c.id).limit(batch_size))
+            query = (
+                select(table.c.id).where(eligible).order_by(expiry, table.c.id).limit(batch_size)
+            )
             if not dry_run and connection.dialect.name == "postgresql":
                 query = query.with_for_update(skip_locked=True)
             ids = list(db.scalars(query))
             counts[name] = len(ids) if dry_run else 0
             if ids and not dry_run:
-                counts[name] = db.execute(delete(table).where(table.c.id.in_(ids), eligible)).rowcount
+                counts[name] = db.execute(
+                    delete(table).where(table.c.id.in_(ids), eligible)
+                ).rowcount
         if dry_run:
             db.rollback()
         else:

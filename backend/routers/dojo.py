@@ -40,11 +40,26 @@ def get_problems(
                 Problem.category.ilike(pat),
             )
         )
-    problems = query.options(load_only(
-        Problem.id, Problem.slug, Problem.title, Problem.difficulty,
-        Problem.category, Problem.estimated_time, Problem.tags, Problem.is_retired,
-        Problem.version, Problem.time_limit_ms, Problem.acceptance_rate, raiseload=True,
-    )).order_by(Problem.id).all()
+    problems = (
+        query.options(
+            load_only(
+                Problem.id,
+                Problem.slug,
+                Problem.title,
+                Problem.difficulty,
+                Problem.category,
+                Problem.estimated_time,
+                Problem.tags,
+                Problem.is_retired,
+                Problem.version,
+                Problem.time_limit_ms,
+                Problem.acceptance_rate,
+                raiseload=True,
+            )
+        )
+        .order_by(Problem.id)
+        .all()
+    )
     return [
         {
             "id": p.id,
@@ -235,9 +250,14 @@ def problem_submission_history(
     rows = (
         db.query(DojoSubmission)
         .filter_by(user_id=current_user.id, problem_id=problem_id)
-        .with_entities(DojoSubmission.id, DojoSubmission.passed, DojoSubmission.time_ms,
-                       DojoSubmission.created_at, func.substr(DojoSubmission.stdout, 1, 500).label("stdout"),
-                       func.substr(DojoSubmission.stderr, 1, 300).label("stderr"))
+        .with_entities(
+            DojoSubmission.id,
+            DojoSubmission.passed,
+            DojoSubmission.time_ms,
+            DojoSubmission.created_at,
+            func.substr(DojoSubmission.stdout, 1, 500).label("stdout"),
+            func.substr(DojoSubmission.stderr, 1, 300).label("stderr"),
+        )
         .order_by(DojoSubmission.created_at.desc(), DojoSubmission.id.desc())
         .limit(limit)
         .all()
@@ -309,13 +329,23 @@ def user_submission_history(
     if problem_id:
         query = query.filter(DojoSubmission.problem_id == problem_id)
     total = query.count()
-    rows = (query.with_entities(
-        DojoSubmission.id, DojoSubmission.problem_id, DojoSubmission.passed,
-        DojoSubmission.is_best, DojoSubmission.time_ms, DojoSubmission.problem_version,
-        DojoSubmission.created_at, func.substr(DojoSubmission.stdout, 1, 500).label("stdout"),
-        func.substr(DojoSubmission.stderr, 1, 300).label("stderr"),
-    ).order_by(DojoSubmission.created_at.desc(), DojoSubmission.id.desc())
-      .offset(offset).limit(limit).all())
+    rows = (
+        query.with_entities(
+            DojoSubmission.id,
+            DojoSubmission.problem_id,
+            DojoSubmission.passed,
+            DojoSubmission.is_best,
+            DojoSubmission.time_ms,
+            DojoSubmission.problem_version,
+            DojoSubmission.created_at,
+            func.substr(DojoSubmission.stdout, 1, 500).label("stdout"),
+            func.substr(DojoSubmission.stderr, 1, 300).label("stderr"),
+        )
+        .order_by(DojoSubmission.created_at.desc(), DojoSubmission.id.desc())
+        .offset(offset)
+        .limit(limit)
+        .all()
+    )
     return {
         "total": total,
         "offset": offset,
@@ -578,6 +608,7 @@ def dojo_global_stats(db: Session = Depends(get_db)):
 
     return public_stats(cache_redis, lambda: global_stats(db))
 
+
 # ---------------------------------------------------------------------------
 # GET /api/me/dojo-stats  — per-user summary (P2)
 # ---------------------------------------------------------------------------
@@ -596,6 +627,7 @@ def my_dojo_stats(
         "points": current_user.points,
         **user_stats(db, current_user.id, current_user.points),
     }
+
 
 # ---------------------------------------------------------------------------
 # POST /api/submissions/{id}/review  — trigger an AI code review

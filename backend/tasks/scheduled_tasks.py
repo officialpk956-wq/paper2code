@@ -249,11 +249,14 @@ def dispatch_paper_outbox():
     with SessionLocal() as db:
         return {"dispatched": dispatch_pending(db)}
 
+
 @celery_app.task(name="backend.tasks.scheduled_tasks.prune_expired_credentials")
 def prune_expired_credentials():
     from backend.services.credential_retention import prune_expired_credentials as prune
 
     with SessionLocal() as db:
-        result = prune(db, dry_run=os.getenv("CREDENTIAL_RETENTION_ENABLED", "false").lower() != "true")
+        result = prune(
+            db, dry_run=os.getenv("CREDENTIAL_RETENTION_ENABLED", "false").lower() != "true"
+        )
     log.info("Credential retention: %s", result)
     return result

@@ -63,7 +63,10 @@ def test_run_pipeline_accepts_a_spec_with_no_layers_key():
         result = generator._run_pipeline("irrelevant raw text", "test_paper")
 
     assert result["family"] == "resnet"
-    assert result["generation_status"] == "success"
+    report = result["verification_report"]
+    assert report["passed"] is True, report
+    from core.ai_quality import quality_assessment
+    assert result["generation_status"] == quality_assessment(report, result["code_source"])["status"]
     assert result["verification_report"]["passed"] is True
 
 

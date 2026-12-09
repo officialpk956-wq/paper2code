@@ -69,7 +69,7 @@ class TestAdaptiveRecommendationsFix:
         ):
             r = client.get(
                 "/api/adaptive/recommendations",
-                headers={"X-Learner-ID": "anon-test-01"},
+                headers=_auth(_login(client, _seed_user(db_session, "adaptive01@lf.com").email)),
             )
         assert r.status_code == 200
 
@@ -80,7 +80,7 @@ class TestAdaptiveRecommendationsFix:
         ):
             r = client.get(
                 "/api/adaptive/recommendations",
-                headers={"X-Learner-ID": "anon-test-02"},
+                headers=_auth(_login(client, _seed_user(db_session, "adaptive02@lf.com").email)),
             )
         assert r.status_code == 200
         assert "recommendations" in r.json()
@@ -94,7 +94,7 @@ class TestAdaptiveRecommendationsFix:
 class TestAnalyticsDashboardJWT:
     """Verify authenticated users don't need X-Learner-ID; their user.id is used."""
 
-    def test_03_unauthenticated_still_works(self, client, db_session):
+    def test_03_unauthenticated_is_rejected(self, client, db_session):
         with patch(
             "core.analytics.recommendation_engine.recommendation_engine.compute",
             return_value=[],
@@ -103,9 +103,7 @@ class TestAnalyticsDashboardJWT:
                 "/api/analytics/dashboard",
                 headers={"X-Learner-ID": "anon-test-03"},
             )
-        assert r.status_code == 200
-        data = r.json()
-        assert "learning_overview" in data
+        assert r.status_code == 401
 
     def test_04_authenticated_user_gets_dashboard(self, client, db_session):
         user = _seed_user(db_session, "dash04@lf.com")

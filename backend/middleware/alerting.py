@@ -7,7 +7,6 @@ No-op when SLACK_WEBHOOK_URL is unset.
 """
 
 import logging
-from backend.logging_config import method_label, route_label
 import os
 import threading
 import time
@@ -15,6 +14,8 @@ import time
 import httpx
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
+
+from backend.logging_config import method_label, route_label
 
 log = logging.getLogger(__name__)
 

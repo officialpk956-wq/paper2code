@@ -11,7 +11,10 @@ for (const feature of ['guided', 'dojo']) {
     });
     await page.route('**/api/**', route => route.fulfill({ json: {} }));
     await page.goto(feature === 'guided' ? '/papers/resnet/implement' : '/dojo/ml-sigmoid');
-    await expect(notice(page)).toBeVisible();
+    if (feature === "dojo") {
+      await page.getByText("Drafts saved in this browser", { exact: true }).click();
+      await expect(page.getByText(/Code drafts and notes are not synced/)).toBeVisible();
+    } else await expect(notice(page)).toBeVisible();
     if (feature === 'guided') {
       await page.evaluate(() => localStorage.setItem('impl_resnet_v1', JSON.stringify({ completed: [0] })));
     } else {
@@ -21,7 +24,10 @@ for (const feature of ['guided', 'dojo']) {
       await page.evaluate(() => localStorage.setItem('code_ml-sigmoid', '# local draft fixture'));
     }
     await page.reload();
-    await expect(notice(page)).toBeVisible();
+    if (feature === "dojo") {
+      await page.getByText("Drafts saved in this browser", { exact: true }).click();
+      await expect(page.getByText(/Code drafts and notes are not synced/)).toBeVisible();
+    } else await expect(notice(page)).toBeVisible();
     if (feature === 'guided') await expect(page.getByText(/1\/\d+ steps complete/)).toBeVisible();
     else await expect(page.locator('.monaco-editor')).toContainText('# local draft fixture');
   });

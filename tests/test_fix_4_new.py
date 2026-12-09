@@ -45,14 +45,9 @@ def test_fix2_health_unhealthy():
         app.dependency_overrides.clear()
 
 def test_fix3_logger_exception():
-    with patch("backend.routers.health.httpx.get") as mock_get:
-        mock_get.side_effect = Exception("Piston Error")
-        
-        # We don't have logger in health.py! So this test will just check static code
-        with open("backend/routers/learning.py", "r", encoding="utf-8") as f:
-            content = f.read()
-        
-        assert "logger.exception" in content
+    with open("backend/routers/learning.py", encoding="utf-8") as f:
+        assert "logger.exception" in f.read()
+
 
 def test_fix4_metrics():
     # call metrics directly

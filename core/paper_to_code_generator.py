@@ -337,7 +337,11 @@ class PaperToCodeGenerator:
         input_params: dict[str, Any] = dict(config_dict.get("input") or {})
         first = layers[0] if layers else {}
         features = (first.get("params") or {}).get("in_features")
-        if str(first.get("type", "")).lower() in ("linear", "dense") and type(features) is int and features > 0:
+        if (
+            str(first.get("type", "")).lower() in ("linear", "dense")
+            and type(features) is int
+            and features > 0
+        ):
             input_params["in_features"] = features
         output_params: dict[str, Any] = {}
 
@@ -386,7 +390,10 @@ class PaperToCodeGenerator:
 
             elif l_type == "linear":
                 num_classes = (
-                    params.get("num_classes") or params.get("out_features") or params.get("channels") or params.get("hidden_size")
+                    params.get("num_classes")
+                    or params.get("out_features")
+                    or params.get("channels")
+                    or params.get("hidden_size")
                 )
                 if num_classes:
                     output_params["num_classes"] = num_classes

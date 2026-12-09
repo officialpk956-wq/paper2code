@@ -1,4 +1,5 @@
 """Best-effort bounded cache for public aggregate counters only."""
+
 import json
 import math
 
@@ -13,8 +14,12 @@ def _valid(value):
     if not isinstance(value, dict) or set(value) != {*COUNTS, "avg_acceptance_rate"}:
         return False
     rate = value["avg_acceptance_rate"]
-    return (all(type(value[k]) is int and value[k] >= 0 for k in COUNTS)
-            and type(rate) in (int, float) and 0 <= rate <= 1 and math.isfinite(rate))
+    return (
+        all(type(value[k]) is int and value[k] >= 0 for k in COUNTS)
+        and type(rate) in (int, float)
+        and 0 <= rate <= 1
+        and math.isfinite(rate)
+    )
 
 
 def public_stats(cache, loader):

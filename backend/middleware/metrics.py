@@ -8,15 +8,16 @@ Exposed at GET /metrics (restrict to internal IPs via Nginx in production).
 No-op if prometheus_client is not installed.
 """
 
+import hmac
 import logging
 import os
-import hmac
-from backend.logging_config import method_label
 import time
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
+
+from backend.logging_config import method_label
 
 log = logging.getLogger(__name__)
 
@@ -73,13 +74,14 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
 
 def metrics_endpoint(request=None):
     """FastAPI route handler for GET /metrics."""
-    token = os.getenv('METRICS_SCRAPE_TOKEN', '')
-    production = os.getenv('ENVIRONMENT', '').lower() == 'production'
+    token = os.getenv("METRICS_SCRAPE_TOKEN", "")
+    production = os.getenv("ENVIRONMENT", "").lower() == "production"
     if production or token:
-        supplied = request.headers.get('authorization', '') if request else ''
-        if not token or not hmac.compare_digest(supplied.encode(), ('Bearer '+token).encode()):
+        supplied = request.headers.get("authorization", "") if request else ""
+        if not token or not hmac.compare_digest(supplied.encode(), ("Bearer " + token).encode()):
             return Response(status_code=403)
     if not _PROMETHEUS_AVAILABLE:
         return Response("prometheus_client not installed", status_code=503)
     from backend.services.operational_metrics import exposition
+
     return Response(generate_latest() + exposition(), media_type=CONTENT_TYPE_LATEST)

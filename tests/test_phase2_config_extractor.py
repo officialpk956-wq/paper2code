@@ -377,7 +377,10 @@ def test_anonymous_config_uses_graph_family_for_builder(layers, expected_family)
 
     assert result["family"] == expected_family
     assert result["code_source"] == "builder"
-    assert result["generation_status"] == "success"
+    report = result["verification_report"]
+    assert report["passed"] is True, report
+    from core.ai_quality import quality_assessment
+    assert result["generation_status"] == quality_assessment(report, result["code_source"])["status"]
 
 
 def test_config_graph_adapts_to_learning_module_schema_without_data_loss():

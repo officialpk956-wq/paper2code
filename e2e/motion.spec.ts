@@ -5,21 +5,21 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({ json: { leaders: [], submissions: [], papers: [] } }));
 });
 
-test('hero entrance settles fully visible and the headline word rotates', async ({ page }) => {
+test('hero entrance settles fully visible with a readable headline', async ({ page }) => {
   await page.goto('/');
   const cta = page.getByRole('link', { name: 'Start with a paper' });
   await expect(cta.locator('..')).toHaveCSS('opacity', '1');
   const heading = page.locator('h1');
-  await expect(heading).toContainText('Running Code');
-  await expect(heading).toContainText('Neural Nets', { timeout: 8_000 });
+  await expect(heading).toContainText('Understand the paper.');
+  await expect(heading).toContainText('Build the model.');
 });
 
-test('reduced motion keeps the headline word still', async ({ page }) => {
+test('reduced motion disables hero entrance', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Running Code');
-  await page.waitForTimeout(4_500); // longer than the word interval
-  await expect(page.locator('h1')).not.toContainText('Neural Nets');
+  await expect(page.locator('h1')).toContainText('Build the model.');
+  await expect(page.locator('h1').locator('..')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('h1').locator('..')).toHaveCSS('opacity', '1');
 });
 
 test('the landing shows real screenshots of the running app', async ({ page }) => {

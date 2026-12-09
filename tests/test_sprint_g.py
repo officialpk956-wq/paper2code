@@ -237,7 +237,7 @@ class TestBestSubmission:
     def test_11_first_passing_submission_is_best(self, db_session, client):
         u = _seed_user(db_session, "best1@test.com")
         p = _seed_problem(db_session, "best-1")
-        from backend.tasks.dojo_tasks import _mark_best_submission
+        from backend.services.dojo_recording import _mark_best_submission
         s = _seed_submission(db_session, u.id, "best-1", passed=True, time_ms=200)
         _mark_best_submission(db_session, u.id, "best-1", s.id, 200)
         db_session.refresh(s)
@@ -246,7 +246,7 @@ class TestBestSubmission:
     def test_12_faster_submission_replaces_best(self, db_session, client):
         u = _seed_user(db_session, "best2@test.com")
         _seed_problem(db_session, "best-2")
-        from backend.tasks.dojo_tasks import _mark_best_submission
+        from backend.services.dojo_recording import _mark_best_submission
         s1 = _seed_submission(db_session, u.id, "best-2", passed=True, time_ms=500, is_best=True)
         s2 = _seed_submission(db_session, u.id, "best-2", passed=True, time_ms=100)
         _mark_best_submission(db_session, u.id, "best-2", s2.id, 100)
@@ -258,7 +258,7 @@ class TestBestSubmission:
     def test_13_slower_submission_does_not_replace_best(self, db_session, client):
         u = _seed_user(db_session, "best3@test.com")
         _seed_problem(db_session, "best-3")
-        from backend.tasks.dojo_tasks import _mark_best_submission
+        from backend.services.dojo_recording import _mark_best_submission
         s1 = _seed_submission(db_session, u.id, "best-3", passed=True, time_ms=50, is_best=True)
         s2 = _seed_submission(db_session, u.id, "best-3", passed=True, time_ms=999)
         _mark_best_submission(db_session, u.id, "best-3", s2.id, 999)
@@ -291,7 +291,7 @@ class TestAcceptanceRate:
         u = _seed_user(db_session, "ar2@test.com")
         _seed_problem(db_session, "ar-2")
         _seed_submission(db_session, u.id, "ar-2", passed=True)
-        from backend.tasks.dojo_tasks import _update_acceptance_rate
+        from backend.services.dojo_recording import _update_acceptance_rate
         _update_acceptance_rate(db_session, "ar-2")
         p = db_session.query(Problem).filter_by(id="ar-2").first()
         assert float(p.acceptance_rate) == 1.0
@@ -302,7 +302,7 @@ class TestAcceptanceRate:
         _seed_problem(db_session, "ar-3")
         _seed_submission(db_session, u1.id, "ar-3", passed=True)
         _seed_submission(db_session, u2.id, "ar-3", passed=False)
-        from backend.tasks.dojo_tasks import _update_acceptance_rate
+        from backend.services.dojo_recording import _update_acceptance_rate
         _update_acceptance_rate(db_session, "ar-3")
         p = db_session.query(Problem).filter_by(id="ar-3").first()
         assert float(p.acceptance_rate) == 0.5
@@ -312,7 +312,7 @@ class TestAcceptanceRate:
         _seed_user(db_session, "ar4a@test.com", is_admin=True)
         _seed_problem(db_session, "ar-4")
         _seed_submission(db_session, u.id, "ar-4", passed=True)
-        from backend.tasks.dojo_tasks import _update_acceptance_rate
+        from backend.services.dojo_recording import _update_acceptance_rate
         _update_acceptance_rate(db_session, "ar-4")
         tok = _login(client, "ar4a@test.com")
         r = client.get("/api/admin/problems", headers={"Authorization": f"Bearer {tok}"})
@@ -325,7 +325,7 @@ class TestAcceptanceRate:
         u = _seed_user(db_session, "ar5u@test.com")
         _seed_problem(db_session, "ar-5")
         _seed_submission(db_session, u.id, "ar-5", passed=True)
-        from backend.tasks.dojo_tasks import _update_acceptance_rate
+        from backend.services.dojo_recording import _update_acceptance_rate
         _update_acceptance_rate(db_session, "ar-5")
         r = client.get("/api/problems")
         assert r.status_code == 200

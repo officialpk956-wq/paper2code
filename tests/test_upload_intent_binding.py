@@ -60,7 +60,7 @@ def fake_request():
 
 
 def test_normal_upload_intent_flow_and_replay_protection(db_session, fake_request):
-    """Scenario 1: User A gets presigned URL, confirms with matching key -> succeeds; second confirm fails (replay protected)."""
+    """Scenario 1: User A gets presigned URL, confirms with matching key -> succeeds; second confirm returns the same task."""
 
     async def _run():
         user_a = User(id=1, email="usera@test.com", name="User A")
@@ -102,7 +102,7 @@ def test_normal_upload_intent_flow_and_replay_protection(db_session, fake_reques
                 file_size_bytes=1024,
             )
 
-            await confirm_upload(
+            first = await confirm_upload(
                 request=fake_request,
                 body=body,
                 current_user=user_a,
@@ -112,16 +112,11 @@ def test_normal_upload_intent_flow_and_replay_protection(db_session, fake_reques
             # 3. Intent must be consumed from Redis immediately
             assert mock_redis.get(f"upload_intent:{r2_key}") is None
 
-            # 4. Replay attempt with same key must fail with 403
-            with pytest.raises(HTTPException) as exc_info:
-                await confirm_upload(
-                    request=fake_request,
-                    body=body,
-                    current_user=user_a,
-                    db=db_session,
-                )
-            assert exc_info.value.status_code == 403
-            assert "expired or invalid" in exc_info.value.detail.lower()
+            # 4. Same-owner replay returns the original task without duplicating it.
+            second = await confirm_upload(
+                request=fake_request, body=body, current_user=user_a, db=db_session,
+            )
+            assert second["task_id"] == first["task_id"]
 
     asyncio.run(_run())
 

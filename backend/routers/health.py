@@ -62,7 +62,9 @@ def health_release():
     revision = os.getenv("P2C_RELEASE_SHA", "").strip()
     if channel not in {"staging", "production"} or not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise HTTPException(status_code=503, detail="Release identity unavailable")
-    return JSONResponse({"channel": channel, "revision": revision}, headers={"Cache-Control": "no-store"})
+    return JSONResponse(
+        {"channel": channel, "revision": revision}, headers={"Cache-Control": "no-store"}
+    )
 
 
 @router.get("/api/health/ready")

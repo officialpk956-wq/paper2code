@@ -35,6 +35,8 @@ jobs:
         python-version: '3.11'
     - name: Install dependencies
       run: pip install -r requirements.txt
+    - name: Install CPU PyTorch for real model verification
+      run: pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cpu
     - name: Run pytest
       run: pytest tests/
 
@@ -110,7 +112,7 @@ jobs:
           POSTGRES_DB: p2c_ci
         ports: ['5432:5432']
         options: >-
-          --health-cmd 'pg_isready -U p2c -d p2c_ci'
+          --health-cmd "pg_isready -U p2c -d p2c_ci"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgresql+psycopg2://p2c:ci-only@127.0.0.1:5432/p2c_ci
@@ -213,6 +215,33 @@ jobs:
           docker run --rm -v "$RUNNER_TEMP/p2c-candidate.tar:/candidate.tar:ro" "$TRIVY_IMAGE" image --input /candidate.tar --format cyclonedx > "$RUNNER_TEMP/p2c-security/backend.cdx.json"
           docker run --rm -v "$RUNNER_TEMP/p2c-candidate.tar:/candidate.tar:ro" "$TRIVY_IMAGE" image --input /candidate.tar --scanners secret --exit-code 1 --quiet --format json --output /dev/null
           docker run --rm -v "$RUNNER_TEMP/p2c-candidate.tar:/candidate.tar:ro" "$TRIVY_IMAGE" image --input /candidate.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json > "$RUNNER_TEMP/p2c-security/backend-vulnerabilities.json"
+      - name: Print actionable vulnerability findings
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "p2c-security"
+          for name in ("npm-audit.json", "backend-vulnerabilities.json"):
+              path = root / name
+              if not path.exists():
+                  print(f"Missing report: {name}")
+                  continue
+              try:
+                  report = json.loads(path.read_text())
+              except ValueError:
+                  print(f"Invalid report: {name}")
+                  continue
+              print(name)
+              if name.startswith("npm"):
+                  for package, item in report.get("vulnerabilities", {}).items():
+                      if item.get("severity") in ("high", "critical"):
+                          print(package, item.get("severity"), item.get("range"), item.get("fixAvailable"))
+              else:
+                  for result in report.get("Results", []):
+                      for item in result.get("Vulnerabilities", []):
+                          print(item.get("VulnerabilityID"), item.get("PkgName"), item.get("InstalledVersion"), item.get("FixedVersion"), item.get("Severity"))
+          PY
       - name: Publish supply-chain evidence
         if: always()
         uses: actions/upload-artifact@v4

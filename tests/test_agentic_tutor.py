@@ -171,7 +171,7 @@ def test_agentic_tutor_weak_topics_tool(mock_completion, db_session, tutor_setup
 
     mock_completion.side_effect = _side_effect
 
-    tutor = AgenticTutor(_get_tutor_callbacks(db_session))
+    tutor = AgenticTutor(_get_tutor_callbacks(db_session, tutor_setup))
     resp, hist = tutor.ask("What should I study?", [], "Test", {}, user_id)
 
     assert "answer" in resp
@@ -226,8 +226,10 @@ def _hdr(t: str) -> dict:
 
 
 @patch("litellm.completion")
-def test_api_tutor_ask_200(mock_completion, client, db_session):
+def test_api_tutor_ask_200(mock_completion, client, db_session, db_engine, monkeypatch):
     """POST /api/tutor/ask returns 200 with an answer."""
+    from sqlalchemy.orm import sessionmaker
+    monkeypatch.setattr("backend.services.llm_usage.SessionLocal", sessionmaker(bind=db_engine))
     mock_completion.return_value = _make_text_response("Attention uses Q, K, V matrices.")
     _seed(db_session, "api_tutor_ask@example.com")
     token = _tok(client, "api_tutor_ask@example.com")

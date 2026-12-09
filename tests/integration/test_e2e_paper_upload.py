@@ -22,7 +22,7 @@ def test_e2e_paper_upload_to_workspace(
 
     observed_stages = []
 
-    def deterministic_ingest(*, db, pdf_bytes, source_filename, paper_name, progress=None):
+    def deterministic_ingest(*, db, pdf_bytes, source_filename, paper_name, progress=None, user_id=None, visibility="private", storage_key=None, terms_accepted_at=None, commit=False):
         assert pdf_bytes.startswith(b"%PDF-")
         assert callable(progress)
         for stage in ("parsing", "analyzing", "diagram", "generating", "saving"):
@@ -38,7 +38,7 @@ def test_e2e_paper_upload_to_workspace(
             verification_report=report,
         )
         db.add(paper)
-        db.commit()
+        db.flush()
         db.refresh(paper)
         return {
             "paper_id": paper.id,

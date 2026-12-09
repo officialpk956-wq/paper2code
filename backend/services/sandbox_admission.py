@@ -77,18 +77,28 @@ class SandboxAdmission:
 
 
 def build_admission():
-    distributed = os.getenv(
-        "DOJO_DISTRIBUTED_ADMISSION", "true" if os.getenv("ENVIRONMENT", "development").lower() == "production" else "false"
-    ).lower() == "true"
-    limit = int(os.getenv("DOJO_GLOBAL_CONCURRENCY" if distributed else "DOJO_SYNC_CONCURRENCY", "8"))
+    distributed = (
+        os.getenv(
+            "DOJO_DISTRIBUTED_ADMISSION",
+            "true" if os.getenv("ENVIRONMENT", "development").lower() == "production" else "false",
+        ).lower()
+        == "true"
+    )
+    limit = int(
+        os.getenv("DOJO_GLOBAL_CONCURRENCY" if distributed else "DOJO_SYNC_CONCURRENCY", "8")
+    )
     client = None
     if distributed:
         import redis
+
         from backend.config import RedisSettings
         from backend.modules.security.redis_tls import secure_redis_url
 
-        client = redis.from_url(secure_redis_url(RedisSettings.from_env().broker),
-                                socket_connect_timeout=2, socket_timeout=2)
+        client = redis.from_url(
+            secure_redis_url(RedisSettings.from_env().broker),
+            socket_connect_timeout=2,
+            socket_timeout=2,
+        )
     return SandboxAdmission(limit, client=client, distributed=distributed)
 
 

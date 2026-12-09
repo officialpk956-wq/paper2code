@@ -41,7 +41,12 @@ def _fetch_adaptive_data(db: Session, learner_id: str):
         db.query(LearnerProgress).filter(LearnerProgress.learner_id == learner_id).all()
     )
     tutor_records = db.query(TutorAnalytics).filter(TutorAnalytics.learner_id == learner_id).all()
-    all_modules = db.query(PaperModule).join(Paper, Paper.id == PaperModule.paper_id).filter(Paper.visibility == "public").all()
+    all_modules = (
+        db.query(PaperModule)
+        .join(Paper, Paper.id == PaperModule.paper_id)
+        .filter(Paper.visibility == "public")
+        .all()
+    )
 
     attempts_data = [
         {
@@ -309,8 +314,16 @@ def get_analytics_dashboard(
         x_learner_id = str(current_user.id)
     try:
         # Overview
-        total_papers = db.query(func.count(Paper.id)).filter(Paper.visibility == "public").scalar() or 0
-        total_modules_count = db.query(func.count(PaperModule.id)).join(Paper, Paper.id == PaperModule.paper_id).filter(Paper.visibility == "public").scalar() or 0
+        total_papers = (
+            db.query(func.count(Paper.id)).filter(Paper.visibility == "public").scalar() or 0
+        )
+        total_modules_count = (
+            db.query(func.count(PaperModule.id))
+            .join(Paper, Paper.id == PaperModule.paper_id)
+            .filter(Paper.visibility == "public")
+            .scalar()
+            or 0
+        )
 
         modules_completed = (
             db.query(func.count(LearnerProgress.id))
@@ -430,7 +443,9 @@ def get_analytics_dashboard(
         )
         current_position = "Get started by reading a paper!"
         next_recommended = "None"
-        first_paper = db.query(Paper).filter(Paper.visibility == "public").order_by(Paper.id.asc()).first()
+        first_paper = (
+            db.query(Paper).filter(Paper.visibility == "public").order_by(Paper.id.asc()).first()
+        )
         if active_sorted:
             latest = active_sorted[0]
             m = None
@@ -445,7 +460,11 @@ def get_analytics_dashboard(
                     if mod_id is not None:
                         m = db.query(PaperModule).filter(PaperModule.id == mod_id).first()
                         if m:
-                            p = db.query(Paper).filter(Paper.id == m.paper_id, Paper.visibility == "public").first()
+                            p = (
+                                db.query(Paper)
+                                .filter(Paper.id == m.paper_id, Paper.visibility == "public")
+                                .first()
+                            )
                 except (ValueError, TypeError):
                     pass
             if m and p:
@@ -460,7 +479,10 @@ def get_analytics_dashboard(
                     next_recommended = f"{p.title} - {next_mod.layer_name}"
                 else:
                     next_paper = (
-                        db.query(Paper).filter(Paper.id > p.id, Paper.visibility == "public").order_by(Paper.id.asc()).first()
+                        db.query(Paper)
+                        .filter(Paper.id > p.id, Paper.visibility == "public")
+                        .order_by(Paper.id.asc())
+                        .first()
                     )
                     if next_paper and next_paper.modules:
                         next_recommended = (

@@ -81,7 +81,6 @@ app.add_middleware(SlackAlertingMiddleware)
 app.add_middleware(SentryUserContextMiddleware)
 
 
-
 app.add_middleware(RequestIDMiddleware)
 
 # Strict CORS settings

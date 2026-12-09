@@ -1,4 +1,5 @@
 """Read-only release configuration and connection capacity checks."""
+
 import json
 import os
 from urllib.parse import urlsplit
@@ -35,9 +36,16 @@ def check(env):
         errors.append("Invalid database or capacity configuration")
     try:
         settings = RedisSettings.from_env(env)
-        if any(urlsplit(value).scheme != "rediss" or not urlsplit(value).hostname for value in (
-            settings.broker, settings.result_backend, settings.cache, settings.sessions, settings.rate_limit
-        )):
+        if any(
+            urlsplit(value).scheme != "rediss" or not urlsplit(value).hostname
+            for value in (
+                settings.broker,
+                settings.result_backend,
+                settings.cache,
+                settings.sessions,
+                settings.rate_limit,
+            )
+        ):
             errors.append("Production Redis URLs must use TLS")
     except ValueError:
         errors.append("Invalid Redis configuration")
@@ -48,7 +56,9 @@ def check(env):
             raise ValueError
     except ValueError:
         errors.append("DOJO_GLOBAL_CONCURRENCY must be positive")
-    if not env.get("R2_BACKUP_BUCKET_NAME") or env.get("R2_BACKUP_BUCKET_NAME") == env.get("R2_BUCKET_NAME"):
+    if not env.get("R2_BACKUP_BUCKET_NAME") or env.get("R2_BACKUP_BUCKET_NAME") == env.get(
+        "R2_BUCKET_NAME"
+    ):
         errors.append("Separate private backup bucket required")
     return {"ready": not errors, "errors": errors, "database_connection_ceiling": capacity}
 

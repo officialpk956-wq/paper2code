@@ -33,7 +33,12 @@ def _fetch_adaptive_data(db: Session, learner_id: str):
         db.query(LearnerProgress).filter(LearnerProgress.learner_id == learner_id).all()
     )
     tutor_records = db.query(TutorAnalytics).filter(TutorAnalytics.learner_id == learner_id).all()
-    all_modules = db.query(PaperModule).join(Paper, Paper.id == PaperModule.paper_id).filter(Paper.visibility == "public").all()
+    all_modules = (
+        db.query(PaperModule)
+        .join(Paper, Paper.id == PaperModule.paper_id)
+        .filter(Paper.visibility == "public")
+        .all()
+    )
 
     attempts_data = [
         {
@@ -395,7 +400,12 @@ def tutor_ask(
             try:
                 from core.rag.knowledge_graph import KnowledgeGraph
 
-                paper = db.query(Paper).filter_by(id=paper_id).filter((Paper.visibility == "public") | (Paper.uploaded_by == current_user.id)).first()
+                paper = (
+                    db.query(Paper)
+                    .filter_by(id=paper_id)
+                    .filter((Paper.visibility == "public") | (Paper.uploaded_by == current_user.id))
+                    .first()
+                )
                 if paper and paper.modules:
                     arch_graph = _build_architecture_graph(paper)
                     if arch_graph is not None:
@@ -591,7 +601,9 @@ def tutor_quiz(
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     try:
-        weaknesses = adaptive_engine.detect_weaknesses(*_fetch_adaptive_data(db, str(current_user.id)))
+        weaknesses = adaptive_engine.detect_weaknesses(
+            *_fetch_adaptive_data(db, str(current_user.id))
+        )
         weak_list = [w["topic"] for w in weaknesses["weak_topics"] if w["weakness_score"] > 0.2]
 
         response = tutor_manager.generate_quiz(request.module_data, weak_topics=weak_list)
@@ -603,10 +615,14 @@ def tutor_quiz(
 
 @router.get("/tutor/learning-path")
 def tutor_learning_path(
-    db: Session = Depends(get_db), current_user=Depends(get_current_user), x_learner_id: str = Header(alias="X-Learner-ID", default="")
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+    x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     try:
-        path = adaptive_engine.get_adaptive_learning_path(*_fetch_adaptive_data(db, str(current_user.id)))
+        path = adaptive_engine.get_adaptive_learning_path(
+            *_fetch_adaptive_data(db, str(current_user.id))
+        )
         return {"learning_path": path}
     except Exception as e:
         logger.exception(f"Tutor learning path error: {str(e)}")
