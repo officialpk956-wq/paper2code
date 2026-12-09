@@ -91,7 +91,7 @@ jobs:
     - run: npx playwright install --with-deps chromium
     - name: Build and test production browser artifact (live integration remains visibly skipped)
       run: npm run test:e2e:production
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       if: failure()
       with:
         name: browser-failure-evidence
@@ -132,7 +132,7 @@ jobs:
         run: python scripts/verify_backend_acceptance.py backend-acceptance.xml
       - name: Publish backend acceptance evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-acceptance-results
           path: backend-acceptance.xml
@@ -244,7 +244,7 @@ jobs:
           PY
       - name: Publish supply-chain evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: supply-chain-${{ github.sha }}
           path: ${{ runner.temp }}/p2c-security/

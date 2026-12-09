@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p dist
           git archive --format=tar.gz --output="dist/paper2code-$(git rev-parse HEAD).tar.gz" HEAD
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: paper2code-bundle
           path: dist/*.tar.gz
@@ -70,7 +70,7 @@ jobs:
           P2C_STAGING_TOKEN: ${{ secrets.P2C_STAGING_TOKEN }}
           P2C_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: python scripts/phase25_live_capacity.py --live --check staging > staging-capacity.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: staging-acceptance-${{ github.event.workflow_run.head_sha }}
@@ -145,7 +145,7 @@ jobs:
           P2C_RELEASE_URL: ${{ vars.P2C_PRODUCTION_URL }}
           P2C_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: python scripts/verify_release_health.py --channel production > production-release.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: production-release-${{ github.event.workflow_run.head_sha }}
