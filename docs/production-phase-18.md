@@ -1,0 +1,8 @@
+# Production Phase 18 — Dojo read-path performance
+
+- Public global counters and average acceptance rate now use a single SQL statement; previously three counts and a full list of acceptance rates were loaded. Public-only cache uses a versioned key, 60-second TTL, schema checks and Redis failure fallback. No personal statistics or private paper data are cached. TTL expiry is the invalidation mechanism; updates can remain stale for up to a minute, and simultaneous misses can still query the database.
+- Per-user statistics use three SQL statements and grouped distinct solved problems, without hydrating code or result payloads. Problem catalogue selects only response fields. Submission histories project response columns, truncate stdout/stderr in SQL, enforce a 100-row maximum, and use ID as a stable timestamp tie-breaker. Existing offset pagination remains compatible.
+- Migration v3w4x5y6z7a8 adds two composite history indexes. SQLite query-plan and migration tests verify index selection and reversible index DDL. PostgreSQL plans and live Redis/HTTP load tests remain unverified; no production latency or throughput claim is made. The catalogue remains unpaginated to preserve its existing frontend contract, and nightly acceptance reconciliation remains a separate follow-up.
+- No frontend modifications, deployment or production migration. CI and isolated restore script updated.
+
+Follow-up: PostgreSQL EXPLAIN confirmed both history indexes are eligible for the corresponding queries with sequential scans and sorts disabled in the test transaction. This is not a production latency benchmark.

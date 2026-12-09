@@ -1,0 +1,10 @@
+# External production verification — 2026-12-09
+
+- Staging: CD now executes the bounded authenticated read benchmark after the live journey gate, publishes evidence, and blocks production deployment on any failed request or p95 above 1 second. Local execution blocked: P2C_STAGING_URL, P2C_STAGING_TOKEN, P2C_RELEASE_SHA absent. This is a 100-request smoke load, not saturation or soak evidence.
+- Fly status attempted; CLI configuration directory permission denied. No deployed environment identity verified.
+- Production database recovery: verify_production_restore.py checks trusted archive hash and snapshot age (24h), restores into a random isolated Docker container with no network or published ports, verifies revision and critical tables, and removes only the drill container and anonymous volume. Use only an approved isolated recovery host and authorized backup; retain the source archive securely. Backup timestamp/hash/revision must come from trusted independent backup records. This verifies database restoration only, not application service reconstruction, R2 or vector restoration, or data reconciliation against a source manifest. Full production RTO remains pending.
+- Alert destination: verify_production_alert.py sends one clearly labeled test to an explicitly configured Slack incoming webhook, reports HTTP acknowledgment and unique receipt. A human must confirm receipt in the intended channel. Direct Slack acceptance is not proof of Alertmanager routing or real production scrape; separately verify the deployed monitoring route using approved synthetic test alerts. No webhook configured; no external message sent.
+- No production changes, data access, or deployment performed.
+
+## Operator prerequisites
+Configure staging URL, disposable user access token and exact deployed 40-character release SHA in the deployment environment. Provide an authorized production backup archive, original SHA-256, snapshot time and schema revision on the isolated recovery host. Configure the approved production Slack webhook via secret injection (never paste credentials into chat). Run the scripts and retain only redacted aggregate evidence.

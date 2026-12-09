@@ -1,0 +1,6 @@
+# Phase 6 — Performance
+Catalogue SQL projects only required columns, counts modules in SQL, filters visibility/domain before pagination, and returns stable next-page offsets. Removed unsafe stale response caching. Preview chunks bounded to 50, Redis reads bounded, metric labels use route templates. UTC usage ranges exploit the existing index. Migration o6p7q8r9s0t1 indexes task recovery and outbox scans. SQLite tests cover 195 papers and 100 concurrent claims. PostgreSQL query plans, distributed token reservations, request idempotency and actual load tests remain pending.
+
+## Follow-up: durable confirmation identity
+Direct-upload confirmation now derives an account-scoped SHA-256 identity from the object key, persists it on Task with a unique database constraint, and returns the existing task on replay. PostgreSQL serializes same-account confirmations using a user row lock; storage reservation and task/outbox persistence remain in one transaction. Consume the Redis intent only after the database commit so a rolled-back confirmation remains retryable. Multipart uploads still need a separate client idempotency key. The account lock spans storage/Redis checks; measure contention in staging.
+New migration: p7q8r9s0t1u2. No database migration executed locally.
