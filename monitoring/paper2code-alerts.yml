@@ -1,0 +1,67 @@
+groups:
+  - name: paper2code
+    interval: 30s
+    rules:
+      - alert: Paper2CodeMetricsUnavailable
+        expr: up{job="paper2code"} == 0 or absent(up{job="paper2code"}) or (up{job="paper2code"} == 1 unless on(job,instance) p2c_durable_metrics_available{job="paper2code"} == 1)
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "API scrape or durable snapshot unavailable"}
+      - record: p2c:http_error_ratio:5m
+        expr: (sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health",status_code=~"5.."}[5m])) or vector(0)) / sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health"}[5m]))
+      - record: p2c:http_error_ratio:1h
+        expr: (sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health",status_code=~"5.."}[1h])) or vector(0)) / sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health"}[1h]))
+      - record: p2c:http_error_ratio:30m
+        expr: (sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health",status_code=~"5.."}[30m])) or vector(0)) / sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health"}[30m]))
+      - record: p2c:http_error_ratio:6h
+        expr: (sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health",status_code=~"5.."}[6h])) or vector(0)) / sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health"}[6h]))
+      - alert: Paper2CodeHighErrorRate
+        expr: (p2c:http_error_ratio:5m > 0.072 and p2c:http_error_ratio:1h > 0.072) and sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health",status_code=~"5.."}[5m])) >= 3
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "Rapid availability error-budget burn (14.4x)"}
+      - alert: Paper2CodeSlowErrorBudgetBurn
+        expr: (p2c:http_error_ratio:30m > 0.03 and p2c:http_error_ratio:6h > 0.03) and sum(increase(http_requests_total{job="paper2code",route!~"/metrics|/api/health.*|/health",status_code=~"5.."}[30m])) >= 3
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Sustained availability error-budget burn (6x)"}
+      - alert: Paper2CodeSlowAPI
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="paper2code",route!~"/metrics|/api/health.*|/health|/api/tutor.*|/api/papers/upload"}[5m]))) > 1 and sum(increase(http_request_duration_seconds_count{job="paper2code",route!~"/metrics|/api/health.*|/health|/api/tutor.*|/api/papers/upload"}[5m])) >= 20
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Ordinary API p95 exceeds one second"}
+      - alert: Paper2CodeOutboxDelayed
+        expr: max(p2c_outbox_oldest_pending_seconds{job="paper2code"}) > 300
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Pending task older than five minutes"}
+      - alert: Paper2CodeOutboxCritical
+        expr: max(p2c_outbox_oldest_pending_seconds{job="paper2code"}) > 900
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Pending task older than fifteen minutes"}
+      - alert: Paper2CodeAPIMemoryHigh
+        expr: process_resident_memory_bytes{job="paper2code"} / on(job,instance) p2c_api_memory_limit_bytes{job="paper2code"} > 0.8
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "API RSS exceeds 80% of configured memory allocation"}
+      - alert: Paper2CodeAPIMemoryCritical
+        expr: process_resident_memory_bytes{job="paper2code"} / on(job,instance) p2c_api_memory_limit_bytes{job="paper2code"} > 0.9
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "API RSS exceeds 90% of configured memory allocation"}
+      - alert: Paper2CodeAPICPUHigh
+        expr: rate(process_cpu_seconds_total{job="paper2code"}[5m]) / on(job,instance) p2c_api_cpu_limit_cores{job="paper2code"} > 0.8
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "API CPU exceeds 80% of configured core allocation"}
+      - alert: Paper2CodeAPICPUCritical
+        expr: rate(process_cpu_seconds_total{job="paper2code"}[5m]) / on(job,instance) p2c_api_cpu_limit_cores{job="paper2code"} > 0.95
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "API CPU exceeds 95% of configured core allocation"}
+      - alert: Paper2CodeResourceMetricsMissing
+        expr: (up{job="paper2code"} == 1 unless on(job,instance) (p2c_api_memory_limit_bytes{job="paper2code"} > 0)) or (up{job="paper2code"} == 1 unless on(job,instance) (p2c_api_cpu_limit_cores{job="paper2code"} > 0)) or (up{job="paper2code"} == 1 unless on(job,instance) process_resident_memory_bytes{job="paper2code"}) or (up{job="paper2code"} == 1 unless on(job,instance) process_cpu_seconds_total{job="paper2code"})
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "API resource metric or configured allocation missing"}

@@ -1,0 +1,23 @@
+# Isolated monitoring acceptance stack. No published ports or external receivers.
+services:
+  fixture:
+    image: python:3.12-alpine
+    command: [python, /fixture.py]
+    volumes:
+      - ./fixture.py:/fixture.py:ro
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus]
+    volumes:
+      - ./acceptance-prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./paper2code-alerts.yml:/etc/prometheus/rules.yml:ro
+    depends_on: [fixture, alertmanager]
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command: [--config.file=/etc/alertmanager/alertmanager.yml, --storage.path=/alertmanager]
+    volumes:
+      - ./acceptance-alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    depends_on: [fixture]
+networks:
+  default:
+    internal: true

@@ -7,10 +7,13 @@ primary_region = "iad"
 [env]
   PORT = "8080"
   ENVIRONMENT = "production"
+  P2C_RELEASE_CHANNEL = "production"
   RATE_LIMIT_ENABLED = "true"
+  P2C_API_MEMORY_LIMIT_BYTES = "536870912"
+  P2C_API_CPU_LIMIT_CORES = "1"
 
 [processes]
-  api    = "uvicorn backend.server:app --host 0.0.0.0 --port ${PORT:-8080}"
+  api    = "uvicorn backend.server:app --host 0.0.0.0 --port ${PORT:-8080} --timeout-graceful-shutdown 25"
   worker = "celery -A backend.celery_app worker --loglevel=info --concurrency=1"
   beat   = "celery -A backend.celery_app beat --loglevel=info"
 
@@ -26,7 +29,7 @@ primary_region = "iad"
     grace_period = "10s"
     interval = "30s"
     method = "GET"
-    path = "/api/health"
+    path = "/api/health/ready"
     timeout = "5s"
 
 [[vm]]
@@ -37,7 +40,7 @@ primary_region = "iad"
 
 [[vm]]
   processes = ["worker"]
-  memory = "256mb"
+  memory = "512mb"
   cpu_kind = "shared"
   cpus = 1
 

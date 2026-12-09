@@ -1,0 +1,68 @@
+# Isolated acceptance stack: no host ports, no production env file or shared volumes.
+x-app: &app
+  build: .
+  environment:
+    ENVIRONMENT: development
+    DATABASE_URL: postgresql+psycopg2://p2c:local-test-only@postgres:5432/p2c_ci
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    SECRET_KEY: isolated-acceptance-only-not-production-123456
+    PORT: '8000'
+    REDIS_REQUIRED: 'true'
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: p2c
+      POSTGRES_PASSWORD: local-test-only
+      POSTGRES_DB: p2c_ci
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U p2c -d p2c_ci']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  qdrant:
+    image: qdrant/qdrant:latest
+  api:
+    <<: *app
+    command: [sh, -c, 'alembic upgrade head && exec uvicorn backend.server:app --host 0.0.0.0 --port 8000']
+  worker:
+    <<: *app
+    healthcheck:
+      disable: true
+    command: [celery, -A, backend.celery_app, worker, --concurrency=2, --loglevel=INFO]
+  beat:
+    <<: *app
+    healthcheck:
+      disable: true
+    command: [celery, -A, backend.celery_app, beat, --loglevel=INFO, --schedule=/tmp/acceptance-beat]
+  flower:
+    image: mher/flower:2.1.0
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: [celery, --broker=redis://redis:6379/0, flower, --port=5555, --url-prefix=flower]
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+  recovery-worker:
+    <<: *app
+    profiles: [recovery]
+    healthcheck:
+      disable: true
+    command: [celery, -A, scripts.celery_recovery_probe, worker, --pool=prefork, --concurrency=1, --queues=acceptance-recovery, --hostname=recovery@acceptance, --loglevel=INFO]

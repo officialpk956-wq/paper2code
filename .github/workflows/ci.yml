@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   lint-and-format:
     runs-on: ubuntu-latest
@@ -91,3 +94,129 @@ jobs:
       with:
         name: browser-failure-evidence
         path: test-results/
+
+  migration-readiness:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: p2c
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: p2c_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd 'pg_isready -U p2c -d p2c_ci'
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg2://p2c:ci-only@127.0.0.1:5432/p2c_ci
+      ENVIRONMENT: test
+      P2C_CI_REDIS_URL: redis://127.0.0.1:6379/15
+      P2C_CI_POSTGRES_URL: postgresql+psycopg2://p2c:ci-only@127.0.0.1:5432/p2c_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m alembic upgrade head
+      - run: python -c "from backend.database import engine; from backend.modules.security.schema_readiness import validate_schema_readiness; validate_schema_readiness(engine)"
+      - run: python -m pytest --noconftest tests/test_phase5_release.py tests/test_phase6_performance.py tests/test_phase7_acceptance.py tests/test_phase7_postgres.py tests/test_phase8_recovery.py tests/test_phase9_budget.py tests/test_phase11_leases.py tests/test_phase12_dojo_atomic.py tests/test_phase13_dojo_jobs.py tests/test_phase14_load.py tests/test_phase15_security.py tests/test_phase16_ai_quality.py tests/test_phase17_retention.py tests/test_phase18_performance.py tests/test_phase19_scaling.py tests/test_phase20_acceptance.py tests/test_phase21_release.py tests/test_docker_followup.py tests/test_phase22_journeys.py tests/test_phase24_staging.py tests/test_phase26_observability.py tests/test_phase27_faults.py tests/test_phase28_release.py tests/test_phase29_infrastructure.py tests/test_phase30_supply_chain.py -q --junitxml=backend-acceptance.xml
+      - name: Require live acceptance evidence
+        run: python scripts/verify_backend_acceptance.py backend-acceptance.xml
+      - name: Publish backend acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-acceptance-results
+          path: backend-acceptance.xml
+          if-no-files-found: warn
+      - name: Restore drill from migrated disposable database
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: p2c
+          PGPASSWORD: ci-only
+          PGDATABASE: p2c_ci
+          PGSSLMODE: disable
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql-client
+          pg_dump --format=custom --no-password --file=/tmp/p2c-ci.dump
+          pg_restore --list /tmp/p2c-ci.dump > /dev/null
+          createdb p2c_ci_restore
+          pg_restore --exit-on-error --no-owner --dbname=p2c_ci_restore /tmp/p2c-ci.dump
+          DATABASE_URL=postgresql+psycopg2://p2c:ci-only@127.0.0.1:5432/p2c_ci_restore python -c "from backend.database import engine; from backend.modules.security.schema_readiness import validate_schema_readiness; validate_schema_readiness(engine)"
+      - run: python -m pytest --noconftest tests/test_phase10_backup.py -q
+
+
+  monitoring-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Prometheus rules
+        run: docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring:/rules:ro" prom/prometheus:v2.55.1 check rules /rules/paper2code-alerts.yml
+      - name: Live synthetic monitoring and webhook acceptance
+        shell: pwsh
+        run: ./scripts/test-monitoring-acceptance.ps1
+        timeout-minutes: 10
+
+
+  supply-chain-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.77.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate dependency source integrity and tracked secret paths
+        run: python scripts/verify_supply_chain.py
+      - name: Prepare evidence directory
+        run: mkdir -p "$RUNNER_TEMP/p2c-security"
+      - name: Audit npm lockfile and generate frontend SBOM
+        run: |
+          set -eu
+          npm sbom --package-lock-only --sbom-format cyclonedx > "$RUNNER_TEMP/p2c-security/frontend.cdx.json"
+          npm audit --audit-level=high --json > "$RUNNER_TEMP/p2c-security/npm-audit.json"
+      - name: Scan tracked source for exposed secrets
+        if: ${{ !cancelled() }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/p2c-source"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/p2c-source"
+          docker run --rm -v "$RUNNER_TEMP/p2c-source:/src:ro" "$TRIVY_IMAGE" fs --scanners secret --exit-code 1 --quiet --format json --output /dev/null /src
+      - name: Build candidate backend and capture integrity
+        if: ${{ !cancelled() }}
+        run: |
+          set -eu
+          docker build --build-arg P2C_RELEASE_SHA="$GITHUB_SHA" -t p2c-security:"$GITHUB_SHA" .
+          docker image inspect --format '{{.Id}}' p2c-security:"$GITHUB_SHA" > "$RUNNER_TEMP/p2c-security/image-id.txt"
+          docker save -o "$RUNNER_TEMP/p2c-candidate.tar" p2c-security:"$GITHUB_SHA"
+          sha256sum "$RUNNER_TEMP/p2c-candidate.tar" > "$RUNNER_TEMP/p2c-security/image-archive.sha256"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/p2c-security/source-revision.txt"
+      - name: Generate backend image SBOM and vulnerability report
+        if: ${{ !cancelled() }}
+        run: |
+          set -eu
+          docker run --rm -v "$RUNNER_TEMP/p2c-candidate.tar:/candidate.tar:ro" "$TRIVY_IMAGE" image --input /candidate.tar --format cyclonedx > "$RUNNER_TEMP/p2c-security/backend.cdx.json"
+          docker run --rm -v "$RUNNER_TEMP/p2c-candidate.tar:/candidate.tar:ro" "$TRIVY_IMAGE" image --input /candidate.tar --scanners secret --exit-code 1 --quiet --format json --output /dev/null
+          docker run --rm -v "$RUNNER_TEMP/p2c-candidate.tar:/candidate.tar:ro" "$TRIVY_IMAGE" image --input /candidate.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json > "$RUNNER_TEMP/p2c-security/backend-vulnerabilities.json"
+      - name: Publish supply-chain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supply-chain-${{ github.sha }}
+          path: ${{ runner.temp }}/p2c-security/
+          if-no-files-found: warn

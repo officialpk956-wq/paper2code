@@ -1,0 +1,15 @@
+# Prevent external runtime calls during failure injection.
+networks:
+  default:
+    internal: true
+services:
+  api:
+    environment:
+      LITELLM_TELEMETRY: 'False'
+      OTEL_SDK_DISABLED: 'true'
+      SENTRY_DSN: ''
+  recovery-worker:
+    environment:
+      LITELLM_TELEMETRY: 'False'
+      OTEL_SDK_DISABLED: 'true'
+      SENTRY_DSN: ''

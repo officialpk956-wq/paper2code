@@ -3,61 +3,153 @@ name: CD
 on:
   workflow_run:
     workflows: ["Paper2Code CI"]
-    branches: [main, master]
+    branches: [main]
     types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
+concurrency:
+  group: production-release
+  cancel-in-progress: false
 
 jobs:
   package-and-deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
-    env:
-      DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: "3.11"
-
-      - name: Install dependencies
-        shell: bash
-        run: |
-          python -m pip install --upgrade pip
-          if [ -s requirements.txt ]; then pip install -r requirements.txt; fi
-          if [ -s requirements.in ]; then pip install -r requirements.in; fi
-
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
       - name: Build release bundle
-        shell: bash
         run: |
           mkdir -p dist
-          git archive --format=tar.gz --output=dist/paper2code-${{ github.sha }}.tar.gz HEAD
-
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+          git archive --format=tar.gz --output="dist/paper2code-$(git rev-parse HEAD).tar.gz" HEAD
+      - uses: actions/upload-artifact@v4
         with:
           name: paper2code-bundle
           path: dist/*.tar.gz
           if-no-files-found: error
-
-      - name: Trigger deployment webhook
-        if: ${{ env.DEPLOY_WEBHOOK_URL != '' }}
+  staging:
+    needs: package-and-deploy
+    if: ${{ github.event_name == 'workflow_run' && (vars.ENABLE_STAGING_DEPLOY == 'true' || vars.ENABLE_PRODUCTION_DEPLOY == 'true') }}
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests python-dotenv PyMuPDF
+      - name: Trigger isolated staging deployment
+        env:
+          WEBHOOK: ${{ secrets.STAGING_DEPLOY_WEBHOOK_URL }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -eu
+          test -n "$WEBHOOK"
+          test "$(git rev-parse HEAD)" = "$SHA"
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
+            -o /dev/null -X POST "$WEBHOOK" -H 'Content-Type: application/json' \
+            -d "$(jq -nc --arg sha "$SHA" '{sha:$sha,channel:"staging"}')"
+      - name: Verify staging release and run live journeys
+        env:
+          P2C_STAGING_URL: ${{ vars.P2C_STAGING_URL }}
+          P2C_STAGING_TOKEN: ${{ secrets.P2C_STAGING_TOKEN }}
+          P2C_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          python scripts/test_phase22_live.py --live --check staging > staging-evidence.json
+      - name: Verify deployed staging capacity
+        env:
+          P2C_STAGING_URL: ${{ vars.P2C_STAGING_URL }}
+          P2C_STAGING_TOKEN: ${{ secrets.P2C_STAGING_TOKEN }}
+          P2C_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python scripts/phase25_live_capacity.py --live --check staging > staging-capacity.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staging-acceptance-${{ github.event.workflow_run.head_sha }}
+          path: |
+            staging-evidence.json
+            staging-capacity.json
+          if-no-files-found: warn
+  deploy:
+    needs: [package-and-deploy, staging]
+    if: ${{ github.event_name == 'workflow_run' && vars.ENABLE_PRODUCTION_DEPLOY == 'true' }}
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Verify approved infrastructure inventory
+        env:
+          P2C_INFRA_INVENTORY: ${{ secrets.P2C_INFRA_INVENTORY }}
+        run: |
+          set -eu
+          test -n "$P2C_INFRA_INVENTORY"
+          umask 077
+          inventory="$(mktemp)"
+          trap 'rm -f "$inventory"' EXIT
+          printf '%s' "$P2C_INFRA_INVENTORY" > "$inventory"
+          python scripts/verify_infrastructure.py --observed "$inventory"
+      - name: Record current healthy production revision
+        env:
+          P2C_RELEASE_URL: ${{ vars.P2C_PRODUCTION_URL }}
+        run: python scripts/verify_release_health.py --channel production --discover --timeout 60 > previous-release.json
+      - name: Require migration compatibility approval
+        env:
+          APPROVED_SHA: ${{ vars.P2C_MIGRATION_APPROVED_SHA }}
+        run: |
+          set -eu
+          previous="$(jq -er '.revision' previous-release.json)"
+          git cat-file -e "$previous^{commit}"
+          changed="$(git diff --name-only "$previous" HEAD -- migrations/)"
+          if [ -n "$changed" ]; then
+            test "$APPROVED_SHA" = "$(git rev-parse HEAD)" || {
+              echo "Migration change requires release-specific compatibility approval."
+              exit 1
+            }
+          fi
+      - name: Trigger deployment webhook (CI-verified push only)
+        if: ${{ github.event_name == 'workflow_run' }}
         env:
           DEPLOY_WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
-          SHA: ${{ github.sha }}
-          REF_NAME: ${{ github.ref_name }}
-        shell: bash
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          REF_NAME: ${{ github.event.workflow_run.head_branch }}
+          REPOSITORY: ${{ github.repository }}
         run: |
-          curl -sS -X POST "$DEPLOY_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "{\"sha\":\"$SHA\",\"ref\":\"$REF_NAME\",\"repo\":\"${{ github.repository }}\"}"
-
-      - name: Skip deploy note
-        if: ${{ env.DEPLOY_WEBHOOK_URL == '' }}
-        run: echo "DEPLOY_WEBHOOK_URL is not configured. Packaging completed; deployment skipped."
+          if [ -z "$DEPLOY_WEBHOOK_URL" ]; then
+            echo "Production deployment webhook missing."
+            exit 1
+          fi
+          if [ "$(git rev-parse HEAD)" != "$SHA" ]; then exit 1; fi
+          curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
+            -o /dev/null -X POST "$DEPLOY_WEBHOOK_URL" \
+            -H 'Content-Type: application/json' \
+            -d "$(jq -nc --arg sha "$SHA" --arg ref "$REF_NAME" --arg repo "$REPOSITORY" '{sha:$sha,ref:$ref,repo:$repo}')"
+      - name: Verify production release convergence
+        env:
+          P2C_RELEASE_URL: ${{ vars.P2C_PRODUCTION_URL }}
+          P2C_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python scripts/verify_release_health.py --channel production > production-release.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-release-${{ github.event.workflow_run.head_sha }}
+          path: |
+            previous-release.json
+            production-release.json
+          if-no-files-found: warn
