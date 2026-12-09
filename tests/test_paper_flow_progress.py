@@ -26,7 +26,7 @@ def test_pipeline_reports_stages_when_the_work_starts():
         patch.object(generator, "validate_generated_code", return_value={"passed": True}),
     ):
         result = generator._run_pipeline("Architecture excerpt", "TestModel", progress=stages.append)
-    assert result["generation_status"] == "success"
+    assert result["generation_status"] == "needs_review"  # mocked forward check is incomplete
     assert stages == ["analyzing", "diagram", "generating"]
 
 

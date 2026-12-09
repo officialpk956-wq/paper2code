@@ -5,42 +5,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-import redis
 from celery import Celery
 from celery.schedules import crontab
+from kombu import Queue
 
-# Monkey-patch redis.from_url to bypass Kombu stripping query params, which
-# causes redis-py to throw the ssl_cert_reqs ValueError on rediss:// URLs.
-_orig_from_url = redis.from_url
-
-
-def _patched_from_url(url, **kwargs):
-    if isinstance(url, str) and url.startswith("rediss://") and "ssl_cert_reqs" not in url:
-        url += ("&" if "?" in url else "?") + "ssl_cert_reqs=CERT_NONE"
-    return _orig_from_url(url, **kwargs)
-
-
-redis.from_url = _patched_from_url
-
-if hasattr(redis.Redis, "from_url"):
-    _orig_redis_from_url = redis.Redis.from_url
-
-    def _patched_redis_from_url(cls, url, **kwargs):
-        if isinstance(url, str) and url.startswith("rediss://") and "ssl_cert_reqs" not in url:
-            url += ("&" if "?" in url else "?") + "ssl_cert_reqs=CERT_NONE"
-        return _orig_redis_from_url(url, **kwargs)
-
-    redis.Redis.from_url = classmethod(_patched_redis_from_url)
-
-if hasattr(redis, "ConnectionPool") and hasattr(redis.ConnectionPool, "from_url"):
-    _orig_pool_from_url = redis.ConnectionPool.from_url
-
-    def _patched_pool_from_url(cls, url, **kwargs):
-        if isinstance(url, str) and url.startswith("rediss://") and "ssl_cert_reqs" not in url:
-            url += ("&" if "?" in url else "?") + "ssl_cert_reqs=CERT_NONE"
-        return _orig_pool_from_url(url, **kwargs)
-
-    redis.ConnectionPool.from_url = classmethod(_patched_pool_from_url)
+from backend.queue_config import QUEUE_NAMES, TASK_ROUTES
 
 # Initialize Sentry in the Celery worker process when DSN is configured.
 # FastAPI server has its own init in server.py; this covers the worker side.
@@ -58,40 +27,32 @@ if _sentry_dsn:
         release=os.getenv("APP_VERSION", ""),
     )
 
-_redis_url = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+from backend.config import RedisSettings
+from backend.modules.security.redis_tls import secure_redis_url
 
-# Render's managed Redis uses TLS (rediss://). redis-py requires ssl_cert_reqs
-# in the URL query string when using rediss://.
-if _redis_url.startswith("rediss://") and "ssl_cert_reqs" not in _redis_url:
-    _delimiter = "&" if "?" in _redis_url else "?"
-    _redis_url += f"{_delimiter}ssl_cert_reqs=CERT_NONE"
-
-# If the environment explicitly overrides the result backend, we must patch that too
-if "CELERY_RESULT_BACKEND" in os.environ:
-    _result_backend = os.environ["CELERY_RESULT_BACKEND"]
-    if _result_backend.startswith("rediss://") and "ssl_cert_reqs" not in _result_backend:
-        _delimiter = "&" if "?" in _result_backend else "?"
-        os.environ["CELERY_RESULT_BACKEND"] = (
-            f"{_result_backend}{_delimiter}ssl_cert_reqs=CERT_NONE"
-        )
-
-if "CELERY_BROKER_URL" in os.environ:
-    _broker_url = os.environ["CELERY_BROKER_URL"]
-    if _broker_url.startswith("rediss://") and "ssl_cert_reqs" not in _broker_url:
-        _delimiter = "&" if "?" in _broker_url else "?"
-        os.environ["CELERY_BROKER_URL"] = f"{_broker_url}{_delimiter}ssl_cert_reqs=CERT_NONE"
+_settings = RedisSettings.from_env()
+_broker_url = secure_redis_url(_settings.broker)
+_result_backend = secure_redis_url(_settings.result_backend)
+# Celery environment variables override constructor values, so normalize them too.
+for _name, _url in (("CELERY_BROKER_URL", _broker_url), ("CELERY_RESULT_BACKEND", _result_backend)):
+    if _name in os.environ:
+        os.environ[_name] = _url
 
 celery_app = Celery(
     "p2c",
-    broker=_redis_url,
-    backend=_redis_url,
+    broker=_broker_url,
+    backend=_result_backend,
     include=[
         "backend.tasks.paper_tasks",
         "backend.tasks.dojo_tasks",
         "backend.tasks.scheduled_tasks",
         "backend.tasks.growth_tasks",
+        "backend.tasks.review_tasks",
     ],
 )
+celery_app.conf.task_default_queue = "celery"
+celery_app.conf.task_queues = tuple(Queue(name) for name in QUEUE_NAMES)
+celery_app.conf.task_routes = TASK_ROUTES
 celery_app.conf.task_serializer = "json"
 celery_app.conf.result_serializer = "json"
 celery_app.conf.accept_content = ["json"]
@@ -107,13 +68,26 @@ celery_app.conf.broker_transport_options = {
     "max_retries": 0,
 }
 
-if _redis_url.startswith("rediss://"):
-    _ssl_opts = {"ssl_cert_reqs": ssl.CERT_NONE}
-    celery_app.conf.broker_use_ssl = _ssl_opts
-    celery_app.conf.redis_backend_use_ssl = _ssl_opts
-
+if _broker_url.startswith("rediss://"):
+    celery_app.conf.broker_use_ssl = {
+        "ssl_cert_reqs": ssl.CERT_REQUIRED,
+        "ssl_check_hostname": True,
+    }
+if _result_backend.startswith("rediss://"):
+    celery_app.conf.redis_backend_use_ssl = {
+        "ssl_cert_reqs": ssl.CERT_REQUIRED,
+        "ssl_check_hostname": True,
+    }
 
 celery_app.conf.beat_schedule = {
+    "expired-credential-retention": {
+        "task": "backend.tasks.scheduled_tasks.prune_expired_credentials",
+        "schedule": crontab(hour=5, minute=30),
+    },
+    "dispatch-paper-outbox": {
+        "task": "backend.tasks.scheduled_tasks.dispatch_paper_outbox",
+        "schedule": 30.0,
+    },
     "cleanup-zombie-tasks-hourly": {
         "task": "backend.tasks.scheduled_tasks.cleanup_zombie_tasks",
         "schedule": crontab(minute=0),  # top of every hour

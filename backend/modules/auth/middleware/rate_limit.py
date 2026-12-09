@@ -6,6 +6,8 @@ import uuid
 import redis
 from fastapi import HTTPException, Request, status
 
+from backend.modules.security.redis_tls import secure_redis_url
+
 logger = logging.getLogger(__name__)
 
 # Redis Connection Setup
@@ -13,13 +15,11 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 
 _redis_client = None
 try:
-    _redis_client = redis.Redis.from_url(REDIS_URL, decode_responses=True)
+    _redis_client = redis.Redis.from_url(secure_redis_url(REDIS_URL), decode_responses=True)
     # Ping to check if alive
     _redis_client.ping()
 except Exception as e:
-    logger.warning(
-        f"Could not connect to Redis at {REDIS_URL}. Falling back to in-memory rate limiting: {e}"
-    )
+    logger.warning("Could not connect to Redis. Falling back to in-memory rate limiting.")
     _redis_client = None
 
 # Simple in-memory fallback store

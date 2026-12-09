@@ -55,7 +55,8 @@ class TestBackupAlerting:
 
         with patch("backend.tasks.scheduled_tasks.DATABASE_URL", "postgresql://u:p@host/db"), \
              patch("backend.services.storage_service.R2_AVAILABLE", True), \
-             patch("subprocess.run", return_value=mock_proc):
+             patch.dict("os.environ", {"R2_BACKUP_BUCKET_NAME": "private-test"}), \
+             patch("backend.services.database_backup.dump_database", side_effect=RuntimeError("dump failed")):
             from backend.tasks.scheduled_tasks import _do_daily_db_backup
             result = _do_daily_db_backup()
 
@@ -72,8 +73,10 @@ class TestBackupAlerting:
 
         with patch("backend.tasks.scheduled_tasks.DATABASE_URL", "postgresql://u:p@host/db"), \
              patch("backend.services.storage_service.R2_AVAILABLE", True), \
-             patch("subprocess.run", return_value=mock_proc), \
-             patch("backend.services.storage_service.store_pdf", return_value="backups/test.dump"):
+             patch.dict("os.environ", {"R2_BACKUP_BUCKET_NAME": "private-test"}), \
+             patch("backend.services.database_backup.dump_database", return_value={"size_bytes": 10, "sha256": "test"}), \
+             patch("backend.services.storage_service._r2_client"), \
+             patch("backend.services.database_backup.upload_backup"):
             from backend.tasks.scheduled_tasks import _do_daily_db_backup
             result = _do_daily_db_backup()
 

@@ -7,6 +7,7 @@ No-op when SLACK_WEBHOOK_URL is unset.
 """
 
 import logging
+from backend.logging_config import method_label, route_label
 import os
 import threading
 import time
@@ -101,8 +102,8 @@ class SlackAlertingMiddleware(BaseHTTPMiddleware):
         if response.status_code >= 500:
             request_id = request.state.request_id if hasattr(request.state, "request_id") else ""
             alert_5xx(
-                method=request.method,
-                path=request.url.path,
+                method=method_label(request.method),
+                path=route_label(request),
                 status_code=response.status_code,
                 request_id=request_id,
             )

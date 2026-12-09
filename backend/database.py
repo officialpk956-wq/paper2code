@@ -18,11 +18,12 @@ Usage:
 """
 
 import logging
-import os
 from collections.abc import Generator
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+
+from backend.config import DatabaseSettings
 
 
 class Base(DeclarativeBase):
@@ -39,10 +40,8 @@ class Base(DeclarativeBase):
 #   postgresql+psycopg2://user:pass@localhost:5432/tensortonic
 # ---------------------------------------------------------------------------
 
-DATABASE_URL: str = os.getenv(
-    "DATABASE_URL",
-    "sqlite:///./tensortonic_dev.db",  # safe fallback — replaced in prod
-)
+_settings = DatabaseSettings.from_env()
+DATABASE_URL = _settings.url
 
 # Postgres-specific connection pool settings are ignored for SQLite.
 _connect_args: dict = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
@@ -55,16 +54,16 @@ _is_postgres = DATABASE_URL.startswith("postgresql")
 engine = create_engine(
     DATABASE_URL,
     # Echo SQL to stdout when SQLALCHEMY_ECHO is set (dev debugging only)
-    echo=os.getenv("SQLALCHEMY_ECHO", "false").lower() == "true",
+    echo=_settings.echo,
     # Pool settings (harmless for SQLite, meaningful for Postgres)
     pool_pre_ping=True,  # verify connections before checkout
     pool_recycle=1800,  # recycle connections every 30 min
     connect_args=_connect_args,
     **(
         {
-            "pool_size": int(os.getenv("DB_POOL_SIZE", "20")),
-            "max_overflow": int(os.getenv("DB_MAX_OVERFLOW", "30")),
-            "pool_timeout": int(os.getenv("DB_POOL_TIMEOUT", "10")),
+            "pool_size": _settings.pool_size,
+            "max_overflow": _settings.max_overflow,
+            "pool_timeout": _settings.pool_timeout,
         }
         if _is_postgres
         else {}

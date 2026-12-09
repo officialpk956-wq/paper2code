@@ -130,7 +130,7 @@ def _node_to_layer(node) -> str:
         "conv2d": f"nn.Conv2d({ch}, {ch}, kernel_size={k}, padding={k // 2})",
         "conv1d": f"nn.Conv1d({ch}, {ch}, kernel_size={k}, padding={k // 2})",
         "convtranspose2d": f"nn.ConvTranspose2d({ch}, {ch}, kernel_size=2, stride=2)",
-        "linear": f"nn.Linear({in_hs}, {out_hs})",
+        "linear": f"nn.Linear({p.get('in_features', in_hs)}, {p.get('out_features', out_hs)})",
         "relu": "nn.ReLU(inplace=True)",
         "gelu": "nn.GELU()",
         "sigmoid": "nn.Sigmoid()",

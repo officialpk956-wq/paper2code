@@ -11,10 +11,8 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Callable
-from difflib import SequenceMatcher
 from typing import Any
 
-FUZZY_QUOTE_THRESHOLD = 0.92
 MIN_QUOTE_LENGTH = 12
 
 
@@ -83,18 +81,6 @@ def _matching_chunks(quote: str, chunks: list[dict[str, Any]]) -> list[dict[str,
         if normalised_quote in text:
             matches.append(chunk)
             continue
-        # Fuzzy matching is deliberately conservative and only compares the
-        # candidate phrase against same-length windows in the real chunk.
-        width = len(normalised_quote)
-        if width > len(text):
-            continue
-        step = max(1, width // 4)
-        if any(
-            SequenceMatcher(None, normalised_quote, text[start : start + width]).ratio()
-            >= FUZZY_QUOTE_THRESHOLD
-            for start in range(0, len(text) - width + 1, step)
-        ):
-            matches.append(chunk)
     return matches
 
 
@@ -127,6 +113,16 @@ def build_evidence_map(
 
     for path, quote in quotes.items():
         if path not in evidence:
+            continue
+        value = fields[path]
+        # A verbatim quote alone does not support a different numeric value.
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            tokens = re.findall(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\d.])", quote)
+            if not any(float(token) == value for token in tokens):
+                continue
+        elif isinstance(value, str) and _normalise(value) not in _normalise(quote):
+            continue
+        elif value is None or isinstance(value, bool):
             continue
         matched_chunks = _matching_chunks(quote, chunks)
         if matched_chunks:

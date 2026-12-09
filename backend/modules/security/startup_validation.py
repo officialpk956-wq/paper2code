@@ -2,11 +2,12 @@ import os
 
 from backend.modules.security.cors import get_allowed_origins
 from backend.modules.security.jwt_rotation import JWT_ACTIVE_KEY_ID, get_key_ring
+from backend.modules.security.redis_tls import secure_redis_url
 
 
 def validate_production_security_config() -> None:
     """Enforce strict configurations verification to prevent insecure deployment."""
-    env = os.getenv("ENVIRONMENT", "development")
+    env = os.getenv("ENVIRONMENT", "development").strip().lower()
 
     # 1. CORS Validation
     origins = get_allowed_origins()
@@ -40,10 +41,10 @@ def validate_production_security_config() -> None:
 
         url = os.getenv("REDIS_URL", "redis://localhost:6379/0")
         try:
-            r = redis.Redis.from_url(url)
+            r = redis.Redis.from_url(secure_redis_url(url))
             r.ping()
         except Exception as e:
-            raise ValueError(f"STARTUP FAILURE: Redis is required but unavailable at {url}: {e}")
+            raise ValueError("STARTUP FAILURE: Redis is required but unavailable") from None
 
     # 5. Database Configuration (Production requires PostgreSQL)
     if env == "production":

@@ -9,7 +9,6 @@ Celery Beat periodic tasks:
 import datetime
 import logging
 import os
-import subprocess
 from datetime import timedelta
 
 from backend.celery_app import celery_app
@@ -28,27 +27,31 @@ def _do_cleanup_zombie_tasks(db) -> dict:
     """Business logic for zombie cleanup — accepts any SQLAlchemy session."""
     from sqlalchemy import and_, or_
 
+    from backend.services.worker_leases import recover_expired
+
+    recovery = recover_expired(db)
     cutoff = datetime.datetime.utcnow() - timedelta(hours=ZOMBIE_THRESHOLD_HOURS)
-    zombies = (
+    count = (
         db.query(Task)
         .filter(
-            Task.status == "running",
+            Task.status.in_(("running", "retrying")),
+            Task.lease_token.is_(None),
             or_(
                 and_(Task.updated_at.isnot(None), Task.updated_at < cutoff),
                 and_(Task.updated_at.is_(None), Task.created_at < cutoff),
             ),
         )
-        .all()
+        .update(
+            {
+                "status": "failed",
+                "error": f"Zombie: task stuck in 'running' for >{ZOMBIE_THRESHOLD_HOURS}h",
+            },
+            synchronize_session=False,
+        )
     )
-
-    count = 0
-    for t in zombies:
-        t.status = "failed"
-        t.error = f"Zombie: task stuck in 'running' for >{ZOMBIE_THRESHOLD_HOURS}h"
-        count += 1
     db.commit()
     log.info("cleanup_zombie_tasks: marked %d zombie task(s) as failed", count)
-    return {"cleaned": count}
+    return {"cleaned": count + recovery["failed"], "recovered": recovery["recovered"]}
 
 
 @celery_app.task(name="backend.tasks.scheduled_tasks.cleanup_zombie_tasks")
@@ -86,45 +89,30 @@ def _do_daily_db_backup() -> dict:
         )
         return {"skipped": True, "reason": "r2_not_configured"}
 
-    stamp = datetime.datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-    filename = f"backup_{stamp}.dump"
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from uuid import uuid4
+
+    from backend.services.database_backup import dump_database, upload_backup
+    from backend.services.storage_service import _R2_BUCKET_NAME, _r2_client
+
+    bucket = os.getenv("R2_BACKUP_BUCKET_NAME", "")
+    if not bucket or bucket == _R2_BUCKET_NAME:
+        alert_backup_status("Failed", "Separate private backup bucket required")
+        return {"success": False, "error": "Backup bucket configuration required"}
+    stamp = datetime.datetime.now(datetime.UTC).strftime("%Y%m%d_%H%M%S")
+    key = f"database-backups/{stamp}_{uuid4().hex}.dump"
     try:
-        import urllib.parse
-
-        parsed = urllib.parse.urlparse(DATABASE_URL)
-        env = os.environ.copy()
-        if parsed.password:
-            env["PGPASSWORD"] = parsed.password
-        pg_args = ["pg_dump"]
-        if parsed.hostname:
-            pg_args += ["--host", parsed.hostname]
-        if parsed.port:
-            pg_args += ["--port", str(parsed.port)]
-        if parsed.username:
-            pg_args += ["--username", parsed.username]
-        db_name = parsed.path.lstrip("/")
-        if db_name:
-            pg_args += ["--dbname", db_name]
-        pg_args += ["--format=c", "--no-password"]
-        result = subprocess.run(
-            pg_args,
-            capture_output=True,
-            timeout=300,
-            env=env,
-        )
-        if result.returncode != 0:
-            raise RuntimeError(result.stderr.decode(errors="replace"))
-
-        dump_bytes = result.stdout
-        from backend.services.storage_service import store_pdf as _store
-
-        ref = _store(dump_bytes, filename)
-        log.info("daily_db_backup: uploaded %s (%d bytes) → %s", filename, len(dump_bytes), ref)
-        return {"success": True, "ref": ref, "size_bytes": len(dump_bytes), "stamp": stamp}
-    except Exception as exc:
-        log.error("daily_db_backup failed: %s", exc)
-        alert_backup_status("Failed", str(exc))
-        return {"success": False, "error": str(exc)}
+        with TemporaryDirectory(prefix="p2c-backup-") as directory:
+            path = Path(directory) / "backup.dump"
+            metadata = dump_database(DATABASE_URL, path)
+            upload_backup(_r2_client(), bucket, key, path, metadata)
+        log.info("Database backup uploaded: %s", key)
+        return {"success": True, "ref": key, "stamp": stamp, **metadata}
+    except Exception:
+        log.error("Database backup failed")
+        alert_backup_status("Failed", "Database backup failed; inspect worker configuration")
+        return {"success": False, "error": "Database backup failed"}
 
 
 @celery_app.task(name="backend.tasks.scheduled_tasks.daily_db_backup")
@@ -252,3 +240,20 @@ def recalc_all_acceptance_rates():
         return {"error": str(exc)}
     finally:
         db.close()
+
+
+@celery_app.task(name="backend.tasks.scheduled_tasks.dispatch_paper_outbox")
+def dispatch_paper_outbox():
+    from backend.services.task_outbox import dispatch_pending
+
+    with SessionLocal() as db:
+        return {"dispatched": dispatch_pending(db)}
+
+@celery_app.task(name="backend.tasks.scheduled_tasks.prune_expired_credentials")
+def prune_expired_credentials():
+    from backend.services.credential_retention import prune_expired_credentials as prune
+
+    with SessionLocal() as db:
+        result = prune(db, dry_run=os.getenv("CREDENTIAL_RETENTION_ENABLED", "false").lower() != "true")
+    log.info("Credential retention: %s", result)
+    return result

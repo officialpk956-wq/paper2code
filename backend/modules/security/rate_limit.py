@@ -1,6 +1,7 @@
 import logging
 import os
 import time
+import uuid
 
 from fastapi import HTTPException, Request, status
 
@@ -16,16 +17,16 @@ def check_sliding_window_rate_limit(key: str, limit: int, window_seconds: int) -
     if os.getenv("RATE_LIMIT_ENABLED", "true").lower() == "false":
         return True
 
-    now = int(time.time())
+    now = time.time()
 
     if _redis_client is not None:
         try:
             pipe = _redis_client.pipeline()
             pipe.zremrangebyscore(key, 0, now - window_seconds)
+            pipe.zadd(key, {f"{now}:{uuid.uuid4().hex}": now})
             pipe.zcard(key)
-            pipe.zadd(key, {str(now): now})
             pipe.expire(key, window_seconds)
-            _, current_count, _, _ = pipe.execute()
+            _, _, current_count, _ = pipe.execute()
             return current_count <= limit
         except Exception as e:
             logger.exception(f"Redis rate limit check error: {e}")
@@ -37,7 +38,6 @@ def check_sliding_window_rate_limit(key: str, limit: int, window_seconds: int) -
     history = [t for t in _in_memory_store[key] if t > now - window_seconds]
     _in_memory_store[key] = history
 
-    print(f"In-memory rate limit: {key=} {len(history)=} {limit=}")
     if len(history) < limit:
         _in_memory_store[key].append(now)
         return True

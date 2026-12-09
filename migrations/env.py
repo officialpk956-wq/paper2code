@@ -20,6 +20,7 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from backend.models import Base
+from backend.modules.auth import models as auth_models  # noqa: F401
 from backend.database import DATABASE_URL
 
 target_metadata = Base.metadata

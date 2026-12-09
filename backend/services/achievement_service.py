@@ -11,6 +11,7 @@ Usage:
 
 import logging
 
+from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -124,65 +125,62 @@ def seed_achievements(db: Session) -> int:
 # ---------------------------------------------------------------------------
 
 
-def _award(db: Session, user_id: int, slug: str, payload: dict | None = None) -> bool:
-    """
-    Award achievement `slug` to `user_id`.
-    Returns True if newly awarded, False if already had it or slug not found.
-    """
+def _award(
+    db: Session, user_id: int, slug: str, payload: dict | None = None, *, commit=True
+) -> bool:
+    """Use a savepoint so duplicate achievements never roll back the caller."""
+    from backend.models import Notification
+    from backend.services.progress_service import award_xp
+
     ach = db.query(Achievement).filter_by(slug=slug).first()
     if not ach:
         return False
-
-    ua = UserAchievement(user_id=user_id, achievement_id=ach.id, payload=payload)
-    db.add(ua)
+    # Lock account before inserting its achievement, matching grading.
+    if db.execute(update(User).where(User.id == user_id).values(points=User.points)).rowcount != 1:
+        return False
     try:
-        db.flush()
+        with db.begin_nested():
+            db.add(UserAchievement(user_id=user_id, achievement_id=ach.id, payload=payload))
+            db.flush()
     except IntegrityError:
-        db.rollback()
-        return False  # already earned
-
-    # Award XP
-    try:
-        from backend.services.progress_service import award_xp
-
-        award_xp(db, user_id, "achievement.earned")
-        user = db.get(User, user_id)
-        if user:
-            user.points = (user.points or 0) + ach.xp_reward
-    except Exception:
-        pass
-
-    # Create in-app notification
-    try:
-        from backend.models import Notification
-
-        notif = Notification(
+        return False
+    award_xp(
+        db,
+        user_id,
+        "achievement.earned",
+        entity_id=slug,
+        amount_override=ach.xp_reward,
+        commit=False,
+    )
+    db.add(
+        Notification(
             user_id=user_id,
             type="achievement.unlocked",
             title=f"Achievement unlocked: {ach.title}",
             body=ach.description,
             payload={"slug": slug, "xp_reward": ach.xp_reward, "icon": ach.icon},
         )
-        db.add(notif)
-    except Exception:
-        pass
-
-    db.commit()
-    log.info("Achievement awarded: user_id=%d slug=%s xp=%d", user_id, slug, ach.xp_reward)
+    )
+    if commit:
+        db.commit()
     return True
 
 
 def check_and_award(
-    db: Session, user_id: int, event: str, context: dict | None = None
+    db: Session, user_id: int, event: str, context: dict | None = None, *, commit=True
 ) -> list[str]:
     """
     Check all achievements that can be triggered by `event`.
     Returns list of newly-awarded slugs.
     """
+
+    def award(db, user_id, slug, payload=None):
+        return _award(db, user_id, slug, payload, commit=commit)
+
     awarded = []
 
     if event == "paper.uploaded":
-        if _award(db, user_id, "first-paper"):
+        if award(db, user_id, "first-paper"):
             awarded.append("first-paper")
         paper_count = (
             db.query(Task)
@@ -193,14 +191,14 @@ def check_and_award(
             )
             .count()
         )
-        if paper_count >= 10 and _award(db, user_id, "paper-master"):
+        if paper_count >= 10 and award(db, user_id, "paper-master"):
             awarded.append("paper-master")
 
     elif event in ("dojo.solved.easy", "dojo.solved.medium", "dojo.solved.hard"):
-        if _award(db, user_id, "first-solve", context):
+        if award(db, user_id, "first-solve", context):
             awarded.append("first-solve")
 
-        if event == "dojo.solved.hard" and _award(db, user_id, "hard-conqueror", context):
+        if event == "dojo.solved.hard" and award(db, user_id, "hard-conqueror", context):
             awarded.append("hard-conqueror")
 
         easy_solves = (
@@ -213,28 +211,28 @@ def check_and_award(
             .filter_by(difficulty="Easy")
             .count()
         )
-        if easy_solves >= 3 and _award(db, user_id, "easy-streak-3"):
+        if easy_solves >= 3 and award(db, user_id, "easy-streak-3"):
             awarded.append("easy-streak-3")
 
     elif event == "streak.updated":
         streak = (context or {}).get("streak", 0)
-        if streak >= 7 and _award(db, user_id, "week-streak-7"):
+        if streak >= 7 and award(db, user_id, "week-streak-7"):
             awarded.append("week-streak-7")
-        if streak >= 30 and _award(db, user_id, "month-streak-30"):
+        if streak >= 30 and award(db, user_id, "month-streak-30"):
             awarded.append("month-streak-30")
 
     elif event == "tutor.query":
         tutor_count = (context or {}).get("queries_today", 0)
-        if tutor_count >= 10 and _award(db, user_id, "ai-curious"):
+        if tutor_count >= 10 and award(db, user_id, "ai-curious"):
             awarded.append("ai-curious")
 
     elif event == "user.registered":
         total_users = db.query(User).count()
-        if total_users <= 100 and _award(db, user_id, "early-adopter"):
+        if total_users <= 100 and award(db, user_id, "early-adopter"):
             awarded.append("early-adopter")
 
     elif event == "leaderboard.top10":
-        if _award(db, user_id, "leaderboard-top-10", context):
+        if award(db, user_id, "leaderboard-top-10", context):
             awarded.append("leaderboard-top-10")
 
     return awarded

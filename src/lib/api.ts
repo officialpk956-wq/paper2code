@@ -181,7 +181,8 @@ export async function apiGet<T>(path: string, timeoutMs = REQUEST_TIMEOUT_MS): P
 export async function apiPost<T>(
   path: string,
   body: unknown,
-  timeoutMs = REQUEST_TIMEOUT_MS
+  timeoutMs = REQUEST_TIMEOUT_MS,
+  idempotencyKey?: string
 ): Promise<T> {
   return requestWithRetry<T>(() => ({
     url: `${BASE}${path}`,
@@ -190,6 +191,7 @@ export async function apiPost<T>(
       headers: {
         ...authHeaders(),
         'Content-Type': 'application/json',
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
       },
       body: JSON.stringify(body),
     },

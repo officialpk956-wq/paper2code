@@ -329,6 +329,7 @@ _NUMERIC_PARAM_KEYS = {
     "growth_rate",
     "compression",
     "out_features",
+    "in_features",
 }
 
 

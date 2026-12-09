@@ -132,9 +132,11 @@ def llm_complete(
     """
     import time
 
-    from litellm import completion
     from litellm import exceptions as litellm_exc
 
+    from core.llm_transport import complete as completion
+
+    _last_completion_model.set(None)
     check_user_token_budget(check_budget_callback, user_id)
 
     global _circuit_open, _circuit_open_until, _failure_count
@@ -248,7 +250,7 @@ def llm_complete(
             # the breaker had actually opened. Rate limits now exhaust their
             # retries and raise; only genuine API failures feed the breaker.
             _last_rate_limit = RuntimeError(
-                f"rate limited on {target} after {max_rate_limit_retries + 1} attempts: {e}"
+                f"rate limited on {target} after {max_rate_limit_retries + 1} attempts"
             )
             _last_rate_limit.__cause__ = e
             continue  # loop head decides: wait for quota, or raise
@@ -275,12 +277,12 @@ def llm_complete(
             _failure_count += 1
             if _failure_count >= FAILURE_THRESHOLD:
                 _circuit_open = True
-                _circuit_open_until = now + CIRCUIT_OPEN_DURATION
-            raise RuntimeError(f"LLM circuit breaker tripped for {target}: {e}") from e
+                _circuit_open_until = time.time() + CIRCUIT_OPEN_DURATION
+            raise RuntimeError(f"LLM circuit breaker tripped for {target}") from e
         except litellm_exc.AuthenticationError as e:
-            raise RuntimeError(f"LLM auth failed for {target}: {e}") from e
+            raise RuntimeError(f"LLM auth failed for {target}") from e
         except Exception as e:
-            logger.error("llm_complete failed: %s", e)
+            logger.error("llm_complete failed: %s", type(e).__name__)
             raise
     _log_usage(resp, user_id, action, db_write_callback)
     return text
@@ -297,9 +299,11 @@ async def llm_complete_async(
     """Async LLM completion with automatic provider fallback."""
     import time
 
-    from litellm import acompletion
     from litellm import exceptions as litellm_exc
 
+    from core.llm_transport import complete_async as acompletion
+
+    _last_completion_model.set(None)
     check_user_token_budget(check_budget_callback, user_id)
 
     global _circuit_open, _circuit_open_until, _failure_count
@@ -332,10 +336,19 @@ async def llm_complete_async(
                 seed=LLM_SEED,
                 **_reasoning_kwargs(),
                 fallbacks=_fallback_list(use_fallback, target),
+                max_tokens=MAX_COMPLETION_TOKENS,
                 drop_params=True,  # see llm_complete: Gemini fallback rejects `seed`
             )
             text = resp.choices[0].message.content or ""
+            if not text.strip():
+                if not use_fallback:
+                    import asyncio
+
+                    await asyncio.sleep(_backoff_seconds(rate_limit_backoff_seconds, attempt))
+                    continue
+                raise RuntimeError("LLM returned an empty completion")
             _failure_count = 0
+            _last_completion_model.set(getattr(resp, "model", target))
             break
         except litellm_exc.RateLimitError as e:
             if not use_fallback:
@@ -359,18 +372,18 @@ async def llm_complete_async(
             # the breaker had actually opened. Rate limits now exhaust their
             # retries and raise; only genuine API failures feed the breaker.
             raise RuntimeError(
-                f"rate limited on {target} after {max_rate_limit_retries + 1} attempts: {e}"
+                f"rate limited on {target} after {max_rate_limit_retries + 1} attempts"
             ) from e
         except (litellm_exc.APIConnectionError, litellm_exc.APIError) as e:
             _failure_count += 1
             if _failure_count >= FAILURE_THRESHOLD:
                 _circuit_open = True
-                _circuit_open_until = now + CIRCUIT_OPEN_DURATION
-            raise RuntimeError(f"LLM circuit breaker tripped for {target}: {e}") from e
+                _circuit_open_until = time.time() + CIRCUIT_OPEN_DURATION
+            raise RuntimeError(f"LLM circuit breaker tripped for {target}") from e
         except litellm_exc.AuthenticationError as e:
-            raise RuntimeError(f"LLM auth failed for {target}: {e}") from e
+            raise RuntimeError(f"LLM auth failed for {target}") from e
         except Exception as e:
-            logger.error("llm_complete_async failed: %s", e)
+            logger.error("llm_complete_async failed: %s", type(e).__name__)
             raise
     _log_usage(resp, user_id, action, db_write_callback)
     return text

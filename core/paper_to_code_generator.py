@@ -22,6 +22,7 @@ from typing import Any
 
 import httpx
 
+from core.ai_quality import evidence_summary, quality_assessment, sandbox_diagnostic, sandbox_result
 from core.architecture_extractor import extract_architecture
 from core.architecture_graph import ArchitectureGraph
 from core.classification import classify_architecture, infer_family_from_name
@@ -237,7 +238,7 @@ class PaperToCodeGenerator:
                 break
 
             code = repaired_code
-            code_source = "llm" if code_source == "builder" else code_source
+            code_source = "llm"
             verification_report = self.validate_generated_code(code, code_source, spec)
             attempts.append(
                 self._verification_attempt(current_attempt, code_source, verification_report)
@@ -248,6 +249,12 @@ class PaperToCodeGenerator:
         verification_report["attempts"] = attempts
         verification_report["total_attempts"] = len(attempts)
         verification_report["final_attempt"] = len(attempts)
+        # An executable forward pass is not an empirical reproduction of a paper.
+        import hashlib
+
+        verification_report["artifact_sha256"] = hashlib.sha256(code.encode()).hexdigest()
+        verification_report["verification_scope"] = "syntax_and_forward_pass"
+        verification_report["research_reproduction_verified"] = False
 
         # Citation collection is intentionally a post-extraction sidecar.  It
         # cannot change the hard-won ConfigExtractor prompt/flow, and an LLM or
@@ -269,6 +276,9 @@ class PaperToCodeGenerator:
             )
             verification_report["fidelity"] = None
 
+        verification_report["quality"] = quality_assessment(verification_report, code_source)
+        verification_report["evidence_summary"] = evidence_summary(verification_report["evidence"])
+
         return {
             "paper_name": paper_name,
             "spec": spec,
@@ -278,9 +288,7 @@ class PaperToCodeGenerator:
             "family": family,
             "code_source": code_source,
             "verification_report": verification_report,
-            "generation_status": (
-                "success" if verification_report.get("passed") else "needs_review"
-            ),
+            "generation_status": (verification_report["quality"]["status"]),
             "source_chunks": source_chunks or [],
         }
 
@@ -326,7 +334,11 @@ class PaperToCodeGenerator:
         block_params: dict[str, Any] = {}
         stages: list[dict[str, Any]] = []
         decoder_stages: list[dict[str, Any]] = []
-        input_params: dict[str, Any] = {}
+        input_params: dict[str, Any] = dict(config_dict.get("input") or {})
+        first = layers[0] if layers else {}
+        features = (first.get("params") or {}).get("in_features")
+        if str(first.get("type", "")).lower() in ("linear", "dense") and type(features) is int and features > 0:
+            input_params["in_features"] = features
         output_params: dict[str, Any] = {}
 
         for layer in layers:
@@ -374,7 +386,7 @@ class PaperToCodeGenerator:
 
             elif l_type == "linear":
                 num_classes = (
-                    params.get("num_classes") or params.get("channels") or params.get("hidden_size")
+                    params.get("num_classes") or params.get("out_features") or params.get("channels") or params.get("hidden_size")
                 )
                 if num_classes:
                     output_params["num_classes"] = num_classes
@@ -842,6 +854,8 @@ class PaperToCodeGenerator:
                 torch = namespace["torch"]
                 with torch.no_grad():
                     output = model(test_input)
+                if not torch.isfinite(output).all().item():
+                    raise ValueError("Non-finite model output")
                 output_shape = list(output.shape)
 
                 expected_classes = int((schema.get("output") or {}).get("num_classes") or 1000)
@@ -936,6 +950,8 @@ class PaperToCodeGenerator:
                 "    if output is None:\n"
                 "        raise last_err or RuntimeError('No candidate input shape worked')\n"
                 "\n"
+                "    result['finite'] = bool(torch.isfinite(output).all().item())\n"
+                "    if not result['finite']: raise ValueError('Non-finite model output')\n"
                 "    result['ok'] = True\n"
                 "    result['output_shape'] = list(output.shape)\n"
                 "    result['input_used'] = used_input\n"
@@ -955,14 +971,9 @@ class PaperToCodeGenerator:
                 "failure_kind": None,
             }
 
-            parsed_result = None
-            for line in (sandbox_res.get("stdout") or "").splitlines():
-                if line.startswith("__PAPER2CODE_RESULT__"):
-                    try:
-                        parsed_result = json.loads(line[len("__PAPER2CODE_RESULT__") :])
-                    except Exception:
-                        pass
-                    break
+            parsed_result = sandbox_result(
+                sandbox_res, expected_classes, segmentation=family == "unet"
+            )
 
             if parsed_result and parsed_result.get("ok"):
                 report["checks"]["exec"] = True
@@ -970,26 +981,17 @@ class PaperToCodeGenerator:
                 output_shape = parsed_result.get("output_shape")
                 report["output_shape"] = output_shape
                 report["entrypoint_class"] = parsed_result.get("class_name")
-                if (
-                    expected_classes
-                    and output_shape
-                    and output_shape != [1, int(expected_classes)]
-                    and len(output_shape) == 2
-                ):
-                    report["status"] = "needs_review"
-                    report["error"] = (
-                        f"Unexpected classification output shape: {output_shape}, "
-                        f"expected [1, {int(expected_classes)}]"
-                    )
-                else:
-                    report["passed"] = True
-                    report["status"] = "success"
-            elif parsed_result:
+                report["passed"] = True
+                report["status"] = "success"
+            elif (diagnostic := sandbox_diagnostic(sandbox_res)) is not None:
                 # Ran, but instantiation or the forward pass failed -- exec
                 # happened, just not successfully.
                 report["checks"]["exec"] = True
                 report["status"] = "needs_review"
-                report["error"] = parsed_result.get("error") or "Sandbox validation failed"
+                report["error"] = (
+                    diagnostic.get("error")
+                    or "Sandbox validation failed: invalid or non-finite output"
+                )
                 report["sandbox"]["failure_kind"] = "runtime"
             else:
                 report["status"] = "needs_review"
@@ -1039,6 +1041,9 @@ class PaperToCodeGenerator:
         inp = spec.get("input") or {}
         candidates: list[str] = []
 
+        features = inp.get("in_features")
+        if type(features) is int and 0 < features <= 100_000:
+            return [f"torch.randn(1, {features})"]
         channels = inp.get("channels")
         spatial = inp.get("spatial_dims")
         if channels or spatial:

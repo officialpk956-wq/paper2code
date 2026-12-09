@@ -17,6 +17,7 @@ to avoid a schema migration while keeping the data durable.
 
 from __future__ import annotations
 
+import datetime
 import io
 import logging
 import re
@@ -30,6 +31,7 @@ from backend.models import Paper, PaperChunk, PaperModule
 from backend.services.architecture_graph_compiler import compile_blueprint
 from backend.services.architecture_reconstruction_service import reconstruct_architecture
 from backend.services.knowledge_extraction_service import build_knowledge_graph
+from core.ai_quality import evidence_summary
 from core.classification import classify_architecture
 from core.evidence_tracking import build_evidence_map
 from core.llm_client import GROQ_API_KEY, llm_complete
@@ -468,6 +470,11 @@ def ingest_pdf_paper(
     source_filename: str,
     paper_name: str | None = None,
     progress: Callable[[str], None] | None = None,
+    user_id: int | None = None,
+    visibility: str = "private",
+    storage_key: str | None = None,
+    terms_accepted_at: datetime.datetime | None = None,
+    commit: bool = True,
 ) -> dict[str, Any]:
     """Run the full ingestion pipeline and persist the resulting paper."""
     base_title = _normalize_title(paper_name or source_filename)
@@ -538,6 +545,10 @@ def ingest_pdf_paper(
 
     paper = Paper(
         title=title,
+        uploaded_by=user_id,
+        visibility=visibility,
+        r2_key=storage_key,
+        terms_accepted_at=terms_accepted_at,
         authors=paper_meta.get("authors"),
         abstract=paper_meta.get("abstract"),
         architecture_graph=paper_meta.get("architecture_graph"),
@@ -557,7 +568,7 @@ def ingest_pdf_paper(
     )
 
     db.add(paper)
-    db.commit()
+    db.flush()
     db.refresh(paper)
 
     source_chunks = list(result_dict.get("source_chunks") or ingestion.get("source_chunks") or [])
@@ -616,6 +627,7 @@ def ingest_pdf_paper(
             ],
             complete=llm_complete if GROQ_API_KEY else None,
         )
+        report["evidence_summary"] = evidence_summary(report["evidence"])
         paper.verification_report = report
         paper_meta["architecture_graph"]["ingestion"]["chunk_count"] = len(persisted_chunks)
         paper.architecture_graph = paper_meta["architecture_graph"]
@@ -634,7 +646,10 @@ def ingest_pdf_paper(
             )
         )
 
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()
 
     ingestion_summary = paper_meta["architecture_graph"]["ingestion"]
     return {

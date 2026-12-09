@@ -5,6 +5,8 @@ from typing import Any
 
 import redis
 
+from backend.modules.security.redis_tls import secure_redis_url
+
 logger = logging.getLogger(__name__)
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
@@ -21,10 +23,10 @@ class QueueBackend:
 class RedisQueue(QueueBackend):
     def __init__(self):
         try:
-            self.client = redis.Redis.from_url(REDIS_URL, decode_responses=True)
+            self.client = redis.Redis.from_url(secure_redis_url(REDIS_URL), decode_responses=True)
             self.client.ping()
         except Exception as e:
-            logger.warning(f"Redis queue backend offline: {e}")
+            logger.warning("Redis queue backend offline")
             self.client = None
 
         # In-memory queue fallback

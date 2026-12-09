@@ -149,7 +149,10 @@ class TensorTracker:
 
         if not initial_shape:
             first_type = graph.nodes[0].type
-            if first_type.lower() in self._SEQUENCE_EMBEDDING_TYPES:
+            features = graph.nodes[0].params.get("in_features")
+            if first_type.lower() in ("linear", "dense") and type(features) is int and features > 0:
+                initial_shape = ("B", features)
+            elif first_type.lower() in self._SEQUENCE_EMBEDDING_TYPES:
                 # Graph starts at an embedding table, so its input is token ids.
                 initial_shape = self.default_token_shape
             elif any(t in first_type for t in ["attention", "transformer", "bert", "gpt"]):
@@ -345,7 +348,7 @@ class TensorTracker:
                 return (B, C, 1, 1)
 
             if node.type.lower() in ["linear", "dense"]:
-                out_features = node.params.get("hidden_size", node.params.get("channels", 1000))
+                out_features = node.params.get("out_features", node.params.get("hidden_size", node.params.get("channels", 1000)))
                 # Auto-flatten rule: If 4D tensor hits Linear, it flattens.
                 return (B, out_features)
 
@@ -412,7 +415,7 @@ class TensorTracker:
             "value_projection",
             "attention_merge",
         ]:
-            out_features = node.params.get("hidden_size", node.params.get("channels", in_shape[-1]))
+            out_features = node.params.get("out_features", node.params.get("hidden_size", node.params.get("channels", in_shape[-1])))
             return (*in_shape[:-1], out_features)
 
         if node.type.lower() == "feedforward":

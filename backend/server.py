@@ -10,12 +10,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from sentry_sdk.integrations.celery import CeleryIntegration
 from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.sqlalchemy import SqlalchemyIntegration
-from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 
 from backend.database import engine
-from backend.models import Base
 
 # Initialize Sentry if DSN is provided
 _dsn = os.getenv("SENTRY_DSN", "")
@@ -29,13 +27,12 @@ if _dsn:
         release=os.getenv("APP_VERSION", ""),
     )
 
-limiter = Limiter(key_func=get_remote_address)
-
 from backend.logging_config import JSONFormatter, RequestIDMiddleware
 from backend.middleware.alerting import SlackAlertingMiddleware
 from backend.middleware.metrics import PrometheusMiddleware, metrics_endpoint
 from backend.middleware.sentry_context import SentryUserContextMiddleware
 from backend.modules.auth.api.v1 import router as new_auth_router
+from backend.modules.security.http_limiter import limiter
 from backend.routers import (
     achievements,
     admin,
@@ -69,94 +66,23 @@ logging.root.handlers = [handler]
 logging.root.setLevel(logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Run strict configuration validation
-from backend.modules.security.startup_validation import validate_production_security_config
+from backend.bootstrap import initialize_database
 
-validate_production_security_config()
-
-# create_all is idempotent — safe to run on every startup (no Alembic configured)
-Base.metadata.create_all(bind=engine)
-
-
-def _heal_missing_columns() -> None:
-    """create_all() creates missing TABLES but never ALTERs existing ones. With no
-    Alembic-on-deploy, a column added to an existing model never reaches an
-    already-provisioned DB → 'column does not exist' 500s at runtime. Heal it:
-    ADD COLUMN (nullable, idempotent, best-effort) any model column the live table
-    is missing. Never drops or alters existing columns."""
-    from sqlalchemy import inspect as _inspect
-    from sqlalchemy import text as _text
-
-    try:
-        insp = _inspect(engine)
-        existing = set(insp.get_table_names())
-    except Exception as e:  # DB unreachable — let the normal path surface it
-        logger.warning("schema heal skipped (inspect failed): %s", e)
-        return
-
-    prep = engine.dialect.identifier_preparer
-    for table in Base.metadata.sorted_tables:
-        if table.name not in existing:
-            continue  # create_all already made this brand-new table in full
-        try:
-            db_cols = {c["name"] for c in insp.get_columns(table.name)}
-        except Exception:
-            continue
-        for col in table.columns:
-            if col.name in db_cols:
-                continue
-            try:
-                ddl = col.type.compile(dialect=engine.dialect)
-                stmt = (
-                    f"ALTER TABLE {prep.quote(table.name)} "
-                    f"ADD COLUMN {prep.quote(col.name)} {ddl}"  # nullable — safe on populated tables
-                )
-                with engine.begin() as conn:
-                    conn.execute(_text(stmt))
-                logger.warning(
-                    "schema heal: added missing column %s.%s (%s)", table.name, col.name, ddl
-                )
-            except Exception as e:
-                logger.error("schema heal: could not add %s.%s: %s", table.name, col.name, e)
-
-
-_heal_missing_columns()
-
-# Seed achievement catalogue (idempotent)
-try:
-    from backend.database import SessionLocal as _SL
-    from backend.services.achievement_service import seed_achievements as _seed
-
-    _db = _SL()
-    _seed(_db)
-    _db.close()
-except Exception as _e:
-    logger.warning("Achievement seeding skipped: %s", _e)
-
-# Seed dojo problems so frontend slugs (ml-sigmoid, ...) resolve (idempotent)
-try:
-    from backend.database import SessionLocal as _SL2
-    from backend.services.problem_seed_service import seed_dojo_problems as _seed_problems
-
-    _db2 = _SL2()
-    _seed_problems(_db2)
-    _db2.close()
-except Exception as _e:
-    logger.warning("Dojo problem seeding skipped: %s", _e)
+initialize_database(engine)
 
 app = FastAPI(title="Paper2Code API")
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Add Request ID and Security headers
-app.add_middleware(RequestIDMiddleware)
+
 app.add_middleware(PrometheusMiddleware)
 app.add_middleware(SlackAlertingMiddleware)
 app.add_middleware(SentryUserContextMiddleware)
 
-from backend.middleware.trace_id import TraceIDMiddleware
 
-app.add_middleware(TraceIDMiddleware)
+
+app.add_middleware(RequestIDMiddleware)
 
 # Strict CORS settings
 from backend.modules.security.cors import (
@@ -211,8 +137,8 @@ from fastapi import Request as _Req
 
 
 @app.get("/metrics", include_in_schema=False)
-def get_metrics(_: _Req):
-    return metrics_endpoint()
+def get_metrics(request: _Req):
+    return metrics_endpoint(request)
 
 
 if __name__ == "__main__":

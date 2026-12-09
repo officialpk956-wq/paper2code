@@ -12,8 +12,8 @@ from backend.database import get_db
 from backend.dependencies import get_current_user
 from backend.models import User
 from backend.modules.auth.middleware.rate_limit import rate_limiter
+from backend.modules.security.http_limiter import limiter
 from backend.repositories.token_repository import TokenRepository
-from backend.server import limiter
 from backend.services.email_service import (
     send_password_reset_email_sync,
     send_verification_email_sync,

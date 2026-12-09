@@ -270,7 +270,7 @@ async def verify_email_get(token: str):
     )
 
 
-from backend.server import limiter
+from backend.modules.security.http_limiter import limiter
 
 
 @router.post("/resend-verification")

@@ -3,9 +3,10 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { PROBLEMS, getProblemBySlug, getProblemIndex } from '@/data/problems';
-import { apiGet, apiPost, isLoggedIn } from '@/lib/api';
+import { apiGet, apiPost, isLoggedIn, SANDBOX_REQUEST_TIMEOUT_MS } from '@/lib/api';
+import { submissionIdentity, type PendingSubmission } from '@/lib/dojo-idempotency';
 import { useAuthModal } from '@/components/AuthModalContext';
 import { loader, type OnMount } from '@monaco-editor/react';
 
@@ -240,10 +241,15 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
     throw new Error('Timed out waiting for the judge. Please try again.');
   }
 
+  const pendingSubmission = useRef<PendingSubmission | null>(null);
+  const busy = useRef(false);
+
   async function handleRun(submit: boolean) {
     if (!problem) return;
     // The problem page is public; running and grading need an account.
     if (!isLoggedIn()) { openAuth('signin'); return; }
+    if (busy.current) return;
+    busy.current = true;
     setRunState('running');
     setLastAction(submit ? 'submit' : 'run');
     setConsoleTab('result');
@@ -252,14 +258,15 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
     setSummary(null);
     try {
       if (submit) {
-        let res = await apiPost<GradeResult>('/api/dojo/code-submissions', {
-          problem_id: slug, code, stdin: problem.test_input,
-        });
+        const payload = { problem_id: slug, code, stdin: problem.test_input };
+        pendingSubmission.current = submissionIdentity(pendingSubmission.current, payload);
+        let res = await apiPost<GradeResult>('/api/dojo/code-submissions', payload, SANDBOX_REQUEST_TIMEOUT_MS, pendingSubmission.current.key);
         if (res.task_id) {                       // async fallback → poll
           const task = await pollTask(res.task_id);
-          if (task.status === 'failed') { setRunState('error'); setStdout(task.error ?? 'Execution failed'); return; }
+          if (task.status === 'failed') { pendingSubmission.current = null; setRunState('error'); setStdout(task.error ?? 'Execution failed'); return; }
           res = task.result ?? task;
         }
+        pendingSubmission.current = null;
         if (res.compile_error) { setRunState('error'); setStdout(res.compile_error); return; }
         setCases(res.cases ?? []);
         setSummary({ num_passed: res.num_passed ?? 0, total: res.total ?? (res.cases?.length ?? 0) });
@@ -277,19 +284,24 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
     } catch (e: unknown) {
       setRunState('error');
       setStdout(e instanceof Error ? e.message : String(e));
+    } finally {
+      busy.current = false;
     }
   }
+
+  const latestRun = useRef(handleRun);
+  latestRun.current = handleRun;
 
   const handleEditorMount: OnMount = (editor, monaco) => {
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => {
       // Small timeout to avoid state issues if editor is typing
       setTimeout(() => {
-        handleRun(false);
+        latestRun.current(false);
       }, 0);
     });
     editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Enter, () => {
       setTimeout(() => {
-        handleRun(true);
+        latestRun.current(true);
       }, 0);
     });
   }

@@ -22,7 +22,7 @@ type Paper = {
   visibility?: 'public' | 'private';
 };
 
-type PapersResponse = { papers?: Paper[] };
+type PapersResponse = { papers?: Paper[]; pagination?: { next_skip: number | null } };
 
 type PaperUploadResponse = {
   task_id: string;
@@ -223,7 +223,16 @@ function PapersContent() {
       // split server-side via get_optional_user (backend/routers/papers.py) —
       // there is no separate /public endpoint.
       const data = await apiGet<PapersResponse>('/api/papers');
-      setPapers(Array.isArray(data?.papers) ? data.papers : []);
+      const all = Array.isArray(data?.papers) ? [...data.papers] : [];
+      let next = data?.pagination?.next_skip;
+      let previous = 0;
+      while (typeof next === 'number' && next > previous) {
+        previous = next;
+        const page = await apiGet<PapersResponse>(`/api/papers?skip=${next}`);
+        if (Array.isArray(page?.papers)) all.push(...page.papers);
+        next = page?.pagination?.next_skip;
+      }
+      setPapers([...new Map(all.map(paper => [paper.id, paper])).values()]);
     } catch (err: unknown) {
       setError((err as Error).message || 'Failed to load papers');
     } finally {

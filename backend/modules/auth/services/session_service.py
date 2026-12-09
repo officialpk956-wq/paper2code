@@ -81,7 +81,11 @@ class SessionService:
             # metadata (IP address and User Agent) matches exactly, we allow the request
             # to succeed by generating a new rotated session. This prevents false positive
             # replay attack triggers due to transient network retries or client concurrency.
-            if session.revoked and session.rotated_at:
+            if (
+                session.revoked
+                and session.rotated_at
+                and session.expires_at >= datetime.datetime.utcnow()
+            ):
                 grace_limit = session.rotated_at + datetime.timedelta(seconds=10)
                 if (
                     datetime.datetime.utcnow() <= grace_limit
@@ -107,6 +111,7 @@ class SessionService:
 
             # Replay attack: Revoke all sessions for this user to protect the account
             self.repo.revoke_all_user_sessions(session.user_id)
+            session.user.token_version += 1
             self.db.commit()
 
             self.audit_service.log(

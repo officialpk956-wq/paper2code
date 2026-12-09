@@ -1,5 +1,6 @@
 from datetime import UTC, datetime
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from backend.models import User
@@ -32,7 +33,7 @@ _SLUG_TO_DOMAIN: dict[str, str] = {
 }
 
 
-def update_user_activity(db: Session, user_id: int) -> None:
+def update_user_activity(db: Session, user_id: int, *, commit=True) -> None:
     """Call on any learning action to maintain streak and trigger streak achievements."""
     user = db.query(User).filter_by(id=user_id).first()
     if not user:
@@ -47,18 +48,21 @@ def update_user_activity(db: Session, user_id: int) -> None:
         user.streak = 1  # first ever, or streak broken
     user.last_active = datetime.now(UTC)
     streak = user.streak
-    try:
-        db.commit()
-    except Exception:
-        db.rollback()
-        return
-    # Check streak achievements after commit
-    try:
-        from backend.services.achievement_service import check_and_award
+    if commit:
+        try:
+            db.commit()
+        except Exception:
+            db.rollback()
+            return
+    from backend.services.achievement_service import check_and_award
 
-        check_and_award(db, user_id, "streak.updated", {"streak": streak})
-    except Exception:
-        pass
+    if not commit:
+        check_and_award(db, user_id, "streak.updated", {"streak": streak}, commit=False)
+    else:
+        try:
+            check_and_award(db, user_id, "streak.updated", {"streak": streak})
+        except Exception:
+            db.rollback()
 
 
 def award_xp(
@@ -67,6 +71,8 @@ def award_xp(
     event: str,
     entity_id: str | None = None,
     amount_override: int | None = None,
+    *,
+    commit=True,
 ) -> int:
     """
     Award XP for an event, log to XPEvent, and return the new total points.
@@ -78,11 +84,19 @@ def award_xp(
     user = db.query(User).filter_by(id=user_id).first()
     if not user:
         return 0
-    user.points = (user.points or 0) + amount
-    user.weekly_points = (user.weekly_points or 0) + amount
+    db.execute(
+        update(User)
+        .where(User.id == user_id)
+        .values(points=User.points + amount, weekly_points=User.weekly_points + amount)
+        .execution_options(synchronize_session=False)
+    )
+    db.refresh(user, ["points", "weekly_points"])
     from backend.models import XPEvent
 
     db.add(XPEvent(user_id=user_id, action=event, amount=amount, entity_id=entity_id))
+    if not commit:
+        db.flush()
+        return user.points
     try:
         db.commit()
         return user.points

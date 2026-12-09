@@ -4,12 +4,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from slowapi.util import get_remote_address
 from sqlalchemy import func, or_
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, load_only
 
 from backend.database import get_db
 from backend.dependencies import get_current_user
 from backend.models import DojoSubmission, Problem, User
-from backend.server import limiter
+from backend.modules.security.http_limiter import limiter
 from backend.services.dojo_grading import public_test_view
 from core.dojo import get_exercise_list, get_public_exercise, get_solution
 
@@ -40,7 +40,11 @@ def get_problems(
                 Problem.category.ilike(pat),
             )
         )
-    problems = query.all()
+    problems = query.options(load_only(
+        Problem.id, Problem.slug, Problem.title, Problem.difficulty,
+        Problem.category, Problem.estimated_time, Problem.tags, Problem.is_retired,
+        Problem.version, Problem.time_limit_ms, Problem.acceptance_rate, raiseload=True,
+    )).order_by(Problem.id).all()
     return [
         {
             "id": p.id,
@@ -143,13 +147,13 @@ def get_problem_related(
 
     query = (prob.title or "") + " " + " ".join(topics)
     try:
-        from backend.models import Paper
+        from backend.services.paper_access import public_paper_by_id
         from backend.services.vector_service import semantic_search
 
         results = semantic_search(query, limit=1)
         if results:
             paper_id_val = results[0] if isinstance(results[0], int) else results[0].get("id")
-            paper = db.query(Paper).filter_by(id=paper_id_val).first()
+            paper = public_paper_by_id(db, paper_id_val)
             if paper:
                 paper_id = paper.id
                 paper_title = paper.title
@@ -213,7 +217,7 @@ def dojo_get_solution(
 @router.get("/problems/{problem_id}/submissions")
 def problem_submission_history(
     problem_id: str,
-    limit: int = 20,
+    limit: int = Query(20, ge=1, le=100),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -231,7 +235,10 @@ def problem_submission_history(
     rows = (
         db.query(DojoSubmission)
         .filter_by(user_id=current_user.id, problem_id=problem_id)
-        .order_by(DojoSubmission.created_at.desc())
+        .with_entities(DojoSubmission.id, DojoSubmission.passed, DojoSubmission.time_ms,
+                       DojoSubmission.created_at, func.substr(DojoSubmission.stdout, 1, 500).label("stdout"),
+                       func.substr(DojoSubmission.stderr, 1, 300).label("stderr"))
+        .order_by(DojoSubmission.created_at.desc(), DojoSubmission.id.desc())
         .limit(limit)
         .all()
     )
@@ -302,7 +309,13 @@ def user_submission_history(
     if problem_id:
         query = query.filter(DojoSubmission.problem_id == problem_id)
     total = query.count()
-    rows = query.order_by(DojoSubmission.created_at.desc()).offset(offset).limit(limit).all()
+    rows = (query.with_entities(
+        DojoSubmission.id, DojoSubmission.problem_id, DojoSubmission.passed,
+        DojoSubmission.is_best, DojoSubmission.time_ms, DojoSubmission.problem_version,
+        DojoSubmission.created_at, func.substr(DojoSubmission.stdout, 1, 500).label("stdout"),
+        func.substr(DojoSubmission.stderr, 1, 300).label("stderr"),
+    ).order_by(DojoSubmission.created_at.desc(), DojoSubmission.id.desc())
+      .offset(offset).limit(limit).all())
     return {
         "total": total,
         "offset": offset,
@@ -366,32 +379,54 @@ def submit_dojo_code(
 ):
     import os
 
-    prob = db.query(Problem).filter_by(id=req.problem_id).first()
+    prob = db.query(Problem).filter_by(id=req.problem_id, is_retired=False).first()
     if not prob:
         raise HTTPException(status_code=404, detail="Problem not found")
 
     if len(req.code.encode("utf-8")) > 10000:
         raise HTTPException(status_code=400, detail="Code exceeds maximum size of 10KB")
 
-    # Synchronous grading is the default — Judge0/E2B/local execution is fully
-    # synchronous, so there's no need for a Celery worker. FastAPI runs this sync
-    # route in its threadpool, so blocking on execution never stalls the event loop.
-    # Grade on the request session (grade_and_record commits) — the same session the
-    # problem was loaded from, so it works in tests and prod alike.
-    if (os.getenv("DOJO_SYNC_GRADING") or "true").lower() != "false":
-        from backend.tasks.dojo_tasks import grade_and_record
+    from backend.services.dojo_jobs import SubmissionConflict, enqueue, execute, response
+    from backend.services.task_outbox import mark_published, publish_dojo
 
-        result = grade_and_record(db, current_user.id, prob, req.code)
-        result["status"] = "completed"
-        return result
+    key = request.headers.get("Idempotency-Key")
+    if key is not None and (not key.strip() or len(key) > 128):
+        raise HTTPException(status_code=400, detail="Invalid Idempotency-Key")
+    sync = (os.getenv("DOJO_SYNC_GRADING") or "true").lower() != "false"
+    from backend.services.sandbox_admission import SandboxBusy, admission
 
-    # Async fallback (only when DOJO_SYNC_GRADING=false and a Celery worker exists).
-    from backend.repositories.task_repository import TaskRepository
-    from backend.tasks.dojo_tasks import run_dojo_submission_task
+    try:
+        if sync and key is None:
+            from backend.services.dojo_recording import grade_and_record
 
-    task = TaskRepository(db).create("dojo.execute", current_user.id, req.problem_id)
-    run_dojo_submission_task.delay(task.id, req.code, req.stdin or "")
-    return {"task_id": task.id, "status": "pending", "poll_url": f"/api/tasks/{task.id}"}
+            with admission.slot():
+                return {
+                    **grade_and_record(db, current_user.id, prob, req.code),
+                    "status": "completed",
+                }
+        try:
+            task, created = enqueue(db, current_user.id, prob, req.code, req.stdin or "", key)
+        except SubmissionConflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from None
+        task_id = task.id
+        if task.status == "pending":
+            if sync:
+                with admission.slot():
+                    execute(db, task_id, req.code)
+            elif created:
+                try:
+                    publish_dojo(task_id, [req.code])
+                    mark_published(db, task_id)
+                except Exception:
+                    db.rollback()  # durable outbox retries publication
+    except SandboxBusy as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from None
+    db.expire_all()
+    from backend.models import Task
+
+    return response(db.get(Task, task_id))
 
 
 # ---------------------------------------------------------------------------
@@ -419,7 +454,7 @@ async def run_dojo_code(
 ):
     from backend.services.dojo_execution_service import RUN_TIMEOUT_MS, execute_python
 
-    prob = db.query(Problem).filter_by(id=req.problem_id).first()
+    prob = db.query(Problem).filter_by(id=req.problem_id, is_retired=False).first()
     if not prob:
         raise HTTPException(status_code=404, detail="Problem not found")
 
@@ -427,8 +462,16 @@ async def run_dojo_code(
         raise HTTPException(status_code=400, detail="Code exceeds maximum size of 10KB")
 
     timeout_ms = prob.time_limit_ms or RUN_TIMEOUT_MS
-    result = await execute_python(req.code, req.stdin or "", run_timeout_ms=timeout_ms)
-    return result
+    db.rollback()  # release the read connection before sandbox execution
+    from backend.services.sandbox_admission import SandboxBusy, admission
+
+    try:
+        async with admission.async_slot():
+            return await execute_python(req.code, req.stdin or "", run_timeout_ms=timeout_ms)
+    except SandboxBusy as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from None
 
 
 class ExecuteRequest(BaseModel):
@@ -442,14 +485,23 @@ async def execute_code(
     body: ExecuteRequest,
     request: Request,
     current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
     from backend.services.dojo_execution_service import RUN_TIMEOUT_MS, execute_python
 
     if len(body.code.encode("utf-8")) > 65536:
         raise HTTPException(status_code=400, detail="Code too large")
 
-    result = await execute_python(body.code, body.stdin, run_timeout_ms=RUN_TIMEOUT_MS)
-    return result
+    from backend.services.sandbox_admission import SandboxBusy, admission
+
+    db.rollback()
+    try:
+        async with admission.async_slot():
+            return await execute_python(body.code, body.stdin, run_timeout_ms=RUN_TIMEOUT_MS)
+    except SandboxBusy as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from None
 
 
 # ---------------------------------------------------------------------------
@@ -520,47 +572,11 @@ def problem_solutions(
 @router.get("/dojo/global-stats")
 @router.get("/dojo/stats")
 def dojo_global_stats(db: Session = Depends(get_db)):
-    import json
-
     from backend.redis_config import cache_redis
+    from backend.repositories.dojo_stats_repository import global_stats
+    from backend.services.dojo_stats_cache import public_stats
 
-    cache_key = "dojo:global_stats"
-    if cache_redis:
-        cached = cache_redis.get(cache_key)
-        if cached:
-            return json.loads(cached)
-
-    total_users = db.query(func.count(User.id)).scalar() or 0
-
-    total_submissions = db.query(func.count(DojoSubmission.id)).scalar() or 0
-
-    total_problems = (
-        db.query(func.count(Problem.id)).filter(Problem.is_retired == False).scalar() or 0
-    )
-
-    rates = [
-        float(r[0])
-        for r in db.query(Problem.acceptance_rate)
-        .filter(
-            Problem.is_retired == False,
-            Problem.acceptance_rate.isnot(None),
-        )
-        .all()
-    ]
-    avg_acceptance = round(sum(rates) / len(rates), 4) if rates else 0.0
-
-    res = {
-        "total_problems": total_problems,
-        "total_submissions": total_submissions,
-        "total_users": total_users,
-        "avg_acceptance_rate": avg_acceptance,
-    }
-
-    if cache_redis:
-        cache_redis.setex(cache_key, 300, json.dumps(res))
-
-    return res
-
+    return public_stats(cache_redis, lambda: global_stats(db))
 
 # ---------------------------------------------------------------------------
 # GET /api/me/dojo-stats  — per-user summary (P2)
@@ -572,53 +588,14 @@ def my_dojo_stats(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    # Best passing submissions (one per problem)
-    best_subs = (
-        db.query(DojoSubmission).filter_by(user_id=current_user.id, is_best=True, passed=True).all()
-    )
-    solved_problem_ids = {s.problem_id for s in best_subs}
-
-    # Count solved problems by difficulty
-    solved_by_difficulty: dict = {}
-
-    if solved_problem_ids:
-        problems = (
-            db.query(Problem.id, Problem.difficulty)
-            .filter(Problem.id.in_(solved_problem_ids))
-            .all()
-        )
-        for pid, diff_val in problems:
-            diff = diff_val or "Unknown"
-            solved_by_difficulty[diff] = solved_by_difficulty.get(diff, 0) + 1
-
-    total_submissions = (
-        db.query(func.count(DojoSubmission.id)).filter_by(user_id=current_user.id).scalar() or 0
-    )
-
-    problems_attempted = (
-        db.query(func.count(func.distinct(DojoSubmission.problem_id)))
-        .filter_by(user_id=current_user.id)
-        .scalar()
-        or 0
-    )
-
-    # Leaderboard rank by all-time points (1-indexed)
-    higher_count = (
-        db.query(func.count(User.id)).filter(User.points > (current_user.points or 0)).scalar() or 0
-    )
-    leaderboard_rank = higher_count + 1
+    from backend.repositories.dojo_stats_repository import user_stats
 
     return {
         "user_id": current_user.id,
-        "total_solved": len(solved_problem_ids),
-        "solved_by_difficulty": solved_by_difficulty,
-        "total_submissions": total_submissions,
-        "problems_attempted": problems_attempted,
         "streak": current_user.streak,
         "points": current_user.points,
-        "leaderboard_rank": leaderboard_rank,
+        **user_stats(db, current_user.id, current_user.points),
     }
-
 
 # ---------------------------------------------------------------------------
 # POST /api/submissions/{id}/review  — trigger an AI code review
@@ -626,8 +603,10 @@ def my_dojo_stats(
 
 
 @router.post("/submissions/{submission_id}/review")
+@limiter.limit("10/hour", key_func=_dojo_user_key)
 def trigger_submission_review(
     submission_id: int,
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -636,6 +615,9 @@ def trigger_submission_review(
         raise HTTPException(status_code=404, detail="Submission not found")
     if sub.user_id != current_user.id:
         raise HTTPException(status_code=403, detail="Not your submission")
+
+    if sub.review_text:
+        return {"status": "ready", "submission_id": submission_id}
 
     from backend.tasks.review_tasks import review_submission_task
 

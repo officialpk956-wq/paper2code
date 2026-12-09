@@ -188,7 +188,12 @@ def get_learning_path(
     )
     prob_list = [{"id": p.id, "title": p.title, "difficulty": p.difficulty} for p in probs]
 
-    result = generate_learning_path(completed, weak, solved, paper_list, prob_list)
+    from backend.services.llm_usage import usage_callbacks
+    from core.llm_transport import capture_llm_trace
+
+    reserve, settle = usage_callbacks(current_user.id, "learning.path")
+    with capture_llm_trace(reserve=reserve, settle=settle):
+        result = generate_learning_path(completed, weak, solved, paper_list, prob_list)
 
     if not hasattr(get_learning_path, "_cache"):
         get_learning_path._cache = {}

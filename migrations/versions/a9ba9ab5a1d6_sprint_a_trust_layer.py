@@ -63,8 +63,9 @@ def upgrade() -> None:
         batch_op.create_index('ix_usage_log_action', ['action'], unique=False)
         batch_op.create_index('ix_usage_log_user_created', ['user_id', 'created_at'], unique=False)
 
-    with op.batch_alter_table('user_sessions', schema=None) as batch_op:
-        batch_op.add_column(sa.Column('rotated_at', sa.DateTime(), nullable=True))
+    if sa.inspect(op.get_bind()).has_table('user_sessions'):
+        with op.batch_alter_table('user_sessions', schema=None) as batch_op:
+            batch_op.add_column(sa.Column('rotated_at', sa.DateTime(), nullable=True))
 
     with op.batch_alter_table('users', schema=None) as batch_op:
         batch_op.add_column(sa.Column('is_admin', sa.Boolean(), server_default='false', nullable=False))
@@ -96,8 +97,9 @@ def downgrade() -> None:
         batch_op.drop_column('is_email_verified')
         batch_op.drop_column('is_admin')
 
-    with op.batch_alter_table('user_sessions', schema=None) as batch_op:
-        batch_op.drop_column('rotated_at')
+    if sa.inspect(op.get_bind()).has_table('user_sessions'):
+        with op.batch_alter_table('user_sessions', schema=None) as batch_op:
+            batch_op.drop_column('rotated_at')
 
     with op.batch_alter_table('usage_log', schema=None) as batch_op:
         batch_op.drop_index('ix_usage_log_user_created')

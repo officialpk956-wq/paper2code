@@ -348,7 +348,7 @@ Rules:
   embedding, patchembedding, positionalembedding, clstoken,
   multiheadattention, transformerblock, feedforward, sequence_pooling,
   residualblock, residual_add, concat
-- "params": ONLY extract values EXPLICITLY stated in the text. Do NOT guess. Use these parameter names where the paper states them: channels, kernel_size, stride, padding, hidden_size, num_heads, num_layers, num_classes.
+- "params": ONLY extract values EXPLICITLY stated in the text. Do NOT guess. Use these parameter names where the paper states them: channels, kernel_size, stride, padding, hidden_size, num_heads, num_layers, num_classes, in_features, out_features. For linear layers preserve explicit input and output feature counts separately.
 - "connections": list of [source_id, target_id] pairs using layer indices.
 - "connection_types": dict mapping "src_id->tgt_id" or layer_id to
   connection type: "skip", "residual", "concat", "branch", "add".
@@ -939,7 +939,9 @@ class ConfigExtractor:
         result. Repair is attempted last, so well-formed output is untouched.
         """
         try:
-            return json.loads(response)
+            from core.ai_quality import strict_json_object
+
+            return strict_json_object(response)
         except json.JSONDecodeError:
             pass
 
@@ -958,7 +960,7 @@ class ConfigExtractor:
         for candidate in candidates:
             for attempt in (candidate, _repair_json(candidate)):
                 try:
-                    return json.loads(attempt)
+                    return strict_json_object(attempt)
                 except json.JSONDecodeError:
                     continue
 

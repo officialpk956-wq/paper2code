@@ -54,4 +54,5 @@ def test_details_require_admin(auth_client):
 def test_admin_can_view_details(admin_client):
     response = admin_client.get("/api/health/celery/details")
     assert response.status_code == 200
-    assert "celery_backend_url" in response.json()
+    assert "broker_configured" in response.json()
+    assert "celery_backend_url" not in response.json()

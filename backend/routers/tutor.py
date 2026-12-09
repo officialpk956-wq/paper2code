@@ -33,7 +33,7 @@ def _fetch_adaptive_data(db: Session, learner_id: str):
         db.query(LearnerProgress).filter(LearnerProgress.learner_id == learner_id).all()
     )
     tutor_records = db.query(TutorAnalytics).filter(TutorAnalytics.learner_id == learner_id).all()
-    all_modules = db.query(PaperModule).all()
+    all_modules = db.query(PaperModule).join(Paper, Paper.id == PaperModule.paper_id).filter(Paper.visibility == "public").all()
 
     attempts_data = [
         {
@@ -77,7 +77,7 @@ def _fetch_adaptive_data(db: Session, learner_id: str):
 
 
 def _fetch_all_papers_data(db: Session):
-    all_papers = db.query(Paper).all()
+    all_papers = db.query(Paper).filter(Paper.visibility == "public").all()
     papers_data = []
     for p in all_papers:
         mods = [
@@ -182,11 +182,19 @@ def _build_architecture_graph(paper):
     return ArchitectureGraph(name=paper.title or "", nodes=nodes, edges=edges)
 
 
-def _get_tutor_callbacks(db: Session):
+def _get_tutor_callbacks(db: Session, current_user=None):
+    def readable_paper(paper_id):
+        visible = Paper.visibility == "public"
+        if current_user is not None:
+            visible = visible | (Paper.uploaded_by == current_user.id)
+        return db.query(Paper).filter(Paper.id == paper_id, visible).first()
+
     def lookup_paper_section(paper_id: int, section: str = "abstract"):
-        paper = db.query(Paper).filter_by(id=paper_id).first()
+        paper = readable_paper(paper_id)
         if not paper:
             return "Paper not found."
+        if section not in {"abstract", "method", "experiments", "introduction"}:
+            return "Section not available."
         content = getattr(paper, section, None)
         if content:
             return content[:2000]
@@ -196,7 +204,9 @@ def _get_tutor_callbacks(db: Session):
         return f"[Section '{section}' not found — showing abstract instead]\n{fallback[:2000]}"
 
     def get_user_weak_topics(user_id: int):
-        attempts = db.query(AssessmentAttempt).filter_by(learner_id=str(user_id)).all()
+        if current_user is None or str(user_id) != str(current_user.id):
+            return "No weak topics found."
+        attempts = db.query(AssessmentAttempt).filter_by(learner_id=str(current_user.id)).all()
         arch_results = {}
         for a in attempts:
             if a.architecture:
@@ -244,12 +254,12 @@ def _get_tutor_callbacks(db: Session):
             pattern = r"\y" + re.escape(concept) + r"\y"
             papers = (
                 db.query(Paper)
-                .filter(Paper.visibility != "private", Paper.title.op("~*")(pattern))
+                .filter(Paper.visibility == "public", Paper.title.op("~*")(pattern))
                 .limit(3)
                 .all()
             )
         else:
-            all_papers = db.query(Paper).filter(Paper.visibility != "private").all()
+            all_papers = db.query(Paper).filter(Paper.visibility == "public").all()
             pattern = re.compile(r"\b" + re.escape(concept) + r"\b", re.IGNORECASE)
             papers = [p for p in all_papers if pattern.search(p.title)][:3]
 
@@ -260,7 +270,7 @@ def _get_tutor_callbacks(db: Session):
     def get_architecture_facts(paper_id: int):
         from core.rag.knowledge_graph import KnowledgeGraph
 
-        paper = db.query(Paper).filter_by(id=paper_id).first()
+        paper = readable_paper(paper_id)
         if not paper or not paper.modules:
             return "No structured architecture data available for this paper yet."
 
@@ -359,20 +369,25 @@ def tutor_ask(
 
         # ── LLM call with session history ────────────────────────────────────
         history = tutor_session_store.get_history(session_id)
-        learner_key = x_learner_id or str(current_user.id)
+        learner_key = str(current_user.id)
         profile = adaptive_engine.compute_knowledge_profile(*_fetch_adaptive_data(db, learner_key))
 
         from core.agents.agentic_tutor import AgenticTutor
 
-        agentic_tutor = AgenticTutor(_get_tutor_callbacks(db))
-        response, updated_history = agentic_tutor.ask(
-            query=request.query,
-            history=history,
-            context_type=request.context_type,
-            context_data=request.context_data,
-            user_id=current_user.id if current_user else None,
-            knowledge_profile=profile,
-        )
+        agentic_tutor = AgenticTutor(_get_tutor_callbacks(db, current_user))
+        from backend.services.llm_usage import usage_callbacks
+        from core.llm_transport import capture_llm_trace
+
+        reserve, settle = usage_callbacks(current_user.id, "tutor.ask")
+        with capture_llm_trace(reserve=reserve, settle=settle):
+            response, updated_history = agentic_tutor.ask(
+                query=request.query,
+                history=history,
+                context_type=request.context_type,
+                context_data=request.context_data,
+                user_id=current_user.id if current_user else None,
+                knowledge_profile=profile,
+            )
 
         # ── Post-answer observability: log any structural anomalies ──────────
         paper_id = request.context_data.get("paper_id")
@@ -380,7 +395,7 @@ def tutor_ask(
             try:
                 from core.rag.knowledge_graph import KnowledgeGraph
 
-                paper = db.query(Paper).filter_by(id=paper_id).first()
+                paper = db.query(Paper).filter_by(id=paper_id).filter((Paper.visibility == "public") | (Paper.uploaded_by == current_user.id)).first()
                 if paper and paper.modules:
                     arch_graph = _build_architecture_graph(paper)
                     if arch_graph is not None:
@@ -412,6 +427,7 @@ def tutor_ask(
             .first()
         )
         if existing:
+            existing.question_count += 1
             existing.created_at = datetime.datetime.utcnow()
         else:
             db.add(
@@ -457,7 +473,7 @@ def tutor_ask(
         raise HTTPException(status_code=429, detail=str(e))
     except Exception as exc:
         logger.exception("Tutor ask error: %s", exc)
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.post("/tutor/stream-messages")
@@ -517,29 +533,40 @@ def tutor_stream(
         yield f"data: {_json.dumps({'type': 'meta', 'session_id': session_id})}\n\n"
         collected: list[str] = []
         try:
-            from litellm import acompletion
+            from core.llm_transport import complete_async as acompletion
 
-            model = os.getenv("LLM_PRIMARY_MODEL", "groq/llama-3.3-70b-versatile")
-            fallback = os.getenv("LLM_FALLBACK_MODEL", "gemini/gemini-2.0-flash")
-            resp = await acompletion(
-                model=model,
-                messages=messages,
-                stream=True,
-                temperature=0.3,
-                fallbacks=[fallback] if model != fallback else [],
-            )
-            async for chunk in resp:
-                token = chunk.choices[0].delta.content or ""
-                if token:
-                    collected.append(token)
-                    yield f"data: {_json.dumps({'type': 'chunk', 'text': token})}\n\n"
+            model = os.getenv("LLM_PRIMARY_MODEL", "groq/openai/gpt-oss-120b")
+            fallback = os.getenv("LLM_FALLBACK_MODEL", "").strip()
+            from contextlib import aclosing
+
+            from backend.services.llm_usage import usage_callbacks
+            from core.llm_transport import capture_llm_trace
+
+            reserve, settle = usage_callbacks(current_user.id, "tutor.stream")
+            with capture_llm_trace(reserve=reserve, settle=settle):
+                resp = await acompletion(
+                    model=model,
+                    messages=messages,
+                    stream=True,
+                    stream_options={"include_usage": True},
+                    temperature=0.3,
+                    fallbacks=[fallback] if fallback and model != fallback else [],
+                )
+                async with aclosing(resp):
+                    async for chunk in resp:
+                        if not chunk.choices:
+                            continue
+                        token = chunk.choices[0].delta.content or ""
+                        if token:
+                            collected.append(token)
+                            yield f"data: {_json.dumps({'type': 'chunk', 'text': token})}\n\n"
         except BudgetExceededError as e:
             logger.exception("Tutor stream error")
-            yield f"data: {_json.dumps({'type': 'error', 'detail': str(e)})}\n\n"
+            yield f"data: {_json.dumps({'type': 'error', 'detail': 'Tutor request failed'})}\n\n"
             return
         except Exception as exc:
             logger.exception("tutor_stream error: %s", exc)
-            yield f"data: {_json.dumps({'type': 'error', 'detail': str(exc)})}\n\n"
+            yield f"data: {_json.dumps({'type': 'error', 'detail': 'Tutor temporarily unavailable'})}\n\n"
             return
 
         # Persist conversation history (last 6 turns)
@@ -560,29 +587,30 @@ def tutor_stream(
 def tutor_quiz(
     request: TutorQuizRequest,
     db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     try:
-        weaknesses = adaptive_engine.detect_weaknesses(*_fetch_adaptive_data(db, x_learner_id))
+        weaknesses = adaptive_engine.detect_weaknesses(*_fetch_adaptive_data(db, str(current_user.id)))
         weak_list = [w["topic"] for w in weaknesses["weak_topics"] if w["weakness_score"] > 0.2]
 
         response = tutor_manager.generate_quiz(request.module_data, weak_topics=weak_list)
         return {"questions": response}
     except Exception as e:
         logger.exception(f"Tutor quiz error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.get("/tutor/learning-path")
 def tutor_learning_path(
-    db: Session = Depends(get_db), x_learner_id: str = Header(alias="X-Learner-ID", default="")
+    db: Session = Depends(get_db), current_user=Depends(get_current_user), x_learner_id: str = Header(alias="X-Learner-ID", default="")
 ):
     try:
-        path = adaptive_engine.get_adaptive_learning_path(*_fetch_adaptive_data(db, x_learner_id))
+        path = adaptive_engine.get_adaptive_learning_path(*_fetch_adaptive_data(db, str(current_user.id)))
         return {"learning_path": path}
     except Exception as e:
         logger.exception(f"Tutor learning path error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 # deprecated alias, remove after frontend migration
@@ -766,7 +794,7 @@ def tutor_feedback(
         db.commit()
     except Exception as exc:
         db.rollback()
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail="Internal server error")
     return {
         "recorded": True,
         "session_id": body.session_id,

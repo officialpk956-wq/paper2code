@@ -2,8 +2,9 @@ import logging
 import os
 
 import instructor
-from litellm import completion as litellm_completion
 from pydantic import BaseModel
+
+from core.llm_transport import complete as litellm_completion
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +27,7 @@ class LearningPath(BaseModel):
 
 # Instructor client wrapping LiteLLM
 _client = instructor.from_litellm(litellm_completion)
-_MODEL = os.getenv("LLM_PRIMARY_MODEL", "groq/llama-3.3-70b-versatile")
+_MODEL = os.getenv("LLM_PRIMARY_MODEL", "groq/openai/gpt-oss-120b")
 
 
 def generate_learning_path(

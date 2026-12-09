@@ -4,7 +4,7 @@ import os
 
 logger = logging.getLogger(__name__)
 
-_MODEL = os.getenv("LLM_PRIMARY_MODEL", "groq/llama-3.3-70b-versatile")
+_MODEL = os.getenv("LLM_PRIMARY_MODEL", "groq/openai/gpt-oss-120b")
 _FALLBACK = os.getenv("LLM_FALLBACK_MODEL", "gemini/gemini-2.0-flash")
 
 # OpenAI function-calling format (works with all LiteLLM providers)
@@ -127,7 +127,7 @@ class AgenticTutor:
         Returns (response_dict, updated_history).
         response_dict: {"answer": str, "reasoning_type": str}
         """
-        from litellm import completion
+        from core.llm_transport import complete as completion
 
         if len(query) > _MAX_QUERY_LEN:
             raise ValueError(f"Query exceeds maximum length of {_MAX_QUERY_LEN} characters")

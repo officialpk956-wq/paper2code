@@ -4,8 +4,9 @@ import re
 import unicodedata
 
 import instructor
-from litellm import completion as litellm_completion
 from pydantic import BaseModel, Field
+
+from core.llm_transport import complete as litellm_completion
 
 logger = logging.getLogger(__name__)
 
@@ -17,7 +18,7 @@ class PaperAnswer(BaseModel):
 
 
 _client = instructor.from_litellm(litellm_completion)
-_MODEL = os.getenv("LLM_PRIMARY_MODEL", "groq/llama-3.3-70b-versatile")
+_MODEL = os.getenv("LLM_PRIMARY_MODEL", "groq/openai/gpt-oss-120b")
 
 
 def ask_about_paper(
@@ -27,7 +28,7 @@ def ask_about_paper(
     check_budget_callback=None,
     user_id: int | None = None,
 ) -> dict:
-    from core.llm_client import check_user_token_budget
+    from core.llm_client import BudgetExceededError, check_user_token_budget
 
     check_user_token_budget(check_budget_callback, user_id)
 
@@ -130,6 +131,8 @@ If you reference related papers include their IDs in referenced_papers."""
             pid for pid in data["referenced_papers"] if pid in allowed_related
         ]
         return data
+    except BudgetExceededError:
+        raise
     except Exception as e:
-        logger.error("ask_about_paper failed: %s", e)
+        logger.error("ask_about_paper failed: %s", type(e).__name__)
         return {"answer": "Unable to answer at this time.", "referenced_papers": []}

@@ -27,15 +27,17 @@ def get_key_ring() -> dict[str, str]:
             logger.error("JWT_KEY_RING is not valid JSON (%s); falling back to SECRET_KEY.", exc)
             parsed = None
         if isinstance(parsed, dict) and parsed:
-            ring = {str(k): str(v) for k, v in parsed.items()}
+            if not all(isinstance(k, str) and isinstance(v, str) for k, v in parsed.items()):
+                raise RuntimeError("JWT key ring must contain string secrets")
+            ring = parsed
         elif parsed is not None:
             logger.error("JWT_KEY_RING must be a non-empty JSON object {kid: secret}; ignoring it.")
 
     if ring:
         for kid, secret in ring.items():
-            if _WEAK_KEY_FRAGMENT in secret:
+            if _WEAK_KEY_FRAGMENT in secret or len(secret.encode("utf-8")) < 32:
                 raise RuntimeError(
-                    f"JWT key ring contains the default placeholder key (kid={kid!r}). "
+                    f"JWT key ring contains a weak or placeholder key (kid={kid!r}). "
                     "Set a strong random key before deploying to production."
                 )
         return ring
@@ -94,9 +96,9 @@ def resolve_signing_secret(token: str) -> str:
     except Exception:
         kid = None
 
-    if kid:
-        if kid not in ring:
-            raise jwt.InvalidKeyError(f"Key ID {kid} not found in configured key ring")
+    if kid is not None:
+        if not isinstance(kid, str) or kid not in ring:
+            raise jwt.InvalidKeyError("Unknown or invalid signing key ID")
         return ring[kid]
     return get_active_secret()
 

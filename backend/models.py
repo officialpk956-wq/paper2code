@@ -320,6 +320,8 @@ class DojoSubmission(Base):
     __table_args__ = (
         Index("ix_submission_user_problem", "user_id", "problem_id"),
         Index("ix_submission_created", "created_at"),
+        Index("ix_submission_user_history", "user_id", "created_at", "id"),
+        Index("ix_submission_problem_history", "user_id", "problem_id", "created_at", "id"),
     )
 
     id = Column(Integer, primary_key=True, index=True)
@@ -433,7 +435,11 @@ class PaperPartSubmission(Base):
 
 class Task(Base):
     __tablename__ = "tasks"
-    __table_args__ = (Index("ix_task_user_status", "user_id", "status"),)
+    __table_args__ = (
+        Index("ix_task_user_status", "user_id", "status"),
+        Index("ix_task_status_updated", "status", "updated_at"),
+        Index("ix_task_lease_expiry", "status", "lease_until"),
+    )
 
     id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     type = Column(String(50), nullable=False)
@@ -442,10 +448,25 @@ class Task(Base):
         Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
     )
     input_ref = Column(String(255), nullable=True)
+    request_key = Column(String(64), nullable=True, unique=True)
+    lease_token = Column(String(36), nullable=True)
+    lease_until = Column(DateTime, nullable=True)
+    recovery_count = Column(Integer, nullable=False, default=0, server_default="0")
     result = Column(JSON, nullable=True)
     error = Column(Text, nullable=True)
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
     updated_at = Column(DateTime, onupdate=func.now(), nullable=True)
+
+
+class TaskOutbox(Base):
+    __tablename__ = "task_outbox"
+    __table_args__ = (Index("ix_outbox_pending_created", "published_at", "created_at"),)
+
+    task_id = Column(String(36), ForeignKey("tasks.id", ondelete="CASCADE"), primary_key=True)
+    args = Column(JSON, nullable=False)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+    published_at = Column(DateTime, nullable=True, index=True)
+    last_attempt_at = Column(DateTime, nullable=True)
 
 
 # ---------------------------------------------------------------------------
@@ -515,11 +536,17 @@ class UsageLog(Base):
     completion_tokens = Column(Integer, nullable=False, default=0)
     cost_usd = Column(Numeric(10, 6), nullable=False, default=0)
     model = Column(String(100), nullable=True)
+    requested_model = Column(String(100), nullable=True)
+    outcome = Column(String(20), nullable=True)
+    finished_at = Column(DateTime(timezone=True), nullable=True)
+    lease_until = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     __table_args__ = (
         Index("ix_usage_log_user_created", "user_id", "created_at"),
         Index("ix_usage_log_action", "action"),
+        Index("ix_usage_provider_finished", "requested_model", "finished_at"),
+        Index("ix_usage_user_lease", "user_id", "lease_until"),
     )
 
 

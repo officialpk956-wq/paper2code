@@ -4,7 +4,7 @@ import os
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 ALLOWED_ORIGINS_RAW = os.getenv("ALLOWED_ORIGINS", "")
 ALLOWED_METHODS_RAW = os.getenv("ALLOWED_METHODS", "GET,POST,PUT,DELETE,OPTIONS")
-ALLOWED_HEADERS_RAW = os.getenv("ALLOWED_HEADERS", "Content-Type,Authorization")
+ALLOWED_HEADERS_RAW = os.getenv("ALLOWED_HEADERS", "Content-Type,Authorization,Idempotency-Key")
 ALLOW_CREDENTIALS_RAW = os.getenv("ALLOW_CREDENTIALS", "true")
 
 
@@ -34,8 +34,11 @@ def get_allowed_methods() -> list[str]:
 
 
 def get_allowed_headers() -> list[str]:
-    headers_raw = os.getenv("ALLOWED_HEADERS", "Content-Type,Authorization")
-    return [h.strip() for h in headers_raw.split(",") if h.strip()]
+    headers_raw = os.getenv("ALLOWED_HEADERS", "Content-Type,Authorization,Idempotency-Key")
+    headers = [h.strip() for h in headers_raw.split(",") if h.strip()]
+    if not any(h.lower() == "idempotency-key" for h in headers):
+        headers.append("Idempotency-Key")
+    return headers
 
 
 def get_allow_credentials() -> bool:

@@ -37,7 +37,7 @@ def test_repair_loop_improves_code_to_success_on_second_attempt():
     ):
         result = generator._run_pipeline("test excerpt text", "test_paper")
 
-    assert result["generation_status"] == "success"
+    assert result["generation_status"] == "needs_review"  # placeholder repair has no static fidelity
     assert result["verification_report"]["passed"] is True
     assert result["verification_report"]["total_attempts"] == 2
     assert result["verification_report"]["final_attempt"] == 2

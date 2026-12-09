@@ -11,21 +11,32 @@ from pydantic import BaseModel
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from backend.config import PaperSettings
 from backend.database import get_db
 from backend.dependencies import get_current_user, get_optional_user
 from backend.models import Paper, PaperChunk, Task
 from backend.repositories.task_repository import TaskRepository
+from backend.services.paper_access import _assert_paper_readable as _assert_paper_readable
+from backend.services.paper_graph_response import _build_response as _build_response
+from backend.services.paper_presentation import (
+    _module_to_dict as _module_to_dict,
+)
+from backend.services.paper_presentation import (
+    get_paper_info as get_paper_info,
+)
+from backend.services.paper_presentation import (
+    safe_dict as safe_dict,
+)
+from backend.services.paper_presentation import (
+    safe_list as safe_list,
+)
+from backend.services.paper_quota import check_paper_quota, check_storage_quota
+from backend.services.paper_upload import _read_limited as _read_limited
 
 router = APIRouter(prefix="/api", tags=["Papers Pipeline"])
 
-from backend.server import limiter
+from backend.modules.security.http_limiter import limiter
 from backend.tasks.paper_tasks import generate_code_from_pdf_task
-from core.codegen import _node_to_layer
-from core.explainers.graph_explainer import explain_node
-from core.metrics_estimator import estimate_activation_memory, estimate_metrics_from_graph
-from core.orchestrator.pipeline import Paper2CodePipeline
-from core.paper_to_code_generator import PaperToCodeGenerator
-from core.rag.config_extractor import ConfigExtractor
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +44,9 @@ _QUEUE_UNAVAILABLE = "Paper processing is temporarily unavailable. Please try ag
 
 
 async def _enqueue_paper(db: Session, task: Task, *args) -> None:
-    """Publish off the event loop; application progress is stored in SQL, not Redis."""
+    """Try immediate delivery; the durable outbox remains pending if publishing fails."""
+    from backend.services.task_outbox import mark_published
+
     try:
         await run_in_threadpool(
             generate_code_from_pdf_task.apply_async,
@@ -43,65 +56,26 @@ async def _enqueue_paper(db: Session, task: Task, *args) -> None:
             retry=False,
         )
     except Exception:
-        logger.warning("Paper task %s could not be queued", task.id)
-        TaskRepository(db).set_failed(task.id, _QUEUE_UNAVAILABLE)
-        # Keep the input: a connection loss can occur after the broker accepted
-        # the message. Deleting it here would race a worker processing that message.
-        raise HTTPException(status_code=503, detail=_QUEUE_UNAVAILABLE) from None
+        logger.warning("Paper task %s queued for durable redelivery", task.id)
+        return
+    try:
+        mark_published(db, task.id)
+    except Exception:
+        db.rollback()
+        logger.warning("Paper publication receipt could not be stored; redelivery is safe")
 
 
-_PAPER_MONTHLY_LIMIT = int(os.getenv("PAPER_MONTHLY_LIMIT", "0"))  # 0 = unlimited
-_STORAGE_QUOTA_BYTES = int(os.getenv("STORAGE_QUOTA_MB", "500")) * 1024 * 1024  # default 500 MB
+_paper_settings = PaperSettings.from_env()
+_PAPER_MONTHLY_LIMIT = _paper_settings.monthly_limit
+_STORAGE_QUOTA_BYTES = _paper_settings.storage_limit_bytes
 
 
 def _check_paper_quota(db: Session, user_id: int) -> None:
-    """Raise 429 if the user has exceeded their monthly paper upload quota."""
-    if _PAPER_MONTHLY_LIMIT <= 0:
-        return
-    month_start = datetime.datetime.utcnow().replace(
-        day=1, hour=0, minute=0, second=0, microsecond=0
-    )
-    count = (
-        db.query(func.count(Task.id))
-        .filter(
-            Task.user_id == user_id,
-            Task.type == "paper.codegen",
-            Task.created_at >= month_start,
-        )
-        .scalar()
-        or 0
-    )
-    if count >= _PAPER_MONTHLY_LIMIT:
-        raise HTTPException(
-            status_code=429,
-            detail=(
-                f"Monthly paper limit reached ({_PAPER_MONTHLY_LIMIT} papers/month). "
-                "Upgrade your plan for unlimited uploads."
-            ),
-        )
+    check_paper_quota(db, user_id, _PAPER_MONTHLY_LIMIT)
 
 
 def _check_storage_quota(db: Session, user_id: int, additional_bytes: int = 0) -> None:
-    """Raise 429 if user would exceed their storage quota."""
-    if _STORAGE_QUOTA_BYTES <= 0:
-        return
-    from backend.models import User
-
-    user = db.query(User).filter_by(id=user_id).first()
-    if not user:
-        return
-    used = (user.storage_bytes_used or 0) + additional_bytes
-    if used > _STORAGE_QUOTA_BYTES:
-        limit_mb = _STORAGE_QUOTA_BYTES // (1024 * 1024)
-        raise HTTPException(
-            status_code=429,
-            detail=f"Storage quota exceeded ({limit_mb} MB limit). Delete papers to free space.",
-        )
-
-
-pipeline = Paper2CodePipeline()
-extractor = ConfigExtractor()
-generator = PaperToCodeGenerator()
+    check_storage_quota(db, user_id, _STORAGE_QUOTA_BYTES, additional_bytes)
 
 
 class TextRequest(BaseModel):
@@ -116,167 +90,6 @@ class CompareRequest(BaseModel):
 class GraphRequest(BaseModel):
     name: str = "Architect Session"
     layers: list[dict[str, Any]]
-
-
-def _build_response(spec, result, code, code_source):
-    graph = result["graph"]
-    metrics = estimate_metrics_from_graph(graph)
-    mem_data = estimate_activation_memory(graph, batch_size=1, input_spatial=224)
-    total_mem_mb = sum(row["mem_mb"] for row in mem_data) if mem_data else 0
-
-    layer_breakdown = []
-    for node in graph.nodes:
-        node_code = _node_to_layer(node) or f"# Custom block implementation needed for {node.type}"
-        layer_breakdown.append(
-            {
-                "id": node.id,
-                "label": node.label,
-                "type": node.type,
-                "params": node.params,
-                "semantic": node.semantic_params,
-                "description": node.description,
-                "explanation": explain_node(node),
-                "code_snippet": node_code,
-            }
-        )
-
-    return {
-        "name": graph.name,
-        "svg": result["visual"]["graphviz_dot"],
-        "explanation": result["explanation"],
-        "metadata": result["metadata"],
-        "code": code,
-        "code_source": code_source,
-        "layer_breakdown": layer_breakdown,
-        "metrics": {
-            "flops_score": metrics["total_flops_score"],
-            "params": metrics["total_params_estimate"],
-            "depth": metrics["depth"],
-            "memory_mb": round(total_mem_mb, 1),
-        },
-        "tensor_trace": graph.metadata.get("tensor_trace", []),
-        "cross_attention_events": graph.metadata.get("cross_attention_events", []),
-        "flops_events": graph.metadata.get("flops_events", []),
-        "kag_motifs": result.get("kag_motifs", []),
-        "kag_anomalies": result.get("kag_anomalies", []),
-        "kag_semantic_roles": result.get("kag_semantic_roles", {}),
-    }
-
-
-def _assert_paper_readable(p, current_user) -> None:
-    """Raise 403 if the paper is private and the caller is not the owner."""
-    if p.visibility == "private":
-        if not current_user or current_user.id != p.uploaded_by:
-            raise HTTPException(status_code=403, detail="Access denied")
-
-
-def get_paper_info(paper) -> tuple[str, str, str, str]:
-    arch_graph = paper.architecture_graph or {}
-    classification = arch_graph.get("classification")
-    status = arch_graph.get("status", "Published")
-    support = arch_graph.get("support_level", "experimental")
-
-    if classification:
-        return paper.title, classification, status, support
-
-    model_family = arch_graph.get("model_family")
-    if model_family in ("cnn", "resnet"):
-        return paper.title, "CNN", status, support
-    elif model_family == "unet":
-        return paper.title, "Encoder-Decoder", status, support
-    elif model_family == "transformer":
-        return paper.title, "Transformer", status, support
-
-    title_lower = paper.title.lower()
-    if "resnet" in title_lower:
-        return paper.title, "CNN", status, support
-    elif "transformer" in title_lower:
-        return paper.title, "Transformer", status, support
-    elif "u-net" in title_lower or "unet" in title_lower:
-        return paper.title, "Encoder-Decoder", status, support
-    return paper.title, "Unknown", status, support
-
-
-def safe_dict(val) -> dict:
-    if isinstance(val, dict):
-        return val
-    if isinstance(val, str):
-        try:
-            parsed = json.loads(val)
-            return parsed if isinstance(parsed, dict) else {}
-        except (ValueError, TypeError):
-            return {}
-    return {}
-
-
-def safe_list(val) -> list:
-    if isinstance(val, list):
-        return val
-    if isinstance(val, str):
-        try:
-            parsed = json.loads(val)
-            return parsed if isinstance(parsed, list) else []
-        except (ValueError, TypeError):
-            return []
-    return []
-
-
-def _module_to_dict(m, paper_id: int, total: int) -> dict:
-    flops = safe_dict(m.flops_context)
-    raw_tensor = m.tensor_flow
-    if isinstance(raw_tensor, list):
-        tensor: dict = {"trace": raw_tensor}
-    else:
-        tensor = safe_dict(raw_tensor)
-
-    raw_graph = m.graph_nodes
-    if isinstance(raw_graph, list):
-        graph_nodes_list: list = raw_graph
-        graph_edges_list: list = []
-    elif isinstance(raw_graph, dict):
-        graph_nodes_list = raw_graph.get("nodes", [])
-        graph_edges_list = raw_graph.get("edges", [])
-    elif isinstance(raw_graph, str):
-        parsed = safe_list(raw_graph) or safe_dict(raw_graph)
-        if isinstance(parsed, list):
-            graph_nodes_list = parsed
-            graph_edges_list = []
-        elif isinstance(parsed, dict):
-            graph_nodes_list = parsed.get("nodes", [])
-            graph_edges_list = parsed.get("edges", [])
-        else:
-            graph_nodes_list = []
-            graph_edges_list = []
-    else:
-        graph_nodes_list = []
-        graph_edges_list = []
-
-    return {
-        "id": m.id,
-        "confidence": flops.get("confidence", 0.0),
-        "paper_id": paper_id,
-        "order_index": m.order_index,
-        "total_modules": total,
-        "layer_name": m.layer_name,
-        "module_type": m.module_type,
-        "description": flops.get("description") or m.explanation or "",
-        "explanation": m.explanation or "",
-        "flops_context": {
-            "total_flops_score": flops.get("total_flops_score", 0),
-            "real_flops_mflops": flops.get("real_flops_mflops", 0.0),
-            "total_params_estimate": flops.get("total_params_estimate", 0),
-            "depth": flops.get("depth", 0),
-            "breakdown": safe_list(flops.get("breakdown", [])),
-        },
-        "tensor_summary": {
-            "input_shape": tensor.get("input_shape") or tensor.get("input"),
-            "output_shape": tensor.get("output_shape") or tensor.get("output"),
-            "operations": safe_list(tensor.get("operations", [])),
-            "trace": safe_list(tensor.get("trace", [])),
-        },
-        "graph_nodes": graph_nodes_list,
-        "graph_edges": graph_edges_list,
-    }
 
 
 # deprecated alias, remove after frontend migration
@@ -402,30 +215,13 @@ MAX_SIZE = 20 * 1024 * 1024  # 20 MB hard cap
 _VALID_VISIBILITY = {"public", "unlisted", "private"}
 
 
-async def _read_limited(file: UploadFile, max_bytes: int) -> bytes:
-    chunks = []
-    received = 0
-    while True:
-        chunk = await file.read(65536)  # 64 KB chunks
-        if not chunk:
-            break
-        received += len(chunk)
-        if received > max_bytes:
-            raise HTTPException(
-                status_code=413,
-                detail=f"File exceeds {max_bytes // (1024 * 1024)} MB limit.",
-            )
-        chunks.append(chunk)
-    return b"".join(chunks)
-
-
 @router.post("/papers/upload")
 @limiter.limit("10/hour")
 async def upload_paper(
     request: Request,
     file: UploadFile = File(...),
     terms_accepted: bool = Form(False),
-    visibility: str = Form("public"),
+    visibility: str = Form("private"),
     current_user=Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -457,12 +253,20 @@ async def upload_paper(
                 detail="Invalid file format. Only legitimate PDF files are allowed.",
             )
 
-        from backend.services.storage_service import store_pdf
+        from backend.services.storage_service import R2_AVAILABLE, store_pdf
+
+        if os.getenv("ENVIRONMENT", "development").lower() == "production" and not R2_AVAILABLE:
+            raise HTTPException(status_code=503, detail="Durable paper storage unavailable")
 
         paper_name = file.filename.removesuffix(".pdf") if file.filename else "uploaded_paper"
         storage_ref = store_pdf(pdf_bytes, file.filename)
 
-        task = TaskRepository(db).create("paper.codegen", current_user.id, paper_name)
+        task = TaskRepository(db).create(
+            "paper.codegen",
+            current_user.id,
+            paper_name,
+            dispatch_args=[storage_ref, paper_name, current_user.id, visibility, terms_accepted],
+        )
         await _enqueue_paper(
             db,
             task,
@@ -512,7 +316,7 @@ async def upload_paper(
 class ConfirmUploadRequest(BaseModel):
     key: str
     paper_name: str
-    visibility: str = "public"
+    visibility: str = "private"
     terms_accepted: bool = False
     file_size_bytes: int = 0
 
@@ -537,6 +341,21 @@ async def confirm_upload(
 
     if not body.key.startswith("papers/"):
         raise HTTPException(status_code=400, detail="Invalid R2 key.")
+
+    from backend.models import User
+    from backend.services.upload_idempotency import (
+        confirmation_key,
+        confirmation_response,
+        find_confirmation,
+    )
+
+    request_key = confirmation_key(current_user.id, body.key)
+    # Serialize confirmation attempts by the same account on PostgreSQL. The
+    # unique request key remains the final database-level duplicate guard.
+    db.query(User.id).filter(User.id == current_user.id).with_for_update().one()
+    existing = find_confirmation(db, current_user.id, request_key)
+    if existing:
+        return confirmation_response(existing)
 
     # 1. Verify that the object actually exists in R2 and get its real byte size
     from backend.services.storage_service import get_object_size
@@ -569,11 +388,15 @@ async def confirm_upload(
                     detail="This upload was not issued to your account.",
                 )
 
-            # Consume intent key immediately for one-time use (replay protection)
-            cache_redis.delete(intent_key)
+            # Consume only after the database transaction succeeds.
+
         except HTTPException:
             raise
         except Exception as exc:
+            if os.getenv("ENVIRONMENT", "development").lower() == "production":
+                raise HTTPException(
+                    status_code=503, detail="Upload verification unavailable"
+                ) from None
             logger.warning(
                 "DEGRADED SECURITY: Redis error during confirm_upload intent check for user %s, key %s: %s",
                 current_user.id,
@@ -581,6 +404,8 @@ async def confirm_upload(
                 exc,
             )
     else:
+        if os.getenv("ENVIRONMENT", "development").lower() == "production":
+            raise HTTPException(status_code=503, detail="Upload verification unavailable")
         logger.warning(
             "DEGRADED SECURITY: Redis unavailable during confirm_upload for user %s, key %s. "
             "Upload intent check skipped; relying on Paper row ownership check.",
@@ -601,7 +426,41 @@ async def confirm_upload(
 
     storage_ref = f"r2://{body.key}"
 
-    task = TaskRepository(db).create("paper.codegen", current_user.id, body.paper_name)
+    from backend.models import User
+
+    if verified_file_size > 0:
+        query = db.query(User).filter(User.id == current_user.id)
+        used = func.coalesce(User.storage_bytes_used, 0)
+        if _STORAGE_QUOTA_BYTES > 0:
+            query = query.filter(used + verified_file_size <= _STORAGE_QUOTA_BYTES)
+        if (
+            query.update(
+                {User.storage_bytes_used: used + verified_file_size}, synchronize_session=False
+            )
+            != 1
+        ):
+            db.rollback()
+            raise HTTPException(status_code=429, detail="Storage quota exceeded")
+
+    task = TaskRepository(db).create(
+        "paper.codegen",
+        current_user.id,
+        body.paper_name,
+        request_key=request_key,
+        dispatch_args=[
+            storage_ref,
+            body.paper_name,
+            current_user.id,
+            body.visibility,
+            body.terms_accepted,
+        ],
+    )
+
+    if cache_redis:
+        try:
+            cache_redis.delete(f"upload_intent:{body.key}")
+        except Exception:
+            logger.warning("Upload intent cleanup failed after durable confirmation")
 
     await _enqueue_paper(
         db,
@@ -612,17 +471,6 @@ async def confirm_upload(
         body.visibility,
         body.terms_accepted,
     )
-
-    # Increment user storage quota counter using verified R2 size
-    if verified_file_size > 0:
-        from backend.models import User
-
-        user = db.query(User).filter_by(id=current_user.id).first()
-
-        if user:
-            user.storage_bytes_used = (user.storage_bytes_used or 0) + verified_file_size
-
-            db.commit()
 
     from backend.services.progress_service import award_xp, update_user_activity
 
@@ -980,13 +828,18 @@ def ask_paper(
         from backend.routers.learning import _get_budget_callback
 
         user_id = current_user.id if current_user else None
-        result = ask_about_paper(
-            target,
-            paper_dicts,
-            body.question,
-            check_budget_callback=_get_budget_callback(db),
-            user_id=user_id,
-        )
+        from backend.services.llm_usage import usage_callbacks
+        from core.llm_transport import capture_llm_trace
+
+        reserve, settle = usage_callbacks(user_id, "paper.ask")
+        with capture_llm_trace(reserve=reserve, settle=settle):
+            result = ask_about_paper(
+                target,
+                paper_dicts,
+                body.question,
+                check_budget_callback=_get_budget_callback(db),
+                user_id=user_id,
+            )
         return result
     except BudgetExceededError as e:
         raise HTTPException(status_code=429, detail=str(e))
@@ -1143,46 +996,3 @@ def implement_paper(
         "shapes": shapes,
         "layer_docs": layer_docs,
     }
-
-
-@router.get("/tasks/{task_id}/stream")
-def stream_task_status(
-    task_id: str,
-    db: Session = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    "Server-Sent Events endpoint for real-time task status."
-    import asyncio
-    import json
-
-    from fastapi.responses import StreamingResponse
-
-    from backend.repositories.task_repository import TaskRepository
-
-    repo = TaskRepository(db)
-
-    async def event_generator():
-        last_status = None
-        while True:
-            task = repo.get(task_id)
-            if not task:
-                yield f"data: {json.dumps({'status': 'error', 'error': 'Task not found'})}\n\n"
-                break
-
-            current_status = task.status
-            if current_status != last_status:
-                payload = {
-                    "id": task.id,
-                    "status": task.status,
-                    "result": task.result,
-                    "error": task.error,
-                }
-                yield f"data: {json.dumps(payload)}\n\n"
-                last_status = current_status
-
-            if current_status in ("complete", "failed"):
-                break
-
-            await asyncio.sleep(1.0)
-
-    return StreamingResponse(event_generator(), media_type="text/event-stream")

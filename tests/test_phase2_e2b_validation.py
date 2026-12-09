@@ -89,7 +89,7 @@ def test_valid_llm_code_passes_e2b_sandboxed_validation():
     spec = {"model_family": "custom_gan", "output": {"num_classes": 5}}
 
     result_json = (
-        '{"ok": true, "error": null, "output_shape": [1, 5], '
+        '{"ok": true, "finite": true, "error": null, "output_shape": [1, 5], '
         '"class_name": "CustomValidModel", "input_used": "torch.randn(1, 3, 224, 224)"}'
     )
     with patch("backend.services.e2b_service.run_code_in_sandbox") as mock_sandbox:

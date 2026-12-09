@@ -9,7 +9,7 @@ from sqlalchemy import Integer, cast, func
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.dependencies import get_current_user, get_optional_user
+from backend.dependencies import get_current_user
 from backend.models import (
     AssessmentAttempt,
     InterviewQuestion,
@@ -41,7 +41,7 @@ def _fetch_adaptive_data(db: Session, learner_id: str):
         db.query(LearnerProgress).filter(LearnerProgress.learner_id == learner_id).all()
     )
     tutor_records = db.query(TutorAnalytics).filter(TutorAnalytics.learner_id == learner_id).all()
-    all_modules = db.query(PaperModule).all()
+    all_modules = db.query(PaperModule).join(Paper, Paper.id == PaperModule.paper_id).filter(Paper.visibility == "public").all()
 
     attempts_data = [
         {
@@ -85,7 +85,7 @@ def _fetch_adaptive_data(db: Session, learner_id: str):
 
 
 def _fetch_all_papers_data(db: Session):
-    all_papers = db.query(Paper).all()
+    all_papers = db.query(Paper).filter(Paper.visibility == "public").all()
     papers_data = []
     for p in all_papers:
         mods = [
@@ -294,13 +294,13 @@ def update_learner_progress(
         )
     except Exception as e:
         logger.exception(f"Progress update error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.get("/analytics/dashboard")
 def get_analytics_dashboard(
     db: Session = Depends(get_db),
-    current_user=Depends(get_optional_user),
+    current_user=Depends(get_current_user),
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     # Authenticated requests always use the real user id — the header is only
@@ -309,8 +309,8 @@ def get_analytics_dashboard(
         x_learner_id = str(current_user.id)
     try:
         # Overview
-        total_papers = db.query(func.count(Paper.id)).scalar() or 0
-        total_modules_count = db.query(func.count(PaperModule.id)).scalar() or 0
+        total_papers = db.query(func.count(Paper.id)).filter(Paper.visibility == "public").scalar() or 0
+        total_modules_count = db.query(func.count(PaperModule.id)).join(Paper, Paper.id == PaperModule.paper_id).filter(Paper.visibility == "public").scalar() or 0
 
         modules_completed = (
             db.query(func.count(LearnerProgress.id))
@@ -327,6 +327,8 @@ def get_analytics_dashboard(
         if total_modules_count > 0:
             papers_with_modules = (
                 db.query(PaperModule.paper_id, func.count(PaperModule.id))
+                .join(Paper, Paper.id == PaperModule.paper_id)
+                .filter(Paper.visibility == "public")
                 .group_by(PaperModule.paper_id)
                 .all()
             )
@@ -335,6 +337,8 @@ def get_analytics_dashboard(
             learner_progress = (
                 db.query(PaperModule.paper_id, LearnerProgress.status)
                 .join(PaperModule, PaperModule.id == cast(LearnerProgress.entity_id, Integer))
+                .join(Paper, Paper.id == PaperModule.paper_id)
+                .filter(Paper.visibility == "public")
                 .filter(
                     LearnerProgress.learner_id == x_learner_id,
                     LearnerProgress.entity_type == "paper_module",
@@ -426,7 +430,7 @@ def get_analytics_dashboard(
         )
         current_position = "Get started by reading a paper!"
         next_recommended = "None"
-        first_paper = db.query(Paper).order_by(Paper.id.asc()).first()
+        first_paper = db.query(Paper).filter(Paper.visibility == "public").order_by(Paper.id.asc()).first()
         if active_sorted:
             latest = active_sorted[0]
             m = None
@@ -441,7 +445,7 @@ def get_analytics_dashboard(
                     if mod_id is not None:
                         m = db.query(PaperModule).filter(PaperModule.id == mod_id).first()
                         if m:
-                            p = db.query(Paper).filter(Paper.id == m.paper_id).first()
+                            p = db.query(Paper).filter(Paper.id == m.paper_id, Paper.visibility == "public").first()
                 except (ValueError, TypeError):
                     pass
             if m and p:
@@ -456,7 +460,7 @@ def get_analytics_dashboard(
                     next_recommended = f"{p.title} - {next_mod.layer_name}"
                 else:
                     next_paper = (
-                        db.query(Paper).filter(Paper.id > p.id).order_by(Paper.id.asc()).first()
+                        db.query(Paper).filter(Paper.id > p.id, Paper.visibility == "public").order_by(Paper.id.asc()).first()
                     )
                     if next_paper and next_paper.modules:
                         next_recommended = (
@@ -503,13 +507,13 @@ def get_analytics_dashboard(
         )
     except Exception as e:
         logger.exception(f"Dashboard error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.get("/analytics/recommendations")
 def get_analytics_recommendations(
     db: Session = Depends(get_db),
-    current_user=Depends(get_optional_user),
+    current_user=Depends(get_current_user),
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     if current_user is not None:
@@ -523,13 +527,13 @@ def get_analytics_recommendations(
         )
     except Exception as e:
         logger.exception(f"Recommendations error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.get("/adaptive/recommendations")
 def get_adaptive_recommendations(
     db: Session = Depends(get_db),
-    current_user=Depends(get_optional_user),
+    current_user=Depends(get_current_user),
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     if current_user is not None:
@@ -545,13 +549,13 @@ def get_adaptive_recommendations(
         )
     except Exception as e:
         logger.exception(f"Adaptive recommendations error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.get("/adaptive/review-plan")
 def get_adaptive_review_plan(
     db: Session = Depends(get_db),
-    current_user=Depends(get_optional_user),
+    current_user=Depends(get_current_user),
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     if current_user is not None:
@@ -567,13 +571,13 @@ def get_adaptive_review_plan(
         )
     except Exception as e:
         logger.exception(f"Adaptive review plan error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 @router.get("/adaptive/concept-graph")
 def get_adaptive_concept_graph(
     db: Session = Depends(get_db),
-    current_user=Depends(get_optional_user),
+    current_user=Depends(get_current_user),
     x_learner_id: str = Header(alias="X-Learner-ID", default=""),
 ):
     if current_user is not None:
@@ -587,7 +591,7 @@ def get_adaptive_concept_graph(
         )
     except Exception as e:
         logger.exception(f"Concept graph error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 # deprecated alias, remove after frontend migration
@@ -643,7 +647,7 @@ def get_recommendations(
         )
     except Exception as exc:
         logger.exception("Recommendations error for user %s: %s", current_user.id, exc)
-        raise HTTPException(status_code=500, detail=str(exc))
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 # ---------------------------------------------------------------------------

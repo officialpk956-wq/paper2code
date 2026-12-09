@@ -9,6 +9,9 @@ No-op if prometheus_client is not installed.
 """
 
 import logging
+import os
+import hmac
+from backend.logging_config import method_label
 import time
 
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -39,12 +42,9 @@ if _PROMETHEUS_AVAILABLE:
     )
 
 
-def _normalise_path(path: str) -> str:
-    """Replace numeric path segments with {id} to avoid cardinality explosion."""
-    import re
-
-    path = re.sub(r"/\d+", "/{id}", path)
-    return path
+def _route_label(request: Request) -> str:
+    # Route templates come from the registered router, never attacker-chosen URLs.
+    return getattr(request.scope.get("route"), "path", None) or "unmatched"
 
 
 class PrometheusMiddleware(BaseHTTPMiddleware):
@@ -52,25 +52,34 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
         if not _PROMETHEUS_AVAILABLE:
             return await call_next(request)
 
-        route = _normalise_path(request.url.path)
-        method = request.method
+        method = method_label(request.method)
         start = time.perf_counter()
         try:
             response = await call_next(request)
             status = str(response.status_code)
-        except Exception as exc:
-            _REQUEST_COUNT.labels(method=method, route=route, status_code="500").inc()
-            raise exc
+        except Exception:
+            _REQUEST_COUNT.labels(
+                method=method, route=_route_label(request), status_code="500"
+            ).inc()
+            raise
         finally:
             duration = time.perf_counter() - start
+            route = _route_label(request)
             _REQUEST_LATENCY.labels(method=method, route=route).observe(duration)
 
         _REQUEST_COUNT.labels(method=method, route=route, status_code=status).inc()
         return response
 
 
-def metrics_endpoint():
+def metrics_endpoint(request=None):
     """FastAPI route handler for GET /metrics."""
+    token = os.getenv('METRICS_SCRAPE_TOKEN', '')
+    production = os.getenv('ENVIRONMENT', '').lower() == 'production'
+    if production or token:
+        supplied = request.headers.get('authorization', '') if request else ''
+        if not token or not hmac.compare_digest(supplied.encode(), ('Bearer '+token).encode()):
+            return Response(status_code=403)
     if not _PROMETHEUS_AVAILABLE:
         return Response("prometheus_client not installed", status_code=503)
-    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+    from backend.services.operational_metrics import exposition
+    return Response(generate_latest() + exposition(), media_type=CONTENT_TYPE_LATEST)

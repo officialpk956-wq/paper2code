@@ -20,7 +20,14 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         user_id: int = payload.get("user_id")
         token_version: int = payload.get("token_version")
 
-        if email is None or user_id is None or token_version is None:
+        if (
+            not isinstance(email, str)
+            or not email
+            or type(user_id) is not int
+            or user_id <= 0
+            or type(token_version) is not int
+            or payload.get("type") != "access"
+        ):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token credentials"
             )
@@ -35,7 +42,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
 
     # Verify token version matches database to handle immediate revocation (logout-all/password change)
-    if user.token_version != token_version:
+    if user.email != email or user.token_version != token_version:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Token has been revoked"
         )

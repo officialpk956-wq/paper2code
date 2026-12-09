@@ -57,8 +57,8 @@ def test_brute_force_lockout(db_session: Session):
 def test_jwt_rotation_and_fallback():
     # Setup key ring
     os.environ["JWT_KEY_RING"] = json.dumps({
-        "key_v1": "secret_version_1_key_ring_test",
-        "key_v2": "secret_version_2_key_ring_test"
+        "key_v1": "secret_version_1_key_ring_test_32bytes",
+        "key_v2": "secret_version_2_key_ring_test_32bytes"
     })
     
     # 1. Sign with active key (v1)

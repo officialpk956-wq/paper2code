@@ -118,7 +118,11 @@ def test_ingestion_persists_source_chunks_with_real_page_numbers():
             patch("backend.services.paper_ingestion_service.GROQ_API_KEY", None),
         ):
             compile_blueprint.return_value.to_dict.return_value = {}
-            outcome = ingest_pdf_paper(session, b"%PDF-fixture", "fixture.pdf")
+            outcome = ingest_pdf_paper(session, b"%PDF-fixture", "fixture.pdf", user_id=42, visibility="private")
+            from backend.models import Paper
+            paper = session.get(Paper, outcome["paper_id"])
+            assert paper.uploaded_by == 42
+            assert paper.visibility == "private"
 
         rows = session.query(PaperChunk).filter_by(paper_id=outcome["paper_id"]).all()
         assert len(rows) == 2

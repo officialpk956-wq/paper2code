@@ -1,12 +1,12 @@
 import asyncio
 from unittest.mock import patch
 
-from backend.models import Task
+from backend.models import Task, TaskOutbox
 from backend.repositories.task_repository import TaskRepository
 from backend.routers.papers_pipeline import _enqueue_paper
 
 
-def test_confirm_queue_failure_does_not_charge_storage(client, db_session, regular_user_headers):
+def test_confirm_queue_failure_retains_accepted_job(client, db_session, regular_user_headers):
     from backend.models import User
 
     with (
@@ -27,11 +27,12 @@ def test_confirm_queue_failure_does_not_charge_storage(client, db_session, regul
                 "terms_accepted": True,
             },
         )
-    assert response.status_code == 503
+    assert response.status_code == 200
     task = db_session.query(Task).filter_by(input_ref="queue-confirm-test").one()
-    assert task.status == "failed"
+    assert task.status == "pending"
     user = db_session.query(User).filter_by(id=task.user_id).one()
-    assert not user.storage_bytes_used
+    assert user.storage_bytes_used == 1024
+    assert db_session.get(TaskOutbox, task.id).published_at is None
 
 
 def test_upload_queue_failure_is_sanitized_and_persisted(client, db_session, regular_user_headers):
@@ -49,12 +50,12 @@ def test_upload_queue_failure_is_sanitized_and_persisted(client, db_session, reg
             data={"terms_accepted": "true", "visibility": "private"},
             files={"file": ("queue-test.pdf", b"%PDF-1.4 fixture", "application/pdf")},
         )
-    assert response.status_code == 503
-    assert "temporarily unavailable" in response.json()["detail"]
+    assert response.status_code == 200
     assert "secret-password" not in response.text
     task = db_session.query(Task).filter_by(input_ref="queue-test").one()
-    assert task.status == "failed"
-    assert task.error == response.json()["detail"]
+    assert task.status == "pending"
+    assert task.error is None
+    assert db_session.get(TaskOutbox, task.id).published_at is None
     cleanup.assert_not_called()  # Delivery can be ambiguous after a transport error.
 
 
