@@ -11,7 +11,7 @@ import uuid
 import random
 
 
-# ── Helpers: build realistic LiteLLM response mocks ─────────────────────────
+# �� Helpers: build realistic LiteLLM response mocks �������������������������
 
 def _make_text_response(text: str) -> MagicMock:
     """Simulate a normal LiteLLM response with a text answer."""
@@ -28,6 +28,10 @@ def _make_text_response(text: str) -> MagicMock:
     choice.finish_reason = "stop"
     resp = MagicMock()
     resp.choices = [choice]
+    resp.usage.prompt_tokens = 32
+    resp.usage.completion_tokens = 12
+    resp.model = "groq/test-model"
+    resp._hidden_params = {"response_cost": 0.0}
     return resp
 
 
@@ -52,10 +56,14 @@ def _make_tool_response(tool_name: str, tool_args: dict, tool_call_id: str = "tc
     choice.finish_reason = "tool_calls"
     resp = MagicMock()
     resp.choices = [choice]
+    resp.usage.prompt_tokens = 32
+    resp.usage.completion_tokens = 12
+    resp.model = "groq/test-model"
+    resp._hidden_params = {"response_cost": 0.0}
     return resp
 
 
-# ── Fixtures ─────────────────────────────────────────────────────────────────
+# �� Fixtures �����������������������������������������������������������������
 
 @pytest.fixture
 def tutor_setup(db_session):
@@ -100,7 +108,7 @@ def tutor_setup(db_session):
     return u
 
 
-# ── Unit tests ────────────────────────────────────────────────────────────────
+# �� Unit tests ����������������������������������������������������������������
 
 @patch("litellm.completion")
 def test_agentic_tutor_no_tool(mock_completion, db_session):
@@ -201,7 +209,7 @@ def test_agentic_tutor_context_injection_stripped(mock_completion, db_session):
     assert "\nINJECT" not in system_msg["content"]
 
 
-# ── API-level tests ───────────────────────────────────────────────────────────
+# �� API-level tests �����������������������������������������������������������
 
 def _seed(db, email: str):
     from backend.modules.auth.security.hashing import hash_password
@@ -330,7 +338,7 @@ def test_lookup_paper_section_fallback(db_session):
     lookup_section = callbacks["lookup_paper_section"]
 
     result = lookup_section(paper.id, "method")
-    assert result.startswith("[Section 'method' not found — showing abstract instead]\n")
+    assert result.startswith("[Section 'method' not found - showing abstract instead]\n")
     assert "This is the abstract content." in result
 
 
@@ -421,7 +429,7 @@ def test_post_answer_anomaly_logging(db_session, caplog):
     from backend.routers.tutor import _build_architecture_graph
     from core.rag.knowledge_graph import KnowledgeGraph
 
-    # Build a paper with a known bad topology: conv2d → linear without flatten
+    # Build a paper with a known bad topology: conv2d  linear without flatten
     paper = Paper(title="Anomaly Test Paper", abstract="y", visibility="public")
     db_session.add(paper)
     db_session.commit()
@@ -468,4 +476,5 @@ def test_post_answer_anomaly_logging(db_session, caplog):
         "Expected anomaly warning was not emitted"
     )
     assert any(str(paper.id) in r.message for r in caplog.records)
+
 
