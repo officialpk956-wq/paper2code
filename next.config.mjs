@@ -15,9 +15,6 @@ const nextConfig = {
   distDir: '.next',
   pageExtensions: ['ts', 'tsx', 'js', 'jsx'],
   transpilePackages: ['@dagrejs/dagre', '@dagrejs/graphlib'],
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   headers: async () => {
     return [
       {

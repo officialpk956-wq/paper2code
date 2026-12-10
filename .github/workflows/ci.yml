@@ -47,7 +47,7 @@ jobs:
     - name: Set up Node.js
       uses: actions/setup-node@v3
       with:
-        node-version: '20'
+        node-version: '24'
     - name: Install dependencies
       run: npm ci
     - name: Build Next.js
@@ -68,7 +68,7 @@ jobs:
     - uses: actions/checkout@v3
     - uses: actions/setup-node@v3
       with:
-        node-version: '20'
+        node-version: '24'
     - run: npm ci
     - name: Frontend unit tests
       run: npx vitest run
@@ -82,7 +82,7 @@ jobs:
     - uses: actions/checkout@v3
     - uses: actions/setup-node@v3
       with:
-        node-version: '20'
+        node-version: '24'
     - uses: actions/setup-python@v4
       with:
         python-version: '3.11'
@@ -185,7 +185,7 @@ jobs:
           python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Validate dependency source integrity and tracked secret paths
         run: python scripts/verify_supply_chain.py
       - name: Prepare evidence directory
@@ -206,7 +206,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           set -eu
-          docker build --build-arg P2C_RELEASE_SHA="$GITHUB_SHA" -t p2c-security:"$GITHUB_SHA" .
+          docker build --pull --build-arg P2C_RELEASE_SHA="$GITHUB_SHA" -t p2c-security:"$GITHUB_SHA" .
           docker image inspect --format '{{.Id}}' p2c-security:"$GITHUB_SHA" > "$RUNNER_TEMP/p2c-security/image-id.txt"
           docker save -o "$RUNNER_TEMP/p2c-candidate.tar" p2c-security:"$GITHUB_SHA"
           sha256sum "$RUNNER_TEMP/p2c-candidate.tar" > "$RUNNER_TEMP/p2c-security/image-archive.sha256"
