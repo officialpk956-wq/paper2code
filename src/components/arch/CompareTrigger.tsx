@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ARCHITECTURES } from '@/data/content/architectures';
 import Link from 'next/link';
 import { Icon } from '@/components/ui/Icon';

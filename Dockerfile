@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.11-slim-bookworm
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 ARG P2C_RELEASE_SHA=
 ENV P2C_RELEASE_SHA=${P2C_RELEASE_SHA}
@@ -11,7 +11,10 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 # satisfied for sentence-transformers, block-viz and labs.
 RUN python -m pip install --no-cache-dir --upgrade pip "setuptools<82" wheel
 RUN pip install --no-cache-dir torch==2.12.0 --index-url https://download.pytorch.org/whl/cpu
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && \
+    python -m pip check && \
+    python -m pip uninstall -y pip
+# Runtime does not install packages; remove the unused installer and its vendored dependencies.
 RUN addgroup --system --gid 1001 appgroup && \
     adduser --system --uid 1001 --gid 1001 --no-create-home appuser
 

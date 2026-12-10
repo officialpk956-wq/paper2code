@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { describe, test, expect, beforeEach, vi, type MockedFunction } from 'vitest';
 import WorkspacePaperClient from './WorkspacePaperClient';
 import { apiGet, apiPost } from '@/lib/api';
