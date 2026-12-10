@@ -13,7 +13,7 @@ jobs:
   lint-and-format:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Set up Python
       uses: actions/setup-python@v4
       with:
@@ -28,7 +28,7 @@ jobs:
   backend-tests:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Set up Python
       uses: actions/setup-python@v4
       with:
@@ -43,7 +43,7 @@ jobs:
   frontend-build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Set up Node.js
       uses: actions/setup-node@v3
       with:
@@ -65,7 +65,7 @@ jobs:
   frontend-tests:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - uses: actions/setup-node@v3
       with:
         node-version: '24'
@@ -79,7 +79,7 @@ jobs:
       NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
       RUN_REAL_ASYNC_PAPER_E2E: '0'
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - uses: actions/setup-node@v3
       with:
         node-version: '24'
@@ -120,7 +120,7 @@ jobs:
       P2C_CI_REDIS_URL: redis://127.0.0.1:6379/15
       P2C_CI_POSTGRES_URL: postgresql+psycopg2://p2c:ci-only@127.0.0.1:5432/p2c_ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -160,7 +160,7 @@ jobs:
   monitoring-rules:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate Prometheus rules
         run: docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring:/rules:ro" prom/prometheus:v2.55.1 check rules /rules/paper2code-alerts.yml
       - name: Live synthetic monitoring and webhook acceptance
@@ -177,7 +177,7 @@ jobs:
     env:
       TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.77.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
