@@ -69,7 +69,7 @@ const nextConfig = {
   },
 };
 
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const sentryBuildConfigured = Boolean(
   process.env.SENTRY_ORG &&
