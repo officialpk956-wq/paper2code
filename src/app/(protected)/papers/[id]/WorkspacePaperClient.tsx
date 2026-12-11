@@ -581,31 +581,14 @@ function WorkspaceContent({ id }: { id: string }) {
     const nid = numericId ?? parseInt(id, 10);
     
     try {
-      if (numericId !== null || !isNaN(parseInt(id, 10))) {
-        // Use paper-specific RAG endpoint
-        const res = await apiPost<{ answer: string; referenced_papers: number[] }>(
-          `/api/papers/${nid}/ask`,
-          { question: userMsg }
-        );
-        setChat(prev => [...prev, { role: 'assistant', text: res.answer }]);
-        // Show referenced paper IDs as a soft follow-up message if any
-        if (res.referenced_papers?.length > 0) {
-          setChat(prev => [...prev, { 
-            role: 'assistant', 
-            text: `See also: ${res.referenced_papers.map(pid => `Paper #${pid}`).join(', ')}`
-          }]);
-        }
-      } else {
-        // Fallback: general tutor (should rarely hit)
-        const res = await apiPost<{ answer: string; session_id: string }>('/api/tutor/ask', {
-          query: userMsg,
-          session_id: tutorSessionId,
-          context_type: 'paper',
-          context_data: { title: meta?.title ?? '', paper_id: id },
-        });
-        setTutorSessionId(res.session_id);
-        setChat(prev => [...prev, { role: 'assistant', text: res.answer }]);
-      }
+      const res = await apiPost<{ answer: string; session_id: string }>('/api/tutor/ask', {
+        query: userMsg,
+        session_id: tutorSessionId,
+        context_type: 'paper',
+        context_data: { title: meta?.title ?? '', paper_id: Number.isFinite(nid) ? nid : id, topic: tab },
+      });
+      setTutorSessionId(res.session_id);
+      setChat(prev => [...prev, { role: 'assistant', text: res.answer }]);
     } catch (err: unknown) {
       setChat(prev => [...prev, { 
         role: 'assistant', 
@@ -1028,3 +1011,4 @@ function WorkspaceContent({ id }: { id: string }) {
     </div>
   );
 }
+
