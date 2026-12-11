@@ -7,31 +7,11 @@ const groups: {
   label: string;
   links: { label: string; href: string; icon: IconName }[];
 }[] = [
-  {
-    label: "Explore",
-    links: [
-      { label: "Home", href: "/", icon: "home" },
-      { label: "Research papers", href: "/papers", icon: "doc" },
-      { label: "Architectures", href: "/architectures", icon: "layers" },
-      { label: "Learning paths", href: "/learn", icon: "book" },
-    ],
-  },
-  {
-    label: "Build",
-    links: [
-      { label: "Coding Dojo", href: "/dojo", icon: "code" },
-      { label: "System design", href: "/system-design", icon: "network" },
-      { label: "Interactive labs", href: "/labs", icon: "lab" },
-      { label: "Model visualizer", href: "/model-viz", icon: "search" },
-      { label: "Extract code", href: "/extract-code", icon: "upload" },
-    ],
-  },
-  {
-    label: "Personal",
-    links: [
-      { label: "My workspace", href: "/papers?tab=workspace", icon: "folder" },
-    ],
-  },
+  {label:"Learn",links:[{label:"Learning paths",href:"/learn",icon:"book"},{label:"Interactive labs",href:"/labs",icon:"lab"}]},
+  {label:"Practice",links:[{label:"Coding Dojo",href:"/dojo",icon:"code"}]},
+  {label:"Research",links:[{label:"Research papers",href:"/papers",icon:"doc"},{label:"Extract code",href:"/extract-code",icon:"upload"}]},
+  {label:"Build",links:[{label:"Architectures",href:"/architectures",icon:"layers"},{label:"System design",href:"/system-design",icon:"network"},{label:"Model visualizer",href:"/model-viz",icon:"search"}]},
+  {label:"Personal",links:[{label:"Home",href:"/",icon:"home"},{label:"My workspace",href:"/papers?tab=workspace",icon:"folder"}]},
 ];
 export default function ProductShell({
   children,
@@ -41,7 +21,7 @@ export default function ProductShell({
   const path = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   return (
-    <div className="p2c-shell">
+    <div className={`p2c-shell ${path.startsWith('/dojo/') ? 'focus-workspace' : ''}`}>
       <aside className={`p2c-sidebar ${collapsed ? "p2c-sidebar-small" : ""}`}>
         <button
           type="button"

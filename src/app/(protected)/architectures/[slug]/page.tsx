@@ -164,15 +164,16 @@ export default async function ArchitectureSlugPage({ params }: { params: Promise
             </div>
           </div>
 
+          <nav aria-label="Architecture workflow" className="studio-section-nav">{(blueprint || slug === "transformer" || slug === "resnext")&&<a href="#architecture-blueprint">Explore blueprint</a>}<a href="#tensor-experiment">Experiment with tensors</a><a href="#architecture-reading">Read details</a>{practiceSlug&&<Link href={`/dojo/${practiceSlug}`}>Implement in Dojo</Link>}</nav>
           {/* ARCHITECTURE DIAGRAM */}
           {(blueprint || slug === 'transformer' || slug === 'resnext') && (
-            <div className="mb-12">
+            <div id="architecture-blueprint" className="studio-anchor mb-12">
               <div className="text-xs font-bold text-[#BDB7AE] uppercase tracking-wider mb-4">Interactive Blueprint</div>
               {slug === 'transformer' || slug === 'resnext' ? <ArchDiagramView key={slug} slug={slug} /> : blueprint && <DocumentedArchitecture key={slug} blueprint={blueprint} />}
             </div>
           )}
 
-          <div className="mb-12">
+          <div id="tensor-experiment" className="studio-anchor mb-12">
             <TensorLab key={slug} initialMode={/cnn|convolution/i.test(arch.category) ? 'convolution' : /transformer|attention/i.test(arch.category + ' ' + arch.name) ? 'attention' : 'linear'} />
           </div>
 
@@ -209,7 +210,7 @@ export default async function ArchitectureSlugPage({ params }: { params: Promise
           )}
 
           {/* CONTENT AREA */}
-          <div className="mt-8">
+          <div id="architecture-reading" className="studio-anchor mt-8">
             {mdxContent ? (
               <MdxRenderer source={mdxContent} />
             ) : (

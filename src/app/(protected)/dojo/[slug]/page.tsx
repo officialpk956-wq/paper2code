@@ -3,8 +3,7 @@ import { withSeo, NOINDEX } from '@/lib/seo';
 import { getMdxContent } from '@/lib/mdx';
 import MdxRenderer from '@/components/MdxRenderer';
 import DojoEditor from './DojoEditor';
-import { getProblemBySlug, getProblemIndex } from '@/data/problems';
-import { PageSummary } from '@/components/PageSummary';
+import { getProblemBySlug } from '@/data/problems';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -23,18 +22,9 @@ export default async function Page({
 }) {
   const { slug } = await params;
   const mdxSource = getMdxContent('problems', slug);
-  const problem = getProblemBySlug(slug);
-  const index = getProblemIndex(slug);
 
   return (
     <>
-      {problem && (
-        <PageSummary
-          eyebrow={`Dojo #${String(index + 1).padStart(3, '0')} · ${problem.difficulty}`}
-          title={problem.title}
-          description={problem.description.split('\n')[0]}
-        />
-      )}
       <DojoEditor>
         {mdxSource ? <MdxRenderer source={mdxSource} /> : null}
       </DojoEditor>

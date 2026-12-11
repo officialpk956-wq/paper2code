@@ -703,10 +703,10 @@ function WorkspaceContent({ id }: { id: string }) {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 mt-4">
+        <div role="group" aria-label="Research workflow" className="flex flex-wrap gap-2 mt-4">
           {TAB_LIST.map(t => (
-            <button key={t.id} type="button" onClick={() => setTab(t.id)}
-              className={'px-3 py-1.5 text-[12px] rounded-md transition-colors ' +
+            <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => setTab(t.id)}
+              className={'px-3 min-h-11 text-sm rounded-md transition-colors ' +
                 (tab === t.id ? 'bg-[#2D2B28] text-white font-semibold' : 'text-[#BDB7AE] hover:text-white')}>
               {t.label}
             </button>

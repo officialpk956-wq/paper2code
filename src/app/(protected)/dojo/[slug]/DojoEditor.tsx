@@ -317,7 +317,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
 
   /* ── Layout ───────────────────────────────────────────── */
   return (
-    <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)', background: '#211F1C', color: '#F3F0EC' }}>
+    <div className="flex flex-col" style={{ height: 'calc(100dvh - 56px)', background: 'var(--bg)', color: '#F3F0EC' }}>
       <details className="shrink-0 px-4 py-2 text-xs text-subtle"><summary className="cursor-pointer">Drafts saved in this browser</summary><p className="mt-1">Code drafts and notes are not synced to your account; clearing browser data removes them, and others using this browser can see them.</p></details>
       {/* TOP BAR */}
       <div style={{
@@ -453,7 +453,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
             {/* DESCRIPTION */}
             {leftTab === 'description' && (
               <div className="p-6">
-                <h1 style={{ fontSize: 19, fontWeight: 700, color: '#F0EDE6' }}>{problem.title}</h1>
+                <h1 style={{ fontSize: 19, fontWeight: 700, color: 'var(--text)' }}>{problem.title}</h1>
 
                 <div className="flex flex-wrap gap-2 mt-3">
                   {problem.topics.map(t => (
