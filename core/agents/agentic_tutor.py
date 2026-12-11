@@ -225,4 +225,3 @@ class AgenticTutor:
             + [{"role": "user", "content": query}, {"role": "assistant", "content": final_text}]
         )
         return {"answer": final_text, "reasoning_type": "Agentic"}, updated_history
-
