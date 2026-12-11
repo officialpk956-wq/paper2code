@@ -207,7 +207,7 @@ export default function DojoListClient() {
                 </button>
               ))}
               <button type="button" aria-expanded={showFilters} onClick={()=>setShowFilters(v=>!v)} className="rounded border border-[#45413A] px-3 min-h-10 text-sm">{showFilters?'Fewer filters':'All topics'}</button>
-              {showFilters && <label className="flex items-center gap-2 text-sm">Topic<select value={topicKey(topic)} onChange={e=>setTopic(e.target.value)} className="rounded bg-[#282622] border border-[#45413A] p-2">{TOPIC_CHIPS.map(t=><option key={topicKey(t)} value={topicKey(t)}>{t}</option>)}</select></label>}
+              {showFilters && <label className="flex items-center gap-2 text-sm">Topic<select aria-label="Topic" value={topicKey(topic)} onChange={e=>setTopic(e.target.value)} className="rounded bg-[#282622] border border-[#45413A] p-2">{TOPIC_CHIPS.map(t=><option key={topicKey(t)} value={topicKey(t)}>{t}</option>)}</select></label>}
               <button type="button" onClick={()=>{setTopic('All');setSearch('');setStatus('All');setDifficulty('All');}} className="px-3 min-h-10 text-sm">Clear filters</button>
             </div>
 
