@@ -1,3 +1,4 @@
+import SystemCanvas from '@/components/learn/systems/SystemCanvas';
 import type { Metadata } from 'next';
 import { withSeo } from '@/lib/seo';
 import Link from 'next/link';
@@ -22,6 +23,7 @@ export default function SystemDesignPage() {
     <div className="min-h-screen bg-transparent text-white">
       {/* GRID */}
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
+        <SystemCanvas />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SD_SYSTEMS.map(sys => {
             // Count total hands-on projects across all modules
