@@ -13,7 +13,7 @@ import { ScrollProgressBar, FormulaCodeMorph, Reveal } from "@/components/anim";
 
 const DISPLAY = "[font-family:var(--font-display)]";
 const MONO = "[font-family:var(--font-mono)]";
-const ACCENT = "#DC9674";
+const ACCENT = "#E5A17F";
 
 const STATS = [
   {
@@ -138,7 +138,7 @@ function SectionHead({
         {title}
       </h2>
       {children && (
-        <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#B9B4AE]">
+        <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-[#B6C6D0]">
           {children}
         </p>
       )}
@@ -171,7 +171,7 @@ export default function HomePage() {
                 <br />
                 <span className="text-brand italic">Build the model.</span>
               </h1>
-              <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-[#B9B4AE]">
+              <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-[#B6C6D0]">
                 Upload an ML paper and get coding challenges, architecture
                 diagrams and a guided implementation. Or start with one of the{" "}
                 {PROBLEMS.length} Dojo problems, where your code runs against
@@ -185,13 +185,13 @@ export default function HomePage() {
             >
               <Link
                 href="/papers"
-                className="rounded bg-[#DC9674] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#E8A98C]"
+                className="rounded bg-[#E5A17F] px-7 py-3.5 text-[15px] font-semibold text-black hover:bg-[#F0B99B]"
               >
                 Start with a paper
               </Link>
               <Link
                 href="/dojo"
-                className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#DC9674] hover:text-white"
+                className="border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#E5A17F] hover:text-white"
               >
                 Browse the problems
               </Link>
@@ -199,12 +199,12 @@ export default function HomePage() {
           </div>
           <HeroFlow />
         </div>
-        <dl className="mt-12 grid grid-cols-2 gap-y-8 border-y border-[#3F3C37] py-8 sm:grid-cols-3 md:grid-cols-5">
+        <dl className="mt-12 grid grid-cols-2 gap-y-8 border-y border-[#324451] py-8 sm:grid-cols-3 md:grid-cols-5">
           {STATS.map((s, idx) => (
             <FadeIn key={s.label} delay={idx * 0.05}>
               <Link href={s.href} className="group block">
                 <dt
-                  className={`text-xs uppercase tracking-[0.14em] text-[#8E877D] group-hover:text-[#B9B4AE] ${MONO}`}
+                  className={`text-xs uppercase tracking-[0.14em] text-[#8E877D] group-hover:text-[#B6C6D0] ${MONO}`}
                 >
                   {s.label}
                 </dt>
@@ -221,7 +221,7 @@ export default function HomePage() {
       </section>
 
       {/* PRODUCT: real screenshots of the running app */}
-      <section className="border-t border-[#3F3C37]">
+      <section className="border-t border-[#324451]">
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <SectionHead title="The product, as it runs">
             Screenshots of the live app. Every problem page is public; running
@@ -231,7 +231,7 @@ export default function HomePage() {
             <figure>
               <Link
                 href="/dojo/ml-attention"
-                className="block border border-[#3F3C37] hover:border-[#8E877D]"
+                className="block border border-[#324451] hover:border-[#8E877D]"
               >
                 <Image
                   src="/product/dojo-editor.jpg"
@@ -242,7 +242,7 @@ export default function HomePage() {
                   className="h-auto w-full"
                 />
               </Link>
-              <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">
+              <figcaption className="mt-3 text-[14px] text-[#B6C6D0]">
                 A Dojo problem: the statement, constraints and examples next to
                 a Python editor with starter code.
               </figcaption>
@@ -253,7 +253,7 @@ export default function HomePage() {
               <figure>
                 <Link
                   href="/dojo"
-                  className="block border border-[#3F3C37] hover:border-[#8E877D]"
+                  className="block border border-[#324451] hover:border-[#8E877D]"
                 >
                   <Image
                     src="/product/dojo-list.jpg"
@@ -264,7 +264,7 @@ export default function HomePage() {
                     className="h-auto w-full"
                   />
                 </Link>
-                <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">
+                <figcaption className="mt-3 text-[14px] text-[#B6C6D0]">
                   All {PROBLEMS.length} problems, filterable by topic,
                   difficulty and status.
                 </figcaption>
@@ -274,7 +274,7 @@ export default function HomePage() {
               <figure>
                 <Link
                   href="/papers/attention-is-all-you-need"
-                  className="block border border-[#3F3C37] hover:border-[#8E877D]"
+                  className="block border border-[#324451] hover:border-[#8E877D]"
                 >
                   <Image
                     src="/product/paper-page.jpg"
@@ -285,7 +285,7 @@ export default function HomePage() {
                     className="h-auto w-full"
                   />
                 </Link>
-                <figcaption className="mt-3 text-[14px] text-[#B9B4AE]">
+                <figcaption className="mt-3 text-[14px] text-[#B6C6D0]">
                   A paper page: the summary and an architecture diagram,
                   followed by the full write-up.
                 </figcaption>
@@ -296,13 +296,13 @@ export default function HomePage() {
       </section>
 
       {/* PAPERS */}
-      <section className="border-t border-[#3F3C37]">
+      <section className="border-t border-[#324451]">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-12 md:py-16 md:grid-cols-[320px_1fr]">
           <SectionHead title="Upload. Extract. Understand.">
             Turn dense PDFs into graphs, diagrams and code that runs.
           </SectionHead>
           <Reveal>
-            <dl className="divide-y divide-[#3F3C37] border-y border-[#3F3C37]">
+            <dl className="divide-y divide-[#324451] border-y border-[#324451]">
               {PAPER_PARTS.map((p) => (
                 <div
                   key={p.title}
@@ -313,7 +313,7 @@ export default function HomePage() {
                   >
                     {p.title}
                   </dt>
-                  <dd className="text-[15px] leading-relaxed text-[#B9B4AE]">
+                  <dd className="text-[15px] leading-relaxed text-[#B6C6D0]">
                     {p.desc}
                   </dd>
                 </div>
@@ -331,18 +331,18 @@ export default function HomePage() {
       </section>
 
       {/* DOJO */}
-      <section className="border-t border-[#3F3C37] bg-[#252320]">
+      <section className="border-t border-[#324451] bg-[#15212C]">
         <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
           <SectionHead title="Code ML from scratch.">
             Problems that build intuition, from a sigmoid to a full transformer.
           </SectionHead>
           <Reveal className="mt-10">
-            <ul className="divide-y divide-[#3F3C37] border-y border-[#3F3C37]">
+            <ul className="divide-y divide-[#324451] border-y border-[#324451]">
               {SHOWCASE.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/dojo/${p.slug}`}
-                    className="grid items-baseline gap-x-6 gap-y-1 py-5 hover:bg-[#2D2B28] sm:grid-cols-[64px_1fr_220px_90px]"
+                    className="grid items-baseline gap-x-6 gap-y-1 py-5 hover:bg-[#223340] sm:grid-cols-[64px_1fr_220px_90px]"
                   >
                     <span className={`text-[12px] text-[#8E877D] ${MONO}`}>
                       #{String(p.index).padStart(3, "0")}
@@ -366,7 +366,7 @@ export default function HomePage() {
             </ul>
             <Link
               href="/dojo"
-              className="mt-6 inline-block border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#DC9674] hover:text-white"
+              className="mt-6 inline-block border-b border-[#8E877D] pb-0.5 text-[15px] text-[#EAE6DF] hover:border-[#E5A17F] hover:text-white"
             >
               All {PROBLEMS.length} problems
             </Link>
@@ -380,12 +380,12 @@ export default function HomePage() {
           Structured tracks that take you from the math to the model.
         </SectionHead>
         <Reveal className="mt-10">
-          <ul className="divide-y divide-[#3F3C37] border-y border-[#3F3C37]">
+          <ul className="divide-y divide-[#324451] border-y border-[#324451]">
             {topDomains.map((d) => (
               <li key={d.slug}>
                 <Link
                   href={`/learn/${d.slug}`}
-                  className="flex items-baseline justify-between gap-6 py-5 hover:bg-[#2D2B28]"
+                  className="flex items-baseline justify-between gap-6 py-5 hover:bg-[#223340]"
                 >
                   <span
                     className={`text-[18px] font-semibold text-white ${DISPLAY}`}
@@ -403,7 +403,7 @@ export default function HomePage() {
       </section>
 
       {/* VOCABULARY */}
-      <section className="border-y border-[#3F3C37] py-16">
+      <section className="border-y border-[#324451] py-16">
         <Reveal className="mx-auto mb-8 max-w-6xl px-6">
           <div
             className={`text-xs uppercase tracking-[0.2em] text-[#8E877D] ${MONO}`}
@@ -416,7 +416,7 @@ export default function HomePage() {
             {MARQUEE_TOP.map((t) => (
               <span
                 key={t}
-                className={`inline-flex items-center rounded border border-[#3F3C37] px-4 py-2 text-sm text-[#EAE6DF] ${MONO}`}
+                className={`inline-flex items-center rounded border border-[#324451] px-4 py-2 text-sm text-[#EAE6DF] ${MONO}`}
               >
                 {t}
               </span>
@@ -426,7 +426,7 @@ export default function HomePage() {
             {MARQUEE_BOT.map((t) => (
               <span
                 key={t}
-                className={`inline-flex items-center rounded border border-[#3F3C37] px-4 py-2 text-sm text-[#B9B4AE] ${MONO}`}
+                className={`inline-flex items-center rounded border border-[#324451] px-4 py-2 text-sm text-[#B6C6D0] ${MONO}`}
               >
                 {t}
               </span>
@@ -440,7 +440,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-10 md:flex-row">
           <div className="max-w-sm">
             <Brand />
-            <p className="mt-2 text-sm text-[#B9B4AE]">
+            <p className="mt-2 text-sm text-[#B6C6D0]">
               Bridge research and practice.
             </p>
           </div>
@@ -465,7 +465,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="mx-auto mt-12 flex max-w-6xl items-center justify-between border-t border-[#3F3C37] pt-6">
+        <div className="mx-auto mt-12 flex max-w-6xl items-center justify-between border-t border-[#324451] pt-6">
           <div className={`text-xs text-[#8E877D] ${MONO}`}>
             © 2026 paper2code
           </div>
