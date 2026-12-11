@@ -1,3 +1,4 @@
+import LLMInternals from '@/components/learn/systems/LLMInternals';
 import type { Metadata } from 'next';
 import { withSeo } from '@/lib/seo';
 import Link from 'next/link';
@@ -25,6 +26,7 @@ export default function LearnPage() {
           </p>
         </Reveal>
 
+        <LLMInternals />
         <StructuredPaths />
         <ResearchCapstones />
         <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

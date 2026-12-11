@@ -1,0 +1,21 @@
+'use client';
+import {useState} from 'react';
+import {STAGES,PRESETS,evaluatePipeline,type Stage} from './labMath';
+export default function SystemCanvas(){
+  const [nodes,setNodes]=useState<Stage[]>([...PRESETS.RAG]);
+  const [replicas,setReplicas]=useState(2);
+  const [requests,setRequests]=useState(20);
+  const result=evaluatePipeline(nodes,replicas,requests);
+  function move(i:number,dir:number){setNodes(old=>{const next=[...old];const j=i+dir;if(j<0||j>=next.length)return old;[next[i],next[j]]=[next[j],next[i]];return next;});}
+  return <section aria-label="ML system design canvas" className="mb-8 rounded-2xl border border-[#45413A] bg-[#282622] p-5 space-y-4">
+    <h2 className="text-xl font-bold">ML system design canvas</h2>
+    <p className="text-sm text-[#BDB7AE]">Build an ordered pipeline, check dependencies, and explore illustrative capacity. Estimates assume independent serial stages, equal replicas at each stage and no queueing or network overhead.</p>
+    <div className="flex flex-wrap gap-2">{Object.entries(PRESETS).map(([name,steps])=><button key={name} className="rounded border border-[#DC9674] px-3 py-2" onClick={()=>setNodes([...steps])}>{name} preset</button>)}</div>
+    <div className="flex flex-wrap gap-2">{STAGES.map(s=><button key={s.id} disabled={nodes.includes(s.id)} className="rounded border border-[#45413A] px-3 py-2 disabled:opacity-40" onClick={()=>setNodes(old=>[...old,s.id])}>Add {s.label}</button>)}</div>
+    <ol className="grid gap-2">{nodes.map((id,i)=>{const s=STAGES.find(x=>x.id===id)!;return <li key={id} className="flex flex-wrap items-center gap-2 rounded-lg border border-[#45413A] p-3"><span className="text-[#DC9674]">{i+1}</span><span className="flex-1">{s.label} · {s.ms} ms</span><button aria-label={'Move '+s.label+' earlier'} disabled={!i} onClick={()=>move(i,-1)} className="px-2 disabled:opacity-30">↑</button><button aria-label={'Move '+s.label+' later'} disabled={i===nodes.length-1} onClick={()=>move(i,1)} className="px-2 disabled:opacity-30">↓</button><button aria-label={'Remove '+s.label} onClick={()=>setNodes(old=>old.filter(n=>n!==id))} className="px-2">Remove</button></li>;})}</ol>
+    <div className="grid sm:grid-cols-2 gap-4"><label>Replicas per stage: {replicas}<input className="block w-full" type="range" min={1} max={16} value={replicas} onChange={e=>setReplicas(Number(e.target.value))}/></label><label>Requests/sec: {requests}<input className="block w-full" type="range" min={1} max={200} value={requests} onChange={e=>setRequests(Number(e.target.value))}/></label></div>
+    <div aria-live="polite" className="grid sm:grid-cols-3 gap-3 text-sm"><p>Service latency: {result.latency} ms</p><p>Capacity: {result.capacity.toFixed(1)} req/s</p><p>Utilization: {(result.utilization*100).toFixed(0)}%</p></div>
+    {result.utilization>=1&&<p className="text-[#DC9674]">Demand meets or exceeds modeled capacity. Add replicas or reduce demand.</p>}
+    <div aria-live="polite">{result.errors.length?<ul className="list-disc pl-5 text-[#DC9674]">{result.errors.map(e=><li key={e}>{e}</li>)}</ul>:<p className="text-[#7DB37D]">Pipeline dependency checks passed.</p>}</div>
+  </section>;
+}
