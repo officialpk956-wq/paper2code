@@ -892,4 +892,3 @@ def tutor_sessions(
             for r in rows
         ],
     }
-
