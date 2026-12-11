@@ -40,7 +40,9 @@ const INITIAL_PROBLEMS: ProblemRow[] = PROBLEMS.map((p, i) => ({
   solved: false,
 }));
 
-const TOPIC_CHIPS = ['All', ...Array.from(new Set(PROBLEMS.flatMap(p => p.topics)))];
+const topicKey = (value: string) => value.toLowerCase().replace(/-/g, ' ').replace(/^transformer$/, 'transformers').replace(/^paper capstone$/, 'paper implementation');
+const TOPIC_CHIPS = ['All', ...Array.from(new Map(PROBLEMS.flatMap(p => p.topics).map(t => [topicKey(t), t.replace(/-/g,' ')])).values())];
+const QUICK_TOPICS = ['All','NumPy','Transformers','Computer Vision','Paper Implementation'];
 
 const DIFF_TEXT: Record<ProblemRow['difficulty'], string> = {
   Easy: 'text-[#7DB37D]', Medium: 'text-[#D2A64A]', Hard: 'text-[#CF6F66]',
@@ -67,6 +69,7 @@ function fmtId(id: number) { return '#' + String(id).padStart(3, '0'); }
 
 export default function DojoListClient() {
   const [tab,        setTab]        = useState<'problems' | 'leaderboard'>('problems');
+  const [showFilters, setShowFilters] = useState(false);
   const [topic,      setTopic]      = useState('All');
   const [search,     setSearch]     = useState('');
   const [status,     setStatus]     = useState('All');
@@ -126,7 +129,7 @@ export default function DojoListClient() {
   }, []);
 
   const filtered = useMemo(() => problems.filter(p => {
-    if (topic !== 'All' && !p.topics.includes(topic)) return false;
+    if (topic !== 'All' && !p.topics.some(t => topicKey(t) === topicKey(topic))) return false;
     if (search && ![p.title, ...p.topics].join(" ").toLowerCase().includes(search.toLowerCase())) return false;
     if (status === 'Solved'   && !p.solved) return false;
     if (status === 'Unsolved' &&  p.solved) return false;
@@ -194,27 +197,30 @@ export default function DojoListClient() {
           <>
             {/* Topic chips */}
             <div className="order-2 flex flex-wrap shrink-0 gap-2 border-b border-[#2D2B28] px-5 py-3">
-              {TOPIC_CHIPS.map(t => (
+              {QUICK_TOPICS.map(t => (
                 <button key={t} type="button" onClick={() => setTopic(t)}
                   className={'rounded min-h-10 px-3 py-1 text-xs transition-colors ' +
-                    (topic === t
+                    (topicKey(topic) === topicKey(t)
                       ? 'bg-[#DC9674] font-semibold text-black'
                       : 'border border-[#45413A] bg-[#282622] text-[#BDB7AE] hover:text-white')}>
                   {t}
                 </button>
               ))}
+              <button type="button" aria-expanded={showFilters} onClick={()=>setShowFilters(v=>!v)} className="rounded border border-[#45413A] px-3 min-h-10 text-sm">{showFilters?'Fewer filters':'All topics'}</button>
+              {showFilters && <label className="flex items-center gap-2 text-sm">Topic<select value={topicKey(topic)} onChange={e=>setTopic(e.target.value)} className="rounded bg-[#282622] border border-[#45413A] p-2">{TOPIC_CHIPS.map(t=><option key={topicKey(t)} value={topicKey(t)}>{t}</option>)}</select></label>}
+              <button type="button" onClick={()=>{setTopic('All');setSearch('');setStatus('All');setDifficulty('All');}} className="px-3 min-h-10 text-sm">Clear filters</button>
             </div>
 
             {/* Filter bar */}
             <div className="order-1 flex flex-wrap shrink-0 items-center gap-3 border-b border-[#2D2B28] px-5 py-3">
               <input value={search} onChange={e => setSearch(e.target.value)} aria-label="Search problems" placeholder="Search problems..."
                 className="w-full sm:w-[220px] rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-sm text-white placeholder:text-[#BDB7AE] outline-none focus:border-[#DC9674]" />
-              <select value={status} onChange={e => setStatus(e.target.value)}
+              <select aria-label="Completion status" value={status} onChange={e => setStatus(e.target.value)}
                 className="w-[120px] rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-sm text-white outline-none">
                 <option value="All">All Status</option>
                 <option>Solved</option><option>Unsolved</option>
               </select>
-              <select value={difficulty} onChange={e => setDifficulty(e.target.value)}
+              <select aria-label="Difficulty" value={difficulty} onChange={e => setDifficulty(e.target.value)}
                 className="w-[120px] rounded-lg border border-[#45413A] bg-[#282622] px-3 py-2 text-sm text-white outline-none">
                 <option value="All">All</option>
                 <option>Easy</option><option>Medium</option><option>Hard</option>
@@ -233,7 +239,7 @@ export default function DojoListClient() {
               {/* Filtered rows change after the list has entered the viewport.
                   A one-shot StaggerList leaves replacement rows at opacity 0. */}
               <div>
-                {filtered.map((p, i) => {
+                {filtered.map((p) => {
                   const Row = (
                     <motion.div 
                       className="flex items-center border-b border-[#2D2B28]/60 px-4 py-2.5 hover:bg-[#282622] cursor-pointer min-h-[52px]"
@@ -260,8 +266,7 @@ export default function DojoListClient() {
                   );
                   // Entrance runs on mount (not in-view), so rows that appear after a filter change still show.
                   return (
-                    <motion.div key={p.slug} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: Math.min(i, 10) * 0.03 }}>
+                    <motion.div key={p.slug} initial={false}>
                       <Link href={`/dojo/${p.slug}`} className="block">{Row}</Link>
                     </motion.div>
                   );
