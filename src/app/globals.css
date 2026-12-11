@@ -8,50 +8,50 @@
   --font-mono: "JetBrains Mono", Consolas, monospace;
 
   /* shadcn-style semantic tokens */
-  --background: #211F1C;
-  --foreground: #F0EDE6;
-  --card: #282622;
-  --card-foreground: #F0EDE6;
-  --popover: #282622;
-  --popover-foreground: #F0EDE6;
-  --primary: #DC9674;
-  --primary-foreground: #211F1C;
-  --secondary: #2D2B28;
-  --secondary-foreground: #F0EDE6;
-  --muted: #2D2B28;
-  --muted-foreground: #A8A39B;
-  --accent: #2D2B28;
-  --accent-foreground: #F0EDE6;
+  --background: #101922;
+  --foreground: #EFF4F6;
+  --card: #192733;
+  --card-foreground: #EFF4F6;
+  --popover: #192733;
+  --popover-foreground: #EFF4F6;
+  --primary: #E5A17F;
+  --primary-foreground: #101922;
+  --secondary: #223340;
+  --secondary-foreground: #EFF4F6;
+  --muted: #223340;
+  --muted-foreground: #9EB1BF;
+  --accent: #223340;
+  --accent-foreground: #EFF4F6;
   --destructive: #CF6F66;
-  --destructive-foreground: #F0EDE6;
-  --border: #45413A;
-  --input: #45413A;
-  --ring: #DC9674;
+  --destructive-foreground: #EFF4F6;
+  --border: #344957;
+  --input: #344957;
+  --ring: #E5A17F;
 
-  /* paper2code brand tokens: warm charcoal neutrals and ONE clay accent.
+  /* paper2code brand tokens: ink-blue research studio neutrals and warm clay accent.
      Page code should reference these (or the matching Tailwind color names)
      rather than raw hex going forward. */
-  --brand:       #DC9674;
-  --brand-hover: #E8A98C;
-  --brand-2:     #DC9674;
-  --bg:          #211F1C;
-  --bg-elevated: #211F1C;
-  --surface:     #282622;
-  --surface-2:   #282622;
-  --surface-3:   #2D2B28;
-  --border-1:    #2D2B28;
-  --border-2:    #45413A;
-  --border-3:    #4E4A43;
-  --subtle:      #BDB7AE;
-  --text:        #F0EDE6;
+  --brand:       #E5A17F;
+  --brand-hover: #F0B99B;
+  --brand-2:     #E5A17F;
+  --bg:          #101922;
+  --bg-elevated: #101922;
+  --surface:     #192733;
+  --surface-2:   #192733;
+  --surface-3:   #223340;
+  --border-1:    #223340;
+  --border-2:    #344957;
+  --border-3:    #496071;
+  --subtle:      #B6C6D0;
+  --text:        #EFF4F6;
 
   /* sections share the one accent; only difficulty uses other hues, muted */
-  --papers: #DC9674;
-  --dojo:   #DC9674;
-  --learn:  #DC9674;
-  --labs:   #DC9674;
-  --arch:   #DC9674;
-  --system: #DC9674;
+  --papers: #E5A17F;
+  --dojo:   #E5A17F;
+  --learn:  #E5A17F;
+  --labs:   #E5A17F;
+  --arch:   #E5A17F;
+  --system: #E5A17F;
 
   --easy:   #7DB37D;
   --medium: #D2A64A;
@@ -89,12 +89,12 @@
   /* thin scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #45413A transparent;
+    scrollbar-color: #344957 transparent;
   }
   *::-webkit-scrollbar { width: 8px; height: 8px; }
   *::-webkit-scrollbar-track { background: transparent; }
-  *::-webkit-scrollbar-thumb { background: #45413A; border-radius: 2px; }
-  *::-webkit-scrollbar-thumb:hover { background: #4E4A43; }
+  *::-webkit-scrollbar-thumb { background: #344957; border-radius: 2px; }
+  *::-webkit-scrollbar-thumb:hover { background: #496071; }
 
   /* hover/focus feedback is a colour change only: no movement, scale or shadow */
   a, button {
@@ -107,7 +107,7 @@
     animation: p2c-fade-in 200ms ease-out both;
   }
   .skeleton-row {
-    background-color: #282622;
+    background-color: #192733;
     animation: p2c-pulse-row 1.4s ease-in-out infinite;
     border-radius: 3px;
   }
@@ -220,11 +220,73 @@
 @media(prefers-reduced-motion:reduce) { .page-fade-in,.p2c-rise,.p2c-term {animation:none!important;} .p2c-button {transition:none; transform:none!important;} }
 
 /* Keep authored technical diagrams aligned, legible, and locally scrollable. */
-.architecture-source { max-width: 100%; min-width: 0; overflow-x: auto; white-space: pre; tab-size: 4; padding: clamp(12px, 2vw, 20px); border: 1px solid #45413A; border-radius: 10px; background: #211F1C; color: #F0EDE6; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; font-variant-ligatures: none; letter-spacing: 0; }
+.architecture-source { max-width: 100%; min-width: 0; overflow-x: auto; white-space: pre; tab-size: 4; padding: clamp(12px, 2vw, 20px); border: 1px solid #344957; border-radius: 10px; background: #101922; color: #EFF4F6; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; font-variant-ligatures: none; letter-spacing: 0; }
 .architecture-source code { font: inherit; color: inherit; background: transparent; padding: 0; white-space: inherit; }
 
 .architecture-source-active { background: #3A2E27; color: #F8CEB9; }
 .p2c-button:disabled { opacity: .45; cursor: not-allowed; }
 
-.architecture-node-label { color: #F0EDE6; background: #34302B; border-radius: 3px; box-shadow: inset 0 0 0 1px #645C50; }
-.architecture-source-active .architecture-node-label { color: #F8CEB9; background: #4A352B; box-shadow: inset 0 0 0 1px #DC9674; }
+.architecture-node-label { color: #EFF4F6; background: #34302B; border-radius: 3px; box-shadow: inset 0 0 0 1px #645C50; }
+.architecture-source-active .architecture-node-label { color: #F8CEB9; background: #4A352B; box-shadow: inset 0 0 0 1px #E5A17F; }
+
+[class~="bg-[#252320]"] { background-color: #15212C; }
+[class~="text-[#252320]"] { color: #15212C; }
+[class~="border-[#252320]"] { border-color: #15212C; }
+[class~="bg-[#282622]"] { background-color: #192733; }
+[class~="text-[#282622]"] { color: #192733; }
+[class~="border-[#282622]"] { border-color: #192733; }
+[class~="bg-[#211F1C]"] { background-color: #101922; }
+[class~="text-[#211F1C]"] { color: #101922; }
+[class~="border-[#211F1C]"] { border-color: #101922; }
+[class~="bg-[#23211E]"] { background-color: #141F2A; }
+[class~="text-[#23211E]"] { color: #141F2A; }
+[class~="border-[#23211E]"] { border-color: #141F2A; }
+[class~="bg-[#2D2B28]"] { background-color: #223340; }
+[class~="text-[#2D2B28]"] { color: #223340; }
+[class~="border-[#2D2B28]"] { border-color: #223340; }
+[class~="bg-[#45413A]"] { background-color: #344957; }
+[class~="text-[#45413A]"] { color: #344957; }
+[class~="border-[#45413A]"] { border-color: #344957; }
+[class~="bg-[#4E4A43]"] { background-color: #496071; }
+[class~="text-[#4E4A43]"] { color: #496071; }
+[class~="border-[#4E4A43]"] { border-color: #496071; }
+[class~="bg-[#3F3C37]"] { background-color: #324451; }
+[class~="text-[#3F3C37]"] { color: #324451; }
+[class~="border-[#3F3C37]"] { border-color: #324451; }
+[class~="bg-[#F0EDE6]"] { background-color: #EFF4F6; }
+[class~="text-[#F0EDE6]"] { color: #EFF4F6; }
+[class~="border-[#F0EDE6]"] { border-color: #EFF4F6; }
+[class~="bg-[#BDB7AE]"] { background-color: #B6C6D0; }
+[class~="text-[#BDB7AE]"] { color: #B6C6D0; }
+[class~="border-[#BDB7AE]"] { border-color: #B6C6D0; }
+[class~="bg-[#B9B4AE]"] { background-color: #B6C6D0; }
+[class~="text-[#B9B4AE]"] { color: #B6C6D0; }
+[class~="border-[#B9B4AE]"] { border-color: #B6C6D0; }
+[class~="bg-[#A8A39B]"] { background-color: #9EB1BF; }
+[class~="text-[#A8A39B]"] { color: #9EB1BF; }
+[class~="border-[#A8A39B]"] { border-color: #9EB1BF; }
+[class~="bg-[#DC9674]"] { background-color: #E5A17F; }
+[class~="text-[#DC9674]"] { color: #E5A17F; }
+[class~="border-[#DC9674]"] { border-color: #E5A17F; }
+[class~="bg-[#E8A98C]"] { background-color: #F0B99B; }
+[class~="text-[#E8A98C]"] { color: #F0B99B; }
+[class~="border-[#E8A98C]"] { border-color: #F0B99B; }
+:root { --radius: .75rem; }
+html { scroll-padding-top: 80px; }
+body { color-scheme: dark; accent-color: var(--brand); }
+::selection { background: var(--brand); color: var(--bg); }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+:where(input,textarea) { caret-color: var(--brand); }
+.studio-header > div { max-width:1440px; margin:auto; padding-inline:clamp(16px,3vw,40px); }
+.studio-shell { max-width:1200px; margin-inline:auto; padding-inline:clamp(16px,4vw,48px); }
+.studio-section-nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; padding-block:12px; border-block:1px solid var(--border-2); }
+.studio-section-nav a { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:8px; font-size:14px; font-weight:600; color:var(--subtle); }
+.studio-section-nav a:hover,.studio-section-nav a:focus-visible { color:var(--text); background:var(--surface-3); }
+.studio-heading { font-size:clamp(32px,4vw,48px); letter-spacing:-.025em; font-weight:600; line-height:1.12; }
+.studio-anchor { scroll-margin-top:88px; min-width:0; }
+.studio-lab { border-radius:16px; padding:clamp(16px,3vw,28px); }
+.studio-lab button,.studio-lab select { min-height:44px; }
+.studio-lab input[type=range] { min-height:28px; cursor:pointer; }
+.studio-lab button:not(:disabled):active { filter:brightness(.9); }
+@media (prefers-reduced-motion:reduce) { .studio-lab *, .studio-section-nav * { transition:none !important; animation:none !important; } }
+@media (max-width:640px) { .studio-section-nav { gap:4px; } .studio-section-nav a { padding-inline:10px; } }
