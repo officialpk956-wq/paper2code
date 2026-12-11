@@ -67,4 +67,3 @@ def teaching_instruction(data):
     if mode == "math":
         return "Define notation, derive the equation line by line, and provide a small numerical example and shape check."
     return "Explain concepts step by step; distinguish evidence from inference."
-
