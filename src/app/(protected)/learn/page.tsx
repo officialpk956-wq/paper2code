@@ -5,6 +5,7 @@ import { CURRICULUM } from '@/data/content/curriculum';
 import StaggerList from '@/components/StaggerList';
 import { MotionDiv } from '@/components/anim/MotionDiv';
 import { Reveal } from '@/components/anim';
+import ResearchCapstones from '@/components/learn/capstones/ResearchCapstones';
 
 export const metadata: Metadata = withSeo('/learn', {
   title: `Curriculum: ${CURRICULUM.length} ML Learning Domains | paper2code`,
@@ -23,6 +24,7 @@ export default function LearnPage() {
           </p>
         </Reveal>
 
+        <ResearchCapstones />
         <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CURRICULUM.map((domain) => {
             const topicCount = domain.topics.length;
