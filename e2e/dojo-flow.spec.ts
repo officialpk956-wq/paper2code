@@ -56,7 +56,7 @@ test('a problem links the paper it implements, and an uncatalogued citation is p
   await expect(paper).toHaveAttribute('href', '/papers/attention-is-all-you-need');
 
   await page.goto('/dojo/word2vec-softmax');
-  await expect(page.getByText('Source: Efficient Estimation of Word Representations')).toBeVisible();
+  await expect(page.getByText('Source: Efficient Estimation of Word Representations').filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /^Paper:/ })).toHaveCount(0);
 });
 
