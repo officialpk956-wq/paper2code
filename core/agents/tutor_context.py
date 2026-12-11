@@ -1,11 +1,23 @@
 import json
 
 CONTEXT_LIMITS = {
-    "architecture": 200, "title": 200, "domain": 200, "topic": 200,
-    "paper_id": 32, "module_id": 100, "layer_name": 200, "module_title": 200,
-    "concept": 200, "problem_slug": 200, "mode": 40, "hint_level": 40,
-    "code": 4000, "error": 1000, "tensor_shape": 200,
+    "architecture": 200,
+    "title": 200,
+    "domain": 200,
+    "topic": 200,
+    "paper_id": 32,
+    "module_id": 100,
+    "layer_name": 200,
+    "module_title": 200,
+    "concept": 200,
+    "problem_slug": 200,
+    "mode": 40,
+    "hint_level": 40,
+    "code": 4000,
+    "error": 1000,
+    "tensor_shape": 200,
 }
+
 
 def clean_context(data):
     return {
@@ -13,6 +25,7 @@ def clean_context(data):
         for key, limit in CONTEXT_LIMITS.items()
         if (value := data.get(key)) is not None and isinstance(value, (str, int))
     }
+
 
 def normalize_history(history):
     turns = []
@@ -23,6 +36,7 @@ def normalize_history(history):
         if isinstance(content, str) and content.strip():
             turns.append({"role": message["role"], "content": content[:8000]})
     return turns[-6:]
+
 
 def context_message(data, context_type, callbacks):
     context = clean_context(data)
@@ -35,9 +49,11 @@ def context_message(data, context_type, callbacks):
         ):
             if name in callbacks:
                 evidence[name] = str(callbacks[name](**args))[:4000]
-    return json.dumps({
-        "context_type": str(context_type)[:100], "workspace": context, "paper_evidence": evidence
-    }, ensure_ascii=False)
+    return json.dumps(
+        {"context_type": str(context_type)[:100], "workspace": context, "paper_evidence": evidence},
+        ensure_ascii=False,
+    )
+
 
 def teaching_instruction(data):
     mode = clean_context(data).get("mode", "")
