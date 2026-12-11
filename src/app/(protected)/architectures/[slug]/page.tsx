@@ -11,6 +11,7 @@ import ArchDiagramView from '@/components/arch/ArchDiagramView';
 import { extractArchitectureBlueprint } from '@/components/arch/architectureSource';
 import DocumentedArchitecture from '@/components/arch/DocumentedArchitecture';
 import TensorLab from '@/components/arch/TensorLab';
+import ExecutedTensorTrace from '@/components/arch/ExecutedTensorTrace';
 import SectionGrid from '@/components/arch/SectionGrid';
 import { ARCHITECTURE_ROUTE_ALIASES } from '@/data/content/routeAliases';
 import { Icon } from '@/components/ui/Icon';
@@ -172,6 +173,9 @@ export default async function ArchitectureSlugPage({ params }: { params: Promise
             </div>
           )}
 
+          <div className="mb-12">
+            <ExecutedTensorTrace key={slug} slug={slug} />
+          </div>
           <div className="mb-12">
             <TensorLab key={slug} initialMode={/cnn|convolution/i.test(arch.category) ? 'convolution' : /transformer|attention/i.test(arch.category + ' ' + arch.name) ? 'attention' : 'linear'} />
           </div>

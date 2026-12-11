@@ -1,0 +1,1556 @@
+{
+  "lenet-5": {
+    "variant": "LeNet-5 educational implementation (dense C3, ordinary average pooling)",
+    "input": [
+      1,
+      1,
+      32,
+      32
+    ],
+    "output": [
+      1,
+      10
+    ],
+    "stages": [
+      {
+        "name": "1. Conv2d",
+        "input": [
+          1,
+          1,
+          32,
+          32
+        ],
+        "output": [
+          1,
+          6,
+          28,
+          28
+        ],
+        "parameters": 156
+      },
+      {
+        "name": "2. Tanh",
+        "input": [
+          1,
+          6,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          6,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "3. AvgPool2d",
+        "input": [
+          1,
+          6,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          6,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "4. Conv2d",
+        "input": [
+          1,
+          6,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          16,
+          10,
+          10
+        ],
+        "parameters": 2416
+      },
+      {
+        "name": "5. Tanh",
+        "input": [
+          1,
+          16,
+          10,
+          10
+        ],
+        "output": [
+          1,
+          16,
+          10,
+          10
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "6. AvgPool2d",
+        "input": [
+          1,
+          16,
+          10,
+          10
+        ],
+        "output": [
+          1,
+          16,
+          5,
+          5
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "7. Flatten",
+        "input": [
+          1,
+          16,
+          5,
+          5
+        ],
+        "output": [
+          1,
+          400
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "8. Linear",
+        "input": [
+          1,
+          400
+        ],
+        "output": [
+          1,
+          120
+        ],
+        "parameters": 48120
+      },
+      {
+        "name": "9. Tanh",
+        "input": [
+          1,
+          120
+        ],
+        "output": [
+          1,
+          120
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "10. Linear",
+        "input": [
+          1,
+          120
+        ],
+        "output": [
+          1,
+          84
+        ],
+        "parameters": 10164
+      },
+      {
+        "name": "11. Tanh",
+        "input": [
+          1,
+          84
+        ],
+        "output": [
+          1,
+          84
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "12. Linear",
+        "input": [
+          1,
+          84
+        ],
+        "output": [
+          1,
+          10
+        ],
+        "parameters": 850
+      }
+    ],
+    "parameters": 61706
+  },
+  "vgg16": {
+    "variant": "VGG-16, 1000 classes",
+    "input": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "output": [
+      1,
+      1000
+    ],
+    "stages": [
+      {
+        "name": "1. Conv2d",
+        "input": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 1792
+      },
+      {
+        "name": "2. ReLU",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "3. Conv2d",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 36928
+      },
+      {
+        "name": "4. ReLU",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "5. MaxPool2d",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          112,
+          112
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "6. Conv2d",
+        "input": [
+          1,
+          64,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 73856
+      },
+      {
+        "name": "7. ReLU",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "8. Conv2d",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 147584
+      },
+      {
+        "name": "9. ReLU",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "10. MaxPool2d",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "11. Conv2d",
+        "input": [
+          1,
+          128,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 295168
+      },
+      {
+        "name": "12. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "13. Conv2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 590080
+      },
+      {
+        "name": "14. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "15. Conv2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 590080
+      },
+      {
+        "name": "16. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "17. MaxPool2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "18. Conv2d",
+        "input": [
+          1,
+          256,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 1180160
+      },
+      {
+        "name": "19. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "20. Conv2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "21. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "22. Conv2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "23. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "24. MaxPool2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "25. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "26. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "27. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "28. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "29. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "30. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "31. MaxPool2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          7,
+          7
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "32. Flatten",
+        "input": [
+          1,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          1,
+          25088
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "33. Linear",
+        "input": [
+          1,
+          25088
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 102764544
+      },
+      {
+        "name": "34. ReLU",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "35. Linear",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 16781312
+      },
+      {
+        "name": "36. ReLU",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "37. Linear",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          1000
+        ],
+        "parameters": 4097000
+      }
+    ],
+    "parameters": 138357544
+  },
+  "vgg19": {
+    "variant": "VGG-19, 1000 classes",
+    "input": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "output": [
+      1,
+      1000
+    ],
+    "stages": [
+      {
+        "name": "1. Conv2d",
+        "input": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 1792
+      },
+      {
+        "name": "2. ReLU",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "3. Conv2d",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 36928
+      },
+      {
+        "name": "4. ReLU",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "5. MaxPool2d",
+        "input": [
+          1,
+          64,
+          224,
+          224
+        ],
+        "output": [
+          1,
+          64,
+          112,
+          112
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "6. Conv2d",
+        "input": [
+          1,
+          64,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 73856
+      },
+      {
+        "name": "7. ReLU",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "8. Conv2d",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 147584
+      },
+      {
+        "name": "9. ReLU",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "10. MaxPool2d",
+        "input": [
+          1,
+          128,
+          112,
+          112
+        ],
+        "output": [
+          1,
+          128,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "11. Conv2d",
+        "input": [
+          1,
+          128,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 295168
+      },
+      {
+        "name": "12. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "13. Conv2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 590080
+      },
+      {
+        "name": "14. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "15. Conv2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 590080
+      },
+      {
+        "name": "16. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "17. Conv2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 590080
+      },
+      {
+        "name": "18. ReLU",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "19. MaxPool2d",
+        "input": [
+          1,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          1,
+          256,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "20. Conv2d",
+        "input": [
+          1,
+          256,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 1180160
+      },
+      {
+        "name": "21. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "22. Conv2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "23. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "24. Conv2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "25. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "26. Conv2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "27. ReLU",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "28. MaxPool2d",
+        "input": [
+          1,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "29. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "30. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "31. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "32. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "33. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "34. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "35. Conv2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 2359808
+      },
+      {
+        "name": "36. ReLU",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "37. MaxPool2d",
+        "input": [
+          1,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          1,
+          512,
+          7,
+          7
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "38. Flatten",
+        "input": [
+          1,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          1,
+          25088
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "39. Linear",
+        "input": [
+          1,
+          25088
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 102764544
+      },
+      {
+        "name": "40. ReLU",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "41. Linear",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 16781312
+      },
+      {
+        "name": "42. ReLU",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          4096
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "43. Linear",
+        "input": [
+          1,
+          4096
+        ],
+        "output": [
+          1,
+          1000
+        ],
+        "parameters": 4097000
+      }
+    ],
+    "parameters": 143667240
+  },
+  "transformer": {
+    "variant": "Transformer encoder only, six layers, embedded input",
+    "input": [
+      1,
+      8,
+      512
+    ],
+    "output": [
+      1,
+      8,
+      512
+    ],
+    "stages": [
+      {
+        "name": "1. TransformerEncoderLayer",
+        "input": [
+          1,
+          8,
+          512
+        ],
+        "output": [
+          1,
+          8,
+          512
+        ],
+        "parameters": 3152384
+      },
+      {
+        "name": "2. TransformerEncoderLayer",
+        "input": [
+          1,
+          8,
+          512
+        ],
+        "output": [
+          1,
+          8,
+          512
+        ],
+        "parameters": 3152384
+      },
+      {
+        "name": "3. TransformerEncoderLayer",
+        "input": [
+          1,
+          8,
+          512
+        ],
+        "output": [
+          1,
+          8,
+          512
+        ],
+        "parameters": 3152384
+      },
+      {
+        "name": "4. TransformerEncoderLayer",
+        "input": [
+          1,
+          8,
+          512
+        ],
+        "output": [
+          1,
+          8,
+          512
+        ],
+        "parameters": 3152384
+      },
+      {
+        "name": "5. TransformerEncoderLayer",
+        "input": [
+          1,
+          8,
+          512
+        ],
+        "output": [
+          1,
+          8,
+          512
+        ],
+        "parameters": 3152384
+      },
+      {
+        "name": "6. TransformerEncoderLayer",
+        "input": [
+          1,
+          8,
+          512
+        ],
+        "output": [
+          1,
+          8,
+          512
+        ],
+        "parameters": 3152384
+      }
+    ],
+    "parameters": 18914304
+  }
+}
