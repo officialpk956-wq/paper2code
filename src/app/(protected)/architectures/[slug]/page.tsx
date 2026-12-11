@@ -10,6 +10,7 @@ import ArchSidebar from '@/components/arch/ArchSidebar';
 import ArchDiagramView from '@/components/arch/ArchDiagramView';
 import { extractArchitectureBlueprint } from '@/components/arch/architectureSource';
 import DocumentedArchitecture from '@/components/arch/DocumentedArchitecture';
+import TensorLab from '@/components/arch/TensorLab';
 import SectionGrid from '@/components/arch/SectionGrid';
 import { ARCHITECTURE_ROUTE_ALIASES } from '@/data/content/routeAliases';
 import { Icon } from '@/components/ui/Icon';
@@ -170,6 +171,10 @@ export default async function ArchitectureSlugPage({ params }: { params: Promise
               {slug === 'transformer' || slug === 'resnext' ? <ArchDiagramView key={slug} slug={slug} /> : blueprint && <DocumentedArchitecture key={slug} blueprint={blueprint} />}
             </div>
           )}
+
+          <div className="mb-12">
+            <TensorLab key={slug} initialMode={/cnn|convolution/i.test(arch.category) ? 'convolution' : /transformer|attention/i.test(arch.category + ' ' + arch.name) ? 'attention' : 'linear'} />
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             <div className="bg-[#211F1C] border border-[#45413A] rounded-xl p-6">
