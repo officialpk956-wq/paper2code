@@ -26,6 +26,12 @@ export default function LearnPage() {
           </p>
         </Reveal>
 
+        <div className="workflow-grid" aria-label="Choose your learning goal">
+          <a className="workflow-link" href="#learning-paths"><strong>Follow a guided path</strong><span>Start with foundations or specialize in transformers and vision.</span></a>
+          <Link className="workflow-link" href="/learn/mathematics"><strong>Practice mathematics</strong><span>Explore the concepts behind model implementations.</span></Link>
+          <a className="workflow-link" href="#llm-internals"><strong>Explore LLM internals</strong><span>Experiment with attention and memory.</span></a>
+          <a className="workflow-link" href="#research-capstones"><strong>Reproduce research</strong><span>Work through a guided research project.</span></a>
+        </div>
         <nav aria-label="Curriculum sections" className="studio-section-nav"><a href="#learning-paths">Learning paths</a><a href="#llm-internals">LLM internals</a><a href="#research-capstones">Research capstones</a><a href="#learning-domains">All domains</a></nav>
         <div id="learning-paths" className="studio-anchor"><StructuredPaths /></div>
         <div id="llm-internals" className="studio-anchor"><LLMInternals /></div>
