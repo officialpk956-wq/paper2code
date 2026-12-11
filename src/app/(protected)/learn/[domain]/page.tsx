@@ -5,6 +5,7 @@ import { CURRICULUM, CurriculumTopic } from '@/data/content/curriculum';
 import { FadeIn } from '@/components/FadeIn';
 import { LearnField } from '@/components/learn/LearnField';
 import { Icon } from '@/components/ui/Icon';
+import MathLab from '@/components/learn/math/MathLab';
 
 const getDifficultyColor = (diff: string) => {
   switch(diff) {
@@ -100,6 +101,7 @@ export default async function DomainPage({ params }: { params: Promise<{ domain:
       </FadeIn>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-4 sm:px-8 py-6 sm:py-8 space-y-10">
+        {domain.slug === 'mathematics' && <MathLab />}
         {(['Beginner', 'Intermediate', 'Advanced', 'Expert'] as const).map((level, levelIdx) => {
           const topics = groupedTopics[level];
           if (topics.length === 0) return null;
