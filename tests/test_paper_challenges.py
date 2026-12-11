@@ -1,9 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
-from backend.models import Paper, PaperChallenge, PaperChallengePart, PaperPartSubmission
+from backend.models import Paper, PaperChallenge, PaperChallengePart, PaperPartSubmission, User
 
 @pytest.fixture
 def test_paper_challenges_seed(db_session):
+    db_session.add(User(id=1, email="challenge@example.test", name="Challenge learner"))
     paper = Paper(title="Test Paper Challenges")
     db_session.add(paper)
     db_session.commit()
@@ -228,3 +229,23 @@ def test_test_code_never_returned(auth_client, test_paper_challenges_seed):
     )
     assert "test_code" not in r2.text
 
+
+@patch("backend.routers.paper_challenges.run_code_in_sandbox")
+def test_phase2_submission_contract(mock_run, auth_client, test_paper_challenges_seed, db_session):
+    ids = test_paper_challenges_seed
+    url = f'/api/papers/{ids["paper_id"]}/challenges/{ids["challenge_id"]}/parts/{ids["part1_id"]}/executions'
+    assert auth_client.post(url, json={"code": "x" * 10001}).status_code == 422
+    assert auth_client.post(url, json={"code": "  "}).status_code == 400
+    mock_run.assert_not_called()
+    mock_run.return_value = {"passed": False, "exit_code": -1, "time_ms": 0, "stderr": "private provider failure"}
+    unavailable = auth_client.post(url, json={"code": "def f(): return 1"})
+    assert unavailable.status_code == 503
+    assert "private provider" not in unavailable.text
+    assert db_session.query(PaperPartSubmission).count() == 0
+    mock_run.return_value = {"passed": True, "exit_code": 0, "time_ms": 10}
+    first = auth_client.post(url, json={"code": "def f(): return 1"})
+    second = auth_client.post(url, json={"code": "def f(): return 1"})
+    assert first.json()["xp_earned"] == 50
+    assert second.json()["xp_earned"] == 0
+    mock_run.assert_called_with(user_code="def f(): return 1", setup_code="x = 1", test_code="assert True")
+    assert db_session.query(PaperPartSubmission).filter_by(is_best=True).count() == 1

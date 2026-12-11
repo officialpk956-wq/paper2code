@@ -30,6 +30,7 @@ REQUIRED = {
     "test_phase22_upload_recovery_journey",
     "test_phase22_paper_and_dojo_journey",
     "test_postgres_migrated_concurrent_claim",
+    "test_postgres_concurrent_paper_challenge_rewards",
     "test_postgres_fenced_claim",
     "test_postgres_duplicate_requests_and_worker_claims",
     "test_postgres_stress_pool_release",
