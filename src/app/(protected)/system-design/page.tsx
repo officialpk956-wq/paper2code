@@ -22,8 +22,10 @@ export default function SystemDesignPage() {
     />
     <div className="min-h-screen bg-transparent text-white">
       {/* GRID */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-        <SystemCanvas />
+      <div className="studio-shell py-6 sm:py-8">
+        <nav aria-label="System design sections" className="studio-section-nav"><a href="#design-canvas">Design canvas</a><a href="#system-library">System library</a></nav>
+        <div id="design-canvas" className="studio-anchor"><SystemCanvas /></div>
+        <h2 id="system-library" className="studio-anchor mb-5 text-2xl font-semibold">System library</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SD_SYSTEMS.map(sys => {
             // Count total hands-on projects across all modules
@@ -32,26 +34,26 @@ export default function SystemDesignPage() {
             return (
               <Link key={sys.slug} href={`/system-design/${sys.slug}`} className="block">
                 <MotionDiv
-                  className="group bg-[#282622] border border-[#45413A] rounded-2xl p-6 hover:border-[#DC9674]/50 transition-all flex flex-col h-full"
+                  className="group bg-[#192733] border border-[#344957] rounded-2xl p-6 hover:border-[#E5A17F]/50 transition-all flex flex-col h-full"
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 >
-                  <div className="text-xs font-bold text-[#DC9674] uppercase tracking-wider mb-2">
+                  <div className="text-xs font-bold text-[#E5A17F] uppercase tracking-wider mb-2">
                     System {sys.number}
                   </div>
-                  <h2 className="text-[20px] font-bold text-white mb-3 group-hover:text-[#DC9674] transition-colors leading-tight">
+                  <h2 className="text-[20px] font-bold text-white mb-3 group-hover:text-[#E5A17F] transition-colors leading-tight">
                     {sys.name}
                   </h2>
                   
                   <div className="mt-auto space-y-3">
-                    <div className="flex items-center text-[12px] text-[#BDB7AE]">
+                    <div className="flex items-center text-[12px] text-[#B6C6D0]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#7DB37D] mr-2"></span>
                       4 levels · Beginner → Research
                     </div>
-                    <div className="flex items-center justify-between pt-4 border-t border-[#45413A]">
-                      <span className="text-[12px] font-medium text-[#BDB7AE]">
+                    <div className="flex items-center justify-between pt-4 border-t border-[#344957]">
+                      <span className="text-[12px] font-medium text-[#B6C6D0]">
                         {projectCount} Hands-on Projects
                       </span>
-                      <Icon name="arrow-right" size={16} className="text-[#BDB7AE] group-hover:text-[#DC9674] transition-colors" />
+                      <Icon name="arrow-right" size={16} className="text-[#B6C6D0] group-hover:text-[#E5A17F] transition-colors" />
                     </div>
                   </div>
                 </MotionDiv>
