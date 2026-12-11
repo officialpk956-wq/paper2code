@@ -9,7 +9,7 @@ test('hero entrance settles fully visible with a readable headline', async ({ pa
   await page.goto('/');
   const cta = page.getByRole('link', { name: 'Start with a paper' });
   await expect(cta.locator('..')).toHaveCSS('opacity', '1');
-  const heading = page.locator('h1');
+  const heading = page.getByRole('heading', { level: 1, name: /Understand the paper.*Build the model/s });
   await expect(heading).toContainText('Understand the paper.');
   await expect(heading).toContainText('Build the model.');
 });
@@ -17,9 +17,9 @@ test('hero entrance settles fully visible with a readable headline', async ({ pa
 test('reduced motion disables hero entrance', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Build the model.');
-  await expect(page.locator('h1').locator('..')).toHaveCSS('animation-name', 'none');
-  await expect(page.locator('h1').locator('..')).toHaveCSS('opacity', '1');
+  await expect(page.getByRole('heading', { level: 1, name: /Understand the paper.*Build the model/s })).toContainText('Build the model.');
+  await expect(page.getByRole('heading', { level: 1, name: /Understand the paper.*Build the model/s }).locator('..')).toHaveCSS('animation-name', 'none');
+  await expect(page.getByRole('heading', { level: 1, name: /Understand the paper.*Build the model/s }).locator('..')).toHaveCSS('opacity', '1');
 });
 
 test('the landing shows real screenshots of the running app', async ({ page }) => {
