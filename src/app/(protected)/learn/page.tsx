@@ -17,18 +17,20 @@ export const metadata: Metadata = withSeo('/learn', {
 export default function LearnPage() {
   return (
     <>
-    <div className="min-h-screen bg-transparent text-white p-8">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-transparent text-white py-8 sm:py-12">
+      <div className="studio-shell">
         <Reveal className="mb-8">
-          <h1 className="text-[26px] font-bold text-white mb-2">Curriculum</h1>
-          <p className="text-sm text-[#BDB7AE]">
+          <h1 className="studio-heading text-white mb-3">Curriculum</h1>
+          <p className="text-sm text-[#B6C6D0]">
             A structured path from basics to advanced research.
           </p>
         </Reveal>
 
-        <LLMInternals />
-        <StructuredPaths />
-        <ResearchCapstones />
+        <nav aria-label="Curriculum sections" className="studio-section-nav"><a href="#learning-paths">Learning paths</a><a href="#llm-internals">LLM internals</a><a href="#research-capstones">Research capstones</a><a href="#learning-domains">All domains</a></nav>
+        <div id="learning-paths" className="studio-anchor"><StructuredPaths /></div>
+        <div id="llm-internals" className="studio-anchor"><LLMInternals /></div>
+        <div id="research-capstones" className="studio-anchor"><ResearchCapstones /></div>
+        <h2 id="learning-domains" className="studio-anchor text-2xl font-semibold mb-5">Learning domains</h2>
         <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {CURRICULUM.map((domain) => {
             const topicCount = domain.topics.length;
@@ -41,15 +43,15 @@ export default function LearnPage() {
               <div key={domain.slug} className="relative h-full">
                 <Link 
                   href={`/learn/${domain.slug}`}
-                  className="bg-[#282622] border border-[#45413A] rounded-xl p-5 hover:border-[#DC9674]/40 transition-colors flex flex-col h-full block"
+                  className="bg-[#192733] border border-[#344957] rounded-xl p-5 hover:border-[#E5A17F]/40 transition-colors flex flex-col h-full block"
                 >
-                  <div className="text-xs font-semibold text-[#DC9674] mb-2 uppercase tracking-wider">
+                  <div className="text-xs font-semibold text-[#E5A17F] mb-2 uppercase tracking-wider">
                     Domain {domain.number}
                   </div>
                   <h2 className="text-[18px] font-bold text-white mb-4 leading-tight">{domain.name}</h2>
                   <div className="mt-auto">
                     <div className="flex justify-between items-end mb-2">
-                      <span className="text-[12px] font-medium text-[#BDB7AE]">{topicCount} Topics</span>
+                      <span className="text-[12px] font-medium text-[#B6C6D0]">{topicCount} Topics</span>
                     </div>
                     
                     {/* 4-segment level bar */}
@@ -59,13 +61,13 @@ export default function LearnPage() {
                           <MotionDiv className="h-full bg-[#7DB37D] rounded-l-sm" initial={{ width: 0 }} whileInView={{ width: `${(beginnerCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 0 * 0.08 }} title={`Beginner: ${beginnerCount}`} />
                           <MotionDiv className="h-full bg-[#D2A64A]" initial={{ width: 0 }} whileInView={{ width: `${(intermediateCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 1 * 0.08 }} title={`Intermediate: ${intermediateCount}`} />
                           <MotionDiv className="h-full bg-[#CF6F66]" initial={{ width: 0 }} whileInView={{ width: `${(advancedCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 2 * 0.08 }} title={`Advanced: ${advancedCount}`} />
-                          <MotionDiv className="h-full bg-[#DC9674] rounded-r-sm" initial={{ width: 0 }} whileInView={{ width: `${(expertCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 3 * 0.08 }} title={`Expert: ${expertCount}`} />
+                          <MotionDiv className="h-full bg-[#E5A17F] rounded-r-sm" initial={{ width: 0 }} whileInView={{ width: `${(expertCount / topicCount) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.6, ease: 'easeOut', delay: 3 * 0.08 }} title={`Expert: ${expertCount}`} />
                         </>
                       ) : (
-                        <div className="h-full w-full bg-[#45413A] rounded-sm" />
+                        <div className="h-full w-full bg-[#344957] rounded-sm" />
                       )}
                     </div>
-                    <div className="flex justify-between text-xs text-[#BDB7AE] mt-1">
+                    <div className="flex justify-between text-xs text-[#B6C6D0] mt-1">
                       <span>Beg</span>
                       <span>Int</span>
                       <span>Adv</span>
@@ -79,7 +81,7 @@ export default function LearnPage() {
         </StaggerList>
 
         {CURRICULUM.length === 0 && (
-          <div className="py-20 text-center text-[#BDB7AE] border border-[#45413A] border-dashed rounded-xl">
+          <div className="py-20 text-center text-[#B6C6D0] border border-[#344957] border-dashed rounded-xl">
             No results found.
           </div>
         )}
