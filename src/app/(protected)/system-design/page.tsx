@@ -1,3 +1,4 @@
+import ArchitectureStudio from '@/components/system-design/ArchitectureStudio';
 import SystemCanvas from '@/components/learn/systems/SystemCanvas';
 import type { Metadata } from 'next';
 import { withSeo } from '@/lib/seo';
@@ -23,7 +24,8 @@ export default function SystemDesignPage() {
     <div className="min-h-screen bg-transparent text-white">
       {/* GRID */}
       <div className="studio-shell py-6 sm:py-8">
-        <nav aria-label="System design sections" className="studio-section-nav"><a href="#design-canvas">Design canvas</a><a href="#system-library">System library</a></nav>
+        <nav aria-label="System design sections" className="studio-section-nav"><a href="#architecture-studio">Architecture studio</a><a href="#design-canvas">Pipeline exercise</a><a href="#system-library">System library</a></nav>
+        <div id="architecture-studio" className="studio-anchor mb-8"><ArchitectureStudio /></div>
         <div id="design-canvas" className="studio-anchor"><SystemCanvas /></div>
         <h2 id="system-library" className="studio-anchor mb-5 text-2xl font-semibold">System library</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

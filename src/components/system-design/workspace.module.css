@@ -1,0 +1,356 @@
+.studio {
+  --line: #45413a;
+  --muted: #bdb7ae;
+  --accent: #e4a582;
+  color: #f5f0e8;
+  background: #24221e;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+  min-width: 0;
+}
+.header {
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.header h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 6px 0;
+  font-weight: 650;
+}
+.header p,
+.palette p,
+.inspector p,
+.inspector ol {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.actions,
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.studio button,
+.studio select,
+.studio input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #302d28;
+  color: #f5f0e8;
+  padding: 8px 10px;
+  font: inherit;
+  min-width: 0;
+}
+.studio button {
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    border-color 120ms,
+    transform 120ms;
+}
+.studio button:hover {
+  border-color: var(--accent);
+}
+.studio button:active {
+  transform: scale(0.97);
+}
+.studio button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.studio :is(button, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.studio .primary {
+  background: var(--accent);
+  color: #211b16;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.toolbar {
+  padding: 12px 22px;
+  border-block: 1px solid var(--line);
+  gap: 18px;
+}
+.toolbar label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+.toolbar input {
+  width: 95px;
+}
+.status {
+  margin-left: auto;
+  color: #a4d0ba;
+  font-size: 12px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.metrics > div {
+  padding: 14px 20px;
+  border-right: 1px solid var(--line);
+}
+.metrics > div:last-child {
+  border: 0;
+}
+.metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.metrics strong {
+  font-size: 22px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-top: 3px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 188px minmax(280px, 1fr) 214px;
+  min-height: 520px;
+}
+.palette,
+.inspector {
+  padding: 15px;
+  overflow: auto;
+  max-height: 570px;
+}
+.palette {
+  border-right: 1px solid var(--line);
+}
+.inspector {
+  border-left: 1px solid var(--line);
+}
+.palette h3,
+.inspector h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.palette input {
+  width: 100%;
+  margin-bottom: 5px;
+}
+.group {
+  margin-top: 15px;
+}
+.group h4,
+.diagnostics h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.group button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 4px;
+  background: transparent;
+  border-color: transparent;
+  padding: 7px 5px;
+}
+.symbol {
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1;
+}
+.canvas {
+  position: relative;
+  height: 570px;
+  min-height: 520px;
+  background: #191c1b;
+  min-width: 0;
+}
+.canvasHint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  max-width: 70%;
+  font-size: 10px;
+  color: #b4c4be;
+  pointer-events: none;
+  text-align: right;
+}
+.node {
+  width: 160px;
+  padding: 12px 13px;
+  border: 1px solid #638c80;
+  background: #252f2b;
+  color: #eee;
+  border-radius: 8px;
+  box-shadow: 0 3px 9px #0004;
+}
+.node[data-selected="true"] {
+  border: 2px solid #e4a582;
+}
+.node strong,
+.node small,
+.nodeType {
+  display: block;
+}
+.node strong {
+  font-size: 14px;
+  line-height: 1.3;
+  margin: 4px 0;
+}
+.node small {
+  font-size: 10px;
+  color: #c0d0c9;
+}
+.nodeType {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9bbcaf;
+}
+.field {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.field input,
+.field select {
+  width: 100%;
+}
+.inspector > strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.inspector ol {
+  padding-left: 16px;
+  list-style: decimal;
+  margin-top: 12px;
+}
+.inspector button {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.danger {
+  color: #f2a68f !important;
+}
+.diagnostics {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+.diagnostics .warning {
+  color: #f6b69c;
+  margin: 8px 0;
+}
+.diagnostics .good {
+  color: #a5d9b5;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.canvas :global(.react-flow__handle) {
+  background: #a7c8bb;
+  border: 2px solid #191c1b;
+  width: 10px;
+  height: 10px;
+}
+.canvas :global(.react-flow__controls button) {
+  padding: 4px;
+}
+.canvas :global(.react-flow__attribution) {
+  background: #24221e;
+  color: #bdb7ae;
+}
+@media (max-width: 1050px) {
+  .workspace {
+    grid-template-columns: 155px minmax(0, 1fr);
+  }
+  .inspector {
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    max-height: none;
+  }
+  .canvas {
+    height: 480px;
+  }
+  .palette {
+    max-height: 480px;
+  }
+}
+@media (max-width: 600px) {
+  .workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .palette {
+    max-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .group {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+    padding-right: 6px;
+  }
+  .canvas {
+    height: 380px;
+    min-height: 380px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metrics > div {
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar,
+  .header {
+    padding: 14px;
+  }
+  .status {
+    margin-left: 0;
+  }
+  .metrics strong {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio button {
+    transition: none;
+  }
+  .canvas :global(.react-flow__edge-path) {
+    animation: none !important;
+  }
+}
+
