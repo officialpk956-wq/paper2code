@@ -26,3 +26,19 @@ test("architecture studio simulates traffic and scales bottlenecks", async ({
   await expect(studio.getByText("Not run", { exact: true })).toHaveCount(3);
 });
 
+
+for (const viewport of [{width: 1440, height: 900}, {width: 1280, height: 720}]) {
+  test(`studio fills desktop viewport ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/system-design');
+    const studio = page.getByRole('region', {name: 'Architecture studio'});
+    await expect(studio).toBeVisible();
+    const bounds = await studio.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.width).toBeGreaterThan(viewport.width - 130);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height + 2);
+    const graph = await studio.locator('.react-flow').boundingBox();
+    expect(graph!.height).toBeGreaterThan(300);
+    await expect(studio.getByText('Path latency', {exact:true})).toBeInViewport();
+  });
+}

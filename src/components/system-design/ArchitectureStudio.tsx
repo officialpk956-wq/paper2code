@@ -338,8 +338,8 @@ function Studio() {
     <section className={s.studio} aria-label="Architecture studio">
       <header className={s.header}>
         <div>
+          <h1>AI System Design</h1>
           <h2>Architecture studio</h2>
-          <p>Design and test distributed systems.</p>
         </div>
         <div className={s.actions}>
           <button onClick={download}>

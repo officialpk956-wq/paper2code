@@ -19,7 +19,11 @@ export default function ProductShell({
   children: React.ReactNode;
 }) {
   const path = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  const [normalCollapsed, setNormalCollapsed] = useState(false);
+  const [studioExpanded, setStudioExpanded] = useState(false);
+  const isStudio = path === "/system-design";
+  const collapsed = isStudio ? !studioExpanded : normalCollapsed;
+  const toggleSidebar = () => isStudio ? setStudioExpanded(v => !v) : setNormalCollapsed(v => !v);
   return (
     <div className={`p2c-shell ${path.startsWith('/dojo/') ? 'focus-workspace' : ''}`}>
       <aside className={`p2c-sidebar ${collapsed ? "p2c-sidebar-small" : ""}`}>
@@ -28,7 +32,7 @@ export default function ProductShell({
           className="p2c-button p2c-button-ghost mb-4"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!collapsed}
-          onClick={() => setCollapsed((v) => !v)}
+          onClick={toggleSidebar}
         >
           <Icon name="menu" />
           {!collapsed && "Navigation"}

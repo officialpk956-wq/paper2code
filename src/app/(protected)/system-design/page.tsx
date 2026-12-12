@@ -1,7 +1,7 @@
 import ArchitectureStudio from '@/components/system-design/ArchitectureStudio';
 import type { Metadata } from 'next';
 import { withSeo } from '@/lib/seo';
-import { PageSummary } from '@/components/PageSummary';
+import styles from '@/components/system-design/workspace.module.css';
 
 export const metadata: Metadata = withSeo('/system-design', {
   title: 'AI System Design | paper2code',
@@ -10,14 +10,8 @@ export const metadata: Metadata = withSeo('/system-design', {
 
 export default function SystemDesignPage() {
   return (
-    <>
-      <PageSummary
-        title="AI System Design"
-        description="Build, connect, and simulate production AI infrastructure in the Architecture Studio."
-      />
-      <div className="studio-shell py-6 sm:py-8">
-        <ArchitectureStudio />
-      </div>
-    </>
+    <div className={styles.fullWorkspace}>
+      <ArchitectureStudio />
+    </div>
   );
 }
