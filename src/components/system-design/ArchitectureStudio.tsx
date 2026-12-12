@@ -9,6 +9,9 @@ import {
   Handle,
   Position,
   MarkerType,
+  BaseEdge,
+  getSmoothStepPath,
+  type EdgeProps,
   useReactFlow,
   useNodesState,
   useEdgesState,
@@ -26,22 +29,103 @@ import {
   type Kind,
   type ComponentData,
 } from "./simulation";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import s from "./workspace.module.css";
 
-type SystemNode = Node<ComponentData, "system">;
+type SystemNode = Node<
+  ComponentData & { utilization?: number; throughput?: number },
+  "system"
+>;
+const groupIcons: Record<string, IconName> = {
+  Traffic: "network",
+  Compute: "code",
+  AI: "lab",
+  Storage: "layers",
+  Messaging: "folder",
+};
+function ServiceIcon({ kind }: { kind: Kind }) {
+  const group = catalog[kind][1];
+  return (
+    <span className={s.serviceIcon} data-group={group}>
+      <Icon name={groupIcons[group]} size={18} />
+    </span>
+  );
+}
+function TrafficEdge({
+  id,
+  sourceX,
+  sourceY,
+  targetX,
+  targetY,
+  sourcePosition,
+  targetPosition,
+  markerEnd,
+  style,
+  data,
+}: EdgeProps) {
+  const [path] = getSmoothStepPath({
+    sourceX,
+    sourceY,
+    targetX,
+    targetY,
+    sourcePosition,
+    targetPosition,
+    borderRadius: 14,
+  });
+  return (
+    <>
+      <BaseEdge id={id} path={path} markerEnd={markerEnd} style={style} />
+      {Boolean(data?.flowing) && (
+        <g className={s.packets} aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <circle key={i} r="3" fill="currentColor">
+              <animateMotion
+                path={path}
+                dur="2s"
+                begin={`${(-i * 2) / 3}s`}
+                repeatCount="indefinite"
+              />
+            </circle>
+          ))}
+        </g>
+      )}
+    </>
+  );
+}
+const edgeTypes = { traffic: TrafficEdge };
 const KEY = "p2c-system-studio-v1";
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 function ComponentNode({ data, selected }: NodeProps<SystemNode>) {
   return (
-    <div className={s.node} data-selected={selected}>
+    <div
+      className={s.node}
+      data-selected={selected}
+      data-overloaded={(data.utilization ?? 0) > 1}
+    >
       {data.kind !== "client" && (
         <Handle type="target" position={Position.Left} />
       )}
-      <span className={s.nodeType}>{catalog[data.kind][1]}</span>
-      <strong>{data.label}</strong>
-      <small>
-        {fmt(data.capacity * data.replicas)} req/s · {data.latency} ms
-      </small>
+      <div className={s.nodeHead}>
+        <ServiceIcon kind={data.kind} />
+        <div>
+          <span className={s.nodeType}>{catalog[data.kind][1]}</span>
+          <strong>{data.label}</strong>
+        </div>
+      </div>
+      <small>{fmt(data.capacity * data.replicas)} req/s capacity</small>
+      {data.utilization !== undefined && (
+        <div className={s.nodeTelemetry}>
+          <div className={s.meter}>
+            <span
+              style={{ width: `${Math.min(data.utilization * 100, 100)}%` }}
+            />
+          </div>
+          <small>
+            {Math.round(data.utilization * 100)}% busy ·{" "}
+            {fmt(data.throughput ?? 0)}/s
+          </small>
+        </div>
+      )}
       <Handle type="source" position={Position.Right} />
     </div>
   );
@@ -52,7 +136,7 @@ function makeScenario(key: string) {
   const nodes: SystemNode[] = scenario.kinds.map((kind, i) => ({
     id: `n${i}`,
     type: "system",
-    position: { x: (i % 3) * 220, y: Math.floor(i / 3) * 160 },
+    position: { x: (i % 2) * 270, y: Math.floor(i / 2) * 160 },
     data: componentData(kind),
   }));
   const edges: Edge[] = scenario.links.map(([a, b]) => ({
@@ -73,6 +157,7 @@ function Studio() {
   const [selected, setSelected] = useState<string | null>(null);
   const [target, setTarget] = useState("");
   const [running, setRunning] = useState(false);
+  const [hasRun, setHasRun] = useState(false);
   const [ready, setReady] = useState(false);
   const [storage, setStorage] = useState(true);
   const [query, setQuery] = useState("");
@@ -126,18 +211,39 @@ function Studio() {
     () => simulate(nodes, edges, rate),
     [nodes, edges, rate]
   );
+  const displayNodes = useMemo(
+    () =>
+      nodes.map((n) => ({
+        ...n,
+        data: {
+          ...n.data,
+          utilization: hasRun
+            ? (result.stats[n.id]?.utilization ?? 0)
+            : undefined,
+          throughput: hasRun ? (result.stats[n.id]?.output ?? 0) : undefined,
+        },
+      })),
+    [nodes, hasRun, result]
+  );
+
   const active = nodes.find((n) => n.id === selected);
   const visibleEdges = useMemo(
     () =>
       edges.map((e) => ({
         ...e,
-        animated: running && (result.stats[e.source]?.output ?? 0) > 0,
+        type: "traffic",
+        data: {
+          flowing:
+            running &&
+            (result.stats[e.source]?.output ?? 0) > 0 &&
+            (result.stats[e.target]?.input ?? 0) > 0,
+        },
         markerEnd: { type: MarkerType.ArrowClosed },
         style: {
           stroke:
             running && (result.stats[e.source]?.utilization ?? 0) > 1
-              ? "#ef9d86"
-              : "#82b8ac",
+              ? "#e5a17f"
+              : "#729d9c",
           strokeWidth: 2,
         },
       })),
@@ -190,6 +296,7 @@ function Studio() {
     setRate(next.rate);
     setSelected(null);
     setRunning(false);
+    setHasRun(false);
     setTimeout(() => flow.fitView({ padding: 0.25 }), 80);
   };
   const edit = (key: "capacity" | "latency" | "replicas", value: number) => {
@@ -231,14 +338,28 @@ function Studio() {
     <section className={s.studio} aria-label="Architecture studio">
       <header className={s.header}>
         <div>
-          <span className={s.eyebrow}>PAPER2CODE / DESIGN LAB</span>
           <h2>Architecture studio</h2>
-          <p>Assemble a system, apply traffic, and find its limits.</p>
+          <p>Design and test distributed systems.</p>
         </div>
         <div className={s.actions}>
-          <button onClick={download}>Export JSON</button>
-          <button onClick={() => load(scenario)}>Reset example</button>
-          <button className={s.primary} onClick={() => setRunning((v) => !v)}>
+          <button onClick={download}>
+            <Icon name="doc" size={15} /> Export JSON
+          </button>
+          <button onClick={() => load(scenario)}>
+            <Icon name="rotate" size={15} /> Reset
+          </button>
+          <button
+            className={s.primary}
+            onClick={() => {
+              setHasRun(true);
+              setRunning((v) => !v);
+            }}
+          >
+            {running ? (
+              <span className={s.pauseIcon} aria-hidden="true" />
+            ) : (
+              <Icon name="play" size={15} />
+            )}
             {running ? "Pause traffic" : "Run traffic"}
           </button>
         </div>
@@ -270,30 +391,13 @@ function Studio() {
           />{" "}
           req/s
         </label>
-        <span className={s.status}>
-          {running ? "● Traffic running" : "○ Ready to simulate"}
+        <span className={s.status} data-running={running}>
+          <span className={s.statusDot} />
+          {running ? "Traffic running" : hasRun ? "Paused" : "Ready"}
         </span>
       </div>
-      <div className={s.metrics} aria-live="polite">
-        {[
-          ["Offered load", `${fmt(rate)} /s`],
-          ["Completed", running ? `${fmt(result.completed)} /s` : "Not run"],
-          [
-            "Dropped",
-            running
-              ? `${(100 * Math.max(0, 1 - result.completed / rate)).toFixed(1)}%`
-              : "Not run",
-          ],
-          ["Path latency", running ? `${fmt(result.latency)} ms` : "Not run"],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <span>{label}</span>
-            <strong>{value}</strong>
-          </div>
-        ))}
-      </div>
       <div className={s.workspace}>
-        <aside className={s.palette}>
+        <aside className={s.palette} aria-label="Components">
           <h3>Components</h3>
           <input
             aria-label="Find component"
@@ -322,7 +426,7 @@ function Studio() {
                       onClick={() => add(k)}
                       key={k}
                     >
-                      <span className={s.symbol}>+</span>
+                      <ServiceIcon kind={k} />
                       {catalog[k][0]}
                     </button>
                   ))}
@@ -347,8 +451,9 @@ function Studio() {
           }}
         >
           <ReactFlow
-            nodes={nodes}
+            nodes={displayNodes}
             edges={visibleEdges}
+            edgeTypes={edgeTypes}
             nodeTypes={nodeTypes}
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
@@ -359,20 +464,26 @@ function Studio() {
             }}
             onPaneClick={() => setSelected(null)}
             fitView
-            fitViewOptions={{ padding: 0.25 }}
-            minZoom={0.15}
+            fitViewOptions={{ padding: 0.15 }}
+            minZoom={0.2}
+            maxZoom={1.7}
             colorMode="dark"
             proOptions={{ hideAttribution: false }}
           >
-            <Background gap={20} size={1} />
+            <Background gap={24} size={1} color="#314553" />
             <Controls showInteractive={false} />
           </ReactFlow>
+          <div className={s.canvasLabel}>
+            <span>WORKSPACE</span>
+            <span>
+              {nodes.length} nodes · {edges.length} links
+            </span>
+          </div>
           <div className={s.canvasHint}>
-            Drag from an output handle to an input · Select a link and press
-            Delete
+            Connect ports to build a path. Select and press Delete to remove.
           </div>
         </div>
-        <aside className={s.inspector}>
+        <aside className={s.inspector} aria-label="Details">
           <h3>{active ? "Component settings" : "Mission brief"}</h3>
           {active ? (
             <>
@@ -393,7 +504,7 @@ function Studio() {
                   />
                 </label>
               ))}
-              {running && (
+              {hasRun && (
                 <p>
                   Demand: {fmt(result.stats[active.id]?.input ?? 0)} req/s ·
                   Utilization:{" "}
@@ -450,7 +561,7 @@ function Studio() {
               </ol>
             </>
           )}
-          {running && (
+          {hasRun && (
             <div className={s.diagnostics}>
               <h4>Simulation findings</h4>
               {result.valid &&
@@ -471,6 +582,24 @@ function Studio() {
             </div>
           )}
         </aside>
+      </div>
+      <div className={s.metrics} aria-live="polite">
+        {[
+          ["Offered load", `${fmt(rate)} /s`],
+          ["Completed", hasRun ? `${fmt(result.completed)} /s` : "Not run"],
+          [
+            "Dropped",
+            hasRun
+              ? `${(100 * Math.max(0, 1 - result.completed / rate)).toFixed(1)}%`
+              : "Not run",
+          ],
+          ["Path latency", hasRun ? `${fmt(result.latency)} ms` : "Not run"],
+        ].map(([label, value]) => (
+          <div key={label}>
+            <span>{label}</span>
+            <strong>{value}</strong>
+          </div>
+        ))}
       </div>
       <footer className={s.footer}>
         <span>
