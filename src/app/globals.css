@@ -8,54 +8,59 @@
   --font-mono: "JetBrains Mono", Consolas, monospace;
 
   /* shadcn-style semantic tokens */
-  --background: #101922;
-  --foreground: #EFF4F6;
-  --card: #192733;
-  --card-foreground: #EFF4F6;
-  --popover: #192733;
-  --popover-foreground: #EFF4F6;
-  --primary: #E5A17F;
-  --primary-foreground: #101922;
-  --secondary: #223340;
-  --secondary-foreground: #EFF4F6;
-  --muted: #223340;
-  --muted-foreground: #9EB1BF;
-  --accent: #223340;
-  --accent-foreground: #EFF4F6;
-  --destructive: #CF6F66;
-  --destructive-foreground: #EFF4F6;
-  --border: #344957;
-  --input: #344957;
-  --ring: #E5A17F;
+  --background: #111820;
+  --foreground: #f2f4f5;
+  --card: #19232d;
+  --card-foreground: #f2f4f5;
+  --popover: #19232d;
+  --popover-foreground: #f2f4f5;
+  --primary: #efb08b;
+  --primary-foreground: #111820;
+  --secondary: #25333f;
+  --secondary-foreground: #f2f4f5;
+  --muted: #25333f;
+  --muted-foreground: #a5b4c0;
+  --accent: #25333f;
+  --accent-foreground: #f2f4f5;
+  --destructive: #ed8e87;
+  --destructive-foreground: #f2f4f5;
+  --border: #3b4b59;
+  --input: #3b4b59;
+  --ring: #efb08b;
 
   /* paper2code brand tokens: ink-blue research studio neutrals and warm clay accent.
      Page code should reference these (or the matching Tailwind color names)
      rather than raw hex going forward. */
-  --brand:       #E5A17F;
-  --brand-hover: #F0B99B;
-  --brand-2:     #E5A17F;
-  --bg:          #101922;
-  --bg-elevated: #101922;
-  --surface:     #192733;
-  --surface-2:   #192733;
-  --surface-3:   #223340;
-  --border-1:    #223340;
-  --border-2:    #344957;
-  --border-3:    #496071;
-  --subtle:      #B6C6D0;
-  --text:        #EFF4F6;
+  --brand:       #efb08b;
+  --brand-hover: #f7c7aa;
+  --brand-2:     #efb08b;
+  --brand-tint:  #382c28;
+  --brand-ink:   #211912;
+  --success:    #8dc9a5;
+  --warning:    #e5c074;
+  --danger:     #ed8e87;
+  --bg:          #111820;
+  --bg-elevated: #111820;
+  --surface:     #19232d;
+  --surface-2:   #19232d;
+  --surface-3:   #25333f;
+  --border-1:    #25333f;
+  --border-2:    #3b4b59;
+  --border-3:    #5b7080;
+  --subtle:      #b8c6d1;
+  --text:        #f2f4f5;
 
   /* sections share the one accent; only difficulty uses other hues, muted */
-  --papers: #E5A17F;
-  --dojo:   #E5A17F;
-  --learn:  #E5A17F;
-  --labs:   #E5A17F;
-  --arch:   #E5A17F;
-  --system: #E5A17F;
+  --papers: #efb08b;
+  --dojo:   #efb08b;
+  --learn:  #efb08b;
+  --labs:   #efb08b;
+  --arch:   #efb08b;
+  --system: #efb08b;
 
-  --easy:   #7DB37D;
-  --medium: #D2A64A;
-  --hard:   #CF6F66;
+  --easy:   #8dc9a5;
+  --medium: #e5c074;
+  --hard:   #ed8e87;
 }
 
 @layer base {
@@ -90,12 +95,12 @@
   /* thin scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #344957 transparent;
+    scrollbar-color: #3b4b59 transparent;
   }
   *::-webkit-scrollbar { width: 8px; height: 8px; }
   *::-webkit-scrollbar-track { background: transparent; }
-  *::-webkit-scrollbar-thumb { background: #344957; border-radius: 2px; }
-  *::-webkit-scrollbar-thumb:hover { background: #496071; }
+  *::-webkit-scrollbar-thumb { background: #3b4b59; border-radius: 2px; }
+  *::-webkit-scrollbar-thumb:hover { background: #5b7080; }
 
   /* hover/focus feedback is a colour change only: no movement, scale or shadow */
   a, button {
@@ -108,7 +113,7 @@
     animation: p2c-fade-in 200ms ease-out both;
   }
   .skeleton-row {
-    background-color: #192733;
+    background-color: #19232d;
     animation: p2c-pulse-row 1.4s ease-in-out infinite;
     border-radius: 3px;
   }
@@ -203,13 +208,13 @@
 .p2c-sidebar {display:none;}
 @media(min-width:1280px) {
  .p2c-product-header .p2c-top-nav {display:none;}
- .p2c-sidebar {display:block;position:sticky;top:56px;align-self:flex-start;width:208px;flex-shrink:0;height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior-y:contain;padding:16px 12px;background:#201e1b;border-right:1px solid var(--border-2);}
+ .p2c-sidebar {display:block;position:sticky;top:56px;align-self:flex-start;width:208px;flex-shrink:0;height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior-y:contain;padding:16px 12px;background:var(--bg-elevated);border-right:1px solid var(--border-2);}
  .p2c-sidebar-small {width:64px;}
  .p2c-sidebar-small .p2c-sidebar-label,.p2c-sidebar-small .p2c-side-link span {display:none;}
  .p2c-sidebar-label {font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--subtle);padding:4px 10px;}
  .p2c-side-link {display:flex;gap:10px;align-items:center;min-height:40px;padding:8px 10px;border-radius:7px;font-size:14px;color:var(--subtle);white-space:nowrap;}
  .p2c-side-link:hover {color:var(--text);background:var(--surface);}
- .p2c-side-active {color:var(--brand);background:#382c24;font-weight:600;}
+ .p2c-side-active {color:var(--brand);background:var(--brand-tint);font-weight:600;}
 }
 @media(max-width:767px) {
  .p2c-button, button[aria-label] {min-height:44px;}
@@ -221,57 +226,57 @@
 @media(prefers-reduced-motion:reduce) { .page-fade-in,.p2c-rise,.p2c-term {animation:none!important;} .p2c-button {transition:none; transform:none!important;} }
 
 /* Keep authored technical diagrams aligned, legible, and locally scrollable. */
-.architecture-source { max-width: 100%; min-width: 0; overflow-x: auto; white-space: pre; tab-size: 4; padding: clamp(12px, 2vw, 20px); border: 1px solid #344957; border-radius: 10px; background: #101922; color: #EFF4F6; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; font-variant-ligatures: none; letter-spacing: 0; }
+.architecture-source { max-width: 100%; min-width: 0; overflow-x: auto; white-space: pre; tab-size: 4; padding: clamp(12px, 2vw, 20px); border: 1px solid #3b4b59; border-radius: 10px; background: #111820; color: #f2f4f5; font-family: var(--font-mono); font-size: 14px; line-height: 1.65; font-variant-ligatures: none; letter-spacing: 0; }
 .architecture-source code { font: inherit; color: inherit; background: transparent; padding: 0; white-space: inherit; }
 
 .architecture-source-active { background: #3A2E27; color: #F8CEB9; }
 .p2c-button:disabled { opacity: .45; cursor: not-allowed; }
 
-.architecture-node-label { color: #EFF4F6; background: #34302B; border-radius: 3px; box-shadow: inset 0 0 0 1px #645C50; }
-.architecture-source-active .architecture-node-label { color: #F8CEB9; background: #4A352B; box-shadow: inset 0 0 0 1px #E5A17F; }
+.architecture-node-label { color: #f2f4f5; background: #34302B; border-radius: 3px; box-shadow: inset 0 0 0 1px #645C50; }
+.architecture-source-active .architecture-node-label { color: #F8CEB9; background: #4A352B; box-shadow: inset 0 0 0 1px #efb08b; }
 
 [class~="bg-[#252320]"] { background-color: #15212C; }
 [class~="text-[#252320]"] { color: #15212C; }
 [class~="border-[#252320]"] { border-color: #15212C; }
-[class~="bg-[#282622]"] { background-color: #192733; }
-[class~="text-[#282622]"] { color: #192733; }
-[class~="border-[#282622]"] { border-color: #192733; }
-[class~="bg-[#211F1C]"] { background-color: #101922; }
-[class~="text-[#211F1C]"] { color: #101922; }
-[class~="border-[#211F1C]"] { border-color: #101922; }
+[class~="bg-[#282622]"] { background-color: #19232d; }
+[class~="text-[#282622]"] { color: #19232d; }
+[class~="border-[#282622]"] { border-color: #19232d; }
+[class~="bg-[#211F1C]"] { background-color: #111820; }
+[class~="text-[#211F1C]"] { color: #111820; }
+[class~="border-[#211F1C]"] { border-color: #111820; }
 [class~="bg-[#23211E]"] { background-color: #141F2A; }
 [class~="text-[#23211E]"] { color: #141F2A; }
 [class~="border-[#23211E]"] { border-color: #141F2A; }
-[class~="bg-[#2D2B28]"] { background-color: #223340; }
-[class~="text-[#2D2B28]"] { color: #223340; }
-[class~="border-[#2D2B28]"] { border-color: #223340; }
-[class~="bg-[#45413A]"] { background-color: #344957; }
-[class~="text-[#45413A]"] { color: #344957; }
-[class~="border-[#45413A]"] { border-color: #344957; }
-[class~="bg-[#4E4A43]"] { background-color: #496071; }
-[class~="text-[#4E4A43]"] { color: #496071; }
-[class~="border-[#4E4A43]"] { border-color: #496071; }
+[class~="bg-[#2D2B28]"] { background-color: #25333f; }
+[class~="text-[#2D2B28]"] { color: #25333f; }
+[class~="border-[#2D2B28]"] { border-color: #25333f; }
+[class~="bg-[#45413A]"] { background-color: #3b4b59; }
+[class~="text-[#45413A]"] { color: #3b4b59; }
+[class~="border-[#45413A]"] { border-color: #3b4b59; }
+[class~="bg-[#4E4A43]"] { background-color: #5b7080; }
+[class~="text-[#4E4A43]"] { color: #5b7080; }
+[class~="border-[#4E4A43]"] { border-color: #5b7080; }
 [class~="bg-[#3F3C37]"] { background-color: #324451; }
 [class~="text-[#3F3C37]"] { color: #324451; }
 [class~="border-[#3F3C37]"] { border-color: #324451; }
-[class~="bg-[#F0EDE6]"] { background-color: #EFF4F6; }
-[class~="text-[#F0EDE6]"] { color: #EFF4F6; }
-[class~="border-[#F0EDE6]"] { border-color: #EFF4F6; }
-[class~="bg-[#BDB7AE]"] { background-color: #B6C6D0; }
-[class~="text-[#BDB7AE]"] { color: #B6C6D0; }
-[class~="border-[#BDB7AE]"] { border-color: #B6C6D0; }
-[class~="bg-[#B9B4AE]"] { background-color: #B6C6D0; }
-[class~="text-[#B9B4AE]"] { color: #B6C6D0; }
-[class~="border-[#B9B4AE]"] { border-color: #B6C6D0; }
-[class~="bg-[#A8A39B]"] { background-color: #9EB1BF; }
-[class~="text-[#A8A39B]"] { color: #9EB1BF; }
-[class~="border-[#A8A39B]"] { border-color: #9EB1BF; }
-[class~="bg-[#DC9674]"] { background-color: #E5A17F; }
-[class~="text-[#DC9674]"] { color: #E5A17F; }
-[class~="border-[#DC9674]"] { border-color: #E5A17F; }
-[class~="bg-[#E8A98C]"] { background-color: #F0B99B; }
-[class~="text-[#E8A98C]"] { color: #F0B99B; }
-[class~="border-[#E8A98C]"] { border-color: #F0B99B; }
+[class~="bg-[#F0EDE6]"] { background-color: #f2f4f5; }
+[class~="text-[#F0EDE6]"] { color: #f2f4f5; }
+[class~="border-[#F0EDE6]"] { border-color: #f2f4f5; }
+[class~="bg-[#BDB7AE]"] { background-color: #b8c6d1; }
+[class~="text-[#BDB7AE]"] { color: #b8c6d1; }
+[class~="border-[#BDB7AE]"] { border-color: #b8c6d1; }
+[class~="bg-[#B9B4AE]"] { background-color: #b8c6d1; }
+[class~="text-[#B9B4AE]"] { color: #b8c6d1; }
+[class~="border-[#B9B4AE]"] { border-color: #b8c6d1; }
+[class~="bg-[#A8A39B]"] { background-color: #a5b4c0; }
+[class~="text-[#A8A39B]"] { color: #a5b4c0; }
+[class~="border-[#A8A39B]"] { border-color: #a5b4c0; }
+[class~="bg-[#DC9674]"] { background-color: #efb08b; }
+[class~="text-[#DC9674]"] { color: #efb08b; }
+[class~="border-[#DC9674]"] { border-color: #efb08b; }
+[class~="bg-[#E8A98C]"] { background-color: #f7c7aa; }
+[class~="text-[#E8A98C]"] { color: #f7c7aa; }
+[class~="border-[#E8A98C]"] { border-color: #f7c7aa; }
 :root { --radius: .75rem; }
 html { scroll-padding-top: 80px; }
 body { color-scheme: dark; accent-color: var(--brand); }

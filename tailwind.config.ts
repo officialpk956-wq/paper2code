@@ -7,7 +7,7 @@ const config: Config = {
       colors: {
         // Canonical theme tokens live in globals.css (:root). These names
         // resolve to the CSS variables so a future re-theme is a one-file edit.
-        white:        '#F0EDE6', // warm off-white instead of pure #fff
+        white:        'var(--text)', // theme foreground
         brand:        'var(--brand)',
         'brand-hover': 'var(--brand-hover)',
         'brand-2':    'var(--brand-2)',
@@ -18,7 +18,7 @@ const config: Config = {
         'surface-3':  'var(--surface-3)',
         border:       'var(--border-2)',
         'border-strong': 'var(--border-3)',
-        muted:        '#BDB7AE',
+        muted:        'var(--subtle)',
         subtle:       'var(--subtle)',
         text:         'var(--text)',
         papers:       'var(--papers)',

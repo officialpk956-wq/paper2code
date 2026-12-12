@@ -14,7 +14,7 @@ const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#101922',
+  themeColor: '#111820',
 };
 
 export const metadata: Metadata = {
