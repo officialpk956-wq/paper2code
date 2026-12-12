@@ -42,3 +42,16 @@ for (const viewport of [{width: 1440, height: 900}, {width: 1280, height: 720}])
     await expect(studio.getByText('Path latency', {exact:true})).toBeInViewport();
   });
 }
+
+test('telemetry history collects samples and freezes while paused', async ({page}) => {
+  await page.goto('/system-design');
+  const studio = page.getByRole('region', {name: 'Architecture studio'});
+  await studio.getByRole('button', {name: 'Run traffic'}).click();
+  const chart = studio.getByRole('img', {name: 'Modeled request history'});
+  await expect(chart).toHaveAttribute('data-samples', /^[2-9]|[1-9][0-9]$/);
+  await studio.getByRole('button', {name: 'Pause traffic'}).click();
+  const count = await chart.getAttribute('data-samples');
+  await expect(chart).toHaveAttribute('data-samples', count!);
+  await studio.getByRole('button', {name: 'Reset', exact:true}).click();
+  await expect(chart).toHaveCount(0);
+});

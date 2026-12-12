@@ -93,6 +93,31 @@ function TrafficEdge({
   );
 }
 const edgeTypes = { traffic: TrafficEdge };
+type Sample = { offered: number; completed: number; dropped: number; latency: number };
+const SERIES = {
+  offered: { label: "Offered load", color: "#9eb5c7" },
+  completed: { label: "Completed", color: "#83c4a5" },
+  dropped: { label: "Dropped", color: "#e5a17f" },
+  latency: { label: "Path latency", color: "#e5d29a" },
+} as const;
+type Series = keyof Sample;
+function Trend({ samples, series, compact = false, title }: { samples: Sample[]; series: Series[]; compact?: boolean; title: string }) {
+  const width = 200, height = compact ? 22 : 68;
+  const limit = Math.max(1, ...samples.flatMap(sample => series.map(key => sample[key])));
+  const points = (key: Series) => samples.map((sample, index) => {
+    const x = samples.length === 1 ? width - 4 : 4 + index * (width - 8) / (samples.length - 1);
+    const y = height - 4 - (sample[key] / limit) * (height - 8);
+    return `${x},${y}`;
+  }).join(" ");
+  return <svg className={compact ? s.sparkline : s.trendChart} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={title} data-samples={samples.length}>
+    {!compact && [0.25, 0.5, 0.75].map(f => <line key={f} x1="0" x2={width} y1={height*f} y2={height*f} className={s.chartGrid} />)}
+    {series.map(key => samples.length > 0 && <g key={key}>
+      <polyline points={points(key)} fill="none" stroke={SERIES[key].color} strokeWidth="1.7" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+      <circle cx={width-4} cy={height-4-(samples[samples.length-1][key]/limit)*(height-8)} r="2.5" fill={SERIES[key].color} className={s.latestSample} />
+    </g>)}
+  </svg>;
+}
+
 const KEY = "p2c-system-studio-v1";
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 function ComponentNode({ data, selected }: NodeProps<SystemNode>) {
@@ -158,6 +183,7 @@ function Studio() {
   const [target, setTarget] = useState("");
   const [running, setRunning] = useState(false);
   const [hasRun, setHasRun] = useState(false);
+  const [samples, setSamples] = useState<Sample[]>([]);
   const [ready, setReady] = useState(false);
   const [storage, setStorage] = useState(true);
   const [query, setQuery] = useState("");
@@ -211,6 +237,18 @@ function Studio() {
     () => simulate(nodes, edges, rate),
     [nodes, edges, rate]
   );
+  useEffect(() => {
+    if (!running) return;
+    const record = () => setSamples(previous => [...previous.slice(-29), {
+      offered: rate,
+      completed: result.completed,
+      dropped: Math.max(0, rate-result.completed),
+      latency: result.latency,
+    }]);
+    record();
+    const timer = window.setInterval(record, 1000);
+    return () => window.clearInterval(timer);
+  }, [running, rate, result]);
   const displayNodes = useMemo(
     () =>
       nodes.map((n) => ({
@@ -297,6 +335,7 @@ function Studio() {
     setSelected(null);
     setRunning(false);
     setHasRun(false);
+    setSamples([]);
     setTimeout(() => flow.fitView({ padding: 0.25 }), 80);
   };
   const edit = (key: "capacity" | "latency" | "replicas", value: number) => {
@@ -561,6 +600,18 @@ function Studio() {
               </ol>
             </>
           )}
+          <div className={s.telemetryCharts}>
+            <figure className={s.chartCard} aria-label="Request history">
+              <figcaption>Requests per second</figcaption>
+              {samples.length ? <Trend samples={samples} series={["offered", "completed", "dropped"]} title="Modeled request history" /> : <p className={s.chartEmpty}>Run traffic to collect samples.</p>}
+              <div className={s.chartLegend}>{(["offered", "completed", "dropped"] as const).map(key => <span key={key}><i style={{background: SERIES[key].color}} />{SERIES[key].label}</span>)}</div>
+            </figure>
+            <figure className={s.chartCard} aria-label="Latency history">
+              <figcaption>Modeled path latency</figcaption>
+              {samples.length ? <Trend samples={samples} series={["latency"]} title="Modeled latency history" /> : <p className={s.chartEmpty}>Run traffic to collect samples.</p>}
+              <small>Fixed service latency estimate, not a measured percentile.</small>
+            </figure>
+          </div>
           {hasRun && (
             <div className={s.diagnostics}>
               <h4>Simulation findings</h4>
@@ -594,10 +645,11 @@ function Studio() {
               : "Not run",
           ],
           ["Path latency", hasRun ? `${fmt(result.latency)} ms` : "Not run"],
-        ].map(([label, value]) => (
+        ].map(([label, value], index) => (
           <div key={label}>
             <span>{label}</span>
             <strong>{value}</strong>
+            <Trend compact samples={samples} series={[(["offered", "completed", "dropped", "latency"] as const)[index]]} title={label + " trend"} />
           </div>
         ))}
       </div>
