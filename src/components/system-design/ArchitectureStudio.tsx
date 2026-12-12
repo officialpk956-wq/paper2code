@@ -277,14 +277,14 @@ function Studio() {
       <div className={s.metrics} aria-live="polite">
         {[
           ["Offered load", `${fmt(rate)} /s`],
-          ["Completed", running ? `${fmt(result.completed)} /s` : "—"],
+          ["Completed", running ? `${fmt(result.completed)} /s` : "Not run"],
           [
             "Dropped",
             running
               ? `${(100 * Math.max(0, 1 - result.completed / rate)).toFixed(1)}%`
-              : "—",
+              : "Not run",
           ],
-          ["Path latency", running ? `${fmt(result.latency)} ms` : "—"],
+          ["Path latency", running ? `${fmt(result.latency)} ms` : "Not run"],
         ].map(([label, value]) => (
           <div key={label}>
             <span>{label}</span>
