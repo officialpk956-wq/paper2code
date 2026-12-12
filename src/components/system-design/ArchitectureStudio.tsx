@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ReactFlow,
@@ -401,6 +402,7 @@ function Studio() {
           <h2>Architecture studio</h2>
         </div>
         <div className={s.actions}>
+          <Link href="/system-design/playground" style={{color:"#83c4a5",fontSize:13,fontWeight:650,alignSelf:"center"}}>Practice labs (30)</Link>
           <button onClick={clear}>Clear</button>
           <button onClick={share}><Icon name="copy" size={15} /> Share link</button>
           <button onClick={download}>
