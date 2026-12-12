@@ -9,7 +9,9 @@ test('mobile research studio exposes section navigation and labs',async({page})=
   await expect(page).toHaveURL(/#llm-internals$/);
   await expect(page.getByRole('region',{name:'LLM internals lab'})).toBeVisible();
   await page.goto('/system-design');
-  await page.getByRole('navigation',{name:'System design sections'}).getByRole('link',{name:'System library'}).click();
-  await expect(page).toHaveURL(/#system-library$/);
-  await expect(page.getByRole('heading',{name:'System library'})).toBeVisible();
+  const studio=page.getByRole('region',{name:'Architecture studio'});
+  await expect(studio).toBeVisible();
+  await expect(studio.getByRole('button',{name:'Run traffic'})).toBeVisible();
+  await expect(studio.getByRole('heading',{name:'Components'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'System library'})).toHaveCount(0);
 });

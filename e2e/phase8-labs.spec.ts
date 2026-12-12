@@ -1,13 +1,13 @@
 import {expect,test} from '@playwright/test';
-test('system pipeline validates and LLM lab recalculates',async({page})=>{
+test('system architecture runs and LLM lab recalculates',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('access_token','ui-fixture'));
   await page.route('**/api/**',r=>r.fulfill({json:[]}));
   await page.goto('/system-design');
-  const canvas=page.getByRole('region',{name:'ML system design canvas'});
-  await canvas.getByRole('button',{name:'Remove Vector index'}).click();
-  await expect(canvas.getByText('retrieve requires index earlier in the pipeline.')).toBeVisible();
-  await canvas.getByRole('button',{name:'RAG preset'}).click();
-  await expect(canvas.getByText('Pipeline dependency checks passed.')).toBeVisible();
+  const canvas=page.getByRole('region',{name:'Architecture studio'});
+  await canvas.getByRole('button',{name:'Run traffic'}).click();
+  await expect(canvas.getByText('Capacity exceeded: Application')).toBeVisible();
+  await canvas.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(canvas.getByText('Not run',{exact:true})).toHaveCount(3);
   await page.goto('/learn');
   const lab=page.getByRole('region',{name:'LLM internals lab'});
   await lab.getByLabel('Bytes per element').selectOption('1');
