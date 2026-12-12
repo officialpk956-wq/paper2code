@@ -18,7 +18,7 @@ describe('WorkspacePaperClient AI Tutor', () => {
     vi.clearAllMocks();
   });
 
-  test('tutor tab sends to /api/papers/{id}/ask for non-flagship paper', async () => {
+  test('tutor tab sends selected paper context to session-aware tutor', async () => {
     mockApiGet.mockImplementation(async (url: string) => {
       if (url === '/api/papers/5') {
         return {
@@ -30,8 +30,8 @@ describe('WorkspacePaperClient AI Tutor', () => {
     });
 
     mockApiPost.mockImplementation(async (url: string, _body?: unknown) => {
-      if (url === '/api/papers/5/ask') {
-        return { answer: 'Because...', referenced_papers: [] };
+      if (url === '/api/tutor/ask') {
+        return { answer: 'Because...', session_id: 'session-5' };
       }
       return null;
     });
@@ -58,7 +58,7 @@ describe('WorkspacePaperClient AI Tutor', () => {
 
     // Assert POST was called and chat shows answer
     await waitFor(() => {
-      expect(mockApiPost).toHaveBeenCalledWith('/api/papers/5/ask', { question: 'Why?' });
+      expect(mockApiPost).toHaveBeenCalledWith('/api/tutor/ask', expect.objectContaining({ query: 'Why?', context_data: expect.objectContaining({ paper_id: 5 }) }));
       expect(screen.getByText('Because...')).toBeInTheDocument();
     });
   });

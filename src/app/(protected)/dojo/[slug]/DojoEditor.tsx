@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import WorkspaceTutor from '@/components/tutor/WorkspaceTutor';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
@@ -714,6 +715,7 @@ export default function DojoEditor({ children }: { children?: React.ReactNode })
             </div>
           </div>
 
+          <WorkspaceTutor key={slug} slug={slug} code={code} error={runState === 'error' ? stdout : runState} />
           {/* Console panel */}
           <div
             className={`h-full md:h-[220px] ${mobileTab === 'console' ? 'flex' : 'hidden'} md:flex flex-col shrink-0`}
