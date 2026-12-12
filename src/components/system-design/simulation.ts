@@ -151,6 +151,14 @@ export const scenarios: Record<
       [3, 4],
     ],
   },
+  single: { title: "Single application", description: "Explore the capacity ceiling of one application.", rate: 1400, kinds: ["client","service"], links: [[0,1]] },
+  pool: { title: "Load-balanced service pool", description: "Split incoming demand across two application instances.", rate: 1800, kinds: ["client","balancer","service","service"], links: [[0,1],[1,2],[1,3]] },
+  cache: { title: "Cache and database", description: "Explore a cache tier before storage. This model forwards traffic without modeling cache hits.", rate: 1400, kinds: ["client","service","cache","database"], links: [[0,1],[1,2],[2,3]] },
+  retry: { title: "Overloaded service", description: "Inspect capacity loss under excess traffic. Retries are not modeled.", rate: 1600, kinds: ["client","gateway","service"], links: [[0,1],[1,2]] },
+  queue: { title: "Queue-backed workers", description: "Explore consumer capacity with parallel workers. Backlog accumulation is not modeled.", rate: 1400, kinds: ["client","queue","worker","worker"], links: [[0,1],[1,2],[1,3]] },
+  external: { title: "External API protection", description: "Compare circuit breaker and external service capacity. Random failures and breaker state are not modeled.", rate: 300, kinds: ["client","breaker","external"], links: [[0,1],[1,2]] },
+  spikes: { title: "Serverless traffic surge", description: "Raise traffic to explore serverless and database saturation.", rate: 1200, kinds: ["client","gateway","serverless","database"], links: [[0,1],[1,2],[2,3]] },
+  web: { title: "Complete web service", description: "Explore a layered service with edge routing, load balancing and storage.", rate: 1800, kinds: ["client","cdn","gateway","limiter","balancer","service","service","database"], links: [[0,1],[1,2],[2,3],[3,4],[4,5],[4,6],[5,7],[6,7]] },
   blank: {
     title: "Blank canvas",
     description:

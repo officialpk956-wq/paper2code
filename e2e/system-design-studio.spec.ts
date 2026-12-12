@@ -55,3 +55,17 @@ test('telemetry history collects samples and freezes while paused', async ({page
   await studio.getByRole('button', {name: 'Reset', exact:true}).click();
   await expect(chart).toHaveCount(0);
 });
+
+test('studio presets, playback and view controls work', async ({page}) => {
+  await page.goto('/system-design');
+  const studio=page.getByRole('region',{name:'Architecture studio'});
+  await studio.getByLabel('Challenge').selectOption('pool');
+  await expect(studio.locator('.react-flow__node')).toHaveCount(4);
+  await studio.getByLabel('Playback speed').selectOption('4');
+  await studio.getByRole('button',{name:'Illustrated',exact:true}).click();
+  await expect(studio).toHaveAttribute('data-illustrated','true');
+  await studio.getByRole('button',{name:'Run traffic'}).click();
+  await expect(studio.getByRole('img',{name:'Modeled request history'})).toHaveAttribute('data-samples', /^[2-9]|[1-9][0-9]$/);
+  await studio.getByRole('button',{name:'Clear',exact:true}).click();
+  await expect(studio.locator('.react-flow__node')).toHaveCount(0);
+});

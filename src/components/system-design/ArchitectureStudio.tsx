@@ -81,8 +81,8 @@ function TrafficEdge({
             <circle key={i} r="3" fill="currentColor">
               <animateMotion
                 path={path}
-                dur="2s"
-                begin={`${(-i * 2) / 3}s`}
+                dur={`${2 / (Number(data?.speed) || 1)}s`}
+                begin={`${(-i * 2) / (3 * (Number(data?.speed) || 1))}s`}
                 repeatCount="indefinite"
               />
             </circle>
@@ -118,6 +118,13 @@ function Trend({ samples, series, compact = false, title }: { samples: Sample[];
   </svg>;
 }
 
+function ChartSummary({samples, series}: {samples: Sample[]; series: Series[]}) {
+  return <details className={s.chartSummary}><summary>Text version</summary>
+    {samples.length ? <table><thead><tr><th>Series</th><th>Latest</th><th>Low</th><th>High</th></tr></thead><tbody>
+      {series.map(key => {const values = samples.map(sample => sample[key]); return <tr key={key}><th>{SERIES[key].label}</th><td>{Math.round(values[values.length-1])}</td><td>{Math.round(Math.min(...values))}</td><td>{Math.round(Math.max(...values))}</td></tr>;})}
+    </tbody></table> : <p>No samples yet.</p>}
+  </details>;
+}
 const KEY = "p2c-system-studio-v1";
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 function ComponentNode({ data, selected }: NodeProps<SystemNode>) {
@@ -161,7 +168,7 @@ function makeScenario(key: string) {
   const nodes: SystemNode[] = scenario.kinds.map((kind, i) => ({
     id: `n${i}`,
     type: "system",
-    position: { x: (i % 2) * 270, y: Math.floor(i / 2) * 160 },
+    position: { x: (i % (scenario.kinds.length > 6 ? 3 : 2)) * 270, y: Math.floor(i / (scenario.kinds.length > 6 ? 3 : 2)) * 160 },
     data: componentData(kind),
   }));
   const edges: Edge[] = scenario.links.map(([a, b]) => ({
@@ -184,13 +191,18 @@ function Studio() {
   const [running, setRunning] = useState(false);
   const [hasRun, setHasRun] = useState(false);
   const [samples, setSamples] = useState<Sample[]>([]);
+  const [speed, setSpeed] = useState(1);
+  const [elapsed, setElapsed] = useState(0);
+  const [illustrated, setIllustrated] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
   const [ready, setReady] = useState(false);
   const [storage, setStorage] = useState(true);
   const [query, setQuery] = useState("");
   const flow = useReactFlow<SystemNode, Edge>();
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(KEY);
+      const shared = window.location.hash.startsWith("#design=") ? decodeURIComponent(window.location.hash.slice(8)) : null;
+      const raw = shared ?? localStorage.getItem(KEY);
       if (raw) {
         const saved = JSON.parse(raw);
         if (
@@ -198,7 +210,7 @@ function Studio() {
           saved.nodes.length <= 100 &&
           saved.nodes.every(
             (n: SystemNode) =>
-              n.data?.kind in catalog &&
+              typeof n.id === "string" && Object.prototype.hasOwnProperty.call(catalog, n.data?.kind) && typeof n.data.label === "string" &&
               Number.isFinite(n.data.capacity) &&
               n.data.capacity > 0 &&
               Number.isFinite(n.data.replicas) &&
@@ -208,13 +220,13 @@ function Studio() {
               Number.isFinite(n.position?.x) &&
               Number.isFinite(n.position?.y)
           ) &&
-          Array.isArray(saved.edges) &&
+          Array.isArray(saved.edges) && saved.edges.length <= 500 && saved.edges.every((e: Edge) => typeof e.id === "string" && saved.nodes.some((n: SystemNode) => n.id === e.source) && saved.nodes.some((n: SystemNode) => n.id === e.target)) &&
           Number.isFinite(saved.rate)
         ) {
-          setNodes(saved.nodes);
-          setEdges(saved.edges);
-          setRate(Math.max(1, saved.rate));
-          setScenario(saved.scenario in scenarios ? saved.scenario : "blank");
+          setNodes(saved.nodes.map((n: SystemNode) => ({id:n.id,type:"system",position:{x:n.position.x,y:n.position.y},data:{...componentData(n.data.kind),capacity:n.data.capacity,replicas:n.data.replicas,latency:n.data.latency}})));
+          setEdges(saved.edges.map((e: Edge) => ({id:e.id,source:e.source,target:e.target})));
+          setRate(Math.min(1000000, Math.max(1, saved.rate)));
+          setScenario(Object.prototype.hasOwnProperty.call(scenarios, saved.scenario) ? saved.scenario : "blank");
         }
       }
     } catch {
@@ -246,9 +258,9 @@ function Studio() {
       latency: result.latency,
     }]);
     record();
-    const timer = window.setInterval(record, 1000);
+    const timer = window.setInterval(() => { record(); setElapsed(value => value + 1); }, 1000 / speed);
     return () => window.clearInterval(timer);
-  }, [running, rate, result]);
+  }, [running, rate, result, speed]);
   const displayNodes = useMemo(
     () =>
       nodes.map((n) => ({
@@ -271,6 +283,7 @@ function Studio() {
         ...e,
         type: "traffic",
         data: {
+          speed,
           flowing:
             running &&
             (result.stats[e.source]?.output ?? 0) > 0 &&
@@ -285,7 +298,7 @@ function Studio() {
           strokeWidth: 2,
         },
       })),
-    [edges, running, result]
+    [edges, running, result, speed]
   );
   const add = useCallback(
     (kind: Kind, position?: { x: number; y: number }) => {
@@ -336,6 +349,7 @@ function Studio() {
     setRunning(false);
     setHasRun(false);
     setSamples([]);
+    setElapsed(0);
     setTimeout(() => flow.fitView({ padding: 0.25 }), 80);
   };
   const edit = (key: "capacity" | "latency" | "replicas", value: number) => {
@@ -361,6 +375,12 @@ function Studio() {
     );
     setSelected(null);
   };
+  const share = async () => {
+    const payload = JSON.stringify({scenario, rate, nodes: nodes.map(n => ({id:n.id,type:n.type,position:n.position,data:n.data})),edges:edges.map(e=>({id:e.id,source:e.source,target:e.target}))});
+    try { await navigator.clipboard.writeText(window.location.origin + window.location.pathname + "#design=" + encodeURIComponent(payload)); setShareStatus("Link copied"); }
+    catch { setShareStatus("Could not copy link"); }
+  };
+  const clear = () => { load("blank"); setNodes([]); };
   const download = () => {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify({ scenario, rate, nodes, edges }, null, 2)], {
@@ -374,13 +394,15 @@ function Studio() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   return (
-    <section className={s.studio} aria-label="Architecture studio">
+    <section className={s.studio} data-illustrated={illustrated} aria-label="Architecture studio">
       <header className={s.header}>
         <div>
           <h1>AI System Design</h1>
           <h2>Architecture studio</h2>
         </div>
         <div className={s.actions}>
+          <button onClick={clear}>Clear</button>
+          <button onClick={share}><Icon name="copy" size={15} /> Share link</button>
           <button onClick={download}>
             <Icon name="doc" size={15} /> Export JSON
           </button>
@@ -430,6 +452,10 @@ function Studio() {
           />{" "}
           req/s
         </label>
+        <label>Speed <select aria-label="Playback speed" value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[0.5,1,2,4].map(v=><option key={v} value={v}>{v}x</option>)}</select></label>
+        <span className={s.elapsed}>{elapsed.toFixed(1)} s</span>
+        <div className={s.viewSwitch} aria-label="Canvas view"><button aria-pressed={!illustrated} onClick={()=>setIllustrated(false)}>Flat</button><button aria-pressed={illustrated} onClick={()=>setIllustrated(true)}>Illustrated</button></div>
+        {shareStatus && <span role="status">{shareStatus}</span>}
         <span className={s.status} data-running={running}>
           <span className={s.statusDot} />
           {running ? "Traffic running" : hasRun ? "Paused" : "Ready"}
@@ -605,11 +631,13 @@ function Studio() {
               <figcaption>Requests per second</figcaption>
               {samples.length ? <Trend samples={samples} series={["offered", "completed", "dropped"]} title="Modeled request history" /> : <p className={s.chartEmpty}>Run traffic to collect samples.</p>}
               <div className={s.chartLegend}>{(["offered", "completed", "dropped"] as const).map(key => <span key={key}><i style={{background: SERIES[key].color}} />{SERIES[key].label}</span>)}</div>
+              <ChartSummary samples={samples} series={["completed","dropped","offered"]} />
             </figure>
             <figure className={s.chartCard} aria-label="Latency history">
               <figcaption>Modeled path latency</figcaption>
               {samples.length ? <Trend samples={samples} series={["latency"]} title="Modeled latency history" /> : <p className={s.chartEmpty}>Run traffic to collect samples.</p>}
               <small>Fixed service latency estimate, not a measured percentile.</small>
+              <ChartSummary samples={samples} series={["latency"]} />
             </figure>
           </div>
           {hasRun && (
