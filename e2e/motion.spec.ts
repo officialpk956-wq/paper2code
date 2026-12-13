@@ -26,10 +26,16 @@ test('the landing shows real screenshots of the running app', async ({ page }) =
   await page.goto('/');
   const shots = page.locator('img[src*="product"], img[src*="%2Fproduct%2F"]');
   await expect(shots).toHaveCount(3);
-  for (let i = 0; i < 3; i++) {
-    const shot = shots.nth(i);
-    await shot.scrollIntoViewIfNeeded();
-    await expect.poll(() => shot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  for (const filename of ['dojo-editor.jpg', 'dojo-list.jpg', 'paper-page.jpg']) {
+    const shot = page.locator(`img[src*="${filename}"]`);
+    // Hydration can replace the server-rendered node during the first scroll.
+    // Retry the complete lazy-load check with a freshly resolved locator.
+    await expect(async () => {
+      await expect(shot).toHaveCount(1);
+      await shot.scrollIntoViewIfNeeded({ timeout: 2000 });
+      await expect(shot).toBeVisible();
+      expect(await shot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    }).toPass({ timeout: 15000 });
   }
 });
 

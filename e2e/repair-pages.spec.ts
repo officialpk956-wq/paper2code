@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 for (const route of [
   { path: '/learn', title: 'Curriculum', link: '/learn/mathematics' },
-  { path: '/system-design', title: 'AI System Design', link: '/system-design/rag-systems' },
+  { path: '/system-design', title: 'AI System Design', link: null },
 ]) {
   for (const signedIn of [true, false]) {
     for (const navigation of ['direct', 'client']) {
@@ -28,7 +28,13 @@ for (const route of [
         }
         await expect(page.getByRole('heading', { name: route.title, exact: true }).first()).toBeVisible();
         // Catalog pages are public: content shows signed out too, with no sign-in wall.
-        await expect(page.locator(`a[href="${route.link}"]`).first()).toBeVisible();
+        if (route.link) {
+          await expect(page.locator(`a[href="${route.link}"]`).first()).toBeVisible();
+        } else {
+          await expect(page.getByRole('heading', { name: 'Architecture studio', exact: true })).toBeVisible();
+          await expect(page.getByRole('heading', { name: 'ML system design canvas', exact: true })).toHaveCount(0);
+          await expect(page.getByRole('heading', { name: 'System library', exact: true })).toHaveCount(0);
+        }
         await expect(page.getByText('Sign in to continue', { exact: true })).toHaveCount(0);
         await expect(page.getByRole('heading', { name: 'Workspace Error' })).toHaveCount(0);
         expect(errors).toEqual([]);

@@ -145,3 +145,18 @@ test('published exercises run the selected paper part and refresh unlocks after 
   expect(await screen.findByRole('button', { name: 'Second part', exact: true })).toBeEnabled();
   expect(screen.getByText(/All checks passed/)).toBeInTheDocument();
 });
+
+test('paper challenge drafts survive remount and show completion status', async () => {
+  get.mockResolvedValue([{ id: 4, title: 'Draft exercise', parts: [
+    { id: 18, title: 'Draft part', description_md: 'Implement.', starter_code: 'pass', user_passed: true, is_locked: false },
+  ] }]);
+  const first = render(<PaperChallenges paperId="988" />);
+  expect(await screen.findByText('1 of 1 parts completed')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Draft part (passed)' }));
+  fireEvent.change(screen.getByLabelText('Your solution'), { target: { value: '' } });
+  first.unmount();
+  render(<PaperChallenges paperId="988" />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Draft part (passed)' }));
+  expect(screen.getByLabelText('Your solution')).toHaveValue('');
+  expect(screen.getByRole('button', { name: 'Run checks' })).toBeDisabled();
+});

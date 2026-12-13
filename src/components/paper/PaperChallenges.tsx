@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -16,13 +16,28 @@ type Execution = { passed: boolean; stdout?: string; stderr?: string; xp_earned?
 function PartEditor({ paperId, challengeId, part, onPassed }: {
   paperId: string; challengeId: number; part: Part; onPassed: () => void;
 }) {
+  const draftKey = `paper-challenge:${paperId}:${challengeId}:${part.id}`;
   const [code, setCode] = useState(part.starter_code);
+  const [ready, setReady] = useState(false);
+  const [draftError, setDraftError] = useState('');
+  const busy = useRef(false);
+  useEffect(() => {
+    // Browser-only draft hydration must happen after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    try { setCode(localStorage.getItem(draftKey) ?? part.starter_code); } catch { setDraftError('Draft storage unavailable.'); }
+    setReady(true);
+  }, [draftKey, part.starter_code]);
+  function updateCode(value: string) {
+    setCode(value);
+    try { localStorage.setItem(draftKey, value); } catch { setDraftError('Draft could not be saved.'); }
+  }
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<Execution | null>(null);
   const [error, setError] = useState('');
 
   const run = async () => {
-    if (running || part.is_locked) return;
+    if (busy.current || !ready || part.is_locked) return;
+    busy.current = true;
     setRunning(true);
     setError('');
     setResult(null);
@@ -37,6 +52,7 @@ function PartEditor({ paperId, challengeId, part, onPassed }: {
     } catch (err) {
       setError((err as Error).message || 'Unable to run this exercise. Please retry.');
     } finally {
+      busy.current = false;
       setRunning(false);
     }
   };
@@ -49,10 +65,12 @@ function PartEditor({ paperId, challengeId, part, onPassed }: {
         {part.paper_section_md && <ReactMarkdown remarkPlugins={[remarkGfm]}>{part.paper_section_md}</ReactMarkdown>}
       </div>
       <label className="mt-4 block text-xs text-[#BDB7AE]" htmlFor={`part-code-${part.id}`}>Your solution</label>
-      <textarea id={`part-code-${part.id}`} value={code} onChange={e => setCode(e.target.value)} spellCheck={false}
-        disabled={running || part.is_locked}
+      <textarea id={`part-code-${part.id}`} value={code} onChange={e => updateCode(e.target.value)} spellCheck={false}
+        disabled={!ready || running || part.is_locked}
         className="mt-2 min-h-60 w-full rounded-lg border border-[#45413A] bg-[#211F1C] p-3 font-mono text-sm text-white focus:border-[#DC9674] focus:outline-none" />
-      <button type="button" onClick={run} disabled={running || part.is_locked || !code.trim()}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#BDB7AE]"><span>{new TextEncoder().encode(code).length} / 10000 bytes · Draft stored in this browser</span><button type="button" disabled={!ready || running} onClick={() => { if (window.confirm('Reset this draft?')) updateCode(part.starter_code); }} className="underline">Reset draft</button></div>
+      {draftError && <p role="status" className="text-xs text-[#D2A64A]">{draftError}</p>}
+      <button type="button" onClick={run} disabled={!ready || running || part.is_locked || !code.trim() || new TextEncoder().encode(code).length > 10000}
         className="mt-3 rounded-lg bg-[#DC9674] px-4 py-2 text-sm font-semibold text-black disabled:opacity-50">
         {running ? 'Checking solution…' : 'Run checks'}
       </button>
@@ -75,6 +93,7 @@ export function PaperChallenges({ paperId }: { paperId: string }) {
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError('');
     apiGet<PaperChallenge[]>(`/api/papers/${paperId}/challenges`).then(data => {
@@ -89,12 +108,15 @@ export function PaperChallenges({ paperId }: { paperId: string }) {
     return () => { cancelled = true; };
   }, [paperId, revision]);
 
+  const totalParts = challenges.reduce((n, c) => n + c.parts.length, 0);
+  const completedParts = challenges.reduce((n, c) => n + c.parts.filter(p => p.user_passed).length, 0);
   const selectedChallenge = challenges.find(c => c.parts.some(p => p.id === selectedId));
   const selectedPart = selectedChallenge?.parts.find(p => p.id === selectedId);
 
   return (
     <div className="max-w-3xl">
       <p className="mb-4 text-sm text-[#BDB7AE]">Published exercises for this paper. Passing a part unlocks its next step.</p>
+      {totalParts > 0 && <div className="mb-4 text-sm"><label htmlFor="paper-challenge-progress">{completedParts} of {totalParts} parts completed</label><progress id="paper-challenge-progress" value={completedParts} max={totalParts} className="mt-2 block w-full accent-[#DC9674]" /></div>}
       {loading && <p role="status" className="text-sm text-[#8D877C]">Loading paper exercises…</p>}
       {error && <div role="alert" className="rounded-xl border border-[#CF6F66]/30 p-4 text-sm text-[#CF6F66]">
         {error}<button type="button" onClick={() => setRevision(n => n + 1)} className="ml-3 underline">Retry exercises</button>

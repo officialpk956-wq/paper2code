@@ -30,7 +30,7 @@ export function AuthModal() {
     warmUpBackend();
     const previous = document.activeElement as HTMLElement | null;
     const timer = window.setTimeout(() => dialogRef.current?.querySelector<HTMLElement>('input, button')?.focus(), 30);
-    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); if (e.key === 'Tab') { const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href]') ?? []); if (e.shiftKey && document.activeElement === controls[0]) { e.preventDefault(); controls.at(-1)?.focus(); } else if (!e.shiftKey && document.activeElement === controls.at(-1)) { e.preventDefault(); controls[0]?.focus(); } } };
+    const fn = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); if (e.key === 'Tab') { const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href]') ?? []); if (e.shiftKey && document.activeElement === controls[0]) { e.preventDefault(); controls[controls.length - 1]?.focus(); } else if (!e.shiftKey && document.activeElement === controls[controls.length - 1]) { e.preventDefault(); controls[0]?.focus(); } } };
     window.addEventListener('keydown', fn);
     return () => { window.clearTimeout(timer); window.removeEventListener('keydown', fn); previous?.focus(); };
   }, [isOpen, close, cancelMfa]);

@@ -1,18 +1,20 @@
-from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.models import Paper, PaperChallenge, PaperChallengePart, PaperPartSubmission, User
 from backend.modules.auth.dependencies import get_current_user
+from backend.modules.security.http_limiter import limiter
 from backend.services.e2b_service import run_code_in_sandbox
 from backend.services.progress_service import award_xp
+from backend.services.sandbox_admission import SandboxBusy, admission
 
 router = APIRouter(prefix="/api/papers", tags=["Paper Challenges"])
 
 
 class RunCodeRequest(BaseModel):
-    code: str
+    code: str = Field(min_length=1, max_length=10000)
 
 
 def _require_paper_access(db: Session, paper_id: int, user: User) -> Paper:
@@ -85,8 +87,8 @@ def get_paper_challenges(
                     "title": part.title,
                     "description_md": part.description_md,
                     "paper_section_md": part.paper_section_md,
-                    "setup_code": part.setup_code,
-                    "starter_code": part.starter_code,
+                    "setup_code": None if is_locked else part.setup_code,
+                    "starter_code": "" if is_locked else part.starter_code,
                     "unlock_requires_part_id": part.unlock_requires_part_id,
                     "xp_reward": part.xp_reward,
                     "created_at": part.created_at,
@@ -148,11 +150,13 @@ def get_challenge_part(
 @router.post("/{paper_id}/challenges/{challenge_id}/parts/{part_id}/executions")
 # deprecated alias
 @router.post("/{paper_id}/challenges/{challenge_id}/parts/{part_id}/run", deprecated=True)
+@limiter.limit("60/hour")
 def run_challenge_part(
+    request: Request,
     paper_id: int,
     challenge_id: int,
     part_id: int,
-    request: RunCodeRequest,
+    payload: RunCodeRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -171,9 +175,24 @@ def run_challenge_part(
         if not has_passed:
             raise HTTPException(status_code=403, detail="Complete the previous part first")
 
-    # E2B run
-    res = run_code_in_sandbox(part.setup_code or "", request.code, part.test_code)
+    if not payload.code.strip() or len(payload.code.encode("utf-8")) > 10000:
+        raise HTTPException(status_code=400, detail="Provide non-empty code up to 10KB")
+    setup, tests, reward = part.setup_code or "", part.test_code, part.xp_reward
+    user_id = current_user.id
+    db.rollback()
+    try:
+        with admission.slot():
+            res = run_code_in_sandbox(user_code=payload.code, setup_code=setup, test_code=tests)
+    except SandboxBusy as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from None
+    if res.get("exit_code") == -1 and res.get("time_ms", 0) == 0:
+        raise HTTPException(status_code=503, detail="Execution service unavailable; retry shortly")
     passed = res.get("passed", False)
+    # Serialize first-pass rewards per user on PostgreSQL, after releasing sandbox capacity.
+    db.query(User).filter(User.id == user_id).with_for_update().one()
+    part = _require_part(db, paper_id, challenge_id, part_id, current_user)
 
     # Check if they already solved it BEFORE adding new submission
     prior_pass = None
@@ -191,7 +210,7 @@ def run_challenge_part(
     submission = PaperPartSubmission(
         user_id=current_user.id,
         part_id=part.id,
-        code=request.code,
+        code=payload.code,
         passed=passed,
         stdout=res.get("stdout"),
         stderr=res.get("stderr"),
@@ -203,13 +222,14 @@ def run_challenge_part(
     if passed and not prior_pass:
         submission.is_best = True
         db.flush()
-        xp_earned = part.xp_reward
+        xp_earned = reward
         award_xp(
             db,
             current_user.id,
             "paper.part.solved",
             f"paper_part-{part.id}",
             amount_override=xp_earned,
+            commit=False,
         )
 
     db.commit()

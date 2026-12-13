@@ -504,6 +504,46 @@ async def run_dojo_code(
         ) from None
 
 
+@router.post("/dojo/sample-runs")
+@limiter.limit("60/hour", key_func=_dojo_user_key)
+async def run_dojo_samples(
+    req: DojoRunRequest,
+    request: Request,
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Evaluate public cases without recording a submission or granting XP."""
+    from fastapi.concurrency import run_in_threadpool
+
+    from backend.services.dojo_grading import grade
+    from backend.services.sandbox_admission import SandboxBusy, admission
+
+    prob = db.query(Problem).filter_by(id=req.problem_id, is_retired=False).first()
+    if not prob:
+        raise HTTPException(status_code=404, detail="Problem not found")
+    if len(req.code.encode("utf-8")) > 10000:
+        raise HTTPException(status_code=400, detail="Code exceeds maximum size of 10KB")
+    spec = prob.test_cases
+    if not isinstance(spec, dict):
+        raise HTTPException(status_code=400, detail="Public sample evaluation is unavailable")
+    samples = [case for case in spec.get("cases", []) if case.get("kind") == "sample"]
+    if not samples:
+        raise HTTPException(status_code=400, detail="No public sample tests configured")
+    public_spec = {**spec, "cases": samples}
+    timeout = prob.time_limit_ms or 10000
+    memory = prob.memory_limit_mb or 256
+    db.rollback()
+    try:
+        async with admission.async_slot():
+            return await run_in_threadpool(
+                grade, public_spec, req.code, cpu_time_ms=timeout, memory_mb=memory
+            )
+    except SandboxBusy as exc:
+        raise HTTPException(
+            status_code=503, detail=str(exc), headers={"Retry-After": "2"}
+        ) from None
+
+
 class ExecuteRequest(BaseModel):
     code: str = Field(..., max_length=65536)
     stdin: str = Field(default="", max_length=4096)

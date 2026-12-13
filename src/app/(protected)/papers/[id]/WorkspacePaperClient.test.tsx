@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { describe, test, expect, beforeEach, vi, type MockedFunction } from 'vitest';
 import WorkspacePaperClient from './WorkspacePaperClient';
 import { apiGet, apiPost } from '@/lib/api';
@@ -18,7 +18,7 @@ describe('WorkspacePaperClient AI Tutor', () => {
     vi.clearAllMocks();
   });
 
-  test('tutor tab sends to /api/papers/{id}/ask for non-flagship paper', async () => {
+  test('tutor tab sends paper context to the tutor for non-flagship paper', async () => {
     mockApiGet.mockImplementation(async (url: string) => {
       if (url === '/api/papers/5') {
         return {
@@ -30,8 +30,8 @@ describe('WorkspacePaperClient AI Tutor', () => {
     });
 
     mockApiPost.mockImplementation(async (url: string, _body?: unknown) => {
-      if (url === '/api/papers/5/ask') {
-        return { answer: 'Because...', referenced_papers: [] };
+      if (url === '/api/tutor/ask') {
+        return { answer: 'Because...', session_id: '123' };
       }
       return null;
     });
@@ -58,7 +58,10 @@ describe('WorkspacePaperClient AI Tutor', () => {
 
     // Assert POST was called and chat shows answer
     await waitFor(() => {
-      expect(mockApiPost).toHaveBeenCalledWith('/api/papers/5/ask', { question: 'Why?' });
+      expect(mockApiPost).toHaveBeenCalledWith('/api/tutor/ask', {
+        query: 'Why?', session_id: null, context_type: 'paper',
+        context_data: { title: 'Test Paper', paper_id: 5, topic: 'tutor' },
+      });
       expect(screen.getByText('Because...')).toBeInTheDocument();
     });
   });

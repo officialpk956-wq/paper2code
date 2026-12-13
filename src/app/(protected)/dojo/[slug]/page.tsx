@@ -35,7 +35,7 @@ export default async function Page({
           description={problem.description.split('\n')[0]}
         />
       )}
-      <DojoEditor>
+      <DojoEditor key={slug}>
         {mdxSource ? <MdxRenderer source={mdxSource} /> : null}
       </DojoEditor>
     </>

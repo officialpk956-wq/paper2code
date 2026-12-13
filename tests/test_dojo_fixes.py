@@ -443,3 +443,45 @@ class TestMyDojoStats:
 
         row = db_session.query(Problem).filter_by(id="ml-attention").first()
         assert row.slug == "ml-attention"  # backfilled from the seed file
+
+
+def test_public_sample_run_does_not_grade_hidden_or_record(client, db_session, monkeypatch):
+    db = db_session
+    user = _seed_user(db, "phase1-samples@example.com")
+    user_id = user.id
+    problem = _seed_problem(db, "phase1-samples")
+    problem_id = problem.id
+    problem.test_cases = {
+        "version": 2,
+        "entry_kind": "function",
+        "entry": "f",
+        "checker": "exact",
+        "cases": [
+            {"kind": "sample", "name": "public", "args": [2], "expected": 4},
+            {"kind": "hidden", "name": "private", "args": [9], "expected": 18},
+        ],
+    }
+    db.commit()
+    headers = _auth(_login(client, "phase1-samples@example.com"))
+    monkeypatch.setenv("DOJO_ENGINE", "local")
+    response = client.post(
+        "/api/dojo/sample-runs",
+        json={"problem_id": problem_id, "code": "def f(x): return 4"},
+        headers=headers,
+    )
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["passed"] and result["total"] == 1
+    assert result["cases"][0]["kind"] == "sample"
+    assert db.query(DojoSubmission).filter_by(user_id=user_id, problem_id=problem_id).count() == 0
+
+
+def test_production_rejects_unsandboxed_execution(monkeypatch):
+    import pytest
+
+    from backend.services.judge0_service import run_batch
+
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.setenv("DOJO_ENGINE", "local")
+    with pytest.raises(RuntimeError, match="Local code execution is disabled"):
+        run_batch(["print(1)"], [""])

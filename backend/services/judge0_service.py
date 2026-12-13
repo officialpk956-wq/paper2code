@@ -49,6 +49,14 @@ def run_batch(
             logger.warning("DOJO_ENGINE=judge0 but JUDGE0_URL is unset — falling back to e2b")
             _warned["judge0"] = True
     if engine == "local":
+        if os.getenv("ENVIRONMENT", "development").strip().lower() not in {
+            "development",
+            "dev",
+            "test",
+            "testing",
+            "local",
+        }:
+            raise RuntimeError("Local code execution is disabled outside development and testing")
         return _run_local(sources, stdins, cpu_time_ms)
     return _run_e2b(sources, stdins, cpu_time_ms)
 

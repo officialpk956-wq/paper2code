@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
 import { TopNavbar } from '@/components/TopNavbar';
 import { AuthModalProvider } from '@/components/AuthModalContext';
@@ -8,7 +7,6 @@ import 'katex/dist/katex.min.css';
 import { MotionProvider } from '@/components/anim';
 import { SITE_URL } from '@/lib/seo';
 
-const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans' });
 
 
 export const viewport: Viewport = {
@@ -26,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${sans.variable}`}>
+    <html lang="en" className="dark">
       <body>
         <MotionProvider>
           <AuthModalProvider>

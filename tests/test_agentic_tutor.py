@@ -28,6 +28,10 @@ def _make_text_response(text: str) -> MagicMock:
     choice.finish_reason = "stop"
     resp = MagicMock()
     resp.choices = [choice]
+    resp.usage.prompt_tokens = 32
+    resp.usage.completion_tokens = 12
+    resp.model = "groq/test-model"
+    resp._hidden_params = {"response_cost": 0.0}
     return resp
 
 
@@ -52,6 +56,10 @@ def _make_tool_response(tool_name: str, tool_args: dict, tool_call_id: str = "tc
     choice.finish_reason = "tool_calls"
     resp = MagicMock()
     resp.choices = [choice]
+    resp.usage.prompt_tokens = 32
+    resp.usage.completion_tokens = 12
+    resp.model = "groq/test-model"
+    resp._hidden_params = {"response_cost": 0.0}
     return resp
 
 
@@ -176,9 +184,10 @@ def test_agentic_tutor_weak_topics_tool(mock_completion, db_session, tutor_setup
 
     assert "answer" in resp
     assert mock_completion.call_count == 2
-    # Tool result message should be in the final messages
-    tool_msgs = [m for m in hist if isinstance(m, dict) and m.get("role") == "tool"]
+    # Tool results are supplied to the model, but are not persisted in chat history.
+    tool_msgs = [m for m in mock_completion.call_args.kwargs["messages"] if m.get("role") == "tool"]
     assert any("vit" in (m.get("content") or "") for m in tool_msgs)
+    assert all(m.get("role") != "tool" for m in hist)
 
 
 @patch("litellm.completion")
@@ -330,7 +339,7 @@ def test_lookup_paper_section_fallback(db_session):
     lookup_section = callbacks["lookup_paper_section"]
 
     result = lookup_section(paper.id, "method")
-    assert result.startswith("[Section 'method' not found — showing abstract instead]\n")
+    assert result.splitlines()[0].replace("\u2014", "-") == "[Section 'method' not found - showing abstract instead]"
     assert "This is the abstract content." in result
 
 
