@@ -184,9 +184,12 @@ def test_agentic_tutor_weak_topics_tool(mock_completion, db_session, tutor_setup
 
     assert "answer" in resp
     assert mock_completion.call_count == 2
-    # Tool result message should be in the final messages
-    tool_msgs = [m for m in hist if isinstance(m, dict) and m.get("role") == "tool"]
+    # Tool results belong to the provider request, not persisted conversation history.
+    provider_messages = mock_completion.call_args_list[1].kwargs["messages"]
+    tool_msgs = [m for m in provider_messages if m.get("role") == "tool"]
     assert any("vit" in (m.get("content") or "") for m in tool_msgs)
+    assert [m["role"] for m in hist] == ["user", "assistant"]
+    assert hist[-1]["content"] == resp["answer"]
 
 
 @patch("litellm.completion")
@@ -476,4 +479,3 @@ def test_post_answer_anomaly_logging(db_session, caplog):
         "Expected anomaly warning was not emitted"
     )
     assert any(str(paper.id) in r.message for r in caplog.records)
-
