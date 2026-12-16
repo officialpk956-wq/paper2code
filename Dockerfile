@@ -1,5 +1,5 @@
 # Ubuntu LTS supplies PostgreSQL 16 clients and a maintained glibc runtime.
-FROM ubuntu:24.04 AS dependencies
+FROM ubuntu:26.04 AS dependencies
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends python3.12-venv ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN python3.12 -m venv /opt/venv
@@ -10,7 +10,7 @@ RUN python -m pip install --no-cache-dir --upgrade pip "setuptools<82" wheel && 
     python -m pip install --no-cache-dir -r /tmp/requirements.txt && \
     python -m pip check && python -m pip uninstall -y pip
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PATH="/opt/venv/bin:$PATH"
 ARG P2C_RELEASE_SHA=
 ENV P2C_RELEASE_SHA=${P2C_RELEASE_SHA}
